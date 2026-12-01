@@ -46,21 +46,15 @@ function MinimalLoadingFallback() {
       role="status"
       aria-label="Loading page"
     >
-      <div className="flex items-baseline justify-center mb-3">
-        <span className="font-crazyblocks text-3xl text-[#4285F4] tracking-wider leading-none">V</span>
-        <span className="font-crazyblocks text-3xl text-[#5B5BD6] tracking-wider leading-none">O</span>
-        <span className="font-crazyblocks text-3xl text-[#7C3AED] tracking-wider leading-none">O</span>
-        <span className="font-crazyblocks text-3xl text-[#F97316] tracking-wider leading-none">O</span>
-        <span 
-          className="font-crazyblocks text-2xl ml-2 tracking-wider leading-none font-bold"
-          style={{
-            background: 'linear-gradient(135deg, #4285F4 0%, #7C3AED 50%, #F97316 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-          }}
-        >
-          LABS
-        </span>
+      <div className="flex items-center justify-center mb-4">
+        <img
+          src="/images/vooolab-logo.png"
+          alt="VOOO LABS"
+          width={640}
+          height={105}
+          fetchPriority="high"
+          className="h-8 sm:h-10 w-auto object-contain"
+        />
       </div>
       <div className="flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-[#4285F4] animate-pulse" />
@@ -96,23 +90,10 @@ function AppRoutes() {
   useEffect(() => {
     window.scrollTo(0, 0);
 
-    const path = location.pathname;
-    const meta = ROUTE_SEO_MAP[path];
-    let title = meta?.title;
-
-    if (!title) {
-      if (path.startsWith('/legal')) {
-        title = ROUTE_SEO_MAP['/legal/terms']?.title;
-      } else if (path !== '/') {
-        title = 'Page Not Found (404) | Architectural Router | VOOO LABS';
-      } else {
-        title = ROUTE_SEO_MAP['/']?.title;
-      }
-    }
-
-    if (title) {
-      document.title = title;
-    }
+    const normalized = location.pathname.length > 1 ? location.pathname.replace(/\/+$/, '') : location.pathname;
+    const resolved = normalized === '/legal' ? '/legal/terms' : normalized;
+    const meta = ROUTE_SEO_MAP[resolved];
+    document.title = meta?.title || 'Page Not Found (404) | Architectural Router | VOOO LABS';
   }, [location.pathname]);
 
   return (
@@ -123,7 +104,6 @@ function AppRoutes() {
         <Route path="/services/websites" element={<PageWrapper><WebsiteServicePage /></PageWrapper>} />
         <Route path="/services/web-apps" element={<PageWrapper><WebAppsServicePage /></PageWrapper>} />
         <Route path="/services/business-software" element={<PageWrapper><BusinessSoftwareServicePage /></PageWrapper>} />
-        <Route path="/services/:slug" element={<PageWrapper><ServicesPage /></PageWrapper>} />
         <Route path="/seo-ai" element={<PageWrapper><SeoAiPage /></PageWrapper>} />
         <Route path="/seo-ai/google-seo" element={<PageWrapper><GoogleSeoPage /></PageWrapper>} />
         <Route path="/seo-ai/ai-search" element={<PageWrapper><AiSearchPage /></PageWrapper>} />
@@ -136,7 +116,6 @@ function AppRoutes() {
         <Route path="/legal/refunds" element={<PageWrapper><LegalPolicyPage activePolicy="refunds" /></PageWrapper>} />
         <Route path="/legal/ip-ownership" element={<PageWrapper><LegalPolicyPage activePolicy="ip-ownership" /></PageWrapper>} />
         <Route path="/legal/privacy" element={<PageWrapper><LegalPolicyPage activePolicy="privacy" /></PageWrapper>} />
-        <Route path="/legal/:doc" element={<PageWrapper><LegalPolicyPage /></PageWrapper>} />
         <Route path="*" element={<PageWrapper><NotFoundPage /></PageWrapper>} />
       </Routes>
     </AnimatePresence>

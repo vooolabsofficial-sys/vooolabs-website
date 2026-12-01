@@ -65,15 +65,15 @@ const SYSTEMS: ServiceSystemItem[] = [
   {
     id: 'google-presence',
     index: '04',
-    title: 'Google SEO, AI Search & Ads',
+    title: 'Google SEO, GEO, AEO & Ads',
     href: '/seo-ai',
     icon: Search,
     accent: '#F97316',
     summary:
-      'Get found and recommended where modern buyers search today—across Google Search, Google Maps, ChatGPT/Google AI, and high-intent ad campaigns.',
+      'Get found and cited where modern buyers search—across Technical Google SEO, Generative & Answer Engines (GEO/AEO like ChatGPT, Perplexity & Google AI), Google Maps, and Search Ads.',
     capabilities: [
-      'Google SEO & Maps Authority',
-      'ChatGPT & AI Search Readiness',
+      'Technical Google SEO & Maps',
+      'ChatGPT & AI (GEO & AEO)',
       'Targeted Search & AI Ads',
     ],
   },
@@ -82,7 +82,7 @@ const SYSTEMS: ServiceSystemItem[] = [
 export default function ServicesDirectory() {
   return (
     <section 
-      className="bg-white pb-20 select-none text-left"
+      className="bg-white pb-20 text-left"
       aria-label="Core Engineering Disciplines Directory"
     >
       <div className="max-w-6xl mx-auto px-6">
@@ -101,7 +101,7 @@ export default function ServicesDirectory() {
                 <Link
                   to={item.href}
                   id={item.id}
-                  className="py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center group transition-colors hover:bg-slate-50/70 -mx-4 px-4 sm:mx-0 sm:px-0 block"
+                  className="py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center group transition-colors hover:bg-slate-50/70 -mx-4 px-4 sm:mx-0 sm:px-0"
                   aria-label={`Inspect ${item.index} ${item.title}`}
                 >
                   {/* LEFT (lg:col-span-4): INDEX TAG + PURE ICON + BOLD SYSTEM TITLE */}

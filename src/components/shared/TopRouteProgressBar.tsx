@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -8,9 +8,10 @@ export default function TopRouteProgressBar() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Trigger on route change
-    setIsVisible(true);
-    setProgress(30);
+    const startTimer = setTimeout(() => {
+      setIsVisible(true);
+      setProgress(30);
+    }, 0);
 
     const midTimer = setTimeout(() => {
       setProgress(80);
@@ -26,6 +27,7 @@ export default function TopRouteProgressBar() {
     }, 550);
 
     return () => {
+      clearTimeout(startTimer);
       clearTimeout(midTimer);
       clearTimeout(finishTimer);
       clearTimeout(hideTimer);

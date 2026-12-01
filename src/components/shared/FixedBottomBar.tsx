@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUp, MessageSquare } from 'lucide-react';
@@ -50,23 +49,23 @@ function getPageContext(pathname: string): PageContextSpec {
       label: '04.1 · Technical Google SEO',
       waLabel: 'Ask About SEO',
       waText: 'Hi Vrushabh, I want to discuss technical Google SEO and crawl architecture for my business.',
-      selectedService: 'Google SEO, AI Search & Ads',
+      selectedService: 'Google SEO, GEO, AEO & Ads',
     };
   }
   if (pathname === '/seo-ai/ai-search') {
     return {
-      label: '04.2 · ChatGPT & AI Search',
-      waLabel: 'Ask About AEO',
-      waText: 'Hi Vrushabh, I want to discuss AI Search optimization (AEO), JSON-LD schema, and llms.txt.',
-      selectedService: 'Google SEO, AI Search & Ads',
+      label: '04.2 · ChatGPT, GEO & AEO',
+      waLabel: 'Ask About GEO/AEO',
+      waText: 'Hi Vrushabh, I want to discuss Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), JSON-LD schema, and llms.txt.',
+      selectedService: 'Google SEO, GEO, AEO & Ads',
     };
   }
   if (pathname === '/seo-ai/google-maps') {
     return {
       label: '04.3 · Google Maps Local',
       waLabel: 'Discuss Maps',
-      waText: 'Hi Vrushabh, I want to discuss Google Maps 3-Pack and local presence optimization.',
-      selectedService: 'Google SEO, AI Search & Ads',
+      waText: 'Hi Vrushabh, I want to discuss Google Maps 3-Pack and local geo presence optimization.',
+      selectedService: 'Google SEO, GEO, AEO & Ads',
     };
   }
   if (pathname === '/seo-ai/google-ads') {
@@ -74,15 +73,15 @@ function getPageContext(pathname: string): PageContextSpec {
       label: '04.4 · Targeted Google Ads',
       waLabel: 'Discuss Ads',
       waText: 'Hi Vrushabh, I want to discuss targeted Google Search Ads and attributed landing pages.',
-      selectedService: 'Google SEO, AI Search & Ads',
+      selectedService: 'Google SEO, GEO, AEO & Ads',
     };
   }
   if (pathname === '/seo-ai') {
     return {
-      label: '04 · Google SEO, AI & Ads',
+      label: '04 · SEO, GEO, AEO & Ads',
       waLabel: 'Ask About Discovery',
-      waText: 'Hi Vrushabh, I want to discuss search visibility, AI engines, and Google Ads with VOOO LABS.',
-      selectedService: 'Google SEO, AI Search & Ads',
+      waText: 'Hi Vrushabh, I want to discuss Google SEO, GEO (Generative Engine Optimization), AEO, and Ads with VOOO LABS.',
+      selectedService: 'Google SEO, GEO, AEO & Ads',
     };
   }
   if (pathname === '/about') {
@@ -121,7 +120,7 @@ export default function FixedBottomBar() {
   const waUrl = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(ctx.waText)}`;
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   };
 
   return (
@@ -177,10 +176,11 @@ export default function FixedBottomBar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Discuss on WhatsApp: ${ctx.waLabel}`}
-            className="hidden md:inline-flex items-center gap-1.5 font-sans font-medium text-xs text-slate-700 hover:text-emerald-600 px-2.5 py-1 rounded-full hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all duration-200"
+            className="inline-flex items-center gap-1.5 font-sans font-medium text-xs text-slate-700 hover:text-emerald-600 px-2.5 py-1 rounded-full hover:bg-emerald-50/70 border border-slate-200/70 md:border-transparent hover:border-emerald-200/60 transition-all duration-200"
           >
-            <MessageSquare size={13} className="text-emerald-500" />
-            <span>{ctx.waLabel}</span>
+            <MessageSquare size={13} className="text-emerald-500 shrink-0" />
+            <span className="hidden sm:inline">{ctx.waLabel}</span>
+            <span className="sm:hidden">WhatsApp</span>
           </a>
 
           {/* PRIMARY ACTION PILL WITH LIVE ROUTE STATE */}

@@ -4,22 +4,29 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
-import { COMPANY } from '../content/company';
+import { FOUNDER } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
 type PhilosophyMode = 'beautiful' | 'work';
 
-// Synthesized mechanical micro-click sound via Web Audio API
-// Synthesized acoustic sound via Web Audio API: resonant liquid droplet for Beautiful, tactile relay click for Work
+let sharedAudioCtx: AudioContext | null = null;
+
+// Synthesized acoustic sound via shared Web Audio API context (avoids browser AudioContext exhaustion)
 function playMechanicalClick(isWorkMode: boolean) {
   try {
     const AudioCtx =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return;
-    const ctx = new AudioCtx();
+    if (!sharedAudioCtx) {
+      sharedAudioCtx = new AudioCtx();
+    }
+    const ctx = sharedAudioCtx;
+    if (ctx.state === 'suspended') {
+      void ctx.resume();
+    }
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
 
@@ -302,21 +309,25 @@ export default function AboutPage() {
       });
     });
 
-    transition.ready.then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 920,
-          easing: 'cubic-bezier(0.2, 0.9, 0.28, 1)',
-          pseudoElement: '::view-transition-new(root)',
-        }
-      );
-    });
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 920,
+            easing: 'cubic-bezier(0.2, 0.9, 0.28, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      })
+      .catch(() => {
+        // Ignore transition abort if user toggles rapidly
+      });
   };
 
   // Desktop-only 3D Optical Tilt for portrait in Beautiful mode
@@ -352,7 +363,7 @@ export default function AboutPage() {
   return (
     <div
       ref={containerRef}
-      className={`page-wrap min-h-screen text-slate-900 select-none relative overflow-hidden transition-colors duration-500 ${
+      className={`page-wrap min-h-screen text-slate-900 relative overflow-hidden transition-colors duration-500 ${
         isWork ? 'bg-[#F1F5F9]' : 'bg-white'
       }`}
     >
@@ -638,7 +649,7 @@ export default function AboutPage() {
                     <source srcSet="/images/vrushabh-shinde.webp" type="image/webp" />
                     <img
                       src="/images/vrushabh-shinde.jpg"
-                      alt="Vrushabh Shinde — Founder & CEO, Systems Architect, VOOO LABS"
+                      alt={`Vrushabh Shinde — ${FOUNDER.role}, VOOO LABS`}
                       width={400}
                       height={500}
                       loading="eager"
@@ -654,11 +665,11 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* TECHNICAL CAD METADATA (WORK MODE ONLY) */}
+              {/* TECHNICAL METADATA (WORK MODE ONLY) */}
               {isWork && (
                 <div className="mt-2.5 font-mono text-[10px] text-slate-500 uppercase tracking-widest flex items-center justify-between">
-                  <span>ASSET: PORTRAIT_4X5 · WEBP/JPG</span>
-                  <span>CLS: 0 // RESPONSIVE</span>
+                  <span>OPTIMIZED WEBP/JPG</span>
+                  <span>MOBILE-READY · ZERO SHIFT</span>
                 </div>
               )}
 
@@ -678,7 +689,7 @@ export default function AboutPage() {
                     isWork ? 'text-slate-700' : 'text-[#4285F4]'
                   }`}
                 >
-                  FOUNDER & CEO · SYSTEMS ARCHITECT, VOOO LABS
+                  {FOUNDER.role.toUpperCase()}, VOOO LABS
                 </div>
                 <div className="mt-3 text-xs font-medium text-slate-500">
                   Maharashtra, India · Pune · Nashik · Satara · Kolhapur
@@ -696,7 +707,7 @@ export default function AboutPage() {
               
               {/* SECTION EYEBROW */}
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 block">
-                {isWork ? 'NODE_02 // FOUNDER_DIRECT_NOTE' : 'A DIRECT NOTE ON HOW WE WORK'}
+                {isWork ? 'SECTION 02 // DIRECT FOUNDER NOTE' : 'A DIRECT NOTE ON HOW WE WORK'}
               </span>
 
               {/* HEADLINE */}

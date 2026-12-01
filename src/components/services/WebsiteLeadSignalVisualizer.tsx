@@ -4,11 +4,8 @@ import {
   Search, 
   MapPin, 
   Bot, 
-  ArrowRight, 
   MessageSquare, 
-  CheckCircle2, 
-  Sparkles,
-  ExternalLink 
+  CheckCircle2
 } from 'lucide-react';
 
 type ChannelType = 'search' | 'maps' | 'ai';

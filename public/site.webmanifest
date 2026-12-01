@@ -4,8 +4,8 @@
   "description": "Enterprise-grade business websites, custom web apps, and internal software engineered in Maharashtra, India.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0F1E",
-  "theme_color": "#0A0F1E",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "/favicon-192x192.png",

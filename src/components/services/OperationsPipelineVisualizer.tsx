@@ -1,14 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { 
   Check, 
   CheckCircle2, 
-  ArrowRight, 
-  RotateCcw, 
-  Package, 
-  Users, 
-  LayoutDashboard, 
-  Clock 
+  ArrowRight
 } from 'lucide-react';
 
 interface StageData {

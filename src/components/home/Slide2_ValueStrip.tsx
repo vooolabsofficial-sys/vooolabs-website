@@ -69,7 +69,7 @@ const itemVariants = {
 export default function Slide2_ValueStrip() {
   return (
     <section 
-      className="bg-[#F8F9FC] py-20 sm:py-24 px-6 border-b border-slate-200/80 relative select-none overflow-hidden"
+      className="bg-[#F8F9FC] py-20 sm:py-24 px-6 border-b border-slate-200/80 relative overflow-hidden"
       aria-label="Why Businesses Switch to VOOO LABS"
     >
       {/* TOP 2PX STUDIO BLUE PROGRESS LINE SCALING IN ON VIEWPORT ENTER */}

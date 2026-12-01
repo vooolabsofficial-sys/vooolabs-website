@@ -1,6 +1,6 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
-import { RefreshCw, ArrowRight, AlertTriangle, Terminal } from 'lucide-react';
+import { RefreshCw, ArrowRight, Terminal } from 'lucide-react';
 import { COMPANY } from '../../content/company';
 
 interface Props {

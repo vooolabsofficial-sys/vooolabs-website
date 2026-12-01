@@ -1,24 +1,24 @@
 [
   {
     "path": "/",
-    "title": "VOOO LABS — Custom Websites, Web Apps & Business Software",
-    "description": "VOOO LABS is an independent digital engineering studio in Maharashtra, India. We engineer custom business websites, web apps, operational software, and Google & AI search architecture.",
-    "h1": "VOOO LABS — Engineering Digital Products with Obsession & Scale.",
-    "summary": "VOOO LABS engineers high-performance business websites, custom web applications, internal business software, and Google/AI search architecture with 100% client source code ownership."
+    "title": "VOOO LABS — Websites, Web Apps, Software & SEO/GEO/AEO",
+    "description": "VOOO LABS is an independent digital engineering studio in Maharashtra, India. We engineer custom websites, web apps, business software, Technical SEO, GEO & AEO architecture.",
+    "h1": "Engineering Digital Products with Obsession & Scale.",
+    "summary": "VOOO LABS engineers high-performance business websites, custom web applications, internal business software, and complete Google SEO, GEO (Generative Engine Optimization), and AEO systems with 100% client source code ownership."
   },
   {
     "path": "/services",
     "title": "Core Engineering Systems & Capabilities | VOOO LABS",
-    "description": "Explore VOOO LABS 4 core systems: Custom Business Websites, Web Apps & Portals, Custom Business Software, and Technical Google & AI Search Visibility.",
+    "description": "Explore VOOO LABS 4 core systems: Custom Business Websites, Web Apps & Portals, Custom Business Software, and Google SEO, GEO, AEO & Search Ads.",
     "h1": "Four Core Systems. Engineered Around How Your Business Works.",
-    "summary": "Explore our four core systems—Business Websites, Custom Web Apps, Custom Business Software, and Google SEO & AI Search—built from scratch with 100% code ownership."
+    "summary": "Explore our four core systems—Business Websites, Custom Web Apps, Custom Business Software, and Google SEO, GEO & AEO Search Visibility—built from scratch with 100% code ownership."
   },
   {
     "path": "/services/websites",
-    "title": "Custom Business Websites & SEO Engineering | VOOO LABS",
-    "description": "High-speed, conversion-focused business websites engineered with modern frameworks, technical SEO metadata, and 1-tap WhatsApp inquiry routing across India.",
+    "title": "Custom Business Websites & SEO/GEO/AEO | VOOO LABS",
+    "description": "High-speed, conversion-focused business websites engineered with modern frameworks, technical SEO/GEO/AEO metadata, and 1-tap WhatsApp inquiry routing across India.",
     "h1": "Websites Engineered to Turn Visitors into Direct Inquiries.",
-    "summary": "Most business websites act as slow brochures that leave you guessing where inquiries come from. We engineer edge-fast websites with built-in SEO, AI discovery, and form-free WhatsApp routing."
+    "summary": "Most business websites act as slow brochures that leave you guessing where inquiries come from. We engineer edge-fast websites with built-in SEO, GEO & AEO visibility, and form-free WhatsApp routing."
   },
   {
     "path": "/services/web-apps",
@@ -36,10 +36,10 @@
   },
   {
     "path": "/seo-ai",
-    "title": "Technical Google SEO, AI Search & Ads | VOOO LABS",
-    "description": "Comprehensive four-channel organic discovery engine covering Technical Google SEO, ChatGPT & AI Search (AEO), Google Maps Local, and Targeted Google Search Ads.",
+    "title": "Google SEO, GEO, AEO & Search Ads | VOOO LABS",
+    "description": "Comprehensive four-channel discovery engine covering Technical Google SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), Google Maps Local, and Search Ads.",
     "h1": "Four Distinct Ways Buyers Find You— Each Engineered Differently.",
-    "summary": "Search engines, AI assistants, local maps, and paid search ads each work on different rules. Explore each system below to see how we structure your business for clear visibility and direct WhatsApp inquiries."
+    "summary": "Search engines, generative AI assistants, local maps, and paid search ads each follow different rules. We engineer your website across SEO, GEO, AEO, Google Maps, and Ads for direct buyer inquiries."
   },
   {
     "path": "/seo-ai/google-seo",
@@ -50,17 +50,17 @@
   },
   {
     "path": "/seo-ai/ai-search",
-    "title": "ChatGPT & AI Search Optimization (AEO) | VOOO LABS",
-    "description": "Answer Engine Optimization (AEO) using JSON-LD @graph, llms.txt knowledge protocols, and machine-readable data so AI engines cite your company accurately.",
+    "title": "ChatGPT, GEO & AI Search Optimization (AEO) | VOOO LABS",
+    "description": "Generative Engine Optimization (GEO) & Answer Engine Optimization (AEO) using JSON-LD @graph, llms.txt knowledge protocols, and structured entities so AI engines cite your company accurately.",
     "h1": "Make Your Company Machine-Readable for ChatGPT, Google AI & Perplexity.",
-    "summary": "AI assistants don't browse websites like humans—they extract structured entity facts. We build JSON-LD schema and llms.txt directly into your site so AI reads your offerings accurately."
+    "summary": "AI assistants extract verified entity facts, not marketing fluff. We build JSON-LD @graph schemas, llms.txt protocols, and structured GEO/AEO layers directly into your website."
   },
   {
     "path": "/seo-ai/google-maps",
-    "title": "Google Maps Local SEO & Business Profile | VOOO LABS",
-    "description": "Dominate local search in Maharashtra and India with optimized Google Business Profile, localized schema, and automated 1-tap WhatsApp review funnels.",
+    "title": "Google Maps Local SEO & Geo Authority | VOOO LABS",
+    "description": "Dominate local geographic search in Maharashtra and India with optimized Google Business Profile, GeoCoordinates schema, and automated 1-tap WhatsApp review funnels.",
     "h1": "Turn Nearby Local Searches into Direct Calls, Visits & Authentic Reviews.",
-    "summary": "When buyers search nearby, an accurate Google Business Profile and a steady stream of genuine customer reviews decide who gets the call. We set up both cleanly."
+    "summary": "When buyers search nearby, an accurate Google Business Profile, standardized local NAP schema, and a steady stream of genuine customer reviews decide who gets the call."
   },
   {
     "path": "/seo-ai/google-ads",
@@ -78,10 +78,10 @@
   },
   {
     "path": "/contact",
-    "title": "Contact VOOO LABS | Discuss Your Project Blueprint",
-    "description": "Discuss your custom website, web app, or business software with VOOO LABS lead architect Vrushabh Shinde. Direct WhatsApp chat and personal project review.",
+    "title": "Contact VOOO LABS | Project Blueprint & FAQs",
+    "description": "Discuss your custom website, web app, business software, or SEO/GEO/AEO blueprint with VOOO LABS founder Vrushabh Shinde via WhatsApp or email.",
     "h1": "Let’s Talk About Your Project.",
-    "summary": "Have a website, web portal, or business software requirement? Reach out directly on WhatsApp or send a message below—we review every inquiry personally."
+    "summary": "Have a website, web portal, custom software, or SEO/GEO/AEO requirement? Reach out on WhatsApp, check our common FAQs, or send your brief directly—every inquiry goes straight to the founder."
   },
   {
     "path": "/legal/terms",

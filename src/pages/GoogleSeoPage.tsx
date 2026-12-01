@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
@@ -9,16 +9,10 @@ import {
   Search, 
   Globe, 
   CheckCircle2, 
-  AlertCircle, 
-  FileCode, 
-  Zap, 
-  Layers, 
-  Check, 
-  Minus 
+  AlertCircle
 } from 'lucide-react';
 import { COMPANY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
-import { DuotoneCheckIcon } from '../components/shared/StudioIcons';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -123,7 +117,7 @@ export default function GoogleSeoPage() {
   );
 
   return (
-    <div className="page-wrap bg-white min-h-screen text-slate-900 select-none">
+    <div className="page-wrap bg-white min-h-screen text-slate-900">
       
       {/* ══════════════════════════════════════════════════════
           SECTION 1: BREADCRUMB & CENTERED WIDE HERO
@@ -342,7 +336,7 @@ export default function GoogleSeoPage() {
                 <div className="flex items-center gap-1.5 text-xs text-slate-500">
                   <Globe size={13} className="text-blue-600 shrink-0" />
                   <span className="font-mono font-medium text-blue-700">{activeScenario.voooSlug}</span>
-                  <span className="font-mono text-[10px] text-slate-400 ml-auto bg-slate-100 px-1.5 py-0.5 rounded">HTTP 200 · 84ms</span>
+                  <span className="font-mono text-[10px] text-slate-400 ml-auto bg-slate-100 px-1.5 py-0.5 rounded">HTTP 200 · Canonical</span>
                 </div>
 
                 {/* SPECIFIC INTENT H1 */}

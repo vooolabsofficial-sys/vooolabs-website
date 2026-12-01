@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useMotionTemplate, useTransform } from 'framer-motion';
 import { Globe, Laptop, Cpu, Smartphone, Search, ArrowRight } from 'lucide-react';
-import { COMPANY } from '../../content/company';
 import LiquidButton from '../shared/LiquidButton';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
@@ -11,33 +10,42 @@ const CAPABILITIES = [
   'Business Websites',
   'Custom Web Apps',
   'Business Software',
-  'AI Search & AI Ads',
+  'SEO, GEO & AEO',
 ];
 
 function CleanTypewriter() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const pauseTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const currentWord = CAPABILITIES[currentIndex];
-    
-    const timeout = setTimeout(() => {
+
+    const timeout = window.setTimeout(() => {
       if (!isDeleting) {
-        setDisplayText(currentWord.slice(0, displayText.length + 1));
-        if (displayText.length === currentWord.length) {
-          setTimeout(() => setIsDeleting(true), 2000);
+        const nextText = currentWord.slice(0, displayText.length + 1);
+        setDisplayText(nextText);
+        if (nextText.length === currentWord.length) {
+          pauseTimerRef.current = window.setTimeout(() => setIsDeleting(true), 2000);
         }
       } else {
-        setDisplayText(currentWord.slice(0, displayText.length - 1));
-        if (displayText.length === 0) {
+        const nextText = currentWord.slice(0, displayText.length - 1);
+        setDisplayText(nextText);
+        if (nextText.length === 0) {
           setIsDeleting(false);
           setCurrentIndex((prev) => (prev + 1) % CAPABILITIES.length);
         }
       }
     }, isDeleting ? 35 : 75);
 
-    return () => clearTimeout(timeout);
+    return () => {
+      window.clearTimeout(timeout);
+      if (pauseTimerRef.current !== null) {
+        window.clearTimeout(pauseTimerRef.current);
+        pauseTimerRef.current = null;
+      }
+    };
   }, [displayText, isDeleting, currentIndex]);
 
   return (
@@ -68,7 +76,7 @@ export default function Slide1_Hero() {
   return (
     <section 
       onMouseMove={handleMouseMove}
-      className="snap-section min-h-screen bg-white flex flex-col justify-between relative overflow-hidden select-none border-b border-slate-200/80 pt-32 sm:pt-36 pb-8"
+      className="snap-section min-h-screen bg-white flex flex-col justify-between relative overflow-hidden border-b border-slate-200/80 pt-32 sm:pt-36 pb-8"
       aria-label="Hero — VOOO LABS Introduction"
     >
       {/* CURSOR-REACTIVE STUDIO BLUE AMBIENT LIGHT GRADIENT */}
@@ -148,7 +156,7 @@ export default function Slide1_Hero() {
       </div>
 
       {/* CAPABILITIES STRIP — OPEN ARCHITECTURAL (NO HEAVY BOXY BORDERS) */}
-      <div className="relative z-10 w-full flex flex-col items-center justify-end select-none mt-10 mb-2">
+      <div className="relative z-10 w-full flex flex-col items-center justify-end mt-10 mb-2">
         <div className="w-full max-w-6xl px-6">
           <motion.div 
             initial={{ opacity: 0, y: 16 }}
@@ -220,8 +228,8 @@ export default function Slide1_Hero() {
                 <Search size={14} />
               </div>
               <div className="min-w-0">
-                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-indigo-600 transition-colors">SEO & AI</span>
-                <span className="text-[10px] text-slate-500 block truncate font-normal">AI Search & Ads</span>
+                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-indigo-600 transition-colors">SEO, GEO &amp; AEO</span>
+                <span className="text-[10px] text-slate-500 block truncate font-normal">Search, AI &amp; Ads</span>
               </div>
               <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-indigo-600 group-hover:w-full transition-all duration-200 rounded-full" />
             </Link>
@@ -229,7 +237,7 @@ export default function Slide1_Hero() {
         </div>
       </div>
 
-      {/* BOTTOM STUDIO QUOTE STRIP — 100% CLEAN ENGLISH */}
+      {/* BOTTOM STUDIO COMMITMENT STRIP — ZERO DUPLICATION */}
       <div className="relative z-20 px-6 pb-2 flex flex-col sm:flex-row justify-between items-center sm:items-end gap-3 w-full max-w-6xl mx-auto border-t border-slate-100 pt-4">
         <motion.div
           initial={{ opacity: 0 }}
@@ -239,10 +247,9 @@ export default function Slide1_Hero() {
         >
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
           <span>
-            <span className="text-slate-500 font-normal">First make it work, </span>
-            <span className="text-slate-700 font-medium">then make it </span>
-            <span className="text-blue-600 font-bold">beautiful. </span>
-            <span className="text-slate-500 font-normal">· BUILD BOLD. SHIP SMART. LIVE DIFFERENT.</span>
+            <span className="text-slate-700 font-semibold">100% Source Code Ownership</span>
+            <span className="text-slate-400"> · </span>
+            <span className="text-slate-500 font-normal">40-30-30 Milestones · Zero Cloud Markup</span>
           </span>
         </motion.div>
         <motion.div
@@ -251,7 +258,7 @@ export default function Slide1_Hero() {
           transition={{ duration: 0.5, delay: 0.55 }}
           className="font-mono text-[11px] text-slate-500 text-center sm:text-right"
         >
-          © {COMPANY.foundedYear}–{new Date().getFullYear()} {COMPANY.legalName}.
+          Direct Studio Desk · English · मराठी · हिंदी
         </motion.div>
       </div>
 

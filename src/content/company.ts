@@ -16,7 +16,7 @@ export const COMPANY = {
   legalName: 'VOOO LABS',
   tagline: 'Enterprise-Grade Websites, Web Apps & Business Software — Built Practical for the AI Era',
   description:
-    'Independent web and software engineering studio in Maharashtra, India. In the AI era, we build custom websites, web apps, business software, and AI search visibility for small, mid-sized, and growing businesses—complete with domain, 24/7 hosting, and 100% client ownership.',
+    'Independent web and software engineering studio in Maharashtra, India. In the AI era, we build custom websites, web apps, business software, and Technical SEO, GEO (Generative Engine Optimization), & AEO (Answer Engine Optimization) architecture—complete with domain, 24/7 hosting, and 100% client ownership.',
   foundedYear: 2025,
   domain: 'https://vooolabs.in',
   email: 'hello@vooolabs.in',
@@ -34,26 +34,21 @@ export const LOCATION = {
 } as const;
 
 /**
- * Company accounts.
+ * Verified active company accounts. Add GitHub / X here once official org handles are claimed.
  */
 export const SOCIALS = {
-  github: 'https://github.com/vooolabs',
   linkedin: 'https://linkedin.com/company/vooolabs',
-  twitter: 'https://twitter.com/vooolabs',
 } as const;
 
 export const FOUNDER = {
   name: 'Vrushabh Santosh Shinde',
-  role: 'Founder & Lead Software Architect',
+  role: 'Founder & Systems Architect',
   initials: 'VS',
   bio: 'Full-stack software architect and creative technologist from Maharashtra building high-speed web applications, internal business systems, and digital platforms that deliver tangible commercial results.',
   quote:
     "We don't resell bloated templates or outsource engineering. Every line of code is written with obsessive attention to performance, security, and real business utility.",
-  portfolio: 'https://share.google/CA0DOimc3VLYNbEwl',
-  portfolioFallback: 'https://vrushabhshinde-portfolio.netlify.app/',
-  github: 'https://github.com/vrushabh-shinde',
+  portfolio: 'https://vrushabhshinde-portfolio.netlify.app/',
   linkedin: 'https://www.linkedin.com/in/vrushabh-shinde-43338125b/',
-  instagram: 'https://www.instagram.com/vrushyxx',
 } as const;
 
 export const whatsappLink = `https://wa.me/${COMPANY.whatsapp}`;

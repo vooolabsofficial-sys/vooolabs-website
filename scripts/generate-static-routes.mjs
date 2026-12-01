@@ -26,6 +26,60 @@ const routes = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
 
 const SITE_URL = 'https://vooolabs.in';
 
+const CONTACT_FAQ_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: "How does VOOO LABS' 40%-30%-30% milestone schedule work?",
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Every custom build starts with a 40% advance to design and deploy an interactive Live Frontend Prototype on staging for UI/UX sign-off. Milestone 2 (30%) covers backend APIs and databases. Milestone 3 (30%) covers QA, launch, and full private GitHub handover.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Who owns the source code, domain, and cloud hosting accounts?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'The client retains 100% legal ownership and copyright of all custom source code, database schemas, domains, and cloud infrastructure in their corporate name with zero recurring lock-in.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Does VOOO LABS provide GEO and AEO alongside Google SEO?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Alongside Technical Google SEO and Google Maps Local SEO, we engineer Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) with JSON-LD entity graphs, llms.txt files, and structured answers so ChatGPT, Perplexity, Claude, and Google AI Overviews cite your business.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Who will work directly on my project?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Every project goes straight to Founder & Systems Architect Vrushabh Shinde with direct communication in English, Marathi, or Hindi—no sales middlemen or outsourced junior handoffs.',
+      },
+    },
+  ],
+};
+
+function buildBreadcrumbs(routePath, routeTitle) {
+  const items = [{ name: 'Home', url: `${SITE_URL}/` }];
+  if (routePath.startsWith('/services/')) {
+    items.push({ name: 'Services', url: `${SITE_URL}/services` });
+  } else if (routePath.startsWith('/seo-ai/')) {
+    items.push({ name: 'SEO, GEO & AEO', url: `${SITE_URL}/seo-ai` });
+  } else if (routePath.startsWith('/legal/')) {
+    items.push({ name: 'Legal Policies', url: `${SITE_URL}/legal/terms` });
+  }
+  if (routePath !== '/') {
+    items.push({ name: routeTitle.split('|')[0].trim(), url: `${SITE_URL}${routePath}` });
+  }
+  return items;
+}
+
 function escapeHtml(str) {
   return str
     .replace(/&/g, '&amp;')
@@ -49,63 +103,85 @@ for (const route of routes) {
   const { path: routePath, title, description, h1, summary } = route;
   const canonicalUrl = `${SITE_URL}${routePath === '/' ? '/' : routePath}`;
 
-  // 1. Validate length
   if (title.length > 65) {
     console.warn(`[static-routes] Warning: Title for '${routePath}' exceeds 65 chars (${title.length}): "${title}"`);
   }
 
-  // 2. Perform metadata replacements
   let html = templateHtml;
 
-  // Title
+  // Title & descriptions
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
-
-  // Meta description
   html = html.replace(
     /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/?>/i,
     `<meta name="description" content="${escapeAttr(description)}" />`
   );
-
-  // Canonical link
   html = html.replace(
     /<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i,
     `<link rel="canonical" href="${canonicalUrl}" />`
   );
-
-  // OpenGraph URL
   html = html.replace(
     /<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/?>/i,
     `<meta property="og:url" content="${canonicalUrl}" />`
   );
-
-  // OpenGraph Title
   html = html.replace(
     /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/?>/i,
     `<meta property="og:title" content="${escapeAttr(title)}" />`
   );
-
-  // OpenGraph Description
   html = html.replace(
     /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/?>/i,
     `<meta property="og:description" content="${escapeAttr(description)}" />`
   );
-
-  // Twitter Title
   html = html.replace(
     /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/?>/i,
     `<meta name="twitter:title" content="${escapeAttr(title)}" />`
   );
-
-  // Twitter Description
   html = html.replace(
     /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/?>/i,
     `<meta name="twitter:description" content="${escapeAttr(description)}" />`
   );
 
-  // 3. Inject accessible, crawler-friendly semantic HTML shell inside <div id="root">
-  // NOTE: Uses inline style + sr-only so search engine crawlers (Bingbot Site Scan, Googlebot)
-  // immediately read the <h1> and page context from static HTML, while human visitors never
-  // experience an unstyled text/links flash ("ek page disat ahe") before React mounts.
+  // Inject route-level WebPage + BreadcrumbList + optional FAQPage schema for static crawlers & LLMs
+  const crumbs = buildBreadcrumbs(routePath, title);
+  const routeGraph = [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#organization` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', 'header p'],
+      },
+    },
+  ];
+
+  if (crumbs.length > 1) {
+    routeGraph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((c, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: c.name,
+        item: c.url,
+      })),
+    });
+  }
+
+  if (routePath === '/contact') {
+    routeGraph.push(CONTACT_FAQ_SCHEMA);
+  }
+
+  const routeSchemaTag = `\n    <script id="static-route-schema" type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': routeGraph,
+  })}</script>\n  </head>`;
+
+  html = html.replace(/\s*<\/head>/i, routeSchemaTag);
+
+  // Semantic crawler pre-mount fallback inside #root (visually hidden only prior to hydration)
   const semanticShell = `
     <div class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
       <h1>${escapeHtml(h1)}</h1>
@@ -116,7 +192,7 @@ for (const route of routes) {
         <a href="/services/websites">Websites</a>
         <a href="/services/web-apps">Web Apps</a>
         <a href="/services/business-software">Software</a>
-        <a href="/seo-ai">SEO &amp; AI</a>
+        <a href="/seo-ai">SEO, GEO &amp; AEO</a>
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
       </nav>
@@ -135,20 +211,15 @@ for (const route of routes) {
     );
   }
 
-  // 4. Output target paths
   if (routePath === '/') {
     fs.writeFileSync(templatePath, html, 'utf8');
   } else {
-    // Generate dist/<route>/index.html
     const targetDir = path.join(distDir, routePath.replace(/^\//, ''));
     fs.mkdirSync(targetDir, { recursive: true });
-    const targetIndex = path.join(targetDir, 'index.html');
-    fs.writeFileSync(targetIndex, html, 'utf8');
+    fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
 
-    // Also generate dist/<route>.html for cleanUrls fallback compatibility
     const targetFile = path.join(distDir, `${routePath.replace(/^\//, '')}.html`);
-    const targetFileDir = path.dirname(targetFile);
-    fs.mkdirSync(targetFileDir, { recursive: true });
+    fs.mkdirSync(path.dirname(targetFile), { recursive: true });
     fs.writeFileSync(targetFile, html, 'utf8');
   }
 
@@ -156,4 +227,4 @@ for (const route of routes) {
   console.log(`  ✓ [${String(title.length).padStart(2)} chars] ${routePath.padEnd(28)} -> <h1>: "${h1}"`);
 }
 
-console.log(`[static-routes] Successfully generated ${generatedCount} static route HTML files with semantic <h1> shells.`);
+console.log(`[static-routes] Successfully generated ${generatedCount} static route HTML files with WebPage/Breadcrumb/FAQ schemas.`);

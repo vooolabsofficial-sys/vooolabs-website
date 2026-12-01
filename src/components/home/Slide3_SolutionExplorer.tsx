@@ -174,21 +174,21 @@ const CHAPTERS: ChapterData[] = [
   {
     id: 'ai-growth',
     index: '04',
-    title: 'Google SEO, AI Search & Ads',
-    subtitle: 'ChatGPT, Google AI & local discovery',
+    title: 'Google SEO, GEO, AEO & Ads',
+    subtitle: 'SEO, ChatGPT (GEO/AEO) & Google Maps',
     serviceParam: 'seo-ai',
-    serviceState: 'Google SEO, AI Search & Ads',
+    serviceState: 'Google SEO, GEO, AEO & Ads',
     route: '/seo-ai',
     icon: Search,
     accent: '#F97316',
     bottleneck:
-      'Buyers now ask ChatGPT, Google AI, and Google Maps who to hire—leaving businesses with unstructured sites invisible while ad budgets leak.',
+      'Buyers now ask ChatGPT, Perplexity, Google AI Overviews, and Google Maps who to hire—leaving unstructured sites invisible while ad budgets leak.',
     solution:
-      'We structure your digital authority for AI recommendations and run focused search campaigns built to capture ready-to-buy customers.',
+      'We engineer complete Technical SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), and focused search campaigns built to capture ready-to-buy customers.',
     pillars: [
       {
-        title: 'ChatGPT & Google AI Visibility',
-        description: 'Machine-readable business structuring so AI search engines cite and recommend you.',
+        title: 'Technical SEO + GEO & AEO Visibility',
+        description: 'Machine-readable JSON-LD entity graphs, llms.txt & direct Q&As so Google, ChatGPT, and Perplexity cite you.',
       },
       {
         title: 'Google Maps & Local Search Authority',
@@ -205,15 +205,15 @@ const CHAPTERS: ChapterData[] = [
     ],
     adoptionExamples: {
       manufacturing:
-        'Rank as the verified OEM manufacturer in ChatGPT and Google AI Overviews for high-value industrial component procurement.',
+        'Rank as the verified OEM manufacturer in ChatGPT, Perplexity, and Google AI Overviews for high-value industrial procurement.',
       healthcare:
         'Establish top-tier Google Maps local pack presence and AI search citations for trusted medical specialists in your city.',
       education:
-        'Capture admission-intent searches on Google and Meta right during annual board exam result and enrollment cycles.',
+        'Capture admission-intent searches on Google and AI Overviews right during annual board exam result and enrollment cycles.',
       realestate:
         'Target high-intent home buyers and investors searching for premium residential and commercial spaces in your target micro-market.',
       b2b:
-        'Position your consultancy as the verified authority when corporate founders search AI platforms for niche engineering partners.',
+        'Position your consultancy as the verified authority when corporate founders search AI platforms via GEO & AEO for niche engineering partners.',
     },
   },
 ];
@@ -226,7 +226,7 @@ export default function Slide3_SolutionExplorer() {
 
   return (
     <section 
-      className="bg-white py-20 sm:py-24 px-6 border-b border-slate-200/80 relative select-none"
+      className="bg-white py-20 sm:py-24 px-6 border-b border-slate-200/80 relative"
       aria-label="Capabilities and Real-World Fit"
     >
       <div className="max-w-6xl mx-auto">

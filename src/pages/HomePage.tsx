@@ -1,4 +1,3 @@
-import React from 'react';
 import Slide1_Hero from '../components/home/Slide1_Hero';
 import Slide2_ValueStrip from '../components/home/Slide2_ValueStrip';
 import Slide3_SolutionExplorer from '../components/home/Slide3_SolutionExplorer';

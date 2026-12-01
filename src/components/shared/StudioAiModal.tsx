@@ -1,162 +1,35 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, Sparkles, X, ArrowRight, ExternalLink, MessageSquare, CheckCircle2 } from 'lucide-react';
 import { whatsappLink } from '../../content/company';
-
-export function openStudioAi() {
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('open-studio-ai'));
-  }
-}
-
-interface CuratedQA {
-  id: string;
-  question: string;
-  keywords: string[];
-  badge: string;
-  answer: string;
-  keyPoints: string[];
-  routeLink: string;
-  routeLabel: string;
-}
-
-const CURATED_KNOWLEDGE: CuratedQA[] = [
-  {
-    id: 'milestones',
-    question: 'How does the 40% advance and Live Frontend Prototype work?',
-    keywords: ['advance', 'prototype', 'milestone', 'payment', '40%', 'schedule', '30%', '40-30-30'],
-    badge: 'Scope & Milestone Architecture',
-    answer:
-      'Every custom engagement follows a transparent 3-milestone structure: 40% Kickoff Advance, 30% Mid-Build, and 30% Final Handover. Upon receiving the 40% advance, we design and host an interactive Live Frontend Prototype on a private staging link so you can test real browser UI, layouts, and click-through flows before backend engineering begins.',
-    keyPoints: [
-      'Interactive Live Frontend Prototype delivered early on private staging',
-      'Backend wiring and database models only begin after your prototype sign-off',
-      'The 40% advance is non-refundable once work begins as it funds dedicated custom UI engineering',
-    ],
-    routeLink: '/legal/terms',
-    routeLabel: 'View Scope & Milestone Terms',
-  },
-  {
-    id: 'ownership',
-    question: 'Who owns the source code and database after completion?',
-    keywords: ['owner', 'ownership', 'ip', 'code', 'github', 'copyright', 'license', 'who owns', 'repository'],
-    badge: '100% Client IP Guarantee',
-    answer:
-      'You do — 100% unconditionally. Upon clearance of the final 30% milestone invoice, VOOO LABS transfers primary ownership of the private GitHub repository (with full commit history, build scripts, and Dockerfiles) and database schemas directly to your organization. There are zero ongoing licensing royalties, zero code rental fees, and zero vendor lock-in.',
-    keyPoints: [
-      'Complete private GitHub repository transfer to your company account',
-      'Full copyright over all custom code, schemas, and design assets',
-      'Freedom to host anywhere or have your in-house engineers extend the code in perpetuity',
-    ],
-    routeLink: '/legal/ip-ownership',
-    routeLabel: 'Read Code Ownership Policy',
-  },
-  {
-    id: 'billing',
-    question: 'How are domain and cloud hosting costs billed?',
-    keywords: ['domain', 'cloud', 'host', 'hosting', 'bill', 'billing', 'server', 'cost', 'aws', 'vercel', 'supabase'],
-    badge: 'Direct At-Cost Cloud Setup',
-    answer:
-      'Domain names (Cloudflare, GoDaddy), cloud hosting (Vercel, AWS, Supabase), and official communication accounts (WhatsApp Cloud API, Google Cloud) are registered directly in your corporate name and payment method. Infrastructure costs are billed by providers at actual wholesale rates with zero middleman markup from VOOO LABS.',
-    keyPoints: [
-      'Accounts registered directly under your company email and card',
-      'Zero markup or middleman fees added by VOOO LABS',
-      'No hosting hostage situations — you retain root administrative control',
-    ],
-    routeLink: '/legal/ip-ownership',
-    routeLabel: 'Inspect Infrastructure Handover Terms',
-  },
-  {
-    id: 'differences',
-    question: 'What is the difference between a Website, Web App, and Custom Software?',
-    keywords: ['difference', 'website', 'web app', 'software', 'pwa', 'app store', 'custom software', 'portal'],
-    badge: 'System Selection Guide',
-    answer:
-      'Websites are public-facing conversion flagships built for high-speed visitor discovery and SEO. Web Apps are interactive, browser-based portals (client dashboards, quotation builders, booking systems) that run on phones and laptops without App Store downloads or 30% commission cuts. Custom Business Software consists of internal tools that replace messy spreadsheets (ERP/CRM, inventory tracking, automated billing, and operations dashboards).',
-    keyPoints: [
-      'Business Websites: Brand authority, sub-second speed, Google & AI SEO',
-      'Web Apps: Interactive portals running in any browser with zero app-store download friction',
-      'Custom Software: Operational internal engines with PostgreSQL row-level security',
-    ],
-    routeLink: '/services',
-    routeLabel: 'Explore All 4 Core Systems',
-  },
-  {
-    id: 'seo_ai',
-    question: 'How do you help my business appear on Google, Maps, and ChatGPT?',
-    keywords: ['seo', 'google', 'maps', 'chatgpt', 'aeo', 'ranking', 'ads', 'ai search', 'visibility', 'search'],
-    badge: '4-Channel Discovery Architecture',
-    answer:
-      'We engineer a four-channel discovery system: (1) Technical Google SEO with semantic schema and sub-second load times; (2) Answer Engine Optimization (AEO) using JSON-LD @graph and llms.txt protocols so ChatGPT and Perplexity cite you accurately; (3) Google Maps local authority with 1-tap WhatsApp review funnels; and (4) Targeted Google Search Ads paired with single-action landing pages with direct WhatsApp source attribution.',
-    keyPoints: [
-      'Technical SEO with programmatic JSON-LD for rich snippets',
-      'Machine-readable llms.txt files for AI engine citation',
-      'WhatsApp review automation to build authoritative local proof',
-    ],
-    routeLink: '/seo-ai',
-    routeLabel: 'Explore Search & AI Capabilities',
-  },
-  {
-    id: 'revisions',
-    question: 'How many frontend revision rounds are included?',
-    keywords: ['revision', 'round', 'change', 'revisions', 'scope creep', 'edits', 'feedback'],
-    badge: 'Revision Protocols',
-    answer:
-      'Following delivery of the Live Frontend Prototype on our private staging link, each project includes up to two (2) consolidated revision rounds for UI, typography, color palette, or copy refinements. Feedback must be shared in a unified punch-list. Structural layout reversals after prototype sign-off are billed separately as Change Requests at standard studio engineering rates.',
-    keyPoints: [
-      'Two (2) consolidated revision cycles on the interactive staging prototype',
-      'Structured punch-lists keep engineering velocity fast and predictable',
-      'Post-approval architectural reversals handled via transparent Change Requests',
-    ],
-    routeLink: '/legal/terms',
-    routeLabel: 'Review Scope Lock & Revision Policy',
-  },
-  {
-    id: 'why_vooo',
-    question: 'Why is VOOO LABS more practical than traditional agencies?',
-    keywords: ['agency', 'traditional', 'why vooo', 'benefit', 'compare', 'retainer', 'freelancer', 'advantage'],
-    badge: 'Studio vs Agency Comparison',
-    answer:
-      'Traditional agencies resell bloated WordPress templates, outsource work to junior subcontractors, charge monthly retainers just to keep your site online, and lock you into proprietary hosting. VOOO LABS operates as an elite architecture studio led by Vrushabh Shinde: you work directly with software architects, receive clean TypeScript/React code with 100% IP ownership, and pay direct at-cost cloud hosting.',
-    keyPoints: [
-      'Direct collaboration with lead architect Vrushabh Shinde (no account manager game of telephone)',
-      '100% custom TypeScript/React engineering (zero bloated page-builder plugins)',
-      'Zero ongoing software rental fees — complete freedom and portability',
-    ],
-    routeLink: '/about',
-    routeLabel: 'Read the Studio Manifesto',
-  },
-  {
-    id: 'start_project',
-    question: 'How do I start a project with Vrushabh?',
-    keywords: ['start', 'contact', 'hire', 'vrushabh', 'inquire', 'quote', 'blueprint', 'estimate', 'pricing'],
-    badge: 'Direct Kickoff Protocol',
-    answer:
-      'You can start by configuring your interactive Project Blueprint on our Contact page to choose your system, stage, and requirements. Vrushabh will review your technical specifications and respond with an exact architectural roadmap, deterministic quotation, and mutual NDA within 24 hours. You can also message him directly on WhatsApp.',
-    keyPoints: [
-      'Generate a real-time architectural blueprint on vooolabs.in/contact',
-      'Receive a written technical specification and deterministic price quote',
-      'Mutual NDA executed prior to reviewing proprietary business records',
-    ],
-    routeLink: '/contact',
-    routeLabel: 'Configure Project Blueprint',
-  },
-];
+import { CURATED_KNOWLEDGE, type CuratedQA } from '../../content/studioAiData';
 
 export default function StudioAiModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedQa, setSelectedQa] = useState<CuratedQA | null>(null);
 
+  const handleClose = useCallback(() => {
+    setIsOpen(false);
+    setSearchQuery('');
+    setSelectedQa(null);
+  }, []);
+
   // Global Keyboard Shortcut: Cmd+K / Ctrl+K & Custom Open Event
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setIsOpen((prev) => !prev);
+        setIsOpen((prev) => {
+          if (prev) {
+            setSearchQuery('');
+            setSelectedQa(null);
+          }
+          return !prev;
+        });
       } else if (e.key === 'Escape' && isOpen) {
-        setIsOpen(false);
+        handleClose();
       }
     };
 
@@ -169,33 +42,29 @@ export default function StudioAiModal() {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('open-studio-ai', handleCustomOpen);
     };
-  }, [isOpen]);
+  }, [isOpen, handleClose]);
 
-  // Reset state on modal close
-  useEffect(() => {
-    if (!isOpen) {
-      setSearchQuery('');
-      setSelectedQa(null);
-    }
-  }, [isOpen]);
-
-  // Grounded Search & Match Engine
+  // Grounded Search & Match Engine (requires >= 2 chars to prevent single-letter false positives)
   const matchedQa = useMemo(() => {
-    if (!searchQuery.trim()) return null;
-    const q = searchQuery.toLowerCase();
+    const q = searchQuery.trim().toLowerCase();
+    if (q.length < 2) return null;
 
-    // Check exact or keyword match
-    const found = CURATED_KNOWLEDGE.find((item) => {
-      if (item.question.toLowerCase().includes(q)) return true;
-      return item.keywords.some((k) => q.includes(k) || k.includes(q));
-    });
+    const exactKeyword = CURATED_KNOWLEDGE.find((item) =>
+      item.keywords.some((k) => k === q || q.includes(k))
+    );
+    if (exactKeyword) return exactKeyword;
 
-    return found || null;
+    return (
+      CURATED_KNOWLEDGE.find((item) => {
+        if (item.question.toLowerCase().includes(q)) return true;
+        return item.keywords.some((k) => k.startsWith(q) || (q.length >= 3 && k.includes(q)));
+      }) || null
+    );
   }, [searchQuery]);
 
   const activeDisplay = selectedQa || matchedQa;
 
-  const currentQuestionForWhatsapp = activeDisplay ? activeDisplay.question : searchQuery;
+  const currentQuestionForWhatsapp = activeDisplay ? activeDisplay.question : searchQuery.trim();
   const whatsappUrl = `${whatsappLink}?text=${encodeURIComponent(
     currentQuestionForWhatsapp
       ? `Hello Vrushabh, I am reviewing VOOO LABS studio policies and would like to ask: "${currentQuestionForWhatsapp}"`
@@ -203,14 +72,14 @@ export default function StudioAiModal() {
   )}`;
 
   const chatGptVerifyUrl = `https://chatgpt.com/?q=${encodeURIComponent(
-    'Summarize VOOO LABS services and client ownership terms from https://vooolabs.in/llms-full.txt'
+    'Summarize VOOO LABS services (including SEO, GEO, and AEO) and client ownership terms from https://vooolabs.in/llms-full.txt'
   )}`;
 
   return (
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[9800] flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="studio-ai-title"
@@ -220,7 +89,7 @@ export default function StudioAiModal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setIsOpen(false)}
+            onClick={handleClose}
             className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"
           />
 
@@ -257,7 +126,7 @@ export default function StudioAiModal() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setIsOpen(false)}
+                  onClick={handleClose}
                   className="w-8 h-8 rounded-full border border-slate-200 bg-white text-slate-500 hover:text-slate-950 hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
                   aria-label="Close modal"
                 >
@@ -277,7 +146,7 @@ export default function StudioAiModal() {
                     setSearchQuery(e.target.value);
                     if (selectedQa) setSelectedQa(null);
                   }}
-                  placeholder="Ask about 40-30-30 milestones, code ownership, tech stack, cloud billing..."
+                  placeholder="Ask about SEO, GEO, AEO, 40-30-30 milestones, code ownership, hosting..."
                   className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-[#F8F9FC] text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-sans focus:outline-none focus:border-blue-600 focus:bg-white transition-all shadow-inner"
                   autoFocus
                 />
@@ -289,6 +158,7 @@ export default function StudioAiModal() {
                       setSelectedQa(null);
                     }}
                     className="absolute right-3 text-slate-400 hover:text-slate-600"
+                    aria-label="Clear search query"
                   >
                     <X size={14} />
                   </button>
@@ -298,7 +168,6 @@ export default function StudioAiModal() {
 
             {/* BODY CONTENT (SCROLLABLE) */}
             <div className="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1 text-left">
-              {/* IF AN ANSWER IS ACTIVE */}
               {activeDisplay ? (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -311,7 +180,7 @@ export default function StudioAiModal() {
                         setSelectedQa(null);
                         setSearchQuery('');
                       }}
-                      className="text-xs text-slate-500 hover:text-blue-600 font-medium"
+                      className="text-xs text-slate-500 hover:text-blue-600 font-medium cursor-pointer"
                     >
                       ← Back to all questions
                     </button>
@@ -325,7 +194,6 @@ export default function StudioAiModal() {
                     {activeDisplay.answer}
                   </p>
 
-                  {/* KEY VERIFIED TAKEAWAYS */}
                   <div className="p-4 rounded-xl bg-[#F8F9FC] border border-slate-200/90 space-y-2">
                     <span className="font-mono text-[10px] font-bold text-slate-700 uppercase tracking-wider block">
                       Verified Studio Architecture:
@@ -343,7 +211,7 @@ export default function StudioAiModal() {
                   <div className="pt-2">
                     <Link
                       to={activeDisplay.routeLink}
-                      onClick={() => setIsOpen(false)}
+                      onClick={handleClose}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700"
                     >
                       <span>{activeDisplay.routeLabel}</span>
@@ -352,13 +220,14 @@ export default function StudioAiModal() {
                   </div>
                 </div>
               ) : (
-                /* 8 CURATED ONE-TAP QUESTIONS */
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                       Verified Knowledge Base (Select Any Question)
                     </span>
-                    <span className="font-mono text-[10px] text-slate-400">8 Curated Spec Answers</span>
+                    <span className="font-mono text-[10px] text-slate-400">
+                      {CURATED_KNOWLEDGE.length} Curated Spec Answers
+                    </span>
                   </div>
 
                   <div className="grid grid-cols-1 gap-2 pt-1">

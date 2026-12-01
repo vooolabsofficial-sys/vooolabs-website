@@ -1,5 +1,3 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Server, Sparkles, UserCheck } from 'lucide-react';
 import LiquidButton from '../shared/LiquidButton';
@@ -13,7 +11,7 @@ export default function Slide4_ClosingCTA() {
       whileInView={{ scale: 1, opacity: 1 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.7, ease: EASING }}
-      className="bg-[#0A0F1E] text-white py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden select-none"
+      className="bg-[#0A0F1E] text-white py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden"
       aria-label="Start Your Project"
     >
       {/* AMBIENT GLOW BACKDROP */}

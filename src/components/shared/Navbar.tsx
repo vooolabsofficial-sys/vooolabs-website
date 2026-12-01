@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowRight, MessageSquare } from 'lucide-react';
@@ -9,7 +9,7 @@ import { useScrollChoreography } from '../../hooks/useScrollChoreography';
 const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/services', label: 'Services', isParent: true },
-  { path: '/seo-ai', label: 'AI Search & Ads', isParent: true },
+  { path: '/seo-ai', label: 'SEO, GEO & AI', isParent: true },
   { path: '/about', label: 'About' },
   { path: '/contact', label: 'Contact' },
 ];
@@ -18,11 +18,12 @@ export default function Navbar() {
   const location = useLocation();
   const { showTopNav, scrollY } = useScrollChoreography();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location.pathname]);
+  if (prevPathname !== location.pathname) {
+    setPrevPathname(location.pathname);
+    if (isMobileMenuOpen) setIsMobileMenuOpen(false);
+  }
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -71,18 +72,21 @@ export default function Navbar() {
           role="navigation"
           aria-label="Main navigation"
         >
-          {/* BRAND LOGO — LOCKED PERMANENTLY TO CRAZYBLOCKS + SHIMMER TEXT */}
+          {/* BRAND LOGO — TRANSPARENT WORDMARK IMAGE */}
           <Link
             to="/"
-            className="flex items-baseline group select-none py-1 transition-transform duration-200 hover:scale-[1.02]"
+            className="flex items-center group select-none py-1 transition-transform duration-200 hover:scale-[1.02] shrink-0"
             aria-label="VOOO LABS Home"
           >
-            <span className="shimmer-text font-crazyblocks text-2xl sm:text-[1.85rem] tracking-wider leading-none">
-              VOOO
-            </span>
-            <span className="font-crazyblocks text-xl sm:text-[1.5rem] text-slate-900 ml-2 tracking-wider leading-none">
-              LABS
-            </span>
+            <img
+              src="/images/vooolab-logo.png"
+              alt="VOOO LABS"
+              width={640}
+              height={105}
+              fetchPriority="high"
+              decoding="async"
+              className="h-[22px] sm:h-[26px] w-auto object-contain"
+            />
           </Link>
 
           {/* DESKTOP NAV LINKS CONTAINER — 100% CLEAN DROPDOWN-FREE FLOATING PILL */}
@@ -162,15 +166,16 @@ export default function Navbar() {
               <Link
                 to="/"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-baseline select-none"
+                className="flex items-center select-none shrink-0"
                 aria-label="VOOO LABS Home"
               >
-                <span className="shimmer-text font-crazyblocks text-2xl sm:text-3xl tracking-wider leading-none">
-                  VOOO
-                </span>
-                <span className="font-crazyblocks text-xl sm:text-2xl text-slate-800 ml-2 tracking-wider leading-none">
-                  LABS
-                </span>
+                <img
+                  src="/images/vooolab-logo.png"
+                  alt="VOOO LABS"
+                  width={640}
+                  height={105}
+                  className="h-[24px] sm:h-7 w-auto object-contain"
+                />
               </Link>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -218,7 +223,7 @@ export default function Navbar() {
                 className="btn-liquid-base btn-liquid-secondary w-full rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-medium text-sm py-3 flex items-center justify-center gap-2"
               >
                 <MessageSquare size={15} className="text-emerald-600" />
-                <span>Discuss your project</span>
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
 

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
@@ -28,8 +28,8 @@ const CAPABILITIES = [
   },
   {
     num: '03',
-    title: 'Built-In Google SEO & AI Search (AEO)',
-    desc: 'Semantic HTML, metadata, and JSON-LD schema baked into the code so Google, Maps, and AI find you.',
+    title: 'Built-In Google SEO, GEO & AEO',
+    desc: 'Semantic HTML, metadata, JSON-LD @graph, and llms.txt readiness baked in so Google, Maps, ChatGPT, and Perplexity find and cite you.',
   },
   {
     num: '04',
@@ -110,7 +110,7 @@ export default function WebsiteServicePage() {
   );
 
   return (
-    <div className="page-wrap bg-white min-h-screen text-slate-900 select-none">
+    <div className="page-wrap bg-white min-h-screen text-slate-900">
       
       {/* ══════════════════════════════════════════════════════
           SECTION 1: ASYMMETRIC EDITORIAL HERO + GSAP VISUALIZER

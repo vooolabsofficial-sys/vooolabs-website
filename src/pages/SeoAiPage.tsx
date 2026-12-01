@@ -1,15 +1,12 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { 
   ArrowLeft, 
   ArrowRight, 
-  ArrowUpRight, 
-  Search, 
   Bot, 
-  MapPin, 
-  Sparkles, 
   Check, 
   Minus,
   Globe,
@@ -20,8 +17,9 @@ import {
   Zap,
   CheckCircle2
 } from 'lucide-react';
-import { COMPANY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -42,36 +40,36 @@ const CHANNELS: DiscoveryChannel[] = [
     badge: 'ORGANIC SEARCH ARCHITECTURE',
     title: 'Google Search (Technical SEO)',
     tagline: 'Structure every service page so Google understands exact buyer intent.',
-    desc: 'Dedicated service pages, clean semantic HTML, and sub-second cellular speed so high-intent buyers discover your offerings organically without paying for every click.',
+    desc: 'Dedicated service pages, clean semantic HTML, and lightweight edge speed so high-intent buyers discover your offerings organically without paying for every click.',
     link: '/seo-ai/google-seo',
     linkLabel: 'Explore Technical SEO Architecture',
-    specs: ['Semantic Hierarchy', 'Granular URLs', 'XML Sitemaps', 'Speed Optimization'],
+    specs: ['Semantic Hierarchy', 'Granular URLs', 'XML Sitemaps', 'Core Web Vitals'],
   },
   {
     num: '02',
-    badge: 'AI & LLM DISCOVERY (AEO)',
-    title: 'ChatGPT & AI Search (AEO)',
-    tagline: 'Make your business machine-readable for AI assistants and LLMs.',
-    desc: 'Structured JSON-LD schema graphs and llms.txt knowledge protocols so ChatGPT, Google AI, and Perplexity extract accurate, factual summaries of your capabilities.',
+    badge: 'GENERATIVE & ANSWER ENGINES (GEO · AEO)',
+    title: 'ChatGPT & AI Search (GEO & AEO)',
+    tagline: 'Make your business cite-worthy across Generative AI and direct Answer Engines.',
+    desc: 'Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) using Schema.org JSON-LD @graph, Speakable blocks, and llms.txt feeds so ChatGPT, Google AI Overviews, Perplexity, and Claude recommend your company accurately.',
     link: '/seo-ai/ai-search',
-    linkLabel: 'Explore ChatGPT & AI Search System',
-    specs: ['Schema.org JSON-LD', 'llms.txt Protocol', 'Entity Disambiguation', 'AI Citation Feeds'],
+    linkLabel: 'Explore GEO & AEO AI Search System',
+    specs: ['GEO Citation Feeds', 'AEO Q&A Structure', 'Schema.org @graph', 'llms.txt Protocol'],
   },
   {
     num: '03',
-    badge: 'LOCAL PROXIMITY & AUTHORITY',
-    title: 'Google Maps & Local Presence',
+    badge: 'LOCAL GEO & MAPS AUTHORITY',
+    title: 'Google Maps & Local Geo Presence',
     tagline: 'Capture local regional searches with verified business profile authority.',
-    desc: 'Standardized Google Business Profile optimization paired with a frictionless 1-tap WhatsApp review collection link for genuine customer reputation.',
+    desc: 'Standardized Google Business Profile optimization, regional GeoCoordinates schema, and a frictionless 1-tap WhatsApp review link for genuine customer reputation.',
     link: '/seo-ai/google-maps',
     linkLabel: 'Explore Google Maps & Local Setup',
-    specs: ['Standardized NAP', 'WhatsApp Review Links', 'Geotagged Assets', 'Local Intent Routing'],
+    specs: ['Standardized NAP', 'WhatsApp Review Links', 'Local Geo Schema', 'Local Intent Routing'],
   },
   {
     num: '04',
     badge: 'PAID CAMPAIGNS & LANDING SYSTEMS',
     title: 'Google Search Ads & Landing Pages',
-    tagline: 'Direct commercial traffic into focused, sub-second conversion funnels.',
+    tagline: 'Direct commercial traffic into focused conversion funnels.',
     desc: 'High-intent search keyword targeting connected to dedicated, fast landing pages—eliminating wasted clicks with pre-tagged WhatsApp attribution.',
     link: '/seo-ai/google-ads',
     linkLabel: 'Explore Google Ads & Landing Architecture',
@@ -133,12 +131,8 @@ export default function SeoAiPage() {
     return () => ctx.revert();
   }, []);
 
-  const whatsappMessage = encodeURIComponent(
-    'Hello VOOO LABS, I want to discuss Google SEO, AI Search & Ads visibility for our business.'
-  );
-
   return (
-    <div className="page-wrap bg-white min-h-screen text-slate-900 select-none">
+    <div className="page-wrap bg-white min-h-screen text-slate-900">
       
       {/* ══════════════════════════════════════════════════════
           SECTION 1: WIDE EDITORIAL HEADER (ARCHITECTURAL HUB)
@@ -193,7 +187,7 @@ export default function SeoAiPage() {
               transition={{ duration: 0.5, delay: 0.08, ease: EASING }}
             >
               <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2.5">
-                04 / GOOGLE SEO, AI SEARCH & ADS
+                04 / GOOGLE SEO · GEO · AEO &amp; ADS
               </span>
             </motion.div>
 
@@ -215,7 +209,7 @@ export default function SeoAiPage() {
               transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
               className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-3xl"
             >
-              Search engines, AI assistants, local maps, and paid search ads each work on different rules. Explore each system below to see how we structure your business for clear visibility and direct WhatsApp inquiries.
+              Technical Google SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), local Google Maps, and search ads each follow different rules. We engineer all four cleanly for direct buyer inquiries.
             </motion.p>
           </div>
 
@@ -292,7 +286,7 @@ export default function SeoAiPage() {
                   <Globe size={14} className="text-blue-600 shrink-0" />
                   <span className="font-mono">yourdomain.in</span>
                 </div>
-                <span className="font-mono text-[10px] text-slate-400">HTTP 200 · 84ms</span>
+                <span className="font-mono text-[10px] text-slate-400">HTTP 200 · Indexable</span>
               </div>
 
               {/* CONNECTING STEM */}

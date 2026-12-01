@@ -34,26 +34,26 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
   ],
   '/seo-ai': [
     { name: 'Home', url: `${SITE_URL}/` },
-    { name: 'AI & Search Growth', url: `${SITE_URL}/seo-ai` },
+    { name: 'SEO, GEO & AEO', url: `${SITE_URL}/seo-ai` },
   ],
   '/seo-ai/google-seo': [
     { name: 'Home', url: `${SITE_URL}/` },
-    { name: 'AI & Search Growth', url: `${SITE_URL}/seo-ai` },
+    { name: 'SEO, GEO & AEO', url: `${SITE_URL}/seo-ai` },
     { name: 'Technical Google SEO', url: `${SITE_URL}/seo-ai/google-seo` },
   ],
   '/seo-ai/ai-search': [
     { name: 'Home', url: `${SITE_URL}/` },
-    { name: 'AI & Search Growth', url: `${SITE_URL}/seo-ai` },
-    { name: 'ChatGPT & AI Search (AEO)', url: `${SITE_URL}/seo-ai/ai-search` },
+    { name: 'SEO, GEO & AEO', url: `${SITE_URL}/seo-ai` },
+    { name: 'ChatGPT, GEO & AI Search (AEO)', url: `${SITE_URL}/seo-ai/ai-search` },
   ],
   '/seo-ai/google-maps': [
     { name: 'Home', url: `${SITE_URL}/` },
-    { name: 'AI & Search Growth', url: `${SITE_URL}/seo-ai` },
+    { name: 'SEO, GEO & AEO', url: `${SITE_URL}/seo-ai` },
     { name: 'Google Maps Local Authority', url: `${SITE_URL}/seo-ai/google-maps` },
   ],
   '/seo-ai/google-ads': [
     { name: 'Home', url: `${SITE_URL}/` },
-    { name: 'AI & Search Growth', url: `${SITE_URL}/seo-ai` },
+    { name: 'SEO, GEO & AEO', url: `${SITE_URL}/seo-ai` },
     { name: 'Targeted Google Search Ads', url: `${SITE_URL}/seo-ai/google-ads` },
   ],
   '/about': [
@@ -96,8 +96,17 @@ function setMetaTag(attrName: 'name' | 'property', attrValue: string, content: s
   element.setAttribute('content', content);
 }
 
-function setCanonical(url: string) {
+function removeMetaTag(attrName: 'name' | 'property', attrValue: string) {
+  const element = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (element) element.remove();
+}
+
+function setCanonical(url: string | null) {
   let link = document.querySelector('link[rel="canonical"]');
+  if (!url) {
+    if (link) link.remove();
+    return;
+  }
   if (!link) {
     link = document.createElement('link');
     link.setAttribute('rel', 'canonical');
@@ -106,24 +115,95 @@ function setCanonical(url: string) {
   link.setAttribute('href', url);
 }
 
-function setBreadcrumbJsonLd(breadcrumbs: BreadcrumbItem[] | undefined) {
+function setRouteJsonLd(
+  breadcrumbs: BreadcrumbItem[] | undefined,
+  meta: RouteMetadata,
+  canonicalUrl: string,
+  resolvedPath: string,
+  isNotFound: boolean
+) {
   const SCRIPT_ID = 'route-breadcrumb-schema';
+  const existingStatic = document.getElementById('static-route-schema');
+  if (existingStatic) existingStatic.remove();
+
   let script = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
 
-  if (!breadcrumbs || breadcrumbs.length <= 1) {
+  if (isNotFound) {
     if (script) script.remove();
     return;
   }
 
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: meta.title,
+      description: meta.description,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#organization` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', 'header p'],
+      },
+    },
+  ];
+
+  if (breadcrumbs && breadcrumbs.length > 1) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((crumb, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: crumb.name,
+        item: crumb.url,
+      })),
+    });
+  }
+
+  if (resolvedPath === '/contact') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: "How does VOOO LABS' 40%-30%-30% milestone schedule work?",
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Every custom build starts with a 40% advance to design and deploy an interactive Live Frontend Prototype on private staging for UI/UX sign-off. Milestone 2 (30%) covers backend APIs and databases. Milestone 3 (30%) covers QA, production launch, and full private GitHub handover.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Who owns the source code, domain, and cloud hosting accounts?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'You hold 100% legal ownership and copyright of all custom source code, database schemas, domains, and cloud infrastructure in your corporate name with zero recurring license lock-in.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Does VOOO LABS provide GEO and AEO along with Google SEO?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Alongside Technical Google SEO and Google Maps Local SEO, we engineer Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) with JSON-LD @graph schemas, llms.txt documentation, and structured answers so ChatGPT, Perplexity, Claude, and Google AI Overviews cite your business.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Who will work directly on my project?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'You collaborate directly with Vrushabh Santosh Shinde (Founder & Systems Architect) across Satara, Pune, Nashik, Kolhapur—with communication in English, Marathi, or Hindi, zero sales middlemen, and mutual NDA protection.',
+          },
+        },
+      ],
+    });
+  }
+
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: breadcrumbs.map((crumb, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      name: crumb.name,
-      item: crumb.url,
-    })),
+    '@graph': graph,
   };
 
   if (!script) {
@@ -139,44 +219,38 @@ export default function RouteSeo() {
   const location = useLocation();
 
   useEffect(() => {
-    const pathname = location.pathname;
-    
-    // Resolve exact match or fallback for subpaths
-    let meta = ROUTE_SEO[pathname];
-    if (!meta) {
-      if (pathname.startsWith('/legal')) {
-        meta = ROUTE_SEO['/legal/terms'];
-      } else if (pathname.startsWith('/services')) {
-        meta = ROUTE_SEO['/services'];
-      } else if (pathname.startsWith('/seo-ai')) {
-        meta = ROUTE_SEO['/seo-ai'];
-      } else {
-        meta = {
-          path: pathname,
-          title: 'Page Not Found (404) | Architectural Router | VOOO LABS',
-          description: 'The requested page could not be found on VOOO LABS studio website.',
-          h1: 'This Route Does Not Exist in Our Architecture.',
-          summary: 'The link may have moved, expired, or been mistyped. Navigate directly to one of our core engineering destinations below.',
-        };
-      }
+    const rawPath = location.pathname;
+    const normalizedPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
+    const resolvedPath = normalizedPath === '/legal' ? '/legal/terms' : normalizedPath;
+
+    const matchedMeta = ROUTE_SEO[resolvedPath];
+    const isNotFound = !matchedMeta;
+
+    const meta: RouteMetadata = matchedMeta || {
+      path: rawPath,
+      title: 'Page Not Found (404) | Architectural Router | VOOO LABS',
+      description: 'The requested page could not be found on VOOO LABS studio website.',
+      h1: 'This Route Does Not Exist in Our Architecture.',
+      summary: 'The link may have moved, expired, or been mistyped. Navigate directly to one of our core engineering destinations below.',
+    };
+
+    const canonicalUrl = `${SITE_URL}${resolvedPath === '/' ? '/' : resolvedPath}`;
+
+    document.title = meta.title;
+    setMetaTag('name', 'description', meta.description);
+
+    if (isNotFound) {
+      setMetaTag('name', 'robots', 'noindex, follow');
+      setCanonical(null);
+      removeMetaTag('property', 'og:url');
+    } else {
+      setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+      setCanonical(canonicalUrl);
+      setMetaTag('property', 'og:url', canonicalUrl);
     }
 
-    const canonicalUrl = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
-
-    // 1. Update Document Title
-    document.title = meta.title;
-
-    // 2. Update Standard Meta Description & Robots
-    setMetaTag('name', 'description', meta.description);
-    setMetaTag('name', 'robots', 'index, follow');
-
-    // 3. Update Canonical URL
-    setCanonical(canonicalUrl);
-
-    // 4. Update OpenGraph (WhatsApp, LinkedIn, Facebook)
     setMetaTag('property', 'og:type', 'website');
     setMetaTag('property', 'og:site_name', 'VOOO LABS');
-    setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('property', 'og:title', meta.title);
     setMetaTag('property', 'og:description', meta.description);
     setMetaTag('property', 'og:image', DEFAULT_IMAGE);
@@ -185,21 +259,13 @@ export default function RouteSeo() {
     setMetaTag('property', 'og:image:width', '1200');
     setMetaTag('property', 'og:image:height', '630');
 
-    // 5. Update Twitter / X Meta Tags
     setMetaTag('name', 'twitter:card', 'summary_large_image');
-    setMetaTag('name', 'twitter:site', '@vooolabs');
+    removeMetaTag('name', 'twitter:site');
     setMetaTag('name', 'twitter:title', meta.title);
     setMetaTag('name', 'twitter:description', meta.description);
     setMetaTag('name', 'twitter:image', DEFAULT_IMAGE);
 
-    // 6. Dynamic BreadcrumbList JSON-LD Schema
-    setBreadcrumbJsonLd(ROUTE_BREADCRUMBS[pathname]);
-
-    return () => {
-      // Clean up breadcrumb script when unmounting
-      const script = document.getElementById('route-breadcrumb-schema');
-      if (script) script.remove();
-    };
+    setRouteJsonLd(ROUTE_BREADCRUMBS[resolvedPath], meta, canonicalUrl, resolvedPath, isNotFound);
   }, [location.pathname]);
 
   return null;

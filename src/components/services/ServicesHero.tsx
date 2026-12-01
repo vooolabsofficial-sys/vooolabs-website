@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import LiquidButton from '../shared/LiquidButton';
@@ -8,7 +7,7 @@ const EASING = [0.22, 1, 0.36, 1] as const;
 export default function ServicesHero() {
   return (
     <section 
-      className="pt-32 sm:pt-36 pb-12 sm:pb-16 bg-white text-left select-none relative overflow-hidden"
+      className="pt-32 sm:pt-36 pb-12 sm:pb-16 bg-white text-left relative overflow-hidden"
       aria-label="Services Overview"
     >
       {/* SUBTLE AMBIENT STUDIO GLOW */}

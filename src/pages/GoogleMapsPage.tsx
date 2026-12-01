@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
@@ -11,12 +11,7 @@ import {
   Navigation, 
   MessageSquare, 
   Star, 
-  CheckCircle2, 
-  Share2, 
-  Clock, 
-  Globe, 
-  ShieldCheck, 
-  Sparkles 
+  CheckCircle2
 } from 'lucide-react';
 import { COMPANY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
@@ -93,7 +88,7 @@ export default function GoogleMapsPage() {
   );
 
   return (
-    <div className="page-wrap bg-white min-h-screen text-slate-900 select-none">
+    <div className="page-wrap bg-white min-h-screen text-slate-900">
       
       {/* ══════════════════════════════════════════════════════
           SECTION 1: BREADCRUMB & ASYMMETRIC HEADER

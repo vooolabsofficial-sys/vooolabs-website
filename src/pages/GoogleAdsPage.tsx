@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
@@ -6,17 +6,7 @@ import {
   ArrowLeft, 
   ArrowRight, 
   ArrowUpRight, 
-  Sparkles, 
-  RotateCcw, 
-  MousePointerClick, 
-  Zap, 
-  MessageSquare, 
-  XCircle, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Target, 
-  Layers, 
-  PieChart 
+  RotateCcw
 } from 'lucide-react';
 import { COMPANY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
@@ -45,7 +35,7 @@ const AD_SCENARIOS: AdScenario[] = [
     leakyHome: 'Generic /home with 18 header links, slideshow banners & blog cards',
     leakyExit: 'Visitor leaves after 14 seconds without finding specific CNC specs',
     voooAd: 'Exact Match Ad: "High-Precision CNC Milling & Lathe Machines"',
-    voooLander: 'Dedicated /cnc-machines speed lander: CAD specs, pricing tier & video demo in 450ms',
+    voooLander: 'Dedicated /cnc-machines speed lander: CAD specs, pricing tier & video demo on instant edge load',
     voooSignal: 'WhatsApp message pre-tagged: "[Google Ads: CNC-West] Inquiring about 3-Axis Miller"',
   },
   {
@@ -103,25 +93,33 @@ export default function GoogleAdsPage() {
     window.scrollTo(0, 0);
   }, []);
 
-  // GSAP animation triggered on scenario change or replay button
+  // GSAP animation with proper context cleanup on unmount & replay
+  const gsapCtxRef = useRef<gsap.Context | null>(null);
+
   const triggerGsapAnimation = () => {
     if (!comparisonRef.current) return;
+    gsapCtxRef.current?.revert();
 
-    gsap.fromTo(
-      '.journey-step-vooo',
-      { opacity: 0, x: 12 },
-      { opacity: 1, x: 0, duration: 0.35, stagger: 0.12, ease: 'power3.out' }
-    );
+    gsapCtxRef.current = gsap.context(() => {
+      gsap.fromTo(
+        '.journey-step-vooo',
+        { opacity: 0, x: 12 },
+        { opacity: 1, x: 0, duration: 0.35, stagger: 0.12, ease: 'power3.out' }
+      );
 
-    gsap.fromTo(
-      '.journey-step-leaky',
-      { opacity: 0, x: -8 },
-      { opacity: 1, x: 0, duration: 0.3, stagger: 0.08, ease: 'power2.out' }
-    );
+      gsap.fromTo(
+        '.journey-step-leaky',
+        { opacity: 0, x: -8 },
+        { opacity: 1, x: 0, duration: 0.3, stagger: 0.08, ease: 'power2.out' }
+      );
+    }, comparisonRef);
   };
 
   useEffect(() => {
     triggerGsapAnimation();
+    return () => {
+      gsapCtxRef.current?.revert();
+    };
   }, [activeScenario]);
 
   const whatsappMessage = encodeURIComponent(
@@ -129,7 +127,7 @@ export default function GoogleAdsPage() {
   );
 
   return (
-    <div className="page-wrap bg-white min-h-screen text-slate-900 select-none">
+    <div className="page-wrap bg-white min-h-screen text-slate-900">
       
       {/* ══════════════════════════════════════════════════════
           SECTION 1: BREADCRUMB & CENTERED EDITORIAL HERO

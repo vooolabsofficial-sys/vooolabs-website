@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { 
   UserCheck, 
@@ -8,8 +8,7 @@ import {
   FileText, 
   ArrowRight, 
   RotateCcw, 
-  MessageSquare,
-  Lock 
+  MessageSquare
 } from 'lucide-react';
 
 type PerspectiveType = 'user' | 'owner';

@@ -24,11 +24,14 @@ export function useScrollChoreography(): ScrollChoreographyState {
   const ticking = useRef(false);
 
   useEffect(() => {
-    // Reset on route change
-    lastScrollY.current = window.scrollY;
-    setScrollY(window.scrollY);
-    setIsAtTop(window.scrollY <= TOP_OFFSET_THRESHOLD);
-    setIsScrollingDown(false);
+    const rafId = window.requestAnimationFrame(() => {
+      const y = Math.max(0, window.scrollY);
+      lastScrollY.current = y;
+      setScrollY(y);
+      setIsAtTop(y <= TOP_OFFSET_THRESHOLD);
+      setIsScrollingDown(false);
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -67,7 +70,6 @@ export function useScrollChoreography(): ScrollChoreographyState {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    // Initial check
     handleScroll();
 
     return () => {

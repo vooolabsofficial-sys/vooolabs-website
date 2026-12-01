@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WifiOff, RefreshCw, CheckCircle2, Mail, Globe, Phone } from 'lucide-react';
 import { COMPANY } from '../../content/company';
@@ -9,7 +9,9 @@ export default function NetworkStatusGuard() {
   const [isOnline, setIsOnline] = useState<boolean>(() => {
     return typeof navigator !== 'undefined' ? navigator.onLine : true;
   });
-  const [wasOffline, setWasOffline] = useState(false);
+  const [wasOffline, setWasOffline] = useState<boolean>(() => {
+    return typeof navigator !== 'undefined' ? !navigator.onLine : false;
+  });
   const [showRestoredToast, setShowRestoredToast] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
 
@@ -17,7 +19,6 @@ export default function NetworkStatusGuard() {
   const checkConnection = useCallback(async () => {
     setIsChecking(true);
     try {
-      // Use no-cache HEAD fetch to test real network throughput
       await fetch(`/favicon.svg?t=${Date.now()}`, {
         method: 'HEAD',
         cache: 'no-store',
@@ -25,7 +26,8 @@ export default function NetworkStatusGuard() {
       setIsOnline(true);
       if (wasOffline) {
         setShowRestoredToast(true);
-        setTimeout(() => setShowRestoredToast(false), 3000);
+        setWasOffline(false);
+        setTimeout(() => setShowRestoredToast(false), 3200);
       }
     } catch {
       setIsOnline(false);
@@ -37,8 +39,7 @@ export default function NetworkStatusGuard() {
 
   useEffect(() => {
     const handleOnline = () => {
-      // Confirm with ping
-      checkConnection();
+      void checkConnection();
     };
 
     const handleOffline = () => {
@@ -50,29 +51,11 @@ export default function NetworkStatusGuard() {
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Initial check if navigator reports offline
-    if (typeof navigator !== 'undefined' && !navigator.onLine) {
-      setIsOnline(false);
-      setWasOffline(true);
-    }
-
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
   }, [checkConnection]);
-
-  // When connection transitions from offline to online
-  useEffect(() => {
-    if (isOnline && wasOffline) {
-      setShowRestoredToast(true);
-      const timer = setTimeout(() => {
-        setShowRestoredToast(false);
-        setWasOffline(false);
-      }, 3200);
-      return () => clearTimeout(timer);
-    }
-  }, [isOnline, wasOffline]);
 
   return (
     <>
@@ -86,7 +69,7 @@ export default function NetworkStatusGuard() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASING }}
-            className="fixed inset-0 z-[9999] bg-[#0A0F1E]/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 select-none"
+            className="fixed inset-0 z-[9999] bg-[#0A0F1E]/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
             role="alertdialog"
             aria-live="assertive"
             aria-modal="true"

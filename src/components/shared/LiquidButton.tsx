@@ -17,7 +17,7 @@ export type LiquidButtonSize = 'sm' | 'md' | 'lg';
 export interface LiquidButtonProps {
   to?: string;
   href?: string;
-  state?: any;
+  state?: unknown;
   onClick?: (e: React.MouseEvent<HTMLElement>) => void;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;

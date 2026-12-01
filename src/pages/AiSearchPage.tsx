@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
@@ -10,11 +10,7 @@ import {
   Code2, 
   Eye, 
   CheckCircle2, 
-  ExternalLink, 
-  Sparkles, 
-  Network, 
-  FileText, 
-  MessageSquare 
+  Sparkles 
 } from 'lucide-react';
 import { COMPANY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
@@ -26,21 +22,21 @@ type ModeView = 'human' | 'xray';
 const ARCHITECTURAL_PILLARS = [
   {
     step: '01',
-    title: 'JSON-LD Entity Graph',
-    desc: 'Standardized Schema.org microdata embedded directly in the page header. Clearly defines your organization type, key service categories, address coordinates, and official phone lines so AI engines disambiguate your company from similarly named businesses.',
-    tags: ['Schema.org', 'Entity Graph', 'Machine-Readable'],
+    title: 'JSON-LD Entity Graph (GEO)',
+    desc: 'Standardized Schema.org microdata embedded directly in the page header. Clearly defines your organization type, key service categories, geo-coordinates, and official contacts so generative AI models cite and recommend your company accurately.',
+    tags: ['GEO Entity Graph', 'Schema.org @graph', 'Entity Disambiguation'],
   },
   {
     step: '02',
-    title: 'Clean llms.txt & Factual Copy',
-    desc: 'A dedicated plain-text knowledge protocol (llms.txt) hosted at your root domain. Written specifically for AI scrapers (GPTBot, ClaudeBot, PerplexityBot) with concise, bulleted facts about what your company manufactures, engineers, and charges for.',
-    tags: ['llms.txt Protocol', 'Zero Fluff', 'Direct Vector Feeding'],
+    title: 'Clean llms.txt & Direct Answers (AEO)',
+    desc: 'A plain-text knowledge protocol (llms.txt & llms-full.txt) hosted at your root domain plus structured Q&A FAQ schemas engineered for Answer Engines (ChatGPT Search, PerplexityBot, ClaudeBot, Google AI Overviews) to extract concise answers verbatim.',
+    tags: ['llms.txt Protocol', 'AEO Q&A Blocks', 'Speakable Context'],
   },
   {
     step: '03',
     title: 'Direct AI-to-WhatsApp Attribution',
-    desc: 'Smart URL tracking parameters embedded in AI-readable citations. When a buyer asks ChatGPT or Google AI for vendor recommendations and taps through to your site, their incoming WhatsApp greeting retains the exact AI recommendation context.',
-    tags: ['Referral Tracking', 'Pre-Filled Context', 'High-Intent Leads'],
+    desc: 'Clean source links and verified domain citations so when a buyer discovers your company inside ChatGPT, Perplexity, or Google AI Overviews and taps through, inquiries arrive cleanly via WhatsApp or your contact blueprint.',
+    tags: ['Citation Attribution', 'Verified URLs', 'High-Intent Leads'],
   },
 ];
 
@@ -68,11 +64,11 @@ export default function AiSearchPage() {
   }, [activeView]);
 
   const whatsappMessage = encodeURIComponent(
-    'Hello VOOO LABS, I want to discuss ChatGPT and AI Search (AEO) optimization for our business.'
+    'Hello VOOO LABS, I want to discuss GEO (Generative Engine Optimization) and AEO (Answer Engine Optimization) for our business.'
   );
 
   return (
-    <div className="page-wrap bg-white min-h-screen text-slate-900 select-none">
+    <div className="page-wrap bg-white min-h-screen text-slate-900">
       
       {/* ══════════════════════════════════════════════════════
           SECTION 1: BREADCRUMB & ASYMMETRIC EDITORIAL INTRO
@@ -125,7 +121,7 @@ export default function AiSearchPage() {
             transition={{ duration: 0.5, delay: 0.08, ease: EASING }}
           >
             <span className="font-mono text-xs font-bold text-purple-600 uppercase tracking-widest block mb-3">
-              02 / CHATGPT & AI SEARCH (AEO)
+              02 / GENERATIVE &amp; ANSWER ENGINE OPTIMIZATION (GEO · AEO)
             </span>
           </motion.div>
 
@@ -137,7 +133,7 @@ export default function AiSearchPage() {
             className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] text-slate-950 leading-[1.12] max-w-4xl"
           >
             <span>Make Your Company Machine-Readable for</span>
-            <span className="shimmer-text block mt-1">ChatGPT, Google AI & Perplexity.</span>
+            <span className="shimmer-text block mt-1">ChatGPT, Google AI &amp; Perplexity.</span>
           </motion.h1>
 
           {/* SUBHEADLINE */}
@@ -147,7 +143,7 @@ export default function AiSearchPage() {
             transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
             className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-3xl"
           >
-            AI assistants don't browse websites like humans—they extract structured entity facts. We build JSON-LD schema and llms.txt directly into your site so AI reads your offerings accurately.
+            AI assistants extract verified facts, not marketing hype. We combine Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) with JSON-LD schema and llms.txt directly in your code.
           </motion.p>
 
           {/* CTAs */}
@@ -278,7 +274,7 @@ export default function AiSearchPage() {
 
                 <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
                   <span>Styled with high visual craft for human buyers on phones and laptops.</span>
-                  <span className="font-mono text-[10px] text-slate-400">Rendered in 42ms</span>
+                  <span className="font-mono text-[10px] text-slate-400">Edge Static + Clean UI</span>
                 </div>
               </div>
             )}

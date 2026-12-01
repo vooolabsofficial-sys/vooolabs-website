@@ -1,7 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { ArrowRight, ArrowUpRight, Compass, Layers, Search, Building2 } from 'lucide-react';
+import { ArrowRight, Compass, Layers, Search, Building2 } from 'lucide-react';
 import LiquidButton from '../components/shared/LiquidButton';
 import { COMPANY } from '../content/company';
 
@@ -29,7 +29,7 @@ export default function NotFoundPage() {
   }, []);
 
   return (
-    <div className="page-wrap bg-white min-h-[85vh] text-slate-900 select-none relative overflow-hidden flex flex-col justify-between">
+    <div className="page-wrap bg-white min-h-[85vh] text-slate-900 relative overflow-hidden flex flex-col justify-between">
       
       {/* 2PX STUDIO ACCENT PROGRESS LINE */}
       <div 

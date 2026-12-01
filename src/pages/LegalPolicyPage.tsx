@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import gsap from 'gsap';
 import { COMPANY, LOCATION, whatsappLink } from '../content/company';
@@ -96,7 +96,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
   )}`;
 
   return (
-    <div className="page-wrap bg-white min-h-screen text-slate-900 select-none relative overflow-hidden">
+    <div className="page-wrap bg-white min-h-screen text-slate-900 relative overflow-hidden">
       {/* 2PX STUDIO BRAND PROGRESS GRADIENT LINE */}
       <div
         className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-blue-600 via-purple-600 to-orange-500 origin-left z-20"

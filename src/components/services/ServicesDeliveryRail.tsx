@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
