@@ -14,9 +14,9 @@
 export const COMPANY = {
   brandName: 'VOOO LABS',
   legalName: 'VOOO LABS',
-  tagline: 'Enterprise-Grade Websites, Web Apps & Business Software — Built Practical for the AI Era',
+  tagline: 'Custom Websites, Web Apps, Business Software & SEO/GEO/AEO — Built Around Your Business',
   description:
-    'Independent web and software engineering studio in Maharashtra, India. In the AI era, we build custom websites, web apps, business software, and Technical SEO, GEO (Generative Engine Optimization), & AEO (Answer Engine Optimization) architecture—complete with domain, 24/7 hosting, and 100% client ownership.',
+    'Independent web and software engineering studio in Maharashtra, India. We build custom websites, browser portals, internal operations software, and Google SEO, GEO & AEO visibility—eliminating slow templates, spreadsheet chaos, and vendor lock-in.',
   foundedYear: 2025,
   domain: 'https://vooolabs.in',
   email: 'hello@vooolabs.in',
@@ -49,6 +49,7 @@ export const FOUNDER = {
     "We don't resell bloated templates or outsource engineering. Every line of code is written with obsessive attention to performance, security, and real business utility.",
   portfolio: 'https://vrushabhshinde-portfolio.netlify.app/',
   linkedin: 'https://www.linkedin.com/in/vrushabh-shinde-43338125b/',
+  instagram: 'https://www.instagram.com/vrushyxx/',
 } as const;
 
 export const whatsappLink = `https://wa.me/${COMPANY.whatsapp}`;

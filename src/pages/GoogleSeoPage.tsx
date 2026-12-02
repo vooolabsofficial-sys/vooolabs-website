@@ -146,7 +146,7 @@ export default function GoogleSeoPage() {
               className="text-sm font-medium text-slate-500 hover:text-slate-950 inline-flex items-center gap-1.5 transition-colors"
             >
               <ArrowLeft size={15} />
-              <span>Back to SEO & AI Hub</span>
+              <span>Back to SEO, GEO &amp; AI Hub</span>
             </Link>
           </motion.div>
 
@@ -209,7 +209,7 @@ export default function GoogleSeoPage() {
               size="lg"
               magnetic={true}
             >
-              <span>Audit Your SEO & Intent</span>
+              <span>Request SEO Scope Call</span>
               <ArrowRight size={16} />
             </LiquidButton>
 
@@ -367,7 +367,7 @@ export default function GoogleSeoPage() {
               {/* TECHNICAL ADVANTAGE NOTE */}
               <div className="mt-6 pt-4 border-t border-slate-200/80 text-xs text-slate-600 space-y-1">
                 <strong className="text-slate-900 block font-semibold">Technical Advantage:</strong>
-                <p>Google recognizes a dedicated semantic document matching exact commercial keyword syntax. Direct routing to WhatsApp quote request.</p>
+                <p>Google sees a focused page matching the exact service your buyer searched for, connected directly to your WhatsApp quote flow.</p>
               </div>
             </div>
 
@@ -389,7 +389,7 @@ export default function GoogleSeoPage() {
             ENGINEERING WORKFLOW
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight">
-            The 3-Layer Crawlability Blueprint.
+            The 3-Layer Crawlability Structure.
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
             We don't use heavy WordPress plugins that slow your server down. We build technical SEO directly into the clean codebase.
@@ -445,7 +445,7 @@ export default function GoogleSeoPage() {
                 Search engines read HTML, but AI assistants extract structured knowledge graphs.
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-400 max-w-xl">
-                See how we implement JSON-LD schemas and llms.txt so ChatGPT, Perplexity, and Google AI cite your company accurately.
+                See how our GEO &amp; AEO setup uses JSON-LD and llms.txt so ChatGPT, Perplexity, and Google AI recommend your business accurately.
               </p>
             </div>
 

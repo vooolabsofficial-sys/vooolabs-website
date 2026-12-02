@@ -36,7 +36,7 @@ const PILLARS = [
   {
     num: '03',
     title: '1-Tap WhatsApp Review System',
-    desc: 'Simple post-service WhatsApp review workflow that opens Google review dialog directly on the customer’s phone—helping satisfied clients share authentic feedback.',
+    desc: 'Simple post-service WhatsApp review workflow that opens the Google review box directly on the customer’s phone—helping satisfied clients share authentic feedback.',
     tags: ['1-Tap Routing', 'Zero Friction', 'Reputation Velocity'],
   },
 ];
@@ -117,7 +117,7 @@ export default function GoogleMapsPage() {
               className="text-sm font-medium text-slate-500 hover:text-slate-950 inline-flex items-center gap-1.5 transition-colors"
             >
               <ArrowLeft size={15} />
-              <span>Back to SEO & AI Hub</span>
+              <span>Back to SEO, GEO &amp; AI Hub</span>
             </Link>
           </motion.div>
 
@@ -297,7 +297,7 @@ export default function GoogleMapsPage() {
                     <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
                       <div>
                         <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold">
-                          VERIFIED GOOGLE BUSINESS PROFILE
+                          VERIFIED GOOGLE BUSINESS PROFILE · SAMPLE
                         </span>
                         <h3 className="text-base font-bold text-slate-950 mt-1">
                           Your Business Name
@@ -320,7 +320,7 @@ export default function GoogleMapsPage() {
                       </div>
                       <div className="flex items-center gap-2">
                         <CheckCircle2 size={13} className="text-emerald-600 shrink-0" />
-                        <span><strong>Website & NAP Sync:</strong> Matched exact coordinates and phone number with domain schema</span>
+                        <span><strong>Website & NAP Sync:</strong> Exact coordinates and phone number synced with website schema</span>
                       </div>
                     </div>
 
@@ -349,7 +349,7 @@ export default function GoogleMapsPage() {
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                         <span className="font-mono text-xs font-bold text-emerald-800 uppercase tracking-wider">
-                          POST-SERVICE 1-TAP REVIEW PROTOCOL
+                          POST-SERVICE 1-TAP REVIEW WORKFLOW · SAMPLE
                         </span>
                       </div>
                       <span className="font-mono text-[10px] text-slate-500">Zero Customer Friction</span>
@@ -374,7 +374,7 @@ export default function GoogleMapsPage() {
                         <Star size={13} fill="currentColor" />
                         <Star size={13} fill="currentColor" />
                         <Star size={13} fill="currentColor" />
-                        <span className="text-slate-800 font-bold ml-1.5">Direct 5-Star Dialog Opens</span>
+                        <span className="text-slate-800 font-bold ml-1.5">Direct Google Review Box Opens</span>
                       </div>
                       <p className="text-slate-600 text-[11px]">
                         Bypasses searching or navigating Google Maps manually. Customer directly taps rating and submits in 1 click.
@@ -486,7 +486,7 @@ export default function GoogleMapsPage() {
                 className="text-xs font-mono text-slate-400 hover:text-white inline-flex items-center gap-1.5 transition-colors pt-2"
               >
                 <ArrowLeft size={13} />
-                <span>Back to 4 Channels Hub</span>
+                <span>Back to SEO, GEO &amp; AI Hub</span>
               </Link>
             </div>
           </div>

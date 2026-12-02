@@ -52,8 +52,12 @@ const CONTACT_FAQS = [
     a: 'Yes. Alongside Technical Google SEO and Google Maps Local SEO, we engineer Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) with JSON-LD @graph schemas, llms.txt documentation, and structured answers so ChatGPT, Perplexity, Claude, and Google AI Overviews cite your business.',
   },
   {
+    q: 'What are typical delivery timelines and post-launch support terms?',
+    a: 'Business Websites typically take 2–3 weeks, Custom Web Apps take 4–6 weeks, and Custom Business Software takes 6–10 weeks in phased rollouts. Every launch includes a 30-day complimentary bug-fix support window so your team settles in smoothly.',
+  },
+  {
     q: 'Who will work directly on my project?',
-    a: `You collaborate directly with ${FOUNDER.name} (${FOUNDER.role}) across ${LOCATION.hubs.join(', ')}—with communication in English, Marathi, or Hindi, zero sales middlemen, and mutual NDA protection.`,
+    a: `You collaborate directly with ${FOUNDER.name} (${FOUNDER.role}) across ${LOCATION.hubs.join(', ')}—with zero sales middlemen and mutual NDA protection.`,
   },
 ];
 
@@ -193,7 +197,7 @@ Looking forward to discussing scope and next steps.`;
           </h1>
 
           <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-            {RESPONSE_COPY} Available across English, मराठी, and हिंदी.
+            {RESPONSE_COPY}
           </p>
         </header>
 
@@ -291,7 +295,7 @@ Looking forward to discussing scope and next steps.`;
                 <div className="flex items-start gap-2.5 text-slate-800">
                   <ShieldCheck size={16} className="text-emerald-600 shrink-0 mt-0.5" />
                   <span className="font-medium leading-relaxed text-xs">
-                    40% Kickoff Advance (Live Frontend Preview) · 100% Source Code Ownership
+                    Direct Founder Scoping · Milestone Delivery · 30-Day Launch Support
                   </span>
                 </div>
               </div>
@@ -496,7 +500,7 @@ Looking forward to discussing scope and next steps.`;
               FREQUENTLY ASKED QUESTIONS
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
-              Clarity Before Kickoff.
+              Common Questions, Answered.
             </h2>
           </div>
 

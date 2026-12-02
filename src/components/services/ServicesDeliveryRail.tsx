@@ -10,18 +10,18 @@ const STEPS = [
   },
   {
     num: '02',
-    title: 'Transparent Scope & Proposal',
-    desc: 'Clear deliverables, architecture, and investment finalized upfront.',
+    title: 'Fixed Scope & Timeline',
+    desc: 'Clear deliverables, milestones, and fixed budget agreed upfront before coding starts.',
   },
   {
     num: '03',
     title: 'Iterative Build & Live Previews',
-    desc: 'Review real working staging builds at every milestone.',
+    desc: 'Review real working staging builds at every milestone with zero guesswork.',
   },
   {
     num: '04',
-    title: 'Launch & 100% Ownership',
-    desc: 'Full deployment, team walkthrough, and complete repository handover.',
+    title: 'Deployment, Warranty & Full IP Handover',
+    desc: 'Production launch, 30-day post-launch bug-fix support, team walkthrough, and clean GitHub repository handover.',
   },
 ];
 
@@ -54,7 +54,7 @@ export default function ServicesDeliveryRail() {
             HOW WE ENGINEER & DELIVER
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-950 leading-tight">
-            From Operational Discovery to <span className="text-blue-600">100% Ownership.</span>
+            From Operational Bottlenecks to <span className="text-blue-600">Live Production.</span>
           </h2>
         </motion.div>
 

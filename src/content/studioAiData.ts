@@ -142,16 +142,16 @@ export const CURATED_KNOWLEDGE: CuratedQA[] = [
   {
     id: 'start_project',
     question: 'How do I start a project with Vrushabh?',
-    keywords: ['start', 'contact', 'hire', 'vrushabh', 'inquire', 'quote', 'blueprint', 'estimate', 'pricing'],
-    badge: 'Direct Kickoff Protocol',
+    keywords: ['start', 'contact', 'hire', 'vrushabh', 'inquire', 'quote', 'blueprint', 'estimate', 'pricing', 'timeline', 'warranty'],
+    badge: 'Direct Kickoff & Timelines',
     answer:
-      'You can start by configuring your project details on our Contact page or messaging Vrushabh directly on WhatsApp. Every inquiry goes straight to the founder—we review your workflow and technical requirements first and respond with an honest architectural plan, realistic timeline, fixed-milestone quotation, and mutual NDA.',
+      'Share your project goal on our Contact page or message Vrushabh directly on WhatsApp. Typical timelines are 2–3 weeks for Business Websites, 4–6 weeks for Web Apps, and 6–10 weeks for Custom Software, backed by a 30-day post-launch bug-fix support window.',
     keyPoints: [
-      'Share your service goal, budget band, and brief on vooolabs.in/contact',
-      'Founder reviews your scope personally (English, Marathi, or Hindi)',
-      'Receive a written blueprint, fixed milestone schedule, and mutual NDA before kickoff',
+      'Share your goal, budget band, and brief on vooolabs.in/contact',
+      'Founder reviews scope directly (zero sales middlemen)',
+      'Clear written scope, fixed milestones, mutual NDA, and 30-day post-launch warranty',
     ],
     routeLink: '/contact',
-    routeLabel: 'Configure Project Blueprint',
+    routeLabel: 'Request Scope & Quote',
   },
 ];

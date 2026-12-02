@@ -19,7 +19,7 @@ const CAPABILITIES = [
   {
     num: '01',
     title: 'Workflow-Exact System Design',
-    desc: 'Engineered around your exact approval chains, pricing rules, and daily steps—never bloated with unused ERP modules.',
+    desc: 'Built around your exact approval rules, pricing logic, and daily steps—never bloated with unused ERP menus.',
   },
   {
     num: '02',
@@ -29,7 +29,7 @@ const CAPABILITIES = [
   {
     num: '03',
     title: 'Live Inventory, Stock & Dispatch Control',
-    desc: 'Track stock across branches or godowns in real time with low-stock alerts and dispatch logs.',
+    desc: 'Track stock across branches or warehouses (godowns) in real time with low-stock alerts and dispatch logs.',
   },
   {
     num: '04',
@@ -43,7 +43,7 @@ const CAPABILITIES = [
   },
   {
     num: '06',
-    title: 'Private Database & 100% Source Code Ownership',
+    title: 'Private Database & Full IP Handover',
     desc: "Dedicated cloud database, private GitHub repository, and complete ownership in your company's name.",
   },
 ];
@@ -180,7 +180,7 @@ export default function BusinessSoftwareServicePage() {
                 transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
                 className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-xl"
               >
-                Stop running critical operations on fragile spreadsheets and scattered WhatsApp groups. We engineer custom internal systems for leads, orders, inventory, and multi-branch control.
+                Stop running critical operations on fragile spreadsheets and scattered WhatsApp groups. We build custom internal systems (typically 6–10 weeks in phased rollouts) for leads, orders, inventory, and multi-branch control.
               </motion.p>
 
               {/* ACTION ROW */}
@@ -197,7 +197,7 @@ export default function BusinessSoftwareServicePage() {
                   size="lg"
                   magnetic={true}
                 >
-                  <span>Configure Software Blueprint</span>
+                  <span>Discuss Custom Software</span>
                   <ArrowRight size={16} />
                 </LiquidButton>
 
@@ -345,7 +345,7 @@ export default function BusinessSoftwareServicePage() {
             BUILT FOR COMPLEX OPERATIONS
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight">
-            Engineered for High-Execution Operational Businesses.
+            Built for Multi-Step, High-Volume Operations.
           </h2>
 
           {/* 4 OPEN COLUMNS */}
@@ -377,7 +377,7 @@ export default function BusinessSoftwareServicePage() {
               to="/seo-ai" 
               className="text-sm font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1.5 shrink-0 transition-colors"
             >
-              <span>Explore 04 Google SEO, AI Search & Ads</span>
+              <span>Explore 04 Google SEO, GEO, AEO &amp; Ads</span>
               <ArrowRight size={15} />
             </Link>
           </div>

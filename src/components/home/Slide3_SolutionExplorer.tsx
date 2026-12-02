@@ -64,8 +64,8 @@ const CHAPTERS: ChapterData[] = [
         description: 'Domain registration, DNS routing, SSL security, and 24/7 cloud deployment handled end-to-end.',
       },
       {
-        title: '100% Source Code Ownership',
-        description: 'Full codebase and repository transferred directly to your accounts.',
+        title: 'Full IP & GitHub Transfer',
+        description: 'Clean custom codebase handed over directly to your own GitHub and cloud accounts with zero lock-in.',
       },
     ],
     adoptionExamples: {
@@ -166,7 +166,7 @@ const CHAPTERS: ChapterData[] = [
       education:
         'Automate multi-installment student fee collection, track hostel bed occupancy, and reconcile monthly staff payroll.',
       realestate:
-        'Sync inventory across offline stores, handle POS barcode billing, and reconcile channel partner brokerage payouts in real time.',
+        'Track property unit inventory and channel-partner brokerage payouts, or run multi-store POS stock and GST billing live.',
       b2b:
         'Log billable engineer hours against project milestones, generate recurring tax invoices, and reconcile outstanding client ledgers.',
     },
@@ -427,7 +427,7 @@ export default function Slide3_SolutionExplorer() {
                         size="md"
                         magnetic={true}
                       >
-                        <span>Discuss Project Blueprint</span>
+                        <span>Get Scope &amp; Timeline</span>
                         <ArrowRight size={16} />
                       </LiquidButton>
 
@@ -438,12 +438,12 @@ export default function Slide3_SolutionExplorer() {
                         size="md"
                         magnetic={true}
                       >
-                        <span>Explore Architecture Spec</span>
+                        <span>See Full Details</span>
                       </LiquidButton>
                     </div>
 
                     <span className="font-mono text-xs text-slate-500">
-                      Direct scoping · 100% source code ownership
+                      Custom-built from clean code · Zero recurring software lock-in
                     </span>
                   </div>
 

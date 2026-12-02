@@ -164,7 +164,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-300" aria-hidden="true" />
                 <span className="font-mono text-[11px] sm:text-xs text-slate-500 uppercase tracking-wider">
-                  EFFECTIVE: 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
+                  EFFECTIVE: DECEMBER 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
                 </span>
               </div>
 
@@ -177,8 +177,8 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
               </h1>
 
               <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-                Standard commercial engagement terms defining our written project blueprint lock,
-                structured 3-milestone build schedule, revision boundaries, and client input timelines.
+                Standard commercial engagement terms defining our written scope lock,
+                structured 3-milestone build schedule, revision boundaries, 30-day launch warranty, and client input timelines.
               </p>
             </header>
 
@@ -192,26 +192,26 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                     01
                   </span>
                   <h2 className="text-xl sm:text-2xl font-bold text-slate-950 tracking-tight">
-                    Written Blueprint & Scope Lock
+                    Written Scope Lock &amp; Deliverables
                   </h2>
                 </div>
                 <div className="text-slate-600 text-sm sm:text-base leading-relaxed space-y-3 pl-0 sm:pl-8">
                   <p>
                     Every engagement with {COMPANY.legalName} begins with an agreed written project
-                    specification—the Project Blueprint. This document specifies exact pages, user
+                    specification—our Written Scope Agreement. This document specifies exact pages, user
                     roles, data models, workflows, third-party integrations, and performance benchmarks
                     before engineering commences.
                   </p>
                   <p>
                     Any feature, page, integration, or workflow modification requested outside the
-                    approved written blueprint is treated as a separate <strong>Change Request</strong>.
+                    approved written scope is treated as a separate <strong>Change Request</strong>.
                     Change Requests are estimated and approved in writing with independent timelines and
                     quotations prior to implementation.
                   </p>
                   <div className="p-4 rounded-xl bg-[#F8F9FC] border border-slate-200/80 text-xs sm:text-sm text-slate-700 font-medium">
-                    <strong className="text-slate-950">Deterministic Pricing Guarantee:</strong> We
-                    never bill unapproved hours or surprise overages. If an architectural requirement
-                    was not captured in the signed blueprint, it will never be secretly added to an invoice.
+                    <strong className="text-slate-950">Fixed Quote Guarantee:</strong> We
+                    never bill unapproved hours or surprise overages. If a requirement
+                    was not captured in the signed written scope, it will never be secretly added to an invoice.
                   </div>
                 </div>
               </section>
@@ -347,10 +347,34 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                     financial penalty or breach of timeline on the part of {COMPANY.legalName}.
                   </p>
                   <p>
-                    For official contract notices, terms clarification, or governance queries, contact our legal desk directly at{' '}
+                    For official contract notices, terms clarification, or governance queries, contact our founder &amp; contracts desk directly at{' '}
                     <a href={`mailto:${COMPANY.legalEmail}`} className="font-semibold text-slate-900 hover:text-blue-600 underline decoration-slate-300">
                       {COMPANY.legalEmail}
                     </a>.
+                  </p>
+                </div>
+              </section>
+
+              {/* CLAUSE 05 */}
+              <section className="py-10 text-left space-y-4">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-blue-600 tracking-widest">
+                    05
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-bold text-slate-950 tracking-tight">
+                    30-Day Post-Launch Bug-Fix Support Warranty
+                  </h2>
+                </div>
+                <div className="text-slate-600 text-sm sm:text-base leading-relaxed space-y-3 pl-0 sm:pl-8">
+                  <p>
+                    Every completed website, portal, or custom software build includes a complimentary{' '}
+                    <strong>thirty (30) calendar-day post-launch warranty</strong> starting on the date
+                    of production deployment.
+                  </p>
+                  <p>
+                    Any functional defect, broken flow, or layout bug falling inside the signed scope is fixed at
+                    zero additional cost. Optional ongoing feature development, third-party API changes, or monthly
+                    SEO/Ads retainers after the warranty period are scoped separately with full transparency.
                   </p>
                 </div>
               </section>
@@ -372,7 +396,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-300" aria-hidden="true" />
                 <span className="font-mono text-[11px] sm:text-xs text-slate-500 uppercase tracking-wider">
-                  EFFECTIVE: 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
+                  EFFECTIVE: DECEMBER 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
                 </span>
               </div>
 
@@ -412,7 +436,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                     Once project kickoff has begun or the <strong>Live Frontend Prototype</strong> has been
                     initiated/delivered on our private staging environment, the{' '}
                     <strong>40% kickoff advance is strictly non-refundable</strong>. This payment compensates
-                    for reserved developer allocation, proprietary design architecture, and custom code already
+                    for dedicated studio time reserved for your build, custom design architecture, and code already
                     authored.
                   </p>
                 </div>
@@ -527,7 +551,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-300" aria-hidden="true" />
                 <span className="font-mono text-[11px] sm:text-xs text-slate-500 uppercase tracking-wider">
-                  EFFECTIVE: 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
+                  EFFECTIVE: DECEMBER 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
                 </span>
               </div>
 
@@ -680,7 +704,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-300" aria-hidden="true" />
                 <span className="font-mono text-[11px] sm:text-xs text-slate-500 uppercase tracking-wider">
-                  EFFECTIVE: 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
+                  EFFECTIVE: DECEMBER 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
                 </span>
               </div>
 
@@ -718,7 +742,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                     estimation, or active engineering are treated as strictly confidential.
                   </p>
                   <p>
-                    We routinely execute mutual Non-Disclosure Agreements (NDAs) before reviewing sensitive
+                    We sign mutual Non-Disclosure Agreements (NDAs) upon request before reviewing sensitive
                     corporate assets. Client records and source data are never shared, traded, publicized, or
                     monetized with any third party.
                   </p>
@@ -738,7 +762,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                 <div className="text-slate-600 text-sm sm:text-base leading-relaxed space-y-3 pl-0 sm:pl-8">
                   <p>
                     On our studio website (<code>vooolabs.in</code>), we collect only information that you voluntarily
-                    provide through our Project Blueprint Configurator or direct WhatsApp inquiry channel: your name,
+                    provide through our Contact Form or direct WhatsApp inquiry channel: your name,
                     organization name, contact telephone/WhatsApp, and project scope requirements.
                   </p>
                   <p>
@@ -799,7 +823,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                     <strong>{LOCATION.region}, India</strong>.
                   </p>
                   <p>
-                    For privacy inquiries, data subject rights, mutual NDA requests, or compliance notices under the DPDP Act, contact our Grievance Officer & Legal Counsel directly at{' '}
+                    For privacy inquiries, data subject rights, mutual NDA requests, or compliance notices under the DPDP Act, contact our Founder &amp; DPDP Grievance Desk directly at{' '}
                     <a href={`mailto:${COMPANY.legalEmail}`} className="font-semibold text-slate-900 hover:text-blue-600 underline decoration-slate-300">
                       {COMPANY.legalEmail}
                     </a>.
@@ -828,7 +852,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                 Have Questions About Scope or Ownership?
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6 font-normal">
-                Every project blueprint is accompanied by a transparent proposal and mutual NDA before work
+                Every project begins with a written scope agreement and mutual NDA before work
                 begins. We are always happy to clarify any clause, milestone, or technical requirement before you commit.
               </p>
               <div className="flex flex-wrap items-center gap-3">
@@ -838,7 +862,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                   rounded="pill"
                   size="md"
                 >
-                  Configure Project Blueprint
+                  Request Scope &amp; Quote
                 </LiquidButton>
                 <LiquidButton
                   href={whatsappInquiryUrl}

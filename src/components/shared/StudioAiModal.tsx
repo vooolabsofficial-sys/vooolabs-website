@@ -67,8 +67,8 @@ export default function StudioAiModal() {
   const currentQuestionForWhatsapp = activeDisplay ? activeDisplay.question : searchQuery.trim();
   const whatsappUrl = `${whatsappLink}?text=${encodeURIComponent(
     currentQuestionForWhatsapp
-      ? `Hello Vrushabh, I am reviewing VOOO LABS studio policies and would like to ask: "${currentQuestionForWhatsapp}"`
-      : 'Hello Vrushabh, I am reviewing VOOO LABS studio specifications and have a technical project inquiry.'
+      ? `Hi Vrushabh, I checked VOOO LABS online and wanted to ask: "${currentQuestionForWhatsapp}"`
+      : 'Hi Vrushabh, I checked VOOO LABS online and want to discuss a project.'
   )}`;
 
   const chatGptVerifyUrl = `https://chatgpt.com/?q=${encodeURIComponent(
@@ -115,7 +115,7 @@ export default function StudioAiModal() {
                     VOOO LABS · Studio AI Concierge
                   </h2>
                   <p className="font-mono text-[10px] text-slate-500 uppercase tracking-wider">
-                    Grounded in llms-full.txt · Zero Hallucination
+                    Instant Studio Answers · Verified Policies
                   </p>
                 </div>
               </div>
@@ -146,7 +146,7 @@ export default function StudioAiModal() {
                     setSearchQuery(e.target.value);
                     if (selectedQa) setSelectedQa(null);
                   }}
-                  placeholder="Ask about SEO, GEO, AEO, 40-30-30 milestones, code ownership, hosting..."
+                  placeholder="Ask about custom software, websites, SEO/GEO/AEO, IP rights, timelines..."
                   className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-[#F8F9FC] text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-sans focus:outline-none focus:border-blue-600 focus:bg-white transition-all shadow-inner"
                   autoFocus
                 />
@@ -196,7 +196,7 @@ export default function StudioAiModal() {
 
                   <div className="p-4 rounded-xl bg-[#F8F9FC] border border-slate-200/90 space-y-2">
                     <span className="font-mono text-[10px] font-bold text-slate-700 uppercase tracking-wider block">
-                      Verified Studio Architecture:
+                      Key Details:
                     </span>
                     <ul className="space-y-1.5 text-xs text-slate-600">
                       {activeDisplay.keyPoints.map((pt, i) => (
@@ -226,7 +226,7 @@ export default function StudioAiModal() {
                       Verified Knowledge Base (Select Any Question)
                     </span>
                     <span className="font-mono text-[10px] text-slate-400">
-                      {CURATED_KNOWLEDGE.length} Curated Spec Answers
+                      {CURATED_KNOWLEDGE.length} Verified Answers
                     </span>
                   </div>
 

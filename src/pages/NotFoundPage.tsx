@@ -61,18 +61,18 @@ export default function NotFoundPage() {
         <div className="notfound-reveal flex items-center gap-2 mb-4">
           <span className="w-2 h-2 rounded-full bg-[#4285F4] animate-pulse" />
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#4285F4] font-bold">
-            ERROR 404 · ENDPOINT NOT FOUND
+            PAGE NOT FOUND · ERROR 404
           </span>
         </div>
 
         {/* HEADLINE */}
         <h1 className="notfound-reveal text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] text-slate-950 leading-[1.12] mb-5 max-w-3xl">
-          This Route Does Not Exist in Our Architecture.
+          Sorry, We Could Not Find That Page.
         </h1>
 
         {/* SUBHEADLINE */}
         <p className="notfound-reveal text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed mb-10 font-normal">
-          The link may have moved, expired, or been mistyped. Navigate directly to one of our core engineering destinations below or consult our live project blueprint.
+          The link may have moved, expired, or been mistyped. Jump to one of our core pages below or reach out directly via our Contact page.
         </p>
 
         {/* DUAL LIQUID CTAS */}
@@ -95,7 +95,7 @@ export default function NotFoundPage() {
             size="lg"
             magnetic={true}
           >
-            <span>Configure Project Blueprint</span>
+            <span>Request Scope &amp; Quote</span>
           </LiquidButton>
         </div>
 
@@ -144,7 +144,7 @@ export default function NotFoundPage() {
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-950 mb-1">About VOOO LABS</h3>
-                <p className="text-xs text-slate-500 font-normal">Lead architect access and 100% code ownership.</p>
+                <p className="text-xs text-slate-500 font-normal">Direct founder engineering and full IP ownership.</p>
               </div>
             </Link>
           </div>

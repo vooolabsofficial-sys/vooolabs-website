@@ -23,8 +23,8 @@ const CAPABILITIES = [
   },
   {
     num: '02',
-    title: 'Edge-Fast Mobile Performance',
-    desc: 'Lightweight frontend code built to load smoothly even on slower cellular networks.',
+    title: 'Fast Mobile Performance',
+    desc: 'Lightweight frontend code built to open smoothly even on slow 4G/5G mobile internet.',
   },
   {
     num: '03',
@@ -33,8 +33,8 @@ const CAPABILITIES = [
   },
   {
     num: '04',
-    title: 'Form-Free Visitor Intent Attribution',
-    desc: 'See which search channel and service page generated every WhatsApp or phone inquiry without long forms.',
+    title: 'Direct WhatsApp Lead Source Tracking',
+    desc: 'See which Google search, map, or ad page brought every WhatsApp or phone inquiry—with zero long forms.',
   },
   {
     num: '05',
@@ -53,8 +53,8 @@ const CAPABILITIES = [
   },
   {
     num: '08',
-    title: '24/7 Uptime & 100% Code Ownership',
-    desc: 'Continuous cloud uptime monitoring, priority support, and full GitHub source code ownership in your name.',
+    title: '24/7 Uptime & Full IP Transfer',
+    desc: 'Continuous cloud uptime monitoring, 30-day post-launch support, and full GitHub source code in your company name.',
   },
 ];
 
@@ -62,7 +62,7 @@ const COMPARISONS = [
   {
     dimension: 'Code & Mobile Speed',
     traditional: 'Heavy page-builder themes and bloated plugins that lag on mobile connections.',
-    vooo: 'Custom, lightweight code engineered for instantaneous mobile responsiveness.',
+    vooo: 'Custom, lightweight code engineered for fast mobile loading speed.',
   },
   {
     dimension: 'Search & AI Discovery',
@@ -190,7 +190,7 @@ export default function WebsiteServicePage() {
                 transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
                 className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-xl"
               >
-                Most business websites act as slow brochures that leave you guessing where inquiries come from. We engineer edge-fast websites with built-in SEO, AI discovery, and form-free WhatsApp routing.
+                Most business websites act as slow brochures that leave you guessing where inquiries come from. We build fast websites with built-in Google SEO, GEO &amp; AEO visibility, direct WhatsApp tracking, and typical 2–3 week delivery.
               </motion.p>
 
               {/* ACTION ROW */}
@@ -207,7 +207,7 @@ export default function WebsiteServicePage() {
                   size="lg"
                   magnetic={true}
                 >
-                  <span>Configure Website Blueprint</span>
+                  <span>Discuss Your Website</span>
                   <ArrowRight size={16} />
                 </LiquidButton>
 
@@ -245,7 +245,7 @@ export default function WebsiteServicePage() {
       >
         <div className="max-w-6xl mx-auto px-6">
           <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2.5">
-            EVERYTHING INCLUDED IN THE ARCHITECTURE
+            EVERYTHING INCLUDED IN YOUR WEBSITE
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight max-w-2xl">
             Built End-to-End—From Code Architecture to Domain, Cloud & Support.

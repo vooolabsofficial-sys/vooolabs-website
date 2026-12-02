@@ -35,7 +35,7 @@ const ARCHITECTURAL_PILLARS = [
   {
     step: '03',
     title: 'Direct AI-to-WhatsApp Attribution',
-    desc: 'Clean source links and verified domain citations so when a buyer discovers your company inside ChatGPT, Perplexity, or Google AI Overviews and taps through, inquiries arrive cleanly via WhatsApp or your contact blueprint.',
+    desc: 'Clean source links and verified domain citations so when a buyer discovers your company inside ChatGPT, Perplexity, or Google AI Overviews and taps through, inquiries arrive cleanly via WhatsApp or your Contact page.',
     tags: ['Citation Attribution', 'Verified URLs', 'High-Intent Leads'],
   },
 ];
@@ -97,7 +97,7 @@ export default function AiSearchPage() {
               className="text-sm font-medium text-slate-500 hover:text-slate-950 inline-flex items-center gap-1.5 transition-colors"
             >
               <ArrowLeft size={15} />
-              <span>Back to SEO & AI Hub</span>
+              <span>Back to SEO, GEO &amp; AI Hub</span>
             </Link>
           </motion.div>
 
@@ -197,7 +197,7 @@ export default function AiSearchPage() {
                 LIVE PARSER INSPECTOR
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold text-slate-950 tracking-tight">
-                Switch Between Human Visual Presentation and AI Entity X-Ray.
+                Compare What Visitors See vs. What AI Engines Read.
               </h2>
             </div>
 

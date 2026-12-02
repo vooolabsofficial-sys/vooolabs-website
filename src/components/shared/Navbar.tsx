@@ -5,6 +5,7 @@ import { Menu, X, ArrowRight, MessageSquare } from 'lucide-react';
 import { whatsappLink } from '../../content/company';
 import LiquidButton from './LiquidButton';
 import { useScrollChoreography } from '../../hooks/useScrollChoreography';
+import { BRAND_LOGO } from '../../content/brandTokens';
 
 const navLinks = [
   { path: '/', label: 'Home' },
@@ -79,10 +80,10 @@ export default function Navbar() {
             aria-label="VOOO LABS Home"
           >
             <img
-              src="/images/vooolab-logo.png"
-              alt="VOOO LABS"
-              width={640}
-              height={105}
+              src={BRAND_LOGO.webPath}
+              alt={BRAND_LOGO.alt}
+              width={BRAND_LOGO.width}
+              height={BRAND_LOGO.height}
               fetchPriority="high"
               decoding="async"
               className="h-[22px] sm:h-[26px] w-auto object-contain"
@@ -129,7 +130,7 @@ export default function Navbar() {
                 size="sm"
                 className="font-medium text-[13px] px-5 py-2.5 whitespace-nowrap"
               >
-                <span>Discuss Project</span>
+                <span>Start a Project</span>
                 <ArrowRight size={13} className="flex-shrink-0" />
               </LiquidButton>
             </div>
@@ -170,10 +171,10 @@ export default function Navbar() {
                 aria-label="VOOO LABS Home"
               >
                 <img
-                  src="/images/vooolab-logo.png"
-                  alt="VOOO LABS"
-                  width={640}
-                  height={105}
+                  src={BRAND_LOGO.webPath}
+                  alt={BRAND_LOGO.alt}
+                  width={BRAND_LOGO.width}
+                  height={BRAND_LOGO.height}
                   className="h-[24px] sm:h-7 w-auto object-contain"
                 />
               </Link>
@@ -212,7 +213,7 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="btn-liquid-base btn-liquid-primary w-full rounded-full bg-[#0A0F1E] hover:bg-[#4285F4] text-white font-medium text-sm py-3.5 flex items-center justify-center gap-2 shadow-md transition-all"
               >
-                <span>Discuss Project</span>
+                <span>Start a Project</span>
                 <ArrowRight size={15} />
               </Link>
               <a

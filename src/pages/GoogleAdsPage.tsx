@@ -32,7 +32,7 @@ const AD_SCENARIOS: AdScenario[] = [
     pillLabel: '"Industrial Machinery Supplier"',
     query: 'cnc machinery manufacturer western india',
     leakyAd: 'Broad Match Ad: "All Machines & Factory Equipment"',
-    leakyHome: 'Generic /home with 18 header links, slideshow banners & blog cards',
+    leakyHome: 'Generic /home with cluttered menus, slideshow banners & blog cards',
     leakyExit: 'Visitor leaves after 14 seconds without finding specific CNC specs',
     voooAd: 'Exact Match Ad: "High-Precision CNC Milling & Lathe Machines"',
     voooLander: 'Dedicated /cnc-machines speed lander: CAD specs, pricing tier & video demo on instant edge load',
@@ -71,7 +71,7 @@ const ENGINEERING_POINTS = [
   {
     num: '02',
     title: 'Dedicated High-Speed Ad Landing Pages',
-    desc: 'Custom landing pages built specifically for your ad campaigns—zero template bloat, sub-second cellular speed, and 100% query relevance.',
+    desc: 'Custom landing pages built specifically for your ad campaigns—zero template bloat, fast 4G/5G mobile speed, and 100% query relevance.',
   },
   {
     num: '03',
@@ -156,7 +156,7 @@ export default function GoogleAdsPage() {
               className="text-sm font-medium text-slate-500 hover:text-slate-950 inline-flex items-center gap-1.5 transition-colors"
             >
               <ArrowLeft size={15} />
-              <span>Back to SEO & AI Hub</span>
+              <span>Back to SEO, GEO &amp; AI Hub</span>
             </Link>
           </motion.div>
 
@@ -219,7 +219,7 @@ export default function GoogleAdsPage() {
               size="lg"
               magnetic={true}
             >
-              <span>Launch Targeted Ads</span>
+              <span>Plan Search Ads &amp; Landing Page</span>
               <ArrowRight size={16} />
             </LiquidButton>
 
@@ -281,7 +281,7 @@ export default function GoogleAdsPage() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200/80 text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-50 transition-colors cursor-pointer"
             >
               <RotateCcw size={12} />
-              <span>Replay Click Journey ↻</span>
+              <span>Replay Click Journey</span>
             </button>
           </div>
 
@@ -309,7 +309,7 @@ export default function GoogleAdsPage() {
                     {activeScenario.leakyAd}
                   </p>
                   <p className="text-[11px] text-slate-500">
-                    Pays for vague, irrelevant searches alongside serious commercial buyers.
+                    Ad budget goes to vague searches instead of ready commercial buyers.
                   </p>
                 </div>
 
@@ -321,7 +321,7 @@ export default function GoogleAdsPage() {
                     {activeScenario.leakyHome}
                   </p>
                   <p className="text-[11px] text-slate-500">
-                    Visitor gets distracted by 12 navigation links and slow banner sliders.
+                    Visitor gets distracted by cluttered navigation menus and slow banner sliders.
                   </p>
                 </div>
 
@@ -333,7 +333,7 @@ export default function GoogleAdsPage() {
                     {activeScenario.leakyExit}
                   </p>
                   <p className="text-[11px] text-slate-500">
-                    Zero clear record of which ad or keyword generated incoming inquiries.
+                    You never see a clear record of which ad or keyword brought incoming leads.
                   </p>
                 </div>
               </div>
@@ -456,7 +456,7 @@ export default function GoogleAdsPage() {
                 Now connect your ad traffic to a fast, conversion-engineered website.
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-400 max-w-xl">
-                Paid search campaigns achieve their highest return when backed by a custom, sub-second business website that loads in under 500 milliseconds.
+                Paid search campaigns achieve their highest return when backed by a custom, lightweight business website built to load fast on mobile.
               </p>
             </div>
 

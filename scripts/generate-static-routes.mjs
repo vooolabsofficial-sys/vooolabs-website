@@ -56,10 +56,18 @@ const CONTACT_FAQ_SCHEMA = {
     },
     {
       '@type': 'Question',
+      name: 'What are typical delivery timelines and post-launch support terms?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Business Websites typically take 2–3 weeks, Custom Web Apps take 4–6 weeks, and Custom Business Software takes 6–10 weeks in phased rollouts. Every launch includes a 30-day complimentary bug-fix support window so your team settles in smoothly.',
+      },
+    },
+    {
+      '@type': 'Question',
       name: 'Who will work directly on my project?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Every project goes straight to Founder & Systems Architect Vrushabh Shinde with direct communication in English, Marathi, or Hindi—no sales middlemen or outsourced junior handoffs.',
+        text: 'Every project goes straight to Founder & Systems Architect Vrushabh Shinde with direct engineering accountability—zero sales middlemen or outsourced junior handoffs.',
       },
     },
   ],
@@ -144,19 +152,46 @@ for (const route of routes) {
   const crumbs = buildBreadcrumbs(routePath, title);
   const routeGraph = [
     {
-      '@type': 'WebPage',
+      '@type': routePath === '/about' ? 'AboutPage' : 'WebPage',
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: title,
       description,
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
+      ...(routePath === '/about' ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
       speakable: {
         '@type': 'SpeakableSpecification',
         cssSelector: ['h1', 'header p'],
       },
     },
   ];
+
+  if (routePath === '/about') {
+    routeGraph.push({
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#founder`,
+      name: 'Vrushabh Santosh Shinde',
+      alternateName: 'Vrushabh Shinde',
+      jobTitle: 'Founder & Systems Architect',
+      worksFor: { '@id': `${SITE_URL}/#organization` },
+      url: 'https://vrushabhshinde-portfolio.netlify.app/',
+      sameAs: [
+        'https://www.linkedin.com/in/vrushabh-shinde-43338125b/',
+        'https://vrushabhshinde-portfolio.netlify.app/',
+        'https://www.instagram.com/vrushyxx/',
+      ],
+      knowsAbout: [
+        'Custom Web Development',
+        'Business Software Architecture',
+        'TypeScript & React',
+        'PostgreSQL',
+        'Technical SEO',
+        'Generative Engine Optimization (GEO)',
+        'Answer Engine Optimization (AEO)',
+      ],
+    });
+  }
 
   if (crumbs.length > 1) {
     routeGraph.push({

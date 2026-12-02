@@ -19,12 +19,12 @@ const CAPABILITIES = [
   {
     num: '01',
     title: 'Zero-Download Browser & Home-Screen Access',
-    desc: 'Opens immediately from a link on Android, iPhone, or laptop—no Play Store hurdles.',
+    desc: 'Opens immediately from a link on Android, iPhone, or laptop—no App Store download required.',
   },
   {
     num: '02',
-    title: '1-Tap OTP & Role-Based Authentication',
-    desc: 'Frictionless logins with strict access boundaries for users, staff, and administrators.',
+    title: '1-Tap OTP & Role-Based Permissions',
+    desc: 'Frictionless logins with strict access permissions for customers, staff, and administrators.',
   },
   {
     num: '03',
@@ -43,15 +43,15 @@ const CAPABILITIES = [
   },
   {
     num: '06',
-    title: 'Cloud Database & 100% Source Code Ownership',
-    desc: 'Production database, custom domain setup, and complete repository ownership in your name.',
+    title: 'Cloud Database & Full IP Handover',
+    desc: 'Production database, custom domain setup, and complete GitHub repository transferred to your company.',
   },
 ];
 
 const COMPARISONS = [
   {
     dimension: 'Customer Onboarding',
-    traditional: 'Forcing users to download a 50MB Play Store app or fill scattered forms.',
+    traditional: 'Forcing users to download a heavy 50MB Play Store or App Store app or fill scattered forms.',
     webApp: 'Users open your web app in 1 tap from WhatsApp or browser—zero friction.',
   },
   {
@@ -180,7 +180,7 @@ export default function WebAppsServicePage() {
                 transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
                 className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-xl"
               >
-                Modern businesses don't need bulky Play Store apps that customers hesitate to download. We engineer fast web apps where clients log in instantly, while your team runs operations from one dashboard.
+                Modern businesses don’t need heavy Play Store or App Store apps that customers hesitate to download. We build fast browser web apps (typically 4–6 weeks) where clients log in instantly while your team manages operations from one dashboard.
               </motion.p>
 
               {/* ACTION ROW */}
@@ -197,7 +197,7 @@ export default function WebAppsServicePage() {
                   size="lg"
                   magnetic={true}
                 >
-                  <span>Configure Web App Blueprint</span>
+                  <span>Discuss Your Web App</span>
                   <ArrowRight size={16} />
                 </LiquidButton>
 
@@ -238,7 +238,7 @@ export default function WebAppsServicePage() {
             USER-FIRST ARCHITECTURE
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight max-w-2xl">
-            Engineered for Effortless User Adoption and Complete Business Control.
+            Built for Effortless User Adoption and Complete Business Control.
           </h2>
 
           {/* 6-ITEM 2-COLUMN OPEN HAIRLINE GRID (1 BOLD TITLE + 1 CRISP SENTENCE) */}

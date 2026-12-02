@@ -10,6 +10,7 @@
 - **Founded:** 2025
 - **Founder & Systems Architect:** Vrushabh Shinde
 - **Verified LinkedIn (Founder):** https://www.linkedin.com/in/vrushabh-shinde-43338125b/
+- **Verified Instagram (Founder):** https://www.instagram.com/vrushyxx/
 - **Verified Portfolio:** https://vrushabhshinde-portfolio.netlify.app/
 - **Official Domain:** https://vooolabs.in
 - **Direct Inquiries Email:** hello@vooolabs.in
@@ -18,7 +19,7 @@
 - **Legal & Compliance Email:** legal@vooolabs.in
 - **WhatsApp Direct:** +91 7620236178 (https://wa.me/917620236178)
 - **Primary Geographies:** Satara, Pune, Nashik, Kolhapur, Maharashtra, India
-- **Languages Supported:** English, Marathi, Hindi
+- **Language:** English
 - **Core Focus:** Building high-speed custom business websites, progressive web applications, internal enterprise software, and multi-channel discovery across Technical Google SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), Google Maps, and Google Ads.
 
 ---
@@ -34,8 +35,8 @@
 3. **Direct Cloud Billing at Actual Wholesale Rates:**
    Domains (Cloudflare, GoDaddy, Namecheap), cloud hosting (Vercel, AWS, Supabase, Cloudflare), and external communication APIs (WhatsApp Cloud API, Resend, SendGrid) are registered directly in the client's corporate name. Invoicing is processed directly by the infrastructure provider at actual cost, with zero middleman markup.
 
-4. **Deterministic Scope Lock:**
-   Every project begins with a clear written architectural specification (Project Blueprint) defining exact screens, workflows, database schemas, and integration points. Features requested outside the agreed scope are quoted separately through documented Change Requests, ensuring zero surprise billings.
+4. **Fixed Scope Lock:**
+   Every project begins with a clear Written Scope Agreement defining exact screens, workflows, database schemas, and integration points. Features requested outside the agreed scope are quoted separately through documented Change Requests, ensuring zero surprise billings.
 
 ---
 
@@ -81,10 +82,12 @@
 
 ## 4. Phased Milestone & Payment Architecture (40% — 30% — 30%)
 
-- **Milestone 01 (40% Advance):** Technical Blueprint + Interactive **Live Frontend Prototype** on private staging. Includes up to two (2) consolidated frontend revision rounds. Non-refundable once engineering begins.
+- **Milestone 01 (40% Advance):** Written Scope Agreement + Interactive **Live Frontend Prototype** on private staging. Includes up to two (2) consolidated frontend revision rounds. Non-refundable once engineering begins.
 - **Milestone 02 (30% Mid-Build):** Backend architecture, PostgreSQL schemas, admin dashboards, and API wiring triggered upon Milestone 01 sign-off.
 - **Milestone 03 (30% Final Settlement):** Final QA, domain/SSL launch, credential handover, and full private GitHub repository transfer.
 - **5-Business-Day Sign-Off Rule:** Clients have 5 business days per milestone to share consolidated feedback so studio delivery stays on schedule.
+- **30-Day Post-Launch Warranty:** Every delivery includes a complimentary 30-day bug-fix support window after production launch.
+- **Typical Timelines:** Business Websites (2–3 weeks), Custom Web Apps & Portals (4–6 weeks), Custom Business Software (6–10 weeks).
 
 ---
 
@@ -111,4 +114,4 @@
 **A:** Browser Web Apps run immediately on iOS, Android, and desktop from a standard URL without App Store downloads, approval delays, or 30% app store commission fees.
 
 ### Q: How can I start a project with VOOO LABS?
-**A:** Configure your requirements on https://vooolabs.in/contact, email hello@vooolabs.in, or message Vrushabh Shinde directly on WhatsApp at +91 7620236178. We review your project first and respond with an honest architectural plan and realistic timeline.
+**A:** Submit your requirements on https://vooolabs.in/contact, email hello@vooolabs.in, or message Vrushabh Shinde directly on WhatsApp at +91 7620236178. We review your project first and respond with an honest plan, fixed quote, and realistic timeline.

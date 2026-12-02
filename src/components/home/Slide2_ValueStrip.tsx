@@ -23,7 +23,7 @@ const DIFFERENTIATORS: DifferentiatorItem[] = [
   {
     index: '02',
     icon: SlidersHorizontal,
-    title: 'Built Around Your Workflow',
+    title: 'Custom-Fit to Your Team',
     description: 'Custom architecture shaped around how your team actually operates—never forced into rigid templates.',
     accent: '#10B981',
   },
@@ -37,7 +37,7 @@ const DIFFERENTIATORS: DifferentiatorItem[] = [
   {
     index: '04',
     icon: UserCheck,
-    title: 'Direct Lead Architect Access',
+    title: 'Direct Founder & Engineer Access',
     description: 'Work directly with the engineer building your system—clear communication from initial scope to launch.',
     accent: '#F97316',
   },

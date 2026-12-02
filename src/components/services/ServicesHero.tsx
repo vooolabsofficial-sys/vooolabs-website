@@ -25,14 +25,14 @@ export default function ServicesHero() {
           className="inline-flex items-center gap-2 text-xs sm:text-sm tracking-tight mb-3 select-none"
         >
           <span className="font-bold text-slate-950">
-            Architectural clarity,
+            Clear scope first,
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" aria-hidden="true" />
           <span className="font-medium text-slate-600">
-            then production
+            then reliable
           </span>
           <span className="font-extrabold text-blue-600">
-            scale.
+            launch.
           </span>
         </motion.div>
 
@@ -55,7 +55,7 @@ export default function ServicesHero() {
           className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] text-slate-950 leading-[1.12] max-w-4xl"
         >
           <span>Four Core Systems.</span> <br className="hidden sm:inline" />
-          <span className="shimmer-text">Engineered Around How Your Business Works.</span>
+          <span className="shimmer-text">Built Around Your Business.</span>
         </motion.h1>
 
         {/* SUBHEADLINE (MATCHING HOMEPAGE TEXT COLORS & SIZES) */}
@@ -65,7 +65,7 @@ export default function ServicesHero() {
           transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
           className="mt-4 text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed font-normal"
         >
-          Select a system below to explore its complete architecture—built from scratch with clean code, <span className="font-medium text-slate-900">100% source code ownership</span>, and zero rigid templates.
+          Select a system below to see how we work—custom-engineered to eliminate <span className="font-medium text-slate-900">template slowness, scattered spreadsheets, and software lock-in</span>.
         </motion.p>
 
         {/* DUAL BUTTON CTAS (MATCHING HOMEPAGE LIQUID BUTTON STYLING & GRADIENT VARIANT) */}
@@ -82,7 +82,7 @@ export default function ServicesHero() {
             size="lg"
             magnetic={true}
           >
-            <span>Configure Project Blueprint</span>
+            <span>Request Free Scope</span>
             <ArrowRight size={16} />
           </LiquidButton>
 

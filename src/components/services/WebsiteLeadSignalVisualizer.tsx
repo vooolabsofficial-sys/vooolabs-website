@@ -87,7 +87,7 @@ export default function WebsiteLeadSignalVisualizer() {
       {/* ── TOP DISCOVERY SOURCE BAR ─────────────────────── */}
       <div className="bg-[#F8F9FC] border-b border-slate-200/80 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5">
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500 font-bold">
-          VISITOR INTENT FLOW
+          VISITOR INTENT FLOW · SAMPLE PREVIEW
         </span>
 
         {/* 3 INTERACTIVE SOURCE PILLS */}
@@ -129,7 +129,7 @@ export default function WebsiteLeadSignalVisualizer() {
               <span className="w-2 h-2 rounded-full bg-slate-300" />
               <span className="w-2 h-2 rounded-full bg-slate-300" />
               <span className="font-mono text-[11px] text-slate-600 font-medium ml-1">
-                yourdomain.in/solutions
+                yourdomain.in/industrial-solutions
               </span>
             </div>
             <span className="font-mono text-[10px] text-blue-600 font-semibold bg-blue-50 px-2 py-0.5 rounded">
@@ -193,7 +193,7 @@ export default function WebsiteLeadSignalVisualizer() {
           {/* PRE-FILLED WHATSAPP MESSAGE BUBBLE */}
           <div className="bg-white border border-slate-200/80 rounded-[10px] p-3 text-xs shadow-xs space-y-1">
             <div className="flex items-center justify-between text-[10px] text-slate-400">
-              <span className="font-semibold text-slate-700">+91 98230 ••••• (Verified Buyer)</span>
+              <span className="font-semibold text-slate-700">+91 98230 ••••• (Sample Lead)</span>
               <span>Just now</span>
             </div>
             <p className="text-slate-800 font-medium leading-relaxed">
@@ -207,10 +207,10 @@ export default function WebsiteLeadSignalVisualizer() {
               <CheckCircle2 size={12} className="text-blue-600 shrink-0" />
               <span>Source Channel: <strong className="text-slate-800 font-semibold">{activeSource.label}</strong></span>
               <span>·</span>
-              <span>Landing Page: <strong className="text-slate-800 font-semibold">/solutions</strong></span>
+              <span>Landing Page: <strong className="text-slate-800 font-semibold">/industrial-solutions</strong></span>
             </div>
             <span className="text-slate-400 text-[10px]">
-              Tap "Ask on WhatsApp" above to re-trigger
+              Click "Ask on WhatsApp" above to test again
             </span>
           </div>
         </div>

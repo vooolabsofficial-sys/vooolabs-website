@@ -1,60 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useMotionTemplate, useTransform } from 'framer-motion';
 import { Globe, Laptop, Cpu, Smartphone, Search, ArrowRight } from 'lucide-react';
 import LiquidButton from '../shared/LiquidButton';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
-
-const CAPABILITIES = [
-  'Business Websites',
-  'Custom Web Apps',
-  'Business Software',
-  'SEO, GEO & AEO',
-];
-
-function CleanTypewriter() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [displayText, setDisplayText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const pauseTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const currentWord = CAPABILITIES[currentIndex];
-
-    const timeout = window.setTimeout(() => {
-      if (!isDeleting) {
-        const nextText = currentWord.slice(0, displayText.length + 1);
-        setDisplayText(nextText);
-        if (nextText.length === currentWord.length) {
-          pauseTimerRef.current = window.setTimeout(() => setIsDeleting(true), 2000);
-        }
-      } else {
-        const nextText = currentWord.slice(0, displayText.length - 1);
-        setDisplayText(nextText);
-        if (nextText.length === 0) {
-          setIsDeleting(false);
-          setCurrentIndex((prev) => (prev + 1) % CAPABILITIES.length);
-        }
-      }
-    }, isDeleting ? 35 : 75);
-
-    return () => {
-      window.clearTimeout(timeout);
-      if (pauseTimerRef.current !== null) {
-        window.clearTimeout(pauseTimerRef.current);
-        pauseTimerRef.current = null;
-      }
-    };
-  }, [displayText, isDeleting, currentIndex]);
-
-  return (
-    <span className="inline-flex items-center">
-      <span className="g-text font-bold">{displayText}</span>
-      <span className="typewriter-cursor ml-0.5 bg-blue-600" aria-hidden="true" />
-    </span>
-  );
-}
 
 export default function Slide1_Hero() {
   // Cursor-reactive ambient Studio Blue glow physics
@@ -94,34 +44,34 @@ export default function Slide1_Hero() {
         
         {/* LINE 1: PURE EDITORIAL TEXT (MATCHED SCALE, BOLD & BRAND ACCENT COLOR) */}
         <div className="w-full max-w-4xl text-left mb-4 px-1 sm:px-2 select-none">
-          <div className="inline-flex items-center gap-2 text-sm sm:text-base md:text-lg tracking-tight">
+          <div className="inline-flex flex-wrap items-center gap-2 text-sm sm:text-base md:text-lg tracking-tight">
             <span className="font-bold text-slate-950">
-              First make it work,
+              Beyond templates,
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" aria-hidden="true" />
             <span className="font-medium text-slate-600">
-              then make it
+              engineered for
             </span>
             <span className="font-extrabold text-blue-600">
-              beautiful.
+              speed, search &amp; scale.
             </span>
           </div>
         </div>
 
         {/* LINES 2 & 3: CRISP CENTERED HEADLINE (BOLD, EXECUTIVE SCALE, ZERO BLUR & INSTANT LCP PAINT) */}
         <h1 className="text-4xl sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-[-0.03em] text-slate-950 leading-[1.12] mb-5 max-w-4xl mx-auto text-center w-full">
-          <span className="text-slate-950">Engineering Digital Products</span> <br />
-          <span className="shimmer-text">with Obsession & Scale.</span>
+          <span className="text-slate-950">Better Software. Smarter Web.</span> <br />
+          <span className="shimmer-text">Built Around Your Business.</span>
         </h1>
 
-        {/* SUBHEADING WITH ROTATING TYPEWRITER IN THE MIDDLE */}
+        {/* STATIC SEO + VALUE SUBHEADLINE */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.32, ease: EASING }}
         >
-          <p className="font-normal text-base sm:text-lg md:text-xl text-slate-600 max-w-xl mx-auto leading-relaxed mb-8">
-            <span className="font-light text-slate-500">We build high-performance</span> <CleanTypewriter />
+          <p className="font-normal text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
+            We replace slow websites, spreadsheet chaos, and app-store lock-in with fast corporate websites, browser portals, tailored internal software, and Google SEO, GEO &amp; AEO visibility.
           </p>
         </motion.div>
 
@@ -139,7 +89,7 @@ export default function Slide1_Hero() {
             size="lg"
             magnetic={true}
           >
-            <span>Discuss Project</span>
+            <span>Start a Project</span>
             <ArrowRight size={16} />
           </LiquidButton>
 
@@ -187,7 +137,7 @@ export default function Slide1_Hero() {
               </div>
               <div className="min-w-0">
                 <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-purple-600 transition-colors">Websites</span>
-                <span className="text-[10px] text-slate-500 block truncate font-normal">Speed & Sub-Second Load</span>
+                <span className="text-[10px] text-slate-500 block truncate font-normal">Fast &amp; SEO Ready</span>
               </div>
               <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-purple-600 group-hover:w-full transition-all duration-200 rounded-full" />
             </Link>
@@ -247,9 +197,9 @@ export default function Slide1_Hero() {
         >
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
           <span>
-            <span className="text-slate-700 font-semibold">100% Source Code Ownership</span>
+            <span className="text-slate-700 font-semibold">Zero Templates or Lock-In</span>
             <span className="text-slate-400"> · </span>
-            <span className="text-slate-500 font-normal">40-30-30 Milestones · Zero Cloud Markup</span>
+            <span className="text-slate-500 font-normal">Custom Workflows · Built-In SEO, GEO &amp; AEO</span>
           </span>
         </motion.div>
         <motion.div
@@ -258,7 +208,7 @@ export default function Slide1_Hero() {
           transition={{ duration: 0.5, delay: 0.55 }}
           className="font-mono text-[11px] text-slate-500 text-center sm:text-right"
         >
-          Direct Studio Desk · English · मराठी · हिंदी
+          Independent Digital Engineering Studio · India
         </motion.div>
       </div>
 

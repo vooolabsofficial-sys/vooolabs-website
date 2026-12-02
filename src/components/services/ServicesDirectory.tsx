@@ -25,10 +25,10 @@ const SYSTEMS: ServiceSystemItem[] = [
     icon: Laptop,
     accent: '#4285F4',
     summary:
-      'Custom, edge-fast business websites engineered with built-in Google SEO & AI Search (AEO), form-free visitor intent tracking, complete domain/DNS/hosting setup, and direct WhatsApp lead routing.',
+      'Custom, fast-loading business websites with built-in Google SEO, GEO & AEO search readiness, direct WhatsApp lead tracking, and full domain/DNS/hosting setup (typically 2–3 weeks).',
     capabilities: [
       'Custom Web Architecture',
-      'Built-In SEO & AEO',
+      'Built-In SEO, GEO & AEO',
       'Domain, DNS & 24/7 Cloud Setup',
     ],
   },
@@ -40,7 +40,7 @@ const SYSTEMS: ServiceSystemItem[] = [
     icon: Layers,
     accent: '#7C3AED',
     summary:
-      'Dedicated client, student, and team login portals with self-service bookings, live status tracking, and unified administrative control.',
+      'Dedicated client, student, and team login portals with self-service bookings, live status tracking, and unified administrative control (typically 4–6 weeks).',
     capabilities: [
       'Role-Based Secure Logins',
       'Self-Service Bookings & Tracking',
@@ -55,11 +55,11 @@ const SYSTEMS: ServiceSystemItem[] = [
     icon: Cpu,
     accent: '#10B981',
     summary:
-      'Tailored internal operations, order, inventory, and multi-branch workflow software shaped strictly around how your team actually works.',
+      'Tailored internal operations, order, inventory, and multi-branch workflow software shaped strictly around how your team actually works (typically 6–10 weeks).',
     capabilities: [
       'Workflow-Exact Engineering',
       'Multi-Branch Owner Command',
-      '100% GitHub & Code Ownership',
+      'Full IP & GitHub Handover',
     ],
   },
   {

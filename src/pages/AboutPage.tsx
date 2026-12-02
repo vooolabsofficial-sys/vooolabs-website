@@ -3,66 +3,17 @@ import { flushSync } from 'react-dom';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight } from 'lucide-react';
-import { FOUNDER } from '../content/company';
+import { ArrowRight, ArrowUpRight, MessageSquare, Mail } from 'lucide-react';
+import { COMPANY, FOUNDER } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
 type PhilosophyMode = 'beautiful' | 'work';
 
-let sharedAudioCtx: AudioContext | null = null;
-
-// Synthesized acoustic sound via shared Web Audio API context (avoids browser AudioContext exhaustion)
-function playMechanicalClick(isWorkMode: boolean) {
-  try {
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    if (!sharedAudioCtx) {
-      sharedAudioCtx = new AudioCtx();
-    }
-    const ctx = sharedAudioCtx;
-    if (ctx.state === 'suspended') {
-      void ctx.resume();
-    }
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    if (isWorkMode) {
-      // Tactile relay mechanical click
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(820, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.04);
-      gain.gain.setValueAtTime(0.04, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.04);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.045);
-    } else {
-      // Hydrodynamic resonant water droplet "blip/plop"
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(540, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(1380, ctx.currentTime + 0.022);
-      osc.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 0.065);
-      gain.gain.setValueAtTime(0.05, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.07);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.075);
-    }
-  } catch {
-    // AudioContext blocked or not allowed until interaction
-  }
-}
-
 export default function AboutPage() {
   const [mode, setMode] = useState<PhilosophyMode>('beautiful');
   const containerRef = useRef<HTMLDivElement>(null);
-  const scanBeamRef = useRef<HTMLDivElement>(null);
   const liquidRingRef = useRef<HTMLDivElement>(null);
   const liquidEchoRingRef = useRef<HTMLDivElement>(null);
   const liquidDropletRef = useRef<HTMLDivElement>(null);
@@ -75,7 +26,7 @@ export default function AboutPage() {
     window.scrollTo(0, 0);
   }, []);
 
-  // GSAP Entrance & ScrollTrigger line draws
+  // GSAP Entrance & ScrollTrigger stagger
   useEffect(() => {
     if (!containerRef.current) return;
 
@@ -93,26 +44,7 @@ export default function AboutPage() {
         }
       );
 
-      // Self-drawing 1px hairlines on scroll
-      gsap.utils.toArray<HTMLElement>('.hairline-draw').forEach((line) => {
-        gsap.fromTo(
-          line,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            transformOrigin: 'left center',
-            duration: 0.85,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: line,
-              start: 'top 90%',
-              once: true,
-            },
-          }
-        );
-      });
-
-      // Subtle stagger reveal for principles
+      // Subtle stagger reveal for principles & snapshot columns
       gsap.fromTo(
         '.principle-row',
         { opacity: 0, y: 16 },
@@ -164,7 +96,7 @@ export default function AboutPage() {
     gsap.to(curtain, {
       clipPath: `circle(${endRadius}px at ${x}px ${y}px)`,
       duration: 0.85,
-      ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      ease: 'power3.out',
       onComplete: () => {
         flushSync(() => {
           setMode(nextMode);
@@ -187,9 +119,6 @@ export default function AboutPage() {
     event: React.MouseEvent<HTMLButtonElement>
   ) => {
     if (nextMode === mode) return;
-
-    // Play tactile mechanical / resonant water droplet sound
-    playMechanicalClick(nextMode === 'work');
 
     // Fluid liquid squash-and-stretch on the toggle switch deck
     if (toggleDeckRef.current) {
@@ -257,7 +186,7 @@ export default function AboutPage() {
         width: endRadius * 2.25,
         height: endRadius * 2.25,
         duration: 0.95,
-        ease: 'cubic-bezier(0.2, 0.9, 0.28, 1)',
+        ease: 'power3.out',
         opacity: 0,
       });
     }
@@ -284,7 +213,7 @@ export default function AboutPage() {
         height: endRadius * 2.05,
         duration: 1.05,
         delay: 0.05,
-        ease: 'cubic-bezier(0.22, 0.95, 0.3, 1)',
+        ease: 'power3.out',
         opacity: 0,
       });
     }
@@ -370,21 +299,6 @@ export default function AboutPage() {
       {/* 2PX STUDIO BRAND PROGRESS GRADIENT LINE */}
       <div
         className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-blue-600 via-purple-600 to-orange-500 origin-left z-30"
-        aria-hidden="true"
-      />
-
-      {/* GSAP OPTICAL SWEEP BEAM (FIRES ON MODE TOGGLE) */}
-      <div
-        ref={scanBeamRef}
-        className="pointer-events-none fixed inset-x-0 top-0 h-[2px] z-40 opacity-0"
-        style={{
-          background: isWork
-            ? 'linear-gradient(90deg, transparent, #0A0F1E, transparent)'
-            : 'linear-gradient(90deg, transparent, #4285F4, transparent)',
-          boxShadow: isWork
-            ? '0 0 12px rgba(10, 15, 30, 0.4)'
-            : '0 0 16px rgba(66, 133, 244, 0.5)',
-        }}
         aria-hidden="true"
       />
 
@@ -479,7 +393,7 @@ export default function AboutPage() {
           </div>
 
           {/* HEADER ROW */}
-          <div
+          <header
             className={`mt-2 pb-10 transition-all duration-300 ${
               isWork
                 ? 'border-b border-dashed border-slate-300/80'
@@ -490,8 +404,8 @@ export default function AboutPage() {
             <div className="max-w-4xl">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500 block mb-3">
                 {isWork
-                  ? 'SYS_MANIFESTO // LOGIC FIRST'
-                  : 'ABOUT VOOO LABS · STUDIO MANIFESTO'}
+                  ? 'STRUCTURE FIRST · ENGINEERING STUDIO'
+                  : 'ABOUT VOOO LABS · FOUNDER-LED STUDIO'}
               </span>
 
               {/* OVERSIZED BOLD TWO-LINE H1 */}
@@ -506,7 +420,7 @@ export default function AboutPage() {
                     <span className="hero-title-line block text-slate-400 font-mono text-3xl sm:text-5xl lg:text-[3.6rem] tracking-tight">
                       Then Make It Beautiful.{' '}
                       <span className="text-xs sm:text-sm text-slate-500 tracking-widest font-normal inline-block ml-1">
-                        [CRAFT_LAYER: OFF]
+                        [RAW_STRUCTURE_VIEW]
                       </span>
                     </span>
                   ) : (
@@ -517,12 +431,12 @@ export default function AboutPage() {
                 </span>
               </h1>
 
-              {/* ORIGINAL OPENING THESIS PRESERVED */}
+              {/* CLEAR SEO & PROBLEM-SOLVING STUDIO SUMMARY */}
               <p className="mt-6 max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-                Practical business software, engineered without enterprise bloat. Modern AI has changed how fast software can be built—but reliable systems still require clear architectural thinking. We build custom websites, portals, and internal software shaped strictly around how your business operates.
+                VOOO LABS is an independent custom websites, browser portals, internal business software, and Google SEO, GEO &amp; AEO studio in Maharashtra, India—founded by Vrushabh Shinde to replace slow templates, spreadsheet silos, and agency lock-in.
               </p>
             </div>
-          </div>
+          </header>
 
           {/* DEDICATED INTERACTIVE MODE SWITCH BAR — POSITIONED DIRECTLY BELOW THE LINE */}
           <div className="pt-7 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
@@ -536,11 +450,11 @@ export default function AboutPage() {
               <span className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500">
                 {isWork ? (
                   <span>
-                    <strong className="text-slate-950 font-bold">MODE 02: WORK</strong> · ARCHITECTURAL SKELETON & RAW LOGIC
+                    <strong className="text-slate-950 font-bold">MODE 02: STRUCTURE</strong> · RAW WIREFRAME &amp; LOGIC VIEW
                   </span>
                 ) : (
                   <span>
-                    <strong className="text-slate-950 font-bold">MODE 01: BEAUTIFUL</strong> · FINISHED HIGH-CRAFT PRODUCTION
+                    <strong className="text-slate-950 font-bold">MODE 01: BEAUTIFUL</strong> · FINISHED DESIGN VIEW
                   </span>
                 )}
               </span>
@@ -581,7 +495,7 @@ export default function AboutPage() {
                 }`}
                 aria-pressed={isWork}
               >
-                02. Work
+                02. Structure
               </button>
             </div>
           </div>
@@ -694,6 +608,64 @@ export default function AboutPage() {
                 <div className="mt-3 text-xs font-medium text-slate-500">
                   Maharashtra, India · Pune · Nashik · Satara · Kolhapur
                 </div>
+                <div className="mt-1.5 text-xs font-mono text-slate-500">
+                  Udyam Registered MSME · Custom Software &amp; Web Studio
+                </div>
+
+                {/* VERIFIED FOUNDER LINKS */}
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <a
+                    href={FOUNDER.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight size={12} />
+                  </a>
+                  <a
+                    href={FOUNDER.portfolio}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors"
+                  >
+                    <span>Portfolio</span>
+                    <ArrowUpRight size={12} />
+                  </a>
+                  <a
+                    href={FOUNDER.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors"
+                    aria-label="Vrushabh Shinde Instagram (@vrushyxx)"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                    <span>Instagram</span>
+                    <ArrowUpRight size={12} />
+                  </a>
+                  <a
+                    href={`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
+                      'Hello Vrushabh, I visited VOOO LABS About page and would like to discuss a project.'
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-600 text-xs font-semibold text-emerald-800 hover:text-white transition-colors"
+                  >
+                    <MessageSquare size={12} />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href={`mailto:${COMPANY.email}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-blue-600 text-xs font-semibold text-slate-700 hover:text-blue-600 transition-colors"
+                  >
+                    <Mail size={12} />
+                    <span>{COMPANY.email}</span>
+                  </a>
+                </div>
               </div>
 
             </div>
@@ -707,7 +679,7 @@ export default function AboutPage() {
               
               {/* SECTION EYEBROW */}
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 block">
-                {isWork ? 'SECTION 02 // DIRECT FOUNDER NOTE' : 'A DIRECT NOTE ON HOW WE WORK'}
+                {isWork ? 'SECTION 02 // FOUNDER NOTE' : 'A DIRECT NOTE ON HOW WE WORK'}
               </span>
 
               {/* HEADLINE */}
@@ -722,12 +694,12 @@ export default function AboutPage() {
                 <div className="relative">
                   {isWork && (
                     <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-1">
-                      [01: MARKET_GAP]
+                      [01 · WHY TEAMS SWITCH]
                     </span>
                   )}
                   <p>
                     <strong className="text-slate-900 font-semibold">The real market problem: </strong>
-                    For years, growing businesses faced an unfair choice: buy rigid off-the-shelf software that forces your team to change how they work, or pay inflated enterprise agency quotes for basic custom tools. Both models fail the business owner.
+                    For years, growing businesses faced an unfair choice: buy rigid off-the-shelf software that forces your team to change how they work, or pay inflated enterprise agency retainers for bloated tools. Both models fail the business owner.
                   </p>
                 </div>
 
@@ -735,12 +707,12 @@ export default function AboutPage() {
                 <div className="relative">
                   {isWork && (
                     <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-1">
-                      [02: AI_DISCIPLINE]
+                      [02 · ENGINEERING DISCIPLINE]
                     </span>
                   )}
                   <p>
-                    <strong className="text-slate-900 font-semibold">AI speed meets engineering discipline: </strong>
-                    Modern AI has dramatically accelerated how fast code can be written, but blind prompting never creates durable business software. We design clean data structures, user roles, and operational workflows first—then use modern AI workflows to engineer reliably faster.
+                    <strong className="text-slate-900 font-semibold">Speed paired with clean system design: </strong>
+                    Unguided shortcuts never create durable business software. We map your data structures, user roles, and operational edge cases first—then use modern engineering workflows to build reliably faster.
                   </p>
                 </div>
 
@@ -748,12 +720,12 @@ export default function AboutPage() {
                 <div className="relative">
                   {isWork && (
                     <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-1">
-                      [03: ZERO_BLOAT]
+                      [03 · PRACTICAL SCOPE]
                     </span>
                   )}
                   <p>
-                    <strong className="text-slate-900 font-semibold">Zero excuses, zero unused modules: </strong>
-                    We never dismiss real operational needs as "too complex" and never pad projects with bloated enterprise modules you will never open. We engineer only what solves actual operational friction.
+                    <strong className="text-slate-900 font-semibold">No excuses, no unused menus: </strong>
+                    We build only what solves actual daily friction—practical systems your team uses every day, without bloated enterprise modules you never open.
                   </p>
                 </div>
 
@@ -761,13 +733,13 @@ export default function AboutPage() {
                 <div className="relative">
                   {isWork && (
                     <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-1">
-                      [04: IP_OWNERSHIP]
+                      [04 · DIRECT BILLING &amp; IP]
                     </span>
                   )}
                   <p>
-                    <strong className="text-slate-900 font-semibold">Financial transparency & 100% ownership: </strong>
+                    <strong className="text-slate-900 font-semibold">Direct billing &amp; full code handover: </strong>
                     You pay fairly for our engineering build. Direct essentials like your domain name and cloud hosting stay under your own company account at actual provider cost—with{' '}
-                    <strong className="text-slate-950 font-bold">100% GitHub Source Code Ownership</strong> transferred directly to you.
+                    <strong className="text-slate-950 font-bold">full GitHub source code and IP rights</strong> transferred directly to you.
                   </p>
                 </div>
 
@@ -789,11 +761,11 @@ export default function AboutPage() {
           {/* SECTION LABEL */}
           <div className="flex items-center justify-between mb-8">
             <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block">
-              {isWork ? 'SPEC_INDEX // THREE_ENGINEERING_AXES' : 'OUR ENGINEERING PRINCIPLES'}
+              {isWork ? 'SECTION 03 // CORE PRINCIPLES' : 'OUR ENGINEERING PRINCIPLES'}
             </span>
             {isWork && (
               <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest">
-                [PARADIGM: ZERO_FLUFF]
+                [STRUCTURE_SPEC]
               </span>
             )}
           </div>
@@ -825,7 +797,7 @@ export default function AboutPage() {
 
               <div className="md:col-span-4">
                 <h3 className="text-xl sm:text-2xl font-bold text-slate-950 leading-snug">
-                  Workflow Depth Over Blind Prompting
+                  Workflow Depth Over AI Shortcuts
                 </h3>
               </div>
 
@@ -886,7 +858,7 @@ export default function AboutPage() {
               </div>
 
               <p className="md:col-span-6 text-slate-600 leading-relaxed text-sm sm:text-base font-normal">
-                Zero sales reps or agency middlemen—you speak directly with the engineer architecting your system, and receive complete GitHub source code and database ownership on handover.
+                Zero sales reps or agency middlemen—you speak directly with the engineer building your system, receive full GitHub repository and database rights on completion, and get 30 days of post-launch warranty support.
               </p>
             </div>
           </div>
@@ -894,44 +866,97 @@ export default function AboutPage() {
 
 
         {/* ══════════════════════════════════════════════════════
-            PHASE 5: STUDIO FOOTNOTE & CLOSING ACTIONS
+            PHASE 4.5: CONCRETE STUDIO FACTS & CAPABILITIES STRIP
            ══════════════════════════════════════════════════════ */}
         <section
-          className="max-w-6xl mx-auto px-6 pt-8 pb-24 text-left"
-          aria-label="Studio Navigation and Contact Dispatch"
+          className="bg-[#F8F9FC] border-t border-slate-200/80 py-14 sm:py-16 px-6 text-left"
+          aria-label="Studio Technology Stack, Sectors, and Delivery Facts"
+        >
+          <div className="max-w-6xl mx-auto">
+            <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2">
+              STUDIO CAPABILITIES SNAPSHOT
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
+              How Projects Are Built &amp; Delivered.
+            </h2>
+
+            <div className="mt-8 border-y border-slate-200/80 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 grid grid-cols-1 md:grid-cols-4">
+              <div className="py-6 md:px-6 first:md:pl-0 last:md:pr-0 space-y-1.5">
+                <span className="font-mono text-xs font-bold text-blue-600 block">01 · CORE STACK</span>
+                <h3 className="font-bold text-base text-slate-950">React, TypeScript &amp; SQL</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Clean production websites, portals, and PostgreSQL business systems built without fragile plugins.
+                </p>
+              </div>
+              <div className="py-6 md:px-6 first:md:pl-0 last:md:pr-0 space-y-1.5">
+                <span className="font-mono text-xs font-bold text-purple-600 block">02 · SEARCH &amp; AI</span>
+                <h3 className="font-bold text-base text-slate-950">Google SEO, GEO &amp; AEO</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Semantic structure, Maps visibility, JSON-LD graphs, and llms.txt readiness from day one.
+                </p>
+              </div>
+              <div className="py-6 md:px-6 first:md:pl-0 last:md:pr-0 space-y-1.5">
+                <span className="font-mono text-xs font-bold text-emerald-600 block">03 · TIMELINES</span>
+                <h3 className="font-bold text-base text-slate-950">2–10 Week Phased Launch</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  2–3 weeks for websites, 4–6 weeks for web apps, and 6–10 weeks for custom operations software.
+                </p>
+              </div>
+              <div className="py-6 md:px-6 first:md:pl-0 last:md:pr-0 space-y-1.5">
+                <span className="font-mono text-xs font-bold text-orange-600 block">04 · INDUSTRIES</span>
+                <h3 className="font-bold text-base text-slate-950">Commercial &amp; B2B Focus</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Built for manufacturing, clinics, institutes, real estate, retail, and B2B service firms.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        {/* ══════════════════════════════════════════════════════
+            PHASE 5: DARK CONVERSION CLOSING BAND
+           ══════════════════════════════════════════════════════ */}
+        <section
+          className="bg-[#0A0F1E] text-white py-16 sm:py-24 px-6 relative overflow-hidden select-none border-t border-slate-800 text-left"
+          aria-label="Start Your Project With VOOO LABS"
         >
           <div
-            className={`pt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 transition-all duration-300 ${
-              isWork
-                ? 'border-t border-dashed border-slate-400/80'
-                : 'border-t border-slate-200/80'
-            }`}
-          >
-            {/* LEFT: BRAND MONO IDENTITY */}
-            <div className="font-mono text-xs font-semibold tracking-[0.16em] text-slate-500">
-              VOOO LABS · SYSTEMS ARCHITECTURE STUDIO
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div>
+              <span className="font-mono text-xs font-bold text-blue-400 uppercase tracking-widest block mb-2.5">
+                WORK DIRECTLY WITH THE FOUNDER
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight max-w-2xl">
+                Ready to Replace Slow Templates and Manual Workflows?{' '}
+                <span className="shimmer-text">Let’s Scope Your Build.</span>
+              </h2>
             </div>
 
-            {/* RIGHT: CLEAN ACTIONS */}
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                to="/services"
-                className="min-h-[44px] inline-flex items-center text-xs sm:text-sm font-semibold text-slate-800 hover:text-blue-600 transition-colors"
-              >
-                <span>Explore Services</span>
-                <span className="ml-1" aria-hidden="true">→</span>
-              </Link>
-
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
               <LiquidButton
                 to="/contact"
-                variant="primary"
+                variant="white"
                 rounded="pill"
-                size="md"
+                size="lg"
                 magnetic={true}
+                className="whitespace-nowrap"
               >
-                <span>Contact Studio</span>
-                <ArrowRight size={14} />
+                <span>Start a Project</span>
+                <ArrowRight size={16} />
               </LiquidButton>
+
+              <Link
+                to="/services"
+                className="text-sm font-semibold text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-colors px-2 py-2"
+              >
+                <span>Explore Services</span>
+                <ArrowRight size={15} />
+              </Link>
             </div>
           </div>
         </section>

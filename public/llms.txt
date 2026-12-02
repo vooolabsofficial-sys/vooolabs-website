@@ -1,6 +1,6 @@
 # VOOO LABS — Digital Systems, Software & SEO / GEO / AEO Engineering Studio
 
-> Independent web, software, and search architecture studio founded by Vrushabh Shinde in Maharashtra, India. We engineer custom business websites, progressive web applications, internal business software, and complete discovery systems (Technical SEO, Generative Engine Optimization / GEO, Answer Engine Optimization / AEO, Google Maps, and Google Ads) with 100% client source code ownership.
+> Independent web, software, and search engineering studio founded by Vrushabh Shinde in Maharashtra, India. We build custom business websites, browser portals, internal operations software, and complete discovery systems (Technical SEO, GEO, AEO, Google Maps, and Google Ads) designed to eliminate slow templates, spreadsheet chaos, and vendor lock-in.
 
 For our complete, detailed knowledge base and operational policies, see: https://vooolabs.in/llms-full.txt
 
@@ -15,8 +15,8 @@ For our complete, detailed knowledge base and operational policies, see: https:/
 - **Legal & Compliance Email:** legal@vooolabs.in
 - **WhatsApp Direct:** +91 7620236178 (https://wa.me/917620236178)
 - **Operational Hubs:** Satara, Pune, Nashik, Kolhapur (Maharashtra, India)
-- **Languages Supported:** English, Marathi, Hindi
-- **Primary Delivery Guarantee:** 100% Client Source Code Ownership (Private GitHub Repository Handover) with Zero Recurring Vendor Lock-In.
+- **Language:** English
+- **Primary Delivery Guarantee:** Full Intellectual Property & Source Code Transfer (Private GitHub Repository Handover) with Zero Vendor Lock-In.
 - **Infrastructure Model:** Domains and cloud hosting are registered directly in the client's name and billed at actual provider rates with zero middleman markup.
 
 ## Core Engineering Systems
@@ -50,6 +50,8 @@ For our complete, detailed knowledge base and operational policies, see: https:/
 - **Milestone 03 (30% Final Settlement):** Final QA verification, production deployment, and private GitHub repository transfer.
 - **Revision Policy:** 2 structured frontend revision rounds included.
 - **Sign-Off Rule:** 5-business-day review window per milestone.
+- **Post-Launch Support:** 30-day complimentary bug-fix warranty included.
+- **Typical Timelines:** Websites (2–3 weeks), Web Apps (4–6 weeks), Custom Business Software (6–10 weeks).
 
 ## Complete Sitemap & Verified Pages
 1. Home: https://vooolabs.in/
@@ -63,7 +65,7 @@ For our complete, detailed knowledge base and operational policies, see: https:/
 9. Google Maps & Local Authority: https://vooolabs.in/seo-ai/google-maps
 10. Targeted Google Ads: https://vooolabs.in/seo-ai/google-ads
 11. About Studio & Founder: https://vooolabs.in/about
-12. Project Blueprint & FAQ: https://vooolabs.in/contact
+12. Contact, Quote & FAQ: https://vooolabs.in/contact
 13. Terms of Service (40-30-30): https://vooolabs.in/legal/terms
 14. Refund Policy: https://vooolabs.in/legal/refunds
 15. 100% Code Ownership Policy: https://vooolabs.in/legal/ip-ownership

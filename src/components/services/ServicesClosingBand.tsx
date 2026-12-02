@@ -30,11 +30,11 @@ export default function ServicesClosingBand() {
           </div>
 
           <span className="font-mono text-xs font-bold text-blue-400 uppercase tracking-widest block mb-2">
-            DIRECT ARCHITECT DISCOVERY
+            TALK DIRECTLY TO THE FOUNDER
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight max-w-2xl">
             Not sure which system fits your business best? <br className="hidden sm:inline" />
-            <span className="shimmer-text">Let's map it out together.</span>
+            <span className="shimmer-text">Let’s map it out together.</span>
           </h2>
         </div>
 
@@ -47,7 +47,7 @@ export default function ServicesClosingBand() {
             magnetic={true}
             className="whitespace-nowrap"
           >
-            <span>Configure Project Blueprint</span>
+            <span>Request Scope &amp; Quote</span>
             <ArrowRight size={16} />
           </LiquidButton>
         </div>

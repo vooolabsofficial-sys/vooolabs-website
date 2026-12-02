@@ -81,7 +81,7 @@ const COMPARISONS = [
   {
     dimension: 'Landing Page Speed',
     traditional: 'Sending ad traffic to slow, bloated templates with broken mobile layouts.',
-    vooo: 'Dedicated, lightweight landing pages built for instantaneous cellular speed.',
+    vooo: 'Dedicated, lightweight landing pages built for fast mobile loading speed.',
   },
   {
     dimension: 'Schema & AI Readiness',
@@ -276,7 +276,7 @@ export default function SeoAiPage() {
             {/* RIGHT: BESPOKE MINI SCHEMATIC (URL HIERARCHY TREE) */}
             <div className="lg:col-span-5 bg-[#F8F9FC] border border-slate-200/90 rounded-[18px] p-5 sm:p-6 relative overflow-hidden">
               <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
-                <span>URL HIERARCHY BLUEPRINT</span>
+                <span>URL HIERARCHY STRUCTURE</span>
                 <span className="text-emerald-600 font-bold">100% CRAWLABLE</span>
               </div>
 
@@ -670,7 +670,7 @@ export default function SeoAiPage() {
               magnetic={true}
               className="whitespace-nowrap"
             >
-              <span>Configure Growth Blueprint</span>
+              <span>Discuss Search &amp; AI Visibility</span>
               <ArrowRight size={16} />
             </LiquidButton>
 

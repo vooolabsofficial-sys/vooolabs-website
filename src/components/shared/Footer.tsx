@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { openStudioAi } from '../../content/studioAiData';
+import { BRAND_LOGO } from '../../content/brandTokens';
 import {
   COMPANY,
   LOCATION,
@@ -33,10 +34,10 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" className="inline-flex items-center group" aria-label="VOOO LABS Home">
               <img
-                src="/images/vooolab-logo.png"
-                alt="VOOO LABS"
-                width={640}
-                height={105}
+                src={BRAND_LOGO.webPath}
+                alt={BRAND_LOGO.alt}
+                width={BRAND_LOGO.width}
+                height={BRAND_LOGO.height}
                 loading="lazy"
                 decoding="async"
                 className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
@@ -44,7 +45,7 @@ export default function Footer() {
             </Link>
 
             <p className="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm font-normal">
-              Custom business websites, web portals, internal software, and Google SEO, GEO &amp; AEO systems—engineered with 100% client source code ownership.
+              Custom business websites, portals, internal software, and Google SEO, GEO &amp; AEO—engineered to eliminate slow templates, manual work, and agency lock-in.
             </p>
 
             {/* LIVE OPERATIONAL STATUS PILL */}
@@ -76,6 +77,12 @@ export default function Footer() {
               >
                 {COMPANY.supportEmail}
               </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-400">
+              <span>Udyam Registered MSME</span>
+              <span className="text-white/20 select-none" aria-hidden="true">·</span>
+              <span>Digital Engineering Studio</span>
             </div>
           </div>
 
@@ -122,7 +129,7 @@ export default function Footer() {
                 to="/seo-ai"
                 className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
-                4-Channel Overview
+                SEO, GEO &amp; Ads Overview
               </Link>
               <Link
                 to="/seo-ai/google-seo"
@@ -167,7 +174,7 @@ export default function Footer() {
                 to="/contact"
                 className="hover:text-blue-400 hover:translate-x-0.5 transition-all w-fit font-medium flex items-center gap-1.5"
               >
-                <span>Configure Project Blueprint</span>
+                <span>Request Scope &amp; Quote</span>
                 <span aria-hidden="true">→</span>
               </Link>
               <a

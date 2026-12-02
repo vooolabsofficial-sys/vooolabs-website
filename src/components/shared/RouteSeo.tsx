@@ -77,7 +77,7 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
   '/legal/ip-ownership': [
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'Legal Policies', url: `${SITE_URL}/legal/terms` },
-    { name: '100% IP & Code Ownership', url: `${SITE_URL}/legal/ip-ownership` },
+    { name: 'IP & Source Code Transfer', url: `${SITE_URL}/legal/ip-ownership` },
   ],
   '/legal/privacy': [
     { name: 'Home', url: `${SITE_URL}/` },
@@ -135,19 +135,46 @@ function setRouteJsonLd(
 
   const graph: Record<string, unknown>[] = [
     {
-      '@type': 'WebPage',
+      '@type': resolvedPath === '/about' ? 'AboutPage' : 'WebPage',
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: meta.title,
       description: meta.description,
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
+      ...(resolvedPath === '/about' ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
       speakable: {
         '@type': 'SpeakableSpecification',
         cssSelector: ['h1', 'header p'],
       },
     },
   ];
+
+  if (resolvedPath === '/about') {
+    graph.push({
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#founder`,
+      name: 'Vrushabh Santosh Shinde',
+      alternateName: 'Vrushabh Shinde',
+      jobTitle: 'Founder & Systems Architect',
+      worksFor: { '@id': `${SITE_URL}/#organization` },
+      url: 'https://vrushabhshinde-portfolio.netlify.app/',
+      sameAs: [
+        'https://www.linkedin.com/in/vrushabh-shinde-43338125b/',
+        'https://vrushabhshinde-portfolio.netlify.app/',
+        'https://www.instagram.com/vrushyxx/',
+      ],
+      knowsAbout: [
+        'Custom Web Development',
+        'Business Software Architecture',
+        'TypeScript & React',
+        'PostgreSQL',
+        'Technical SEO',
+        'Generative Engine Optimization (GEO)',
+        'Answer Engine Optimization (AEO)',
+      ],
+    });
+  }
 
   if (breadcrumbs && breadcrumbs.length > 1) {
     graph.push({
@@ -191,10 +218,18 @@ function setRouteJsonLd(
         },
         {
           '@type': 'Question',
+          name: 'What are typical delivery timelines and post-launch support terms?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Business Websites typically take 2–3 weeks, Custom Web Apps take 4–6 weeks, and Custom Business Software takes 6–10 weeks in phased rollouts. Every launch includes a 30-day complimentary bug-fix support window so your team settles in smoothly.',
+          },
+        },
+        {
+          '@type': 'Question',
           name: 'Who will work directly on my project?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'You collaborate directly with Vrushabh Santosh Shinde (Founder & Systems Architect) across Satara, Pune, Nashik, Kolhapur—with communication in English, Marathi, or Hindi, zero sales middlemen, and mutual NDA protection.',
+            text: 'You collaborate directly with Vrushabh Santosh Shinde (Founder & Systems Architect) across Satara, Pune, Nashik, Kolhapur—with zero sales middlemen and mutual NDA protection.',
           },
         },
       ],
@@ -228,10 +263,10 @@ export default function RouteSeo() {
 
     const meta: RouteMetadata = matchedMeta || {
       path: rawPath,
-      title: 'Page Not Found (404) | Architectural Router | VOOO LABS',
-      description: 'The requested page could not be found on VOOO LABS studio website.',
-      h1: 'This Route Does Not Exist in Our Architecture.',
-      summary: 'The link may have moved, expired, or been mistyped. Navigate directly to one of our core engineering destinations below.',
+      title: 'Page Not Found (404) | VOOO LABS',
+      description: 'The requested page could not be found on VOOO LABS website.',
+      h1: 'Sorry, We Could Not Find That Page.',
+      summary: 'The link may have moved, expired, or been mistyped. Explore our core services or contact VOOO LABS directly.',
     };
 
     const canonicalUrl = `${SITE_URL}${resolvedPath === '/' ? '/' : resolvedPath}`;

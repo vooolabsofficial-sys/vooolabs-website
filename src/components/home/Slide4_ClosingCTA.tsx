@@ -50,8 +50,8 @@ export default function Slide4_ClosingCTA() {
           transition={{ duration: 0.6, delay: 0.12, ease: EASING }}
           className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-4"
         >
-          Build Bold. Ship Smart. <br />
-          <span className="shimmer-text">Live Different.</span>
+          Built Clean. Delivered On Time. <br />
+          <span className="shimmer-text">100% Owned by You.</span>
         </motion.h2>
 
         {/* SUBHEADLINE */}
@@ -62,7 +62,7 @@ export default function Slide4_ClosingCTA() {
           transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
           className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto mb-10 font-normal leading-relaxed"
         >
-          <span className="font-medium text-white">Direct engineer access</span>, fixed timelines, and <span className="font-bold text-blue-400">100% source code ownership</span> from day one.
+          <span className="font-medium text-white">Senior engineering directly with the founder</span>—replacing slow templates, spreadsheet silos, and <span className="font-bold text-blue-400">sites invisible to AI search</span>.
         </motion.p>
 
         {/* BUTTON CTAS WITH LIQUID MAGNETIC PHYSICS */}
@@ -80,7 +80,7 @@ export default function Slide4_ClosingCTA() {
             size="lg"
             magnetic={true}
           >
-            <span>Discuss Project</span>
+            <span>Start a Project</span>
             <ArrowRight size={16} />
           </LiquidButton>
 
@@ -92,7 +92,7 @@ export default function Slide4_ClosingCTA() {
             magnetic={true}
           >
             <Sparkles size={16} className="text-purple-400" />
-            <span>Explore AI & Search Growth</span>
+            <span>Explore SEO, GEO &amp; AI Visibility</span>
           </LiquidButton>
         </motion.div>
 
@@ -106,15 +106,15 @@ export default function Slide4_ClosingCTA() {
         >
           <span className="flex items-center gap-2">
             <ShieldCheck size={15} className="text-emerald-400" />
-            <span><strong className="font-bold text-emerald-400">100%</strong> Source Code Ownership</span>
+            <span><strong className="font-bold text-emerald-400">Zero</strong> Template Bloat</span>
           </span>
           <span className="flex items-center gap-2">
             <Server size={15} className="text-blue-400" />
-            <span><strong className="font-bold text-blue-400">Complete</strong> Cloud & Domain Setup</span>
+            <span><strong className="font-bold text-blue-400">Built-In</strong> SEO, GEO &amp; AEO</span>
           </span>
           <span className="flex items-center gap-2">
             <UserCheck size={15} className="text-orange-400" />
-            <span><strong className="font-bold text-orange-400">Direct</strong> Lead Architect Access</span>
+            <span><strong className="font-bold text-orange-400">Direct</strong> Founder Engineering</span>
           </span>
         </motion.div>
 

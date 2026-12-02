@@ -39,7 +39,7 @@ function getPageContext(pathname: string): PageContextSpec {
   if (pathname === '/services') {
     return {
       label: 'Core Systems Overview',
-      waLabel: 'Discuss Architecture',
+      waLabel: 'Discuss Systems',
       waText: 'Hi Vrushabh, I would like to review the 4 Core Systems for my business.',
       selectedService: 'Business Websites',
     };
@@ -93,14 +93,14 @@ function getPageContext(pathname: string): PageContextSpec {
   }
   if (pathname === '/contact') {
     return {
-      label: 'Live Project Blueprint',
+      label: 'Scope & Project Inquiry',
       waLabel: 'Direct WhatsApp',
-      waText: 'Hi Vrushabh, I am configuring a project blueprint and would like to connect on WhatsApp.',
+      waText: 'Hi Vrushabh, I am preparing a project inquiry and would like to connect on WhatsApp.',
     };
   }
   if (pathname.startsWith('/legal')) {
     return {
-      label: '100% Client Code Ownership & IP',
+      label: 'IP Rights & Source Code Transfer',
       waLabel: 'Legal Inquiries',
       waText: 'Hi Vrushabh, I have a question regarding code ownership and contract terms.',
     };
@@ -187,10 +187,10 @@ export default function FixedBottomBar() {
           <Link
             to="/contact"
             state={ctx.selectedService ? { selectedService: ctx.selectedService } : undefined}
-            aria-label="Configure project blueprint"
+            aria-label="Request a project scope and quote"
             className="btn-liquid-base btn-liquid-primary rounded-full bg-[#0A0F1E] hover:bg-[#4285F4] text-white border-[#0A0F1E] hover:border-[#4285F4] px-3.5 sm:px-4 py-1.5 font-sans font-medium text-xs inline-flex items-center gap-1.5 shadow-xs transition-all whitespace-nowrap"
           >
-            <span>Project Blueprint</span>
+            <span>Get Quote</span>
             <ArrowRight size={12} />
           </Link>
         </div>

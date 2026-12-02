@@ -33,10 +33,10 @@ const STAGES: StageData[] = [
     label: '02 Execution',
     pillTitle: 'Stock & Allocation',
     subtitle: 'Stock allocated · Quality & packing in progress',
-    inventoryState: 'Reserved in Godown B',
+    inventoryState: 'Reserved in Warehouse B',
     inventoryBadgeColor: 'bg-blue-50 text-blue-700 border-blue-200/60',
     teamAlert: 'Execution Active · Packing',
-    auditLog: '11:30 AM — Stock verified in Godown B by Inventory Manager',
+    auditLog: '11:30 AM — Stock verified in Warehouse B (Godown) by Inventory Manager',
   },
   {
     id: 2,
@@ -193,7 +193,7 @@ export default function OperationsPipelineVisualizer() {
                 </span>
               </div>
               <span className="text-[11px] text-slate-500 block">
-                Godown audit tracking
+                Warehouse audit tracking
               </span>
             </div>
 

@@ -11,6 +11,7 @@ import StudioAiModal from './components/shared/StudioAiModal';
 import NetworkStatusGuard from './components/shared/NetworkStatusGuard';
 import AppErrorBoundary from './components/shared/AppErrorBoundary';
 import { ROUTE_SEO_MAP } from './content/routesMetadata';
+import { BRAND_LOGO } from './content/brandTokens';
 
 // Eagerly imported primary landing page for zero-CLS and instant First Paint
 import HomePage from './pages/HomePage';
@@ -48,10 +49,10 @@ function MinimalLoadingFallback() {
     >
       <div className="flex items-center justify-center mb-4">
         <img
-          src="/images/vooolab-logo.png"
-          alt="VOOO LABS"
-          width={640}
-          height={105}
+          src={BRAND_LOGO.webPath}
+          alt={BRAND_LOGO.alt}
+          width={BRAND_LOGO.width}
+          height={BRAND_LOGO.height}
           fetchPriority="high"
           className="h-8 sm:h-10 w-auto object-contain"
         />
