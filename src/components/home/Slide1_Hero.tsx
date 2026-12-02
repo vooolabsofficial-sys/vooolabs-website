@@ -1,10 +1,60 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useMotionTemplate, useTransform } from 'framer-motion';
 import { Globe, Laptop, Cpu, Smartphone, Search, ArrowRight } from 'lucide-react';
 import LiquidButton from '../shared/LiquidButton';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
+
+const CAPABILITIES = [
+  'Business Websites',
+  'Custom Web Apps',
+  'Business Software',
+  'SEO, GEO & AEO',
+];
+
+function CleanTypewriter() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [displayText, setDisplayText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const pauseTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const currentWord = CAPABILITIES[currentIndex];
+
+    const timeout = window.setTimeout(() => {
+      if (!isDeleting) {
+        const nextText = currentWord.slice(0, displayText.length + 1);
+        setDisplayText(nextText);
+        if (nextText.length === currentWord.length) {
+          pauseTimerRef.current = window.setTimeout(() => setIsDeleting(true), 2000);
+        }
+      } else {
+        const nextText = currentWord.slice(0, displayText.length - 1);
+        setDisplayText(nextText);
+        if (nextText.length === 0) {
+          setIsDeleting(false);
+          setCurrentIndex((prev) => (prev + 1) % CAPABILITIES.length);
+        }
+      }
+    }, isDeleting ? 35 : 75);
+
+    return () => {
+      window.clearTimeout(timeout);
+      if (pauseTimerRef.current !== null) {
+        window.clearTimeout(pauseTimerRef.current);
+        pauseTimerRef.current = null;
+      }
+    };
+  }, [displayText, isDeleting, currentIndex]);
+
+  return (
+    <span className="inline-flex items-center">
+      <span className="g-text font-bold">{displayText}</span>
+      <span className="typewriter-cursor ml-0.5 bg-blue-600" aria-hidden="true" />
+    </span>
+  );
+}
 
 export default function Slide1_Hero() {
   // Cursor-reactive ambient Studio Blue glow physics
@@ -44,16 +94,16 @@ export default function Slide1_Hero() {
         
         {/* LINE 1: PURE EDITORIAL TEXT (MATCHED SCALE, BOLD & BRAND ACCENT COLOR) */}
         <div className="w-full max-w-4xl text-left mb-4 px-1 sm:px-2 select-none">
-          <div className="inline-flex flex-wrap items-center gap-2 text-sm sm:text-base md:text-lg tracking-tight">
+          <div className="inline-flex items-center gap-2 text-sm sm:text-base md:text-lg tracking-tight">
             <span className="font-bold text-slate-950">
-              Beyond templates,
+              First make it work,
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" aria-hidden="true" />
             <span className="font-medium text-slate-600">
-              engineered for
+              then make it
             </span>
             <span className="font-extrabold text-blue-600">
-              speed, search &amp; scale.
+              beautiful.
             </span>
           </div>
         </div>
@@ -64,14 +114,14 @@ export default function Slide1_Hero() {
           <span className="shimmer-text">Built Around Your Business.</span>
         </h1>
 
-        {/* STATIC SEO + VALUE SUBHEADLINE */}
+        {/* SUBHEADING WITH ROTATING TYPEWRITER IN THE MIDDLE */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.32, ease: EASING }}
         >
-          <p className="font-normal text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
-            We replace slow websites, spreadsheet chaos, and app-store lock-in with fast corporate websites, browser portals, tailored internal software, and Google SEO, GEO &amp; AEO visibility.
+          <p className="font-normal text-base sm:text-lg md:text-xl text-slate-600 max-w-xl mx-auto leading-relaxed mb-8">
+            <span className="font-light text-slate-500">We build high-performance</span> <CleanTypewriter />
           </p>
         </motion.div>
 
