@@ -61,7 +61,7 @@ export default function WebAppPortalVisualizer() {
           <span className="w-2 h-2 rounded-full bg-slate-300" />
           <span className="text-slate-700 font-semibold">app.yourdomain.in</span>
           <span>·</span>
-          <span className="text-[#4285F4] font-semibold">No Play Store Download</span>
+          <span className="text-blue-700 font-semibold">No Play Store Download</span>
         </div>
 
         {/* 2 PERSPECTIVE PILLS */}
@@ -69,26 +69,26 @@ export default function WebAppPortalVisualizer() {
           <button
             type="button"
             onClick={() => setActivePerspective('user')}
-            className={`inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 min-h-[44px] sm:min-h-0 py-2 sm:py-1.5 transition-all cursor-pointer ${
               activePerspective === 'user'
                 ? 'bg-[#0A0F1E] text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-950 hover:bg-slate-200/60'
             }`}
           >
-            <UserCheck size={12} className={activePerspective === 'user' ? 'text-blue-400' : 'text-slate-400'} />
+            <UserCheck size={12} className={activePerspective === 'user' ? 'text-blue-400' : 'text-slate-500'} />
             <span>End-User View</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActivePerspective('owner')}
-            className={`inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5 transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 min-h-[44px] sm:min-h-0 py-2 sm:py-1.5 transition-all cursor-pointer ${
               activePerspective === 'owner'
                 ? 'bg-[#0A0F1E] text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-950 hover:bg-slate-200/60'
             }`}
           >
-            <ShieldCheck size={12} className={activePerspective === 'owner' ? 'text-blue-400' : 'text-slate-400'} />
+            <ShieldCheck size={12} className={activePerspective === 'owner' ? 'text-blue-400' : 'text-slate-500'} />
             <span>Owner Admin View</span>
           </button>
         </div>

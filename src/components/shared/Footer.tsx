@@ -66,14 +66,14 @@ export default function Footer() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-slate-400">
               <a
                 href={`mailto:${STUDIO_EMAIL}`}
-                className="hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors"
               >
                 {STUDIO_EMAIL}
               </a>
               <span className="text-white/20 select-none" aria-hidden="true">·</span>
               <a
                 href={`mailto:${COMPANY.supportEmail}`}
-                className="hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors"
               >
                 {COMPANY.supportEmail}
               </a>
@@ -91,28 +91,28 @@ export default function Footer() {
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400 font-bold">
               CORE SYSTEMS
             </p>
-            <div className="flex flex-col space-y-2.5 text-sm text-slate-300">
+            <div className="flex flex-col space-y-0.5 sm:space-y-2.5 text-sm text-slate-300">
               <Link
                 to="/services"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
                 All Systems Overview
               </Link>
               <Link
                 to="/services/websites"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
                 01 · Business Websites
               </Link>
               <Link
                 to="/services/web-apps"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
                 02 · Custom Web Apps & Portals
               </Link>
               <Link
                 to="/services/business-software"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
                 03 · Custom Business Software
               </Link>
@@ -124,34 +124,34 @@ export default function Footer() {
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400 font-bold">
               SEARCH & AI
             </p>
-            <div className="flex flex-col space-y-2.5 text-sm text-slate-300">
+            <div className="flex flex-col space-y-0.5 sm:space-y-2.5 text-sm text-slate-300">
               <Link
                 to="/seo-ai"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
                 SEO, GEO &amp; Ads Overview
               </Link>
               <Link
                 to="/seo-ai/google-seo"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
                 Google Search SEO
               </Link>
               <Link
                 to="/seo-ai/ai-search"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
                 ChatGPT, GEO &amp; AEO
               </Link>
               <Link
                 to="/seo-ai/google-maps"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
                 Google Maps Local
               </Link>
               <Link
                 to="/seo-ai/google-ads"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
                 Targeted Google Ads
               </Link>
@@ -163,16 +163,16 @@ export default function Footer() {
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400 font-bold">
               STUDIO & DIRECT
             </p>
-            <div className="flex flex-col space-y-2.5 text-sm text-slate-300">
+            <div className="flex flex-col space-y-0.5 sm:space-y-2.5 text-sm text-slate-300">
               <Link
                 to="/about"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit"
               >
                 About VOOO LABS
               </Link>
               <Link
                 to="/contact"
-                className="hover:text-blue-400 hover:translate-x-0.5 transition-all w-fit font-medium flex items-center gap-1.5"
+                className="min-h-[44px] sm:min-h-0 hover:text-blue-400 hover:translate-x-0.5 transition-all w-fit font-medium flex items-center gap-1.5"
               >
                 <span>Request Scope &amp; Quote</span>
                 <span aria-hidden="true">→</span>
@@ -181,20 +181,20 @@ export default function Footer() {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-emerald-400 hover:translate-x-0.5 transition-all w-fit"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-emerald-400 hover:translate-x-0.5 transition-all w-fit"
               >
                 Direct WhatsApp Inquiries
               </a>
               <Link
                 to="/about"
-                className="hover:text-white hover:translate-x-0.5 transition-all w-fit text-xs text-slate-400 pt-1"
+                className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit text-xs text-slate-400 pt-1"
               >
                 Lead Architect: Vrushabh Shinde
               </Link>
               <button
                 type="button"
                 onClick={openStudioAi}
-                className="hover:text-blue-400 hover:translate-x-0.5 transition-all w-fit font-mono text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer text-left pt-1"
+                className="min-h-[44px] sm:min-h-0 hover:text-blue-400 hover:translate-x-0.5 transition-all w-fit font-mono text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer text-left pt-1"
                 title="Open Studio AI Concierge (Cmd+K / Ctrl+K)"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
@@ -221,7 +221,7 @@ export default function Footer() {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.09] hover:border-emerald-400/50 text-slate-300 hover:text-emerald-400 flex items-center justify-center transition-all duration-300 active:scale-95"
+              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.09] hover:border-emerald-400/50 text-slate-300 hover:text-emerald-400 flex items-center justify-center transition-all duration-300 active:scale-95"
               aria-label="Direct WhatsApp"
               title="Direct WhatsApp"
             >
@@ -235,7 +235,7 @@ export default function Footer() {
               href={SOCIALS.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.09] hover:border-[#4285F4]/50 text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 active:scale-95"
+              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.09] hover:border-[#4285F4]/50 text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 active:scale-95"
               aria-label="VOOO LABS LinkedIn"
               title="LinkedIn"
             >
@@ -251,7 +251,7 @@ export default function Footer() {
               href={FOUNDER.portfolio}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.09] hover:border-[#4285F4]/50 text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 active:scale-95"
+              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.09] hover:border-[#4285F4]/50 text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 active:scale-95"
               aria-label="Founder Engineering Portfolio"
               title="Founder Portfolio"
             >
@@ -265,7 +265,7 @@ export default function Footer() {
             {/* 4. DIRECT EMAIL */}
             <a
               href={`mailto:${STUDIO_EMAIL}`}
-              className="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.09] hover:border-[#4285F4]/50 text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 active:scale-95"
+              className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.09] hover:border-[#4285F4]/50 text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 active:scale-95"
               aria-label="Direct Email"
               title={`Email: ${STUDIO_EMAIL}`}
             >
@@ -280,32 +280,32 @@ export default function Footer() {
           {/* RIGHT (OPPOSITE SIDE): CLEAN HORIZONTAL STANDARD LEGAL POLICY LINKS */}
           <nav 
             aria-label="Legal and Compliance"
-            className="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-2 text-xs font-medium text-slate-400"
+            className="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-1 text-xs font-medium text-slate-400"
           >
             <Link
               to="/legal/terms"
-              className="hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors"
             >
               Terms of Service
             </Link>
             <span className="text-white/20 select-none" aria-hidden="true">·</span>
             <Link
               to="/legal/privacy"
-              className="hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors"
             >
               Privacy Policy
             </Link>
             <span className="text-white/20 select-none" aria-hidden="true">·</span>
             <Link
               to="/legal/refunds"
-              className="hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors"
             >
               Refund Policy
             </Link>
             <span className="text-white/20 select-none" aria-hidden="true">·</span>
             <Link
               to="/legal/ip-ownership"
-              className="hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white transition-colors"
             >
               Code Ownership
             </Link>

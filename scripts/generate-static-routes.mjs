@@ -79,7 +79,7 @@ function buildBreadcrumbs(routePath, routeTitle) {
     items.push({ name: 'Services', url: `${SITE_URL}/services` });
   } else if (routePath.startsWith('/seo-ai/')) {
     items.push({ name: 'SEO, GEO & AEO', url: `${SITE_URL}/seo-ai` });
-  } else if (routePath.startsWith('/legal/')) {
+  } else if (routePath.startsWith('/legal/') && routePath !== '/legal/terms') {
     items.push({ name: 'Legal Policies', url: `${SITE_URL}/legal/terms` });
   }
   if (routePath !== '/') {
@@ -193,6 +193,28 @@ for (const route of routes) {
     });
   }
 
+  if (routePath.startsWith('/services') || routePath.startsWith('/seo-ai')) {
+    routeGraph.push({
+      '@type': 'Service',
+      '@id': `${canonicalUrl}#service`,
+      name: title.split('|')[0].trim(),
+      serviceType: routePath.startsWith('/seo-ai')
+        ? 'SEO, GEO, AEO & Search Discovery Engineering'
+        : 'Custom Web & Business Software Engineering',
+      url: canonicalUrl,
+      description,
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: [
+        { '@type': 'City', name: 'Satara' },
+        { '@type': 'City', name: 'Pune' },
+        { '@type': 'City', name: 'Nashik' },
+        { '@type': 'City', name: 'Kolhapur' },
+        { '@type': 'State', name: 'Maharashtra' },
+        { '@type': 'Country', name: 'India' },
+      ],
+    });
+  }
+
   if (crumbs.length > 1) {
     routeGraph.push({
       '@type': 'BreadcrumbList',
@@ -262,4 +284,23 @@ for (const route of routes) {
   console.log(`  ✓ [${String(title.length).padStart(2)} chars] ${routePath.padEnd(28)} -> <h1>: "${h1}"`);
 }
 
-console.log(`[static-routes] Successfully generated ${generatedCount} static route HTML files with WebPage/Breadcrumb/FAQ schemas.`);
+// Generate static 404.html shell with raw-HTML noindex, follow to prevent soft-404 indexation
+let notFoundHtml = templateHtml;
+notFoundHtml = notFoundHtml.replace(/<title>[\s\S]*?<\/title>/i, '<title>Page Not Found (404) | VOOO LABS</title>');
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/?>/i,
+  '<meta name="description" content="The requested page could not be found on VOOO LABS website." />'
+);
+notFoundHtml = notFoundHtml.replace(
+  /<meta\s+name="robots"\s+content="[\s\S]*?"\s*\/?>/i,
+  '<meta name="robots" content="noindex, follow" />'
+);
+notFoundHtml = notFoundHtml.replace(/\s*<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i, '');
+notFoundHtml = notFoundHtml.replace(/\s*<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/?>/i, '');
+notFoundHtml = notFoundHtml.replace(
+  /<div id="root"><\/div>/i,
+  `<div id="root"><div class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;"><h1>Sorry, We Could Not Find That Page.</h1></div></div>`
+);
+fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
+
+console.log(`[static-routes] Successfully generated ${generatedCount} static route HTML files + 404.html (noindex) with WebPage/Service/Breadcrumb/FAQ schemas.`);

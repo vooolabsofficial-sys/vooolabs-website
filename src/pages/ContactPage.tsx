@@ -246,7 +246,7 @@ Looking forward to discussing scope and next steps.`;
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-md text-xs font-mono font-semibold text-slate-800 bg-white border border-slate-300 hover:border-slate-900 hover:bg-slate-50 hover:text-slate-950 transition-colors cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-[34px] py-2 sm:py-1.5 rounded-md text-xs font-mono font-semibold text-slate-800 bg-white border border-slate-300 hover:border-slate-900 hover:bg-slate-50 hover:text-slate-950 transition-colors cursor-pointer shrink-0"
                     title="Copy email address"
                   >
                     {copiedEmail ? (
@@ -312,7 +312,7 @@ Looking forward to discussing scope and next steps.`;
                     <label className="text-sm font-bold text-slate-950 block">
                       What are you looking to build?
                     </label>
-                    <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider font-medium">
+                    <span className="font-mono text-[11px] text-slate-600 uppercase tracking-wider font-medium">
                       Select One
                     </span>
                   </div>
@@ -324,7 +324,7 @@ Looking forward to discussing scope and next steps.`;
                           key={pill}
                           type="button"
                           onClick={() => setSelectedService(pill)}
-                          className={`px-3.5 py-2.5 min-h-[38px] sm:min-h-[40px] inline-flex items-center justify-center rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer border ${
+                          className={`px-3.5 py-2.5 min-h-[44px] sm:min-h-[40px] inline-flex items-center justify-center rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer border ${
                             isSelected
                               ? 'bg-[#0A0F1E] text-white border-[#0A0F1E] shadow-sm'
                               : 'bg-white text-slate-800 border-slate-300 hover:border-slate-900 hover:bg-[#F8F9FC] hover:text-slate-950 shadow-2xs'
@@ -340,9 +340,9 @@ Looking forward to discussing scope and next steps.`;
                 {/* 2. ESTIMATED BUDGET RANGE */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-slate-900 block">
-                      Estimated Budget Band <span className="text-slate-400 font-normal">(Optional)</span>
-                    </label>
+                    <span className="text-xs font-bold text-slate-900 block">
+                      Estimated Budget Band <span className="text-slate-600 font-normal">(Optional)</span>
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {BUDGET_PILLS.map((budget) => {
@@ -352,7 +352,7 @@ Looking forward to discussing scope and next steps.`;
                           key={budget}
                           type="button"
                           onClick={() => setSelectedBudget(budget)}
-                          className={`px-3 py-2 min-h-[36px] inline-flex items-center justify-center rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer border ${
+                          className={`px-3 py-2 min-h-[44px] sm:min-h-[36px] inline-flex items-center justify-center rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer border ${
                             isSelected
                               ? 'bg-[#0A0F1E] text-white border-[#0A0F1E] shadow-xs'
                               : 'bg-white text-slate-700 border-slate-200 hover:border-slate-900 hover:bg-[#F8F9FC]'
@@ -374,12 +374,14 @@ Looking forward to discussing scope and next steps.`;
                       </label>
                       <input
                         id="contact-name"
+                        name="name"
                         type="text"
+                        autoComplete="name"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Enter your name"
-                        className="w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm font-medium text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 focus:outline-none transition-all"
+                        className="w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm font-medium text-slate-950 placeholder:text-slate-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 focus:outline-none transition-all"
                       />
                     </div>
 
@@ -389,12 +391,14 @@ Looking forward to discussing scope and next steps.`;
                       </label>
                       <input
                         id="contact-phone"
+                        name="phone"
                         type="tel"
+                        autoComplete="tel"
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className="w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm font-medium text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 focus:outline-none transition-all font-mono"
+                        className="w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm font-medium text-slate-950 placeholder:text-slate-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 focus:outline-none transition-all font-mono"
                       />
                     </div>
                   </div>
@@ -402,36 +406,40 @@ Looking forward to discussing scope and next steps.`;
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label htmlFor="contact-email" className="text-xs font-bold text-slate-900 block">
-                        Work Email <span className="text-slate-400 font-normal">(Optional)</span>
+                        Work Email <span className="text-slate-600 font-normal">(Optional)</span>
                       </label>
                       <input
                         id="contact-email"
+                        name="email"
                         type="email"
+                        autoComplete="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm font-medium text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 focus:outline-none transition-all"
+                        className="w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm font-medium text-slate-950 placeholder:text-slate-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 focus:outline-none transition-all"
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label htmlFor="contact-company" className="text-xs font-bold text-slate-900 block">
-                        Company / Business Name <span className="text-slate-400 font-normal">(Optional)</span>
+                        Company / Business Name <span className="text-slate-600 font-normal">(Optional)</span>
                       </label>
                       <input
                         id="contact-company"
+                        name="company"
                         type="text"
+                        autoComplete="organization"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Your business name"
-                        className="w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm font-medium text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 focus:outline-none transition-all"
+                        className="w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm font-medium text-slate-950 placeholder:text-slate-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 focus:outline-none transition-all"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
                     <label htmlFor="contact-details" className="text-xs font-bold text-slate-900 block">
-                      Project Details <span className="text-slate-400 font-normal">(Optional)</span>
+                      Project Details <span className="text-slate-600 font-normal">(Optional)</span>
                     </label>
                     <textarea
                       id="contact-details"
@@ -439,7 +447,7 @@ Looking forward to discussing scope and next steps.`;
                       value={details}
                       onChange={(e) => setDetails(e.target.value)}
                       placeholder="Tell us briefly about your website, web portal, software, or SEO/GEO/AEO goals..."
-                      className="w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm font-medium text-slate-950 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 focus:outline-none transition-all resize-y leading-relaxed"
+                      className="w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm font-medium text-slate-950 placeholder:text-slate-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 focus:outline-none transition-all resize-y leading-relaxed"
                     />
                   </div>
                 </div>
@@ -461,7 +469,7 @@ Looking forward to discussing scope and next steps.`;
                   <div className="text-center pt-1">
                     <a
                       href={mailtoUrl}
-                      className="text-xs font-medium text-slate-500 hover:text-blue-600 transition-colors inline-block"
+                      className="text-xs font-medium text-slate-600 hover:text-blue-700 transition-colors inline-flex items-center justify-center min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-0"
                     >
                       Or send via Email instead →
                     </a>

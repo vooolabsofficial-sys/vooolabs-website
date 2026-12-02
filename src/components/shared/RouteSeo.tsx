@@ -66,7 +66,6 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
   ],
   '/legal/terms': [
     { name: 'Home', url: `${SITE_URL}/` },
-    { name: 'Legal Policies', url: `${SITE_URL}/legal/terms` },
     { name: 'Scope & Delivery Terms', url: `${SITE_URL}/legal/terms` },
   ],
   '/legal/refunds': [
@@ -172,6 +171,28 @@ function setRouteJsonLd(
         'Technical SEO',
         'Generative Engine Optimization (GEO)',
         'Answer Engine Optimization (AEO)',
+      ],
+    });
+  }
+
+  if (resolvedPath.startsWith('/services') || resolvedPath.startsWith('/seo-ai')) {
+    graph.push({
+      '@type': 'Service',
+      '@id': `${canonicalUrl}#service`,
+      name: meta.title.split('|')[0].trim(),
+      serviceType: resolvedPath.startsWith('/seo-ai')
+        ? 'SEO, GEO, AEO & Search Discovery Engineering'
+        : 'Custom Web & Business Software Engineering',
+      url: canonicalUrl,
+      description: meta.description,
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: [
+        { '@type': 'City', name: 'Satara' },
+        { '@type': 'City', name: 'Pune' },
+        { '@type': 'City', name: 'Nashik' },
+        { '@type': 'City', name: 'Kolhapur' },
+        { '@type': 'State', name: 'Maharashtra' },
+        { '@type': 'Country', name: 'India' },
       ],
     });
   }

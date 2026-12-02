@@ -152,7 +152,7 @@ export default function WebsiteLeadSignalVisualizer() {
             <button
               type="button"
               onClick={() => setTriggerPulse((prev) => prev + 1)}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs cursor-pointer transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[44px] sm:min-h-0 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-xs cursor-pointer transition-colors shrink-0"
               title="Click to simulate buyer tapping WhatsApp"
             >
               <MessageSquare size={13} />
@@ -192,7 +192,7 @@ export default function WebsiteLeadSignalVisualizer() {
 
           {/* PRE-FILLED WHATSAPP MESSAGE BUBBLE */}
           <div className="bg-white border border-slate-200/80 rounded-[10px] p-3 text-xs shadow-xs space-y-1">
-            <div className="flex items-center justify-between text-[10px] text-slate-400">
+            <div className="flex items-center justify-between text-[10px] text-slate-600">
               <span className="font-semibold text-slate-700">+91 98230 ••••• (Sample Lead)</span>
               <span>Just now</span>
             </div>
@@ -202,14 +202,14 @@ export default function WebsiteLeadSignalVisualizer() {
           </div>
 
           {/* METADATA ATTRIBUTION STRIP */}
-          <div className="border-t border-slate-200/80 pt-2 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] text-slate-500 font-medium">
+          <div className="border-t border-slate-200/80 pt-2 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] text-slate-600 font-medium">
             <div className="flex items-center gap-2">
               <CheckCircle2 size={12} className="text-blue-600 shrink-0" />
               <span>Source Channel: <strong className="text-slate-800 font-semibold">{activeSource.label}</strong></span>
               <span>·</span>
               <span>Landing Page: <strong className="text-slate-800 font-semibold">/industrial-solutions</strong></span>
             </div>
-            <span className="text-slate-400 text-[10px]">
+            <span className="text-slate-600 text-[10px]">
               Click "Ask on WhatsApp" above to test again
             </span>
           </div>

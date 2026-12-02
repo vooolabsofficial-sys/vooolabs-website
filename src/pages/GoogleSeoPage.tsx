@@ -254,7 +254,7 @@ export default function GoogleSeoPage() {
 
           {/* INTERACTIVE BUYER QUERY PILLS */}
           <div className="mt-8 flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-xs font-bold text-slate-400 uppercase tracking-wider mr-2 hidden sm:inline">
+            <span className="font-mono text-xs font-bold text-slate-600 uppercase tracking-wider mr-2 hidden sm:inline">
               SELECT QUERY:
             </span>
             {SCENARIOS.map((scenario) => {
@@ -264,7 +264,7 @@ export default function GoogleSeoPage() {
                   key={scenario.id}
                   type="button"
                   onClick={() => setActiveScenario(scenario)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  className={`px-4 min-h-[44px] sm:min-h-0 py-2.5 sm:py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-[#0A0F1E] text-white shadow-sm'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70 hover:text-slate-950'
@@ -283,7 +283,7 @@ export default function GoogleSeoPage() {
             <div className="p-6 sm:p-7 rounded-[18px] bg-slate-50/80 border border-slate-200/90 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
-                  <span className="font-mono text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-slate-600 uppercase tracking-wider">
                     GENERIC SINGLE-PAGE WEBSITE
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] font-mono text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200/70">
@@ -293,27 +293,27 @@ export default function GoogleSeoPage() {
                 </div>
 
                 {/* SEARCH QUERY */}
-                <div className="flex items-center gap-2 text-xs font-mono text-slate-500 bg-white px-3 py-2 rounded-md border border-slate-200/70">
-                  <Search size={13} className="text-slate-400 shrink-0" />
+                <div className="flex items-center gap-2 text-xs font-mono text-slate-600 bg-white px-3 py-2 rounded-md border border-slate-200/70">
+                  <Search size={13} className="text-slate-500 shrink-0" />
                   <span>Google Query: "{activeScenario.query}"</span>
                 </div>
 
                 {/* VAGUE RESULT */}
-                <div className="space-y-1.5 opacity-75">
-                  <span className="font-mono text-xs text-slate-400 block truncate">
+                <div className="space-y-1.5 opacity-85">
+                  <span className="font-mono text-xs text-slate-600 block truncate">
                     {activeScenario.genericUrl}
                   </span>
                   <h3 className="text-sm font-bold text-slate-700 line-through decoration-slate-400">
                     {activeScenario.genericH1}
                   </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     {activeScenario.genericSnippet}
                   </p>
                 </div>
               </div>
 
               {/* TECHNICAL FLAW NOTE */}
-              <div className="mt-6 pt-4 border-t border-slate-200/80 text-xs text-slate-500 space-y-1">
+              <div className="mt-6 pt-4 border-t border-slate-200/80 text-xs text-slate-600 space-y-1">
                 <strong className="text-slate-700 block font-semibold">Crawl Bottleneck:</strong>
                 <p>Google views this as a general company profile with diluted relevance. It fails to match the buyer's specific commercial intent.</p>
               </div>
@@ -323,7 +323,7 @@ export default function GoogleSeoPage() {
             <div className="gsap-animate-target p-6 sm:p-7 rounded-[18px] bg-white border-2 border-blue-600/30 shadow-xs flex flex-col justify-between relative overflow-hidden">
               <div className="space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200/80">
-                  <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-blue-700 uppercase tracking-wider">
                     VOOO LABS SEARCH ARCHITECTURE
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/80 font-bold">
@@ -333,15 +333,15 @@ export default function GoogleSeoPage() {
                 </div>
 
                 {/* BREADCRUMB URL */}
-                <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                <div className="flex items-center gap-1.5 text-xs text-slate-600">
                   <Globe size={13} className="text-blue-600 shrink-0" />
                   <span className="font-mono font-medium text-blue-700">{activeScenario.voooSlug}</span>
-                  <span className="font-mono text-[10px] text-slate-400 ml-auto bg-slate-100 px-1.5 py-0.5 rounded">HTTP 200 · Canonical</span>
+                  <span className="font-mono text-[10px] text-slate-600 ml-auto bg-slate-100 px-1.5 py-0.5 rounded">HTTP 200 · Canonical</span>
                 </div>
 
                 {/* SPECIFIC INTENT H1 */}
                 <div className="space-y-1.5">
-                  <h3 className="text-base font-bold text-blue-600 leading-snug">
+                  <h3 className="text-base font-bold text-blue-700 leading-snug">
                     {activeScenario.voooH1}
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed font-normal">
@@ -351,7 +351,7 @@ export default function GoogleSeoPage() {
 
                 {/* INDEXED SITELINKS */}
                 <div className="pt-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 block mb-1.5">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-600 block mb-1.5">
                     INDEXED COMMERCIAL SITELINKS:
                   </span>
                   <div className="grid grid-cols-2 gap-2 text-[11px] text-blue-700 font-medium">

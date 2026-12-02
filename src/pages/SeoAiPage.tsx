@@ -275,9 +275,9 @@ export default function SeoAiPage() {
 
             {/* RIGHT: BESPOKE MINI SCHEMATIC (URL HIERARCHY TREE) */}
             <div className="lg:col-span-5 bg-[#F8F9FC] border border-slate-200/90 rounded-[18px] p-5 sm:p-6 relative overflow-hidden">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-600 mb-3 flex items-center justify-between">
                 <span>URL HIERARCHY STRUCTURE</span>
-                <span className="text-emerald-600 font-bold">100% CRAWLABLE</span>
+                <span className="text-emerald-700 font-bold">100% CRAWLABLE</span>
               </div>
 
               {/* ROOT DOMAIN NODE */}
@@ -286,7 +286,7 @@ export default function SeoAiPage() {
                   <Globe size={14} className="text-blue-600 shrink-0" />
                   <span className="font-mono">yourdomain.in</span>
                 </div>
-                <span className="font-mono text-[10px] text-slate-400">HTTP 200 · Indexable</span>
+                <span className="font-mono text-[10px] text-slate-600">HTTP 200 · Indexable</span>
               </div>
 
               {/* CONNECTING STEM */}
@@ -296,26 +296,26 @@ export default function SeoAiPage() {
               <div className="space-y-2 pl-4 border-l border-slate-200/90 ml-6">
                 <div className="p-2.5 bg-white border border-slate-200/80 rounded-md flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <FileCode size={13} className="text-slate-400" />
+                    <FileCode size={13} className="text-slate-500" />
                     <span className="font-mono font-medium text-slate-800">/industrial-valves</span>
                   </div>
-                  <span className="font-mono text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded">Indexed</span>
+                  <span className="font-mono text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded">Indexed</span>
                 </div>
 
                 <div className="p-2.5 bg-white border border-slate-200/80 rounded-md flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <FileCode size={13} className="text-slate-400" />
+                    <FileCode size={13} className="text-slate-500" />
                     <span className="font-mono font-medium text-slate-800">/boiler-tubes</span>
                   </div>
-                  <span className="font-mono text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded">Indexed</span>
+                  <span className="font-mono text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded">Indexed</span>
                 </div>
 
                 <div className="p-2.5 bg-white border border-slate-200/80 rounded-md flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <FileCode size={13} className="text-slate-400" />
+                    <FileCode size={13} className="text-slate-500" />
                     <span className="font-mono font-medium text-slate-800">/flanges-fittings</span>
                   </div>
-                  <span className="font-mono text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded">Indexed</span>
+                  <span className="font-mono text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded">Indexed</span>
                 </div>
               </div>
             </div>
@@ -370,25 +370,25 @@ export default function SeoAiPage() {
 
             {/* RIGHT: BESPOKE MINI SCHEMATIC (ENTITY CITATION FLOW) */}
             <div className="lg:col-span-5 bg-[#F8F9FC] border border-slate-200/90 rounded-[18px] p-5 sm:p-6 relative overflow-hidden">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-600 mb-3 flex items-center justify-between">
                 <span>AI CITATION FLOW</span>
-                <span className="text-purple-600 font-bold">LLM-READY</span>
+                <span className="text-purple-700 font-bold">LLM-READY</span>
               </div>
 
               {/* STEP 1: STRUCTURED SCHEMA */}
               <div className="p-3 bg-white border border-slate-200/80 rounded-lg text-xs space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-mono font-bold text-slate-900 text-[11px]">JSON-LD Entity Graph</span>
-                  <span className="font-mono text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">schema.org</span>
+                  <span className="font-mono text-[10px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">schema.org</span>
                 </div>
-                <p className="text-[11px] text-slate-500 font-mono">
+                <p className="text-[11px] text-slate-600 font-mono">
                   &#123; "@type": "Organization", "knowsAbout": ["Custom Valves"] &#125;
                 </p>
               </div>
 
               {/* ARROW */}
-              <div className="flex justify-center my-1.5 text-slate-400">
-                <span className="text-[10px] font-mono tracking-widest text-slate-400">↓ EXTRACTED FACT</span>
+              <div className="flex justify-center my-1.5 text-slate-600">
+                <span className="text-[10px] font-mono tracking-widest text-slate-600">↓ EXTRACTED FACT</span>
               </div>
 
               {/* STEP 2: AI CITATION PREVIEW */}
@@ -456,9 +456,9 @@ export default function SeoAiPage() {
 
             {/* RIGHT: BESPOKE MINI SCHEMATIC (PROXIMITY PIN & ACTION STRIP) */}
             <div className="lg:col-span-5 bg-[#F8F9FC] border border-slate-200/90 rounded-[18px] p-5 sm:p-6 relative overflow-hidden">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-600 mb-3 flex items-center justify-between">
                 <span>GOOGLE MAPS AUTHORITY</span>
-                <span className="text-emerald-600 font-bold">VERIFIED</span>
+                <span className="text-emerald-700 font-bold">VERIFIED</span>
               </div>
 
               {/* SIMULATED GOOGLE MAPS CARD */}
@@ -470,7 +470,7 @@ export default function SeoAiPage() {
                   </span>
                 </div>
 
-                <p className="text-[11px] text-slate-500 leading-snug">
+                <p className="text-[11px] text-slate-600 leading-snug">
                   Commercial & Industrial Hub · Western Industrial Corridor
                 </p>
 
@@ -548,9 +548,9 @@ export default function SeoAiPage() {
 
             {/* RIGHT: BESPOKE MINI SCHEMATIC (AD -> LANDING -> WHATSAPP CONVERSION) */}
             <div className="lg:col-span-5 bg-[#F8F9FC] border border-slate-200/90 rounded-[18px] p-5 sm:p-6 relative overflow-hidden">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-600 mb-3 flex items-center justify-between">
                 <span>PAID CONVERSION PIPELINE</span>
-                <span className="text-orange-600 font-bold">ATTRIBUTED</span>
+                <span className="text-orange-700 font-bold">ATTRIBUTED</span>
               </div>
 
               {/* AD CLICK */}
@@ -559,7 +559,7 @@ export default function SeoAiPage() {
                   <span className="font-mono text-[9px] font-bold text-slate-900 bg-slate-100 px-1 py-0.5 rounded">Ad</span>
                   <span className="font-medium text-slate-800 truncate">Exact Match: "Commercial Solar EPC"</span>
                 </div>
-                <span className="font-mono text-[10px] text-slate-400">Click</span>
+                <span className="font-mono text-[10px] text-slate-600">Click</span>
               </div>
 
               <div className="w-px h-3 bg-slate-300 ml-6 my-1" />

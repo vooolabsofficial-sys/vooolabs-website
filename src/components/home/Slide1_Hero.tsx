@@ -166,7 +166,7 @@ export default function Slide1_Hero() {
           >
             <Link 
               to="/services/web-apps" 
-              className="group relative flex items-center gap-2.5 py-1 text-left transition-colors"
+              className="group relative flex items-center gap-2.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 text-left transition-colors"
             >
               <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
                 <Globe size={14} />
@@ -180,7 +180,7 @@ export default function Slide1_Hero() {
 
             <Link 
               to="/services/websites" 
-              className="group relative flex items-center gap-2.5 py-1 text-left transition-colors"
+              className="group relative flex items-center gap-2.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 text-left transition-colors"
             >
               <div className="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
                 <Laptop size={14} />
@@ -194,13 +194,13 @@ export default function Slide1_Hero() {
 
             <Link 
               to="/services/business-software" 
-              className="group relative flex items-center gap-2.5 py-1 text-left transition-colors"
+              className="group relative flex items-center gap-2.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 text-left transition-colors"
             >
-              <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+              <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
                 <Cpu size={14} />
               </div>
               <div className="min-w-0">
-                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-emerald-600 transition-colors">Software</span>
+                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-emerald-700 transition-colors">Software</span>
                 <span className="text-[10px] text-slate-500 block truncate font-normal">Workflows & GST</span>
               </div>
               <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-emerald-600 group-hover:w-full transition-all duration-200 rounded-full" />
@@ -208,13 +208,13 @@ export default function Slide1_Hero() {
 
             <Link 
               to="/services/web-apps" 
-              className="group relative flex items-center gap-2.5 py-1 text-left transition-colors"
+              className="group relative flex items-center gap-2.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 text-left transition-colors"
             >
-              <div className="w-7 h-7 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+              <div className="w-7 h-7 rounded-lg bg-orange-50 text-orange-700 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
                 <Smartphone size={14} />
               </div>
               <div className="min-w-0">
-                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-orange-600 transition-colors">Mobile Ready</span>
+                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-orange-700 transition-colors">Mobile Ready</span>
                 <span className="text-[10px] text-slate-500 block truncate font-normal">PWA & Responsive</span>
               </div>
               <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-orange-600 group-hover:w-full transition-all duration-200 rounded-full" />
@@ -222,7 +222,7 @@ export default function Slide1_Hero() {
 
             <Link 
               to="/seo-ai" 
-              className="col-span-2 sm:col-span-1 group relative flex items-center gap-2.5 py-1 text-left transition-colors"
+              className="col-span-2 sm:col-span-1 group relative flex items-center gap-2.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 text-left transition-colors"
             >
               <div className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
                 <Search size={14} />
@@ -248,7 +248,7 @@ export default function Slide1_Hero() {
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
           <span>
             <span className="text-slate-700 font-semibold">Zero Templates or Lock-In</span>
-            <span className="text-slate-400"> · </span>
+            <span className="text-slate-500"> · </span>
             <span className="text-slate-500 font-normal">Custom Workflows · Built-In SEO, GEO &amp; AEO</span>
           </span>
         </motion.div>

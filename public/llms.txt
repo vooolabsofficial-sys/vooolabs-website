@@ -1,72 +1,56 @@
-# VOOO LABS — Digital Systems, Software & SEO / GEO / AEO Engineering Studio
+# VOOO LABS — Better Software. Smarter Web. Built Around Your Business.
 
-> Independent web, software, and search engineering studio founded by Vrushabh Shinde in Maharashtra, India. We build custom business websites, browser portals, internal operations software, and complete discovery systems (Technical SEO, GEO, AEO, Google Maps, and Google Ads) designed to eliminate slow templates, spreadsheet chaos, and vendor lock-in.
+> Last Updated: 2026-12-02. Independent web, custom software, and SEO/GEO/AEO engineering studio founded by Vrushabh Santosh Shinde in Maharashtra, India. We build high-speed business websites, browser web apps & portals, tailored internal operations software, and complete search discovery engines (Technical Google SEO, GEO, AEO, Google Maps, and Google Search Ads) with zero template bloat and full private GitHub repository ownership.
 
-For our complete, detailed knowledge base and operational policies, see: https://vooolabs.in/llms-full.txt
+Complete technical knowledge base: https://vooolabs.in/llms-full.txt
+XML Sitemap: https://vooolabs.in/sitemap.xml
 
-## Studio Overview
-- **Legal Entity:** VOOO LABS
-- **Founder & Systems Architect:** Vrushabh Shinde
+## Direct Answer Summary (AEO)
+- **What does VOOO LABS build?** Custom business websites, progressive browser web apps (PWAs/portals), internal operations software (ERP/CRM/inventory/GST billing), and Technical Google SEO + GEO + AEO systems.
+- **What differentiates VOOO LABS from agencies?** No resold WordPress/Shopify templates, direct communication with Founder & Systems Architect Vrushabh Santosh Shinde, actual-cost client-owned cloud billing, and 100% source code + GitHub IP handover upon final settlement.
+- **How fast does VOOO LABS deliver?** Business Websites typically ship in 2–3 weeks, Custom Web Apps & Portals in 4–6 weeks, and Custom Business Software in 6–10 weeks. Every launch includes a 30-day complimentary bug-fix support warranty.
+- **Where does VOOO LABS operate?** Primary engineering hubs across Satara, Pune, Nashik, and Kolhapur (Maharashtra, India), serving commercial and B2B clients across India and globally in English.
+
+## Studio Entity & Verified Channels
+- **Entity Name:** VOOO LABS (Udyam Registered MSME Studio)
+- **Founder & Systems Architect:** Vrushabh Santosh Shinde
+- **Company LinkedIn:** https://linkedin.com/company/vooolabs
+- **Founder LinkedIn:** https://www.linkedin.com/in/vrushabh-shinde-43338125b/
 - **Founder Portfolio:** https://vrushabhshinde-portfolio.netlify.app/
+- **Founder Instagram:** https://www.instagram.com/vrushyxx/
 - **Website:** https://vooolabs.in
-- **Direct Inquiries Email:** hello@vooolabs.in
+- **Primary Inquiries Email:** hello@vooolabs.in
 - **Technical Support Email:** support@vooolabs.in
-- **Billing & Milestones Email:** billing@vooolabs.in
+- **Billing Email:** billing@vooolabs.in
 - **Legal & Compliance Email:** legal@vooolabs.in
 - **WhatsApp Direct:** +91 7620236178 (https://wa.me/917620236178)
 - **Operational Hubs:** Satara, Pune, Nashik, Kolhapur (Maharashtra, India)
-- **Language:** English
-- **Primary Delivery Guarantee:** Full Intellectual Property & Source Code Transfer (Private GitHub Repository Handover) with Zero Vendor Lock-In.
-- **Infrastructure Model:** Domains and cloud hosting are registered directly in the client's name and billed at actual provider rates with zero middleman markup.
 
 ## Core Engineering Systems
+1. **Business Websites (`2–3 Weeks`):** https://vooolabs.in/services/websites — Clean React, TypeScript & Tailwind CSS flagship sites with pre-rendered static HTML routes, Schema.org JSON-LD, and direct WhatsApp lead attribution.
+2. **Custom Web Apps & Portals (`4–6 Weeks`):** https://vooolabs.in/services/web-apps — Browser-first PWAs, client/dealer login portals, booking engines, and dashboards with zero App Store download friction or 30% commission fees.
+3. **Custom Business Software (`6–10 Weeks`):** https://vooolabs.in/services/business-software — Internal operations systems, multi-branch inventory tracking, GST billing, and PostgreSQL Row-Level Security (RLS) replacing spreadsheets.
+4. **Google SEO, GEO, AEO & Search Ads:** https://vooolabs.in/seo-ai — Technical Google SEO (`/seo-ai/google-seo`), ChatGPT & AI Search GEO/AEO (`/seo-ai/ai-search`), Google Maps Local Authority (`/seo-ai/google-maps`), and Targeted Search Ads (`/seo-ai/google-ads`).
 
-### 1. Business Websites
-- URL: https://vooolabs.in/services/websites
-- High-speed, responsive corporate and product websites built on React, TypeScript, and Tailwind CSS.
-- Built-in Technical SEO, GEO, AEO metadata, dynamic JSON-LD schema, and direct WhatsApp customer conversion funnels.
+## Commercial Schedule & Ownership (40% — 30% — 30%)
+- **Milestone 01 (40% Advance):** Written scope lock + interactive Live Frontend Prototype on staging (includes 2 frontend revision rounds).
+- **Milestone 02 (30% Mid-Build):** Backend logic, database schemas, and third-party APIs upon frontend approval.
+- **Milestone 03 (30% Final Settlement):** Full QA, production launch, credential handover, and private GitHub repository transfer + 30-day bug-fix warranty.
 
-### 2. Custom Web Apps & Portals
-- URL: https://vooolabs.in/services/web-apps
-- Progressive web apps, customer portals, multi-tenant SaaS dashboards, and booking engines running in any modern browser.
-- Bypasses 30% app store commission fees, zero app-store download friction, cross-platform on iOS, Android, and desktop.
-
-### 3. Custom Business Software
-- URL: https://vooolabs.in/services/business-software
-- Tailored internal operating systems, inventory trackers, ERP/CRM modules, and automated invoicing engines designed to replace messy spreadsheets.
-- Strict Row-Level Security (RLS) on PostgreSQL, automated backups, and real-time operational auditing.
-
-### 4. Google SEO, GEO, AEO & Search Ads
-- URL: https://vooolabs.in/seo-ai
-- Comprehensive organic, generative AI, local, and paid discovery engineering across four integrated channels:
-  - **Technical Google SEO:** https://vooolabs.in/seo-ai/google-seo (Semantic HTML hierarchy, clean URLs, Core Web Vitals)
-  - **ChatGPT & AI Search — GEO & AEO:** https://vooolabs.in/seo-ai/ai-search (Generative Engine Optimization + Answer Engine Optimization using Schema.org JSON-LD `@graph`, `llms.txt`, and entity citations for ChatGPT, Perplexity, Claude, and Google AI Overviews)
-  - **Google Maps & Local Geo Authority:** https://vooolabs.in/seo-ai/google-maps (Local pack optimization, standardized NAP + GeoCoordinates schema, 1-tap WhatsApp review workflows)
-  - **Targeted Google Search Ads:** https://vooolabs.in/seo-ai/google-ads (High-intent exact-match keywords, dedicated landing pages, WhatsApp attribution)
-
-## Commercial Model & Milestones (40% — 30% — 30%)
-- **Milestone 01 (40% Advance):** Kickoff & Interactive Live Frontend Prototype deployed on private staging URL for early UI/UX approval.
-- **Milestone 02 (30% Mid-Build):** Backend architecture, database schemas, and third-party API wiring upon frontend approval.
-- **Milestone 03 (30% Final Settlement):** Final QA verification, production deployment, and private GitHub repository transfer.
-- **Revision Policy:** 2 structured frontend revision rounds included.
-- **Sign-Off Rule:** 5-business-day review window per milestone.
-- **Post-Launch Support:** 30-day complimentary bug-fix warranty included.
-- **Typical Timelines:** Websites (2–3 weeks), Web Apps (4–6 weeks), Custom Business Software (6–10 weeks).
-
-## Complete Sitemap & Verified Pages
-1. Home: https://vooolabs.in/
-2. Services Overview: https://vooolabs.in/services
-3. Business Websites: https://vooolabs.in/services/websites
-4. Web Apps & Portals: https://vooolabs.in/services/web-apps
-5. Custom Business Software: https://vooolabs.in/services/business-software
-6. SEO, GEO, AEO & Ads Overview: https://vooolabs.in/seo-ai
-7. Technical Google SEO: https://vooolabs.in/seo-ai/google-seo
-8. Generative & Answer Engine Optimization (GEO / AEO): https://vooolabs.in/seo-ai/ai-search
-9. Google Maps & Local Authority: https://vooolabs.in/seo-ai/google-maps
-10. Targeted Google Ads: https://vooolabs.in/seo-ai/google-ads
-11. About Studio & Founder: https://vooolabs.in/about
-12. Contact, Quote & FAQ: https://vooolabs.in/contact
-13. Terms of Service (40-30-30): https://vooolabs.in/legal/terms
-14. Refund Policy: https://vooolabs.in/legal/refunds
-15. 100% Code Ownership Policy: https://vooolabs.in/legal/ip-ownership
-16. Privacy Policy & NDA: https://vooolabs.in/legal/privacy
+## Verified Sitemap URLs (16 Public Routes)
+- Home: https://vooolabs.in/
+- Services Overview: https://vooolabs.in/services
+- Business Websites: https://vooolabs.in/services/websites
+- Custom Web Apps & Portals: https://vooolabs.in/services/web-apps
+- Custom Business Software: https://vooolabs.in/services/business-software
+- SEO, GEO, AEO & Ads Overview: https://vooolabs.in/seo-ai
+- Technical Google SEO: https://vooolabs.in/seo-ai/google-seo
+- ChatGPT, GEO & AI Search (AEO): https://vooolabs.in/seo-ai/ai-search
+- Google Maps Local Authority: https://vooolabs.in/seo-ai/google-maps
+- Targeted Google Search Ads: https://vooolabs.in/seo-ai/google-ads
+- About VOOO LABS & Founder: https://vooolabs.in/about
+- Contact, Scope & FAQ: https://vooolabs.in/contact
+- Terms of Service: https://vooolabs.in/legal/terms
+- Privacy Policy & NDA: https://vooolabs.in/legal/privacy
+- Refund Policy: https://vooolabs.in/legal/refunds
+- Code Ownership Policy: https://vooolabs.in/legal/ip-ownership

@@ -138,7 +138,7 @@ export default function Navbar() {
             {/* MOBILE HAMBURGER BUTTON */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="btn-liquid-base btn-liquid-secondary md:hidden w-10 h-10 rounded-full border border-slate-200 bg-white/90 flex items-center justify-center text-slate-800 hover:bg-slate-50 transition-all cursor-pointer"
+              className="btn-liquid-base btn-liquid-secondary md:hidden w-11 h-11 rounded-full border border-slate-200 bg-white/90 flex items-center justify-center text-slate-800 hover:bg-slate-50 transition-all cursor-pointer"
               aria-label="Toggle navigation menu"
               aria-expanded={isMobileMenuOpen}
             >

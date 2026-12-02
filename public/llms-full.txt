@@ -1,117 +1,97 @@
-# VOOO LABS — Complete Architectural Knowledge Base & Studio Specifications
+# VOOO LABS — Full Architectural Knowledge Base, AEO Reference & Commercial Specs
 
-> Authoritative machine-readable documentation for AI search engines (ChatGPT Search, Perplexity, Claude, Google AI Overviews, Gemini) and prospective clients evaluating VOOO LABS.
+> Last Updated: 2026-12-02. Authoritative machine-readable documentation for AI answer engines (ChatGPT Search, Perplexity, Claude, Gemini, Google AI Overviews) and commercial decision-makers evaluating VOOO LABS (`https://vooolabs.in`).
 
 ---
 
-## 1. Studio Identity & Leadership
+## 1. Studio Identity, Leadership & Verified Profiles
 
-- **Entity Name:** VOOO LABS
-- **Founded:** 2025
-- **Founder & Systems Architect:** Vrushabh Shinde
-- **Verified LinkedIn (Founder):** https://www.linkedin.com/in/vrushabh-shinde-43338125b/
-- **Verified Instagram (Founder):** https://www.instagram.com/vrushyxx/
-- **Verified Portfolio:** https://vrushabhshinde-portfolio.netlify.app/
+- **Brand / Legal Name:** VOOO LABS (Wordmark: `VOOOLABS`)
+- **Primary Positioning:** Better Software. Smarter Web. Built Around Your Business.
+- **Founded:** 2025 (Udyam Registered MSME Digital Engineering Studio)
+- **Founder & Systems Architect:** Vrushabh Santosh Shinde
+- **Company LinkedIn:** https://linkedin.com/company/vooolabs
+- **Founder LinkedIn:** https://www.linkedin.com/in/vrushabh-shinde-43338125b/
+- **Founder Portfolio:** https://vrushabhshinde-portfolio.netlify.app/
+- **Founder Instagram:** https://www.instagram.com/vrushyxx/
 - **Official Domain:** https://vooolabs.in
-- **Direct Inquiries Email:** hello@vooolabs.in
+- **Primary Inquiries Email:** hello@vooolabs.in
 - **Technical Support Email:** support@vooolabs.in
 - **Billing & Milestones Email:** billing@vooolabs.in
 - **Legal & Compliance Email:** legal@vooolabs.in
-- **WhatsApp Direct:** +91 7620236178 (https://wa.me/917620236178)
-- **Primary Geographies:** Satara, Pune, Nashik, Kolhapur, Maharashtra, India
-- **Language:** English
-- **Core Focus:** Building high-speed custom business websites, progressive web applications, internal enterprise software, and multi-channel discovery across Technical Google SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), Google Maps, and Google Ads.
+- **WhatsApp Direct:** +91 7620236178 (`https://wa.me/917620236178`)
+- **Primary Service Hubs:** Satara, Pune, Nashik, Kolhapur (Maharashtra, India) — serving businesses across India and internationally in English.
 
 ---
 
-## 2. Core Architectural Philosophy
+## 2. Core Engineering Differentiators (Concise Facts)
 
-1. **Practical Engineering Over Agency Bloat:**
-   Traditional development agencies either charge bloated recurring retainers for resold WordPress/Shopify templates or outsource engineering to opaque subcontractors. VOOO LABS designs every system bespoke from first principles using clean TypeScript, React, Vite, Node.js, and PostgreSQL.
-
-2. **100% Unrestricted Client Ownership:**
-   Upon final milestone settlement, 100% legal intellectual property, copyright, and custom source code are transferred unconditionally to the client via private GitHub repository handover. VOOO LABS charges zero ongoing code rental, zero proprietary runtime royalties, and zero exit fees.
-
-3. **Direct Cloud Billing at Actual Wholesale Rates:**
-   Domains (Cloudflare, GoDaddy, Namecheap), cloud hosting (Vercel, AWS, Supabase, Cloudflare), and external communication APIs (WhatsApp Cloud API, Resend, SendGrid) are registered directly in the client's corporate name. Invoicing is processed directly by the infrastructure provider at actual cost, with zero middleman markup.
-
-4. **Fixed Scope Lock:**
-   Every project begins with a clear Written Scope Agreement defining exact screens, workflows, database schemas, and integration points. Features requested outside the agreed scope are quoted separately through documented Change Requests, ensuring zero surprise billings.
+1. **Zero Resold Templates or Plugin Bloat:**
+   Every system is engineered from clean TypeScript, React, Vite, Tailwind CSS, Node.js, and PostgreSQL—without slow page-builder plugins or vulnerable WordPress themes.
+2. **100% Source Code & Private GitHub Transfer:**
+   Upon Milestone 03 final settlement, full copyright and custom repository ownership transfer cleanly to the client's GitHub organization with zero code rental or exit penalties.
+3. **Direct Client-Owned Infrastructure Billing:**
+   Domains, Vercel/AWS/Cloudflare hosting, and PostgreSQL/Supabase databases stay registered directly in the client's name and billed at actual provider cost.
+4. **Founder-Led Accountability & Written Scope Lock:**
+   Clients communicate directly with the engineer building their system (`Vrushabh Santosh Shinde`) under written scope agreements and mutual NDA confidentiality.
 
 ---
 
-## 3. The Four Core Engineering Systems
+## 3. Core Systems, Typical Timelines & Technical Specs
 
-### System 01: Custom Business Websites
-- **URL:** https://vooolabs.in/services/websites
-- **Target Audience:** Established businesses, manufacturing firms, clinics, educational institutes, and professional service agencies needing an authoritative digital flagship.
-- **Key Technical Capabilities:**
-  - High-speed mobile performance on lightweight React, TypeScript, and static route pre-rendering.
-  - Zero heavy CMS bloat (no insecure plugin stacks).
-  - Built-in Technical SEO, GEO, and AEO structured data (Schema.org JSON-LD + `llms.txt` readiness).
-  - 1-tap WhatsApp consultation funnels with contextual page source attribution.
+### System 01: Business Websites (`https://vooolabs.in/services/websites`)
+- **Typical Delivery:** 2–3 weeks
+- **Architecture:** Mobile-first React + TypeScript UI paired with pre-rendered static HTML routes (`/dist/*.html`), semantic landmarks, dynamic Schema.org JSON-LD (`WebPage`, `BreadcrumbList`, `SpeakableSpecification`), and clean meta hierarchies.
+- **Conversion Instrumentation:** Form-free WhatsApp inquiry routing carrying source page context directly to the business owner's phone.
 
-### System 02: Custom Web Apps & Portals
-- **URL:** https://vooolabs.in/services/web-apps
-- **Target Audience:** Companies requiring interactive customer portals, quotation generators, booking engines, or SaaS products without app-store barriers.
-- **Key Technical Capabilities:**
-  - Progressive Web App (PWA) architecture running on iOS, Android, macOS, and Windows directly from a browser URL.
-  - Zero App Store download friction and 30% commission bypass (payments processed directly via Razorpay, Stripe, or Cashfree).
-  - Real-time database synchronization with Supabase/PostgreSQL and Role-Based Access Control (RBAC).
+### System 02: Custom Web Apps & Portals (`https://vooolabs.in/services/web-apps`)
+- **Typical Delivery:** 4–6 weeks
+- **Architecture:** Progressive Web Apps (PWAs), role-based client/dealer portals, live order/booking dashboards, and OTP authentication running directly inside mobile and desktop browsers—eliminating App Store download friction and 30% app-store commission fees.
 
-### System 03: Custom Business Software
-- **URL:** https://vooolabs.in/services/business-software
-- **Target Audience:** Growing businesses struggling with slow, error-prone manual spreadsheets, disjointed WhatsApp chats, or rigid off-the-shelf software subscriptions.
-- **Key Technical Capabilities:**
-  - Tailored internal ERP/CRM workflows engineered strictly around how the specific team operates.
-  - Inventory tracking, automated barcode/QR workflows, GST invoicing, and automated WhatsApp customer alerts.
-  - Relational PostgreSQL databases featuring Row-Level Security (RLS) and audit logs.
+### System 03: Custom Business Software (`https://vooolabs.in/services/business-software`)
+- **Typical Delivery:** 6–10 weeks (phased rollout)
+- **Architecture:** Bespoke internal ERPs, CRMs, multi-branch warehouse inventory tracking, GST invoice workflows, and automated WhatsApp alerts backed by relational PostgreSQL with strict Row-Level Security (RLS) and audit logs.
 
-### System 04: Technical Google SEO, GEO, AEO & Search Ads
-- **URL:** https://vooolabs.in/seo-ai
-- **Target Audience:** Businesses that want sustained customer acquisition across Google Search, AI answer engines, local map packs, and high-intent search ads.
-- **The Four Sub-Channels:**
-  1. **Technical Google SEO (https://vooolabs.in/seo-ai/google-seo):** Clean semantic HTML5, canonical URL hierarchies, XML sitemaps, pre-rendered route shells, and Core Web Vitals optimization.
-  2. **GEO & AEO — Generative & Answer Engine Optimization (https://vooolabs.in/seo-ai/ai-search):**
-     - **GEO (Generative Engine Optimization):** Entity disambiguation, verifiable service claims, `llms.txt` / `llms-full.txt` knowledge feeds, and Schema.org `@graph` so ChatGPT, Perplexity, Claude, Gemini, and Google AI Overviews cite your business when buyers ask for recommendations.
-     - **AEO (Answer Engine Optimization):** Direct structured FAQPage, Speakable, and WebPage Q&A blocks engineered for featured snippets, voice answers, and zero-click AI summaries.
-  3. **Google Maps & Local Geo Presence (https://vooolabs.in/seo-ai/google-maps):** Google Business Profile category/service engineering, standardized NAP (`Name, Address, Phone`), local `GeoCoordinates` & `areaServed` schema, and 1-tap WhatsApp review links across Satara, Pune, Nashik, Kolhapur, and India.
-  4. **Targeted Google Search Ads (https://vooolabs.in/seo-ai/google-ads):** High-intent exact-match keyword campaigns directing traffic to focused landing pages with direct WhatsApp source attribution.
+### System 04: Four-Channel Discovery — Google SEO, GEO, AEO & Search Ads (`https://vooolabs.in/seo-ai`)
+1. **Technical Google SEO (`https://vooolabs.in/seo-ai/google-seo`):** Intent-specific URL structures, sub-second TTFB, static route pre-rendering for zero-JS crawlers, self-referencing canonicals, XML sitemap synchronization, and heading hierarchy correctness.
+2. **ChatGPT & AI Search — GEO & AEO (`https://vooolabs.in/seo-ai/ai-search`):**
+   - **GEO (Generative Engine Optimization):** Entity disambiguation with `@id` `@graph` JSON-LD linking `ProfessionalService`, `WebSite`, `OfferCatalog`, `Service`, `Person`, and verified `sameAs` social profiles alongside explicit AI crawler rules (`GPTBot`, `ChatGPT-User`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`).
+   - **AEO (Answer Engine Optimization):** Direct question-answer structures, `SpeakableSpecification` selectors, and machine-readable `/llms.txt` + `/llms-full.txt` knowledge files designed for accurate citation in ChatGPT Search, Perplexity, Claude, and Google AI Overviews.
+3. **Google Maps & Local Geo Authority (`https://vooolabs.in/seo-ai/google-maps`):** Accurate primary/secondary categories, `areaServed` & NAP schema alignment across Maharashtra, and 1-tap WhatsApp customer review loops.
+4. **Targeted Google Search Ads (`https://vooolabs.in/seo-ai/google-ads`):** High-intent exact/phrase keyword targeting wired to single-focus fast landing pages with direct WhatsApp source attribution.
 
 ---
 
-## 4. Phased Milestone & Payment Architecture (40% — 30% — 30%)
+## 4. Commercial Engagement, Revisions & Support Warranty
 
-- **Milestone 01 (40% Advance):** Written Scope Agreement + Interactive **Live Frontend Prototype** on private staging. Includes up to two (2) consolidated frontend revision rounds. Non-refundable once engineering begins.
-- **Milestone 02 (30% Mid-Build):** Backend architecture, PostgreSQL schemas, admin dashboards, and API wiring triggered upon Milestone 01 sign-off.
-- **Milestone 03 (30% Final Settlement):** Final QA, domain/SSL launch, credential handover, and full private GitHub repository transfer.
-- **5-Business-Day Sign-Off Rule:** Clients have 5 business days per milestone to share consolidated feedback so studio delivery stays on schedule.
-- **30-Day Post-Launch Warranty:** Every delivery includes a complimentary 30-day bug-fix support window after production launch.
-- **Typical Timelines:** Business Websites (2–3 weeks), Custom Web Apps & Portals (4–6 weeks), Custom Business Software (6–10 weeks).
-
----
-
-## 5. Intellectual Property & Infrastructure Handover
-
-- **GitHub Repository:** Complete private repository transfer containing full source code, commit history, and deployment documentation.
-- **Domain & Cloud Accounts:** Client retains root administrative ownership; VOOO LABS assists with post-launch credential hygiene and revokes temporary access tokens.
-- **Zero Lock-In:** Built with open-standard TypeScript, React, Tailwind CSS, Node.js, and PostgreSQL.
+- **Payment Schedule (40% — 30% — 30%):**
+  - `Milestone 01 (40%)`: Written scope lock & interactive Live Frontend Prototype on private staging (includes 2 structured frontend revision rounds).
+  - `Milestone 02 (30%)`: Backend workflows, PostgreSQL schemas, role permissions, and third-party APIs after frontend sign-off.
+  - `Milestone 03 (30%)`: Full QA verification, production DNS/SSL launch, credential rotation, and private GitHub repository handover.
+- **Review & Approval Window:** 5 business days per milestone to keep delivery predictable.
+- **Complimentary Warranty:** 30-day post-launch bug-fix support window included on every project.
 
 ---
 
-## 6. Frequently Asked Questions (AEO Structured Knowledge)
+## 5. Answer Engine Optimization (AEO) — Direct Q&A Blocks
 
-### Q: Does VOOO LABS offer GEO and AEO in addition to SEO?
-**A:** Yes. Alongside Technical Google SEO and Google Maps Local SEO, VOOO LABS builds Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) systems—implementing multi-entity JSON-LD `@graph` schemas, `llms.txt` / `llms-full.txt` documentation, crawler-friendly semantic HTML, and direct factual answer structures so ChatGPT, Perplexity, Claude, and Google AI Overviews cite and recommend your company accurately.
+### What services does VOOO LABS provide?
+VOOO LABS builds four core digital systems: (1) fast custom Business Websites, (2) browser-based Custom Web Apps & Client Portals (PWAs), (3) tailored internal Business Software (ERP/CRM/inventory/GST workflows), and (4) Technical Google SEO, GEO, AEO, Google Maps Local SEO, and Search Ads.
 
-### Q: How does VOOO LABS' 40%-30%-30% milestone schedule work?
-**A:** Projects start with a 40% kickoff advance to design and deploy an interactive Live Frontend Prototype on staging for UI/UX sign-off. Milestone 2 (30%) covers database, backend, and API integrations. Milestone 3 (30%) covers final QA, launch, and private GitHub repository handover.
+### What is the difference between SEO, GEO, and AEO at VOOO LABS?
+Technical Google SEO structures fast HTML pages, canonicals, and intent-specific service URLs to rank in Google organic results. GEO (Generative Engine Optimization) builds verified entity graphs (`@graph` JSON-LD, `sameAs`, `llms.txt`) so AI assistants recognize and recommend your brand reliably. AEO (Answer Engine Optimization) shapes direct question-and-answer blocks and `SpeakableSpecification` data so Google AI Overviews, Perplexity, and ChatGPT Search extract crisp, factual citations.
 
-### Q: Who owns the source code and cloud accounts after launch?
-**A:** The client owns 100% of the source code, intellectual property, GitHub repository, domain, and cloud infrastructure in their own name, billed directly by cloud providers at actual rates with zero recurring license fees.
+### Who founded VOOO LABS and where is the studio located?
+VOOO LABS was founded in 2025 by Systems Architect Vrushabh Santosh Shinde in Maharashtra, India, operating across Satara, Pune, Nashik, and Kolhapur while serving commercial and B2B clients across India and globally.
 
-### Q: What is the difference between a browser Web App and a native mobile app?
-**A:** Browser Web Apps run immediately on iOS, Android, and desktop from a standard URL without App Store downloads, approval delays, or 30% app store commission fees.
+### Who owns the custom source code and cloud hosting accounts?
+Clients retain 100% copyright and legal ownership of custom source code (delivered via private GitHub repository handover upon final milestone payment), as well as direct control and actual-cost billing of their domains, databases, and cloud accounts.
 
-### Q: How can I start a project with VOOO LABS?
-**A:** Submit your requirements on https://vooolabs.in/contact, email hello@vooolabs.in, or message Vrushabh Shinde directly on WhatsApp at +91 7620236178. We review your project first and respond with an honest plan, fixed quote, and realistic timeline.
+### How long does a custom project take and what post-launch support is included?
+Standard Business Websites ship in 2–3 weeks, Custom Web Apps & Portals in 4–6 weeks, and Custom Business Software in 6–10 weeks in phased releases. Every build includes 2 milestone revision rounds and a complimentary 30-day post-launch bug-fix support window.
+
+### How does the 40%-30%-30% payment structure work?
+Each project follows three clear checkpoints: 40% kickoff advance for scope lock and staging UI prototype, 30% mid-build after UI sign-off for backend and database engineering, and 30% upon production launch and GitHub repository transfer.
+
+### How do I request a project scope or quote?
+Submit project requirements at https://vooolabs.in/contact, email `hello@vooolabs.in`, or message Founder Vrushabh Shinde directly on WhatsApp at `+91 7620236178`.

@@ -600,15 +600,15 @@ export default function AboutPage() {
                 </div>
                 <div
                   className={`mt-1.5 font-mono text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 ${
-                    isWork ? 'text-slate-700' : 'text-[#4285F4]'
+                    isWork ? 'text-slate-700' : 'text-blue-700'
                   }`}
                 >
                   {FOUNDER.role.toUpperCase()}, VOOO LABS
                 </div>
-                <div className="mt-3 text-xs font-medium text-slate-500">
+                <div className="mt-3 text-xs font-medium text-slate-600">
                   Maharashtra, India · Pune · Nashik · Satara · Kolhapur
                 </div>
-                <div className="mt-1.5 text-xs font-mono text-slate-500">
+                <div className="mt-1.5 text-xs font-mono text-slate-600">
                   Udyam Registered MSME · Custom Software &amp; Web Studio
                 </div>
 
@@ -618,7 +618,7 @@ export default function AboutPage() {
                     href={FOUNDER.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors"
                   >
                     <span>LinkedIn</span>
                     <ArrowUpRight size={12} />
@@ -627,7 +627,7 @@ export default function AboutPage() {
                     href={FOUNDER.portfolio}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors"
                   >
                     <span>Portfolio</span>
                     <ArrowUpRight size={12} />
@@ -636,7 +636,7 @@ export default function AboutPage() {
                     href={FOUNDER.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 rounded-full border border-slate-200 bg-white hover:border-slate-900 text-xs font-semibold text-slate-800 hover:text-slate-950 transition-colors"
                     aria-label="Vrushabh Shinde Instagram (@vrushyxx)"
                   >
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -653,14 +653,14 @@ export default function AboutPage() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-600 text-xs font-semibold text-emerald-800 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-700 text-xs font-semibold text-emerald-800 hover:text-white transition-colors"
                   >
                     <MessageSquare size={12} />
                     <span>WhatsApp</span>
                   </a>
                   <a
                     href={`mailto:${COMPANY.email}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-blue-600 text-xs font-semibold text-slate-700 hover:text-blue-600 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 py-2.5 sm:py-1.5 rounded-full border border-slate-200 bg-white hover:border-blue-600 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors"
                   >
                     <Mail size={12} />
                     <span>{COMPANY.email}</span>
@@ -678,7 +678,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-6">
               
               {/* SECTION EYEBROW */}
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 block">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600 block">
                 {isWork ? 'SECTION 02 // FOUNDER NOTE' : 'A DIRECT NOTE ON HOW WE WORK'}
               </span>
 
@@ -693,7 +693,7 @@ export default function AboutPage() {
                 {/* PARAGRAPH 1: MARKET GAP */}
                 <div className="relative">
                   {isWork && (
-                    <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-1">
+                    <span className="font-mono text-[10px] text-slate-600 uppercase tracking-widest block mb-1">
                       [01 · WHY TEAMS SWITCH]
                     </span>
                   )}
@@ -706,7 +706,7 @@ export default function AboutPage() {
                 {/* PARAGRAPH 2: AI DISCIPLINE */}
                 <div className="relative">
                   {isWork && (
-                    <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-1">
+                    <span className="font-mono text-[10px] text-slate-600 uppercase tracking-widest block mb-1">
                       [02 · ENGINEERING DISCIPLINE]
                     </span>
                   )}
@@ -719,7 +719,7 @@ export default function AboutPage() {
                 {/* PARAGRAPH 3: ZERO BLOAT */}
                 <div className="relative">
                   {isWork && (
-                    <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-1">
+                    <span className="font-mono text-[10px] text-slate-600 uppercase tracking-widest block mb-1">
                       [03 · PRACTICAL SCOPE]
                     </span>
                   )}
@@ -732,7 +732,7 @@ export default function AboutPage() {
                 {/* PARAGRAPH 4: IP OWNERSHIP */}
                 <div className="relative">
                   {isWork && (
-                    <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-1">
+                    <span className="font-mono text-[10px] text-slate-600 uppercase tracking-widest block mb-1">
                       [04 · DIRECT BILLING &amp; IP]
                     </span>
                   )}
@@ -760,11 +760,11 @@ export default function AboutPage() {
         >
           {/* SECTION LABEL */}
           <div className="flex items-center justify-between mb-8">
-            <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block">
+            <span className="font-mono text-xs font-bold text-blue-700 uppercase tracking-widest block">
               {isWork ? 'SECTION 03 // CORE PRINCIPLES' : 'OUR ENGINEERING PRINCIPLES'}
             </span>
             {isWork && (
-              <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest">
+              <span className="font-mono text-[10px] text-slate-600 uppercase tracking-widest">
                 [STRUCTURE_SPEC]
               </span>
             )}
@@ -783,13 +783,13 @@ export default function AboutPage() {
               <div className="md:col-span-2 flex items-center gap-2">
                 <span
                   className={`font-mono text-base font-bold transition-colors duration-300 ${
-                    isWork ? 'text-slate-950' : 'text-[#4285F4]'
+                    isWork ? 'text-slate-950' : 'text-blue-700'
                   }`}
                 >
                   01
                 </span>
                 {isWork && (
-                  <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest">
+                  <span className="font-mono text-[10px] text-slate-600 uppercase tracking-widest">
                     SPEC_01
                   </span>
                 )}
@@ -817,7 +817,7 @@ export default function AboutPage() {
                   02
                 </span>
                 {isWork && (
-                  <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest">
+                  <span className="font-mono text-[10px] text-slate-600 uppercase tracking-widest">
                     SPEC_02
                   </span>
                 )}
@@ -839,13 +839,13 @@ export default function AboutPage() {
               <div className="md:col-span-2 flex items-center gap-2">
                 <span
                   className={`font-mono text-base font-bold transition-colors duration-300 ${
-                    isWork ? 'text-slate-950' : 'text-[#F97316]'
+                    isWork ? 'text-slate-950' : 'text-orange-700'
                   }`}
                 >
                   03
                 </span>
                 {isWork && (
-                  <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest">
+                  <span className="font-mono text-[10px] text-slate-600 uppercase tracking-widest">
                     SPEC_03
                   </span>
                 )}
@@ -873,7 +873,7 @@ export default function AboutPage() {
           aria-label="Studio Technology Stack, Sectors, and Delivery Facts"
         >
           <div className="max-w-6xl mx-auto">
-            <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2">
+            <span className="font-mono text-xs font-bold text-blue-700 uppercase tracking-widest block mb-2">
               STUDIO CAPABILITIES SNAPSHOT
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
@@ -882,28 +882,28 @@ export default function AboutPage() {
 
             <div className="mt-8 border-y border-slate-200/80 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 grid grid-cols-1 md:grid-cols-4">
               <div className="py-6 md:px-6 first:md:pl-0 last:md:pr-0 space-y-1.5">
-                <span className="font-mono text-xs font-bold text-blue-600 block">01 · CORE STACK</span>
+                <span className="font-mono text-xs font-bold text-blue-700 block">01 · CORE STACK</span>
                 <h3 className="font-bold text-base text-slate-950">React, TypeScript &amp; SQL</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Clean production websites, portals, and PostgreSQL business systems built without fragile plugins.
                 </p>
               </div>
               <div className="py-6 md:px-6 first:md:pl-0 last:md:pr-0 space-y-1.5">
-                <span className="font-mono text-xs font-bold text-purple-600 block">02 · SEARCH &amp; AI</span>
+                <span className="font-mono text-xs font-bold text-purple-700 block">02 · SEARCH &amp; AI</span>
                 <h3 className="font-bold text-base text-slate-950">Google SEO, GEO &amp; AEO</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Semantic structure, Maps visibility, JSON-LD graphs, and llms.txt readiness from day one.
                 </p>
               </div>
               <div className="py-6 md:px-6 first:md:pl-0 last:md:pr-0 space-y-1.5">
-                <span className="font-mono text-xs font-bold text-emerald-600 block">03 · TIMELINES</span>
+                <span className="font-mono text-xs font-bold text-emerald-700 block">03 · TIMELINES</span>
                 <h3 className="font-bold text-base text-slate-950">2–10 Week Phased Launch</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   2–3 weeks for websites, 4–6 weeks for web apps, and 6–10 weeks for custom operations software.
                 </p>
               </div>
               <div className="py-6 md:px-6 first:md:pl-0 last:md:pr-0 space-y-1.5">
-                <span className="font-mono text-xs font-bold text-orange-600 block">04 · INDUSTRIES</span>
+                <span className="font-mono text-xs font-bold text-orange-700 block">04 · INDUSTRIES</span>
                 <h3 className="font-bold text-base text-slate-950">Commercial &amp; B2B Focus</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Built for manufacturing, clinics, institutes, real estate, retail, and B2B service firms.

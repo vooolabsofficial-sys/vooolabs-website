@@ -171,20 +171,20 @@ export default function OperationsPipelineVisualizer() {
           <div className="stagger-pipe-row grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 border border-slate-200/80 rounded-[14px] bg-[#F8F9FC] text-xs">
             {/* COLUMN 1 */}
             <div className="p-3.5 space-y-1">
-              <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider block">
+              <span className="font-mono text-[10px] text-slate-600 uppercase tracking-wider block">
                 Owner View
               </span>
               <span className="font-bold text-slate-900 block truncate">
                 Synced Across Branches
               </span>
-              <span className="text-[11px] text-slate-500 block">
+              <span className="text-[11px] text-slate-600 block">
                 Live multi-branch visibility
               </span>
             </div>
 
             {/* COLUMN 2 */}
             <div className="p-3.5 space-y-1">
-              <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider block">
+              <span className="font-mono text-[10px] text-slate-600 uppercase tracking-wider block">
                 Inventory State
               </span>
               <div className="pt-0.5">
@@ -192,20 +192,20 @@ export default function OperationsPipelineVisualizer() {
                   {activeStage.inventoryState}
                 </span>
               </div>
-              <span className="text-[11px] text-slate-500 block">
+              <span className="text-[11px] text-slate-600 block">
                 Warehouse audit tracking
               </span>
             </div>
 
             {/* COLUMN 3 */}
             <div className="p-3.5 space-y-1">
-              <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider block">
+              <span className="font-mono text-[10px] text-slate-600 uppercase tracking-wider block">
                 Team Alert
               </span>
               <span className="font-bold text-slate-900 block truncate">
                 {activeStage.teamAlert}
               </span>
-              <span className="text-[11px] text-slate-500 block">
+              <span className="text-[11px] text-slate-600 block">
                 Auto-sent on milestone
               </span>
             </div>
@@ -214,10 +214,10 @@ export default function OperationsPipelineVisualizer() {
           {/* AUDIT LOG ROW */}
           <div className="stagger-pipe-row border border-slate-200/70 rounded-lg p-3 bg-slate-50/50 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold text-blue-600 uppercase tracking-wider">
+              <span className="font-mono text-[10px] font-bold text-blue-700 uppercase tracking-wider">
                 AUDIT LOG RECORDED
               </span>
-              <span className="text-[10px] text-slate-400">
+              <span className="text-[10px] text-slate-600">
                 User & Role Authenticated
               </span>
             </div>

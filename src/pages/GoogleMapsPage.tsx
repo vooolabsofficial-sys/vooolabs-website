@@ -129,9 +129,9 @@ export default function GoogleMapsPage() {
             className="inline-flex items-center gap-2 text-xs sm:text-sm tracking-tight mb-3 select-none"
           >
             <span className="font-bold text-slate-950">Win local search,</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 shrink-0" aria-hidden="true" />
             <span className="font-medium text-slate-600">capture nearby</span>
-            <span className="font-extrabold text-emerald-600">buyers.</span>
+            <span className="font-extrabold text-emerald-700">buyers.</span>
           </motion.div>
 
           {/* EYEBROW */}
@@ -140,7 +140,7 @@ export default function GoogleMapsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: EASING }}
           >
-            <span className="font-mono text-xs font-bold text-emerald-600 uppercase tracking-widest block mb-3">
+            <span className="font-mono text-xs font-bold text-emerald-700 uppercase tracking-widest block mb-3">
               03 / GOOGLE MAPS & LOCAL AUTHORITY
             </span>
           </motion.div>
@@ -253,7 +253,7 @@ export default function GoogleMapsPage() {
                 </div>
               </div>
 
-              <span className="font-mono text-[11px] text-slate-400 mt-3 text-center uppercase tracking-wider">
+              <span className="font-mono text-[11px] text-slate-600 mt-3 text-center uppercase tracking-wider">
                 PROXIMITY RADAR: LOCAL BUYER RADIUS
               </span>
             </div>
@@ -299,9 +299,9 @@ export default function GoogleMapsPage() {
                         <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold">
                           VERIFIED GOOGLE BUSINESS PROFILE · SAMPLE
                         </span>
-                        <h3 className="text-base font-bold text-slate-950 mt-1">
+                        <h2 className="text-base font-bold text-slate-950 mt-1">
                           Your Business Name
-                        </h3>
+                        </h2>
                       </div>
                       <span className="font-mono text-xs text-slate-500 bg-white border border-slate-200/80 px-2.5 py-1 rounded-md">
                         Open · Closes 8 PM
@@ -401,7 +401,7 @@ export default function GoogleMapsPage() {
         aria-label="3 Pillars of Local Authority"
       >
         <div className="max-w-6xl mx-auto px-6">
-          <span className="font-mono text-xs font-bold text-emerald-600 uppercase tracking-widest block mb-2">
+          <span className="font-mono text-xs font-bold text-emerald-700 uppercase tracking-widest block mb-2">
             LOCAL ENGINE SPECIFICATIONS
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight">
@@ -419,7 +419,7 @@ export default function GoogleMapsPage() {
                 className="py-8 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
               >
                 <div>
-                  <span className="font-mono text-sm font-bold text-emerald-600 block mb-3">
+                  <span className="font-mono text-sm font-bold text-emerald-700 block mb-3">
                     PILLAR {pillar.num}
                   </span>
 

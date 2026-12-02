@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Lenis from 'lenis';
 import Navbar from './components/shared/Navbar';
 import Footer from './components/shared/Footer';
@@ -10,7 +10,6 @@ import RouteSeo from './components/shared/RouteSeo';
 import StudioAiModal from './components/shared/StudioAiModal';
 import NetworkStatusGuard from './components/shared/NetworkStatusGuard';
 import AppErrorBoundary from './components/shared/AppErrorBoundary';
-import { ROUTE_SEO_MAP } from './content/routesMetadata';
 import { BRAND_LOGO } from './content/brandTokens';
 
 // Eagerly imported primary landing page for zero-CLS and instant First Paint
@@ -87,14 +86,9 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
 function AppRoutes() {
   const location = useLocation();
   
-  // Scroll to top and set dynamic document title on path change
+  // Scroll to top cleanly on route navigation
   useEffect(() => {
     window.scrollTo(0, 0);
-
-    const normalized = location.pathname.length > 1 ? location.pathname.replace(/\/+$/, '') : location.pathname;
-    const resolved = normalized === '/legal' ? '/legal/terms' : normalized;
-    const meta = ROUTE_SEO_MAP[resolved];
-    document.title = meta?.title || 'Page Not Found (404) | Architectural Router | VOOO LABS';
   }, [location.pathname]);
 
   return (
@@ -154,22 +148,24 @@ export default function App() {
 
   return (
     <AppErrorBoundary>
-      <BrowserRouter>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0A0F1E] focus:text-white focus:text-xs focus:font-mono focus:rounded-md focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#4285F4]"
-        >
-          Skip to main content
-        </a>
-        <RouteSeo />
-        <NetworkStatusGuard />
-        <StudioAiModal />
-        <TopRouteProgressBar />
-        <Navbar />
-        <FixedBottomBar />
-        <AppRoutes />
-        <Footer />
-      </BrowserRouter>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0A0F1E] focus:text-white focus:text-xs focus:font-mono focus:rounded-md focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#4285F4]"
+          >
+            Skip to main content
+          </a>
+          <RouteSeo />
+          <NetworkStatusGuard />
+          <StudioAiModal />
+          <TopRouteProgressBar />
+          <Navbar />
+          <FixedBottomBar />
+          <AppRoutes />
+          <Footer />
+        </BrowserRouter>
+      </MotionConfig>
     </AppErrorBoundary>
   );
 }

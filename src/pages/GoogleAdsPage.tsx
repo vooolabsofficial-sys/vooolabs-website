@@ -168,9 +168,9 @@ export default function GoogleAdsPage() {
             className="inline-flex items-center gap-2 text-xs sm:text-sm tracking-tight mb-3 select-none"
           >
             <span className="font-bold text-slate-950">Target high intent,</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-600 shrink-0" aria-hidden="true" />
+            <span className="w-1.5 h-1.5 rounded-full bg-orange-700 shrink-0" aria-hidden="true" />
             <span className="font-medium text-slate-600">eliminate</span>
-            <span className="font-extrabold text-orange-600">wasted spend.</span>
+            <span className="font-extrabold text-orange-700">wasted spend.</span>
           </motion.div>
 
           {/* EYEBROW */}
@@ -179,7 +179,7 @@ export default function GoogleAdsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: EASING }}
           >
-            <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-widest block mb-3">
+            <span className="font-mono text-xs font-bold text-orange-700 uppercase tracking-widest block mb-3">
               04 / TARGETED GOOGLE ADS & LANDING SYSTEMS
             </span>
           </motion.div>
@@ -252,7 +252,7 @@ export default function GoogleAdsPage() {
           {/* TOP CONTROL STRIP */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200/80">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">
+              <span className="font-mono text-xs font-bold text-slate-600 uppercase tracking-wider mr-1 hidden sm:inline">
                 SCENARIO:
               </span>
               {AD_SCENARIOS.map((sc) => {
@@ -262,7 +262,7 @@ export default function GoogleAdsPage() {
                     key={sc.id}
                     type="button"
                     onClick={() => setActiveScenario(sc)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-3.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-[#0A0F1E] text-white shadow-xs'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
@@ -278,7 +278,7 @@ export default function GoogleAdsPage() {
             <button
               type="button"
               onClick={triggerGsapAnimation}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200/80 text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 py-2 sm:py-1.5 rounded-md border border-slate-200/80 text-xs font-mono font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-50 transition-colors cursor-pointer"
             >
               <RotateCcw size={12} />
               <span>Replay Click Journey</span>
@@ -291,7 +291,7 @@ export default function GoogleAdsPage() {
             {/* LEFT COLUMN: TYPICAL AGENCY SETUP (LEAKY PATH) */}
             <div className="py-6 md:py-0 md:pr-8 space-y-6">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400 font-bold">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-600 font-bold">
                   WITHOUT DEDICATED LANDING PAGE
                 </span>
                 <span className="text-[10px] font-mono text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
@@ -301,38 +301,38 @@ export default function GoogleAdsPage() {
 
               {/* 3 SEQUENTIAL STEPS IN MUTED SLATE */}
               <div className="space-y-4">
-                <div className="journey-step-leaky p-4 rounded-xl bg-slate-50/70 border border-slate-200/70 space-y-1 opacity-80">
-                  <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider block">
+                <div className="journey-step-leaky p-4 rounded-xl bg-slate-50/70 border border-slate-200/70 space-y-1 opacity-90">
+                  <span className="font-mono text-[10px] text-slate-600 uppercase tracking-wider block">
                     01 · BROAD KEYWORD AD CLICK
                   </span>
                   <p className="text-xs font-medium text-slate-700">
                     {activeScenario.leakyAd}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-600">
                     Ad budget goes to vague searches instead of ready commercial buyers.
                   </p>
                 </div>
 
-                <div className="journey-step-leaky p-4 rounded-xl bg-slate-50/70 border border-slate-200/70 space-y-1 opacity-80">
-                  <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider block">
+                <div className="journey-step-leaky p-4 rounded-xl bg-slate-50/70 border border-slate-200/70 space-y-1 opacity-90">
+                  <span className="font-mono text-[10px] text-slate-600 uppercase tracking-wider block">
                     02 · LANDS ON CLUTTERED HOMEPAGE
                   </span>
                   <p className="text-xs font-medium text-slate-700">
                     {activeScenario.leakyHome}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-600">
                     Visitor gets distracted by cluttered navigation menus and slow banner sliders.
                   </p>
                 </div>
 
-                <div className="journey-step-leaky p-4 rounded-xl bg-slate-50/70 border border-slate-200/70 space-y-1 opacity-80">
-                  <span className="font-mono text-[10px] text-slate-400 uppercase tracking-wider block">
+                <div className="journey-step-leaky p-4 rounded-xl bg-slate-50/70 border border-slate-200/70 space-y-1 opacity-90">
+                  <span className="font-mono text-[10px] text-slate-600 uppercase tracking-wider block">
                     03 · VISITOR EXITS / UNTRACKED CALL
                   </span>
                   <p className="text-xs font-medium text-slate-700">
                     {activeScenario.leakyExit}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-600">
                     You never see a clear record of which ad or keyword brought incoming leads.
                   </p>
                 </div>
@@ -342,7 +342,7 @@ export default function GoogleAdsPage() {
             {/* RIGHT COLUMN: VOOO LABS ENGINEERED SETUP (DIRECT PATH) */}
             <div className="py-6 md:py-0 md:pl-8 space-y-6">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4285F4] font-bold">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-blue-700 font-bold">
                   WITH FOCUSED LANDING & ATTRIBUTION
                 </span>
                 <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-bold">
@@ -404,7 +404,7 @@ export default function GoogleAdsPage() {
         aria-label="4-Point Paid Architecture"
       >
         <div className="max-w-6xl mx-auto px-6">
-          <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-widest block mb-2">
+          <span className="font-mono text-xs font-bold text-orange-700 uppercase tracking-widest block mb-2">
             ENGINEERED AD DELIVERABLES
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight">
@@ -421,7 +421,7 @@ export default function GoogleAdsPage() {
                 } flex flex-col justify-start`}
               >
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="font-mono text-xs font-bold text-orange-600">
+                  <span className="font-mono text-xs font-bold text-orange-700">
                     {item.num}
                   </span>
                   <DuotoneCheckIcon size={16} accentColor="#EA580C" />

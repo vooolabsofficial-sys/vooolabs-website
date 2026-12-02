@@ -11,6 +11,9 @@ Sitemap: https://vooolabs.in/sitemap.xml
 User-agent: GPTBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
