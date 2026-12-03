@@ -1,22 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="geometricPrecision">
   <defs>
-    <linearGradient id="vGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4285F4"/>
-      <stop offset="40%" stop-color="#5B5BD6"/>
-      <stop offset="75%" stop-color="#7C3AED"/>
+    <radialGradient id="bgGlow" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.52"/>
+      <stop offset="52%" stop-color="#3B0764" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#05070E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38ABF9" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#742CE4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="vLeftGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#2286FF"/>
+      <stop offset="58%" stop-color="#1462E6"/>
+      <stop offset="100%" stop-color="#0942B8"/>
+    </linearGradient>
+    <linearGradient id="vFoldShadow" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#02113F" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="#04195C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#04195C" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vRightGrad" x1="15%" y1="95%" x2="90%" y2="5%">
+      <stop offset="0%" stop-color="#1565EE"/>
+      <stop offset="48%" stop-color="#2A96FA"/>
+      <stop offset="100%" stop-color="#47C6FF"/>
+    </linearGradient>
+    <linearGradient id="accentPill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2579F2"/>
+      <stop offset="52%" stop-color="#742CE4"/>
       <stop offset="100%" stop-color="#F97316"/>
     </linearGradient>
-    <radialGradient id="ambGlow" cx="50%" cy="35%" r="60%">
-      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.32"/>
-      <stop offset="55%" stop-color="#7C3AED" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#0A0F1E" stop-opacity="0"/>
-    </radialGradient>
+    <clipPath id="clipVLeft">
+      <path d="M 10.5 16 L 22.8 16 L 34.4 38.2 C 35.9 41.2 34.4 46.8 31.1 46.8 C 28.8 46.8 27.0 45.2 25.5 42.5 Z"/>
+    </clipPath>
   </defs>
-  <rect width="48" height="48" rx="11" fill="#0A0F1E"/>
-  <rect width="48" height="48" rx="11" fill="url(#ambGlow)"/>
-  <rect width="46" height="46" x="1" y="1" rx="10" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-  <path
-    fill="url(#vGrad)"
-    d="M14.2 14.8 Q16.8 13.6 19.6 13.6 Q20.4 13.7 20.8 14.8 L24.1 24.4 Q24.4 25.0 24.8 24.4 L29.0 13.8 Q29.4 13.0 30.4 13.0 L33.4 13.2 Q34.4 13.4 34.2 14.6 L27.6 33.6 Q26.6 36.2 24.2 36.4 L21.4 36.4 Q19.4 36.2 18.4 33.6 L13.6 17.6 Q13.2 15.4 14.2 14.8 Z"
-  />
+
+  <!-- App Tile Squircle -->
+  <rect width="64" height="64" rx="15" fill="#070B16"/>
+  <rect width="64" height="64" rx="15" fill="url(#bgGlow)"/>
+  <rect width="62" height="62" x="1" y="1" rx="14" fill="none" stroke="url(#rimGrad)" stroke-width="1.3"/>
+
+  <!-- Precision 3D Folded-Ribbon V Monogram (Matches VoooolabsLogo V geometry) -->
+  <g clip-path="url(#clipVLeft)">
+    <path d="M 10.5 16 L 22.8 16 L 34.4 38.2 C 35.9 41.2 34.4 46.8 31.1 46.8 C 28.8 46.8 27.0 45.2 25.5 42.5 Z" fill="url(#vLeftGrad)"/>
+    <path d="M 30.6 31.5 L 37.5 43.2 L 30.6 48.2 L 26.8 44.0 Z" fill="url(#vFoldShadow)"/>
+  </g>
+
+  <path d="M 27.8 42.9 C 29.1 45.6 30.7 46.8 33.0 46.8 C 35.5 46.8 36.9 45.0 38.1 42.9 L 53.2 17.3 C 53.8 16.4 53.2 16 52.0 16 L 40.8 16 C 39.7 16 38.9 16.6 38.1 17.9 L 30.3 32.3 C 29.2 34.4 26.6 40.4 27.8 42.9 Z" fill="url(#vRightGrad)"/>
+  <path d="M 40.1 16.6 L 52.3 16.6 M 39.2 17.4 L 30.5 33.0" stroke="#B4E8FF" stroke-opacity="0.58" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+
+  <!-- Signature Subtle Palette #1 Tri-Spectrum Foot Accent -->
+  <rect x="20" y="53.5" width="24" height="2.4" rx="1.2" fill="url(#accentPill)" opacity="0.92"/>
 </svg>

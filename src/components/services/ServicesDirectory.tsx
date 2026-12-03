@@ -127,10 +127,10 @@ export default function ServicesDirectory() {
                       {item.summary}
                     </p>
 
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 font-mono">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-600 font-mono">
                       {item.capabilities.map((cap, cIdx) => (
                         <span key={cIdx} className="inline-flex items-center gap-2">
-                          {cIdx > 0 && <span className="text-slate-300 font-sans" aria-hidden="true">·</span>}
+                          {cIdx > 0 && <span className="text-slate-400 font-sans" aria-hidden="true">·</span>}
                           <span>{cap}</span>
                         </span>
                       ))}

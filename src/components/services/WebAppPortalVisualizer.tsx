@@ -167,7 +167,7 @@ export default function WebAppPortalVisualizer() {
                   <FileText size={13} className="text-slate-400 shrink-0" />
                   <span className="font-bold text-slate-900">Receipts & Documents Vault</span>
                 </div>
-                <span className="font-mono text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                <span className="font-mono text-[10px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
                   Invoice & Enrollment Receipt · Ready
                 </span>
               </div>
@@ -179,7 +179,7 @@ export default function WebAppPortalVisualizer() {
                   <Clock size={13} className="text-slate-400 shrink-0" />
                   <span className="font-bold text-slate-900">Live Schedule & Updates</span>
                 </div>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-slate-600">
                   Synced automatically—zero WhatsApp PDF hunting
                 </span>
               </div>
@@ -187,7 +187,7 @@ export default function WebAppPortalVisualizer() {
             </div>
 
             {/* EXPLANATORY CALLOUT */}
-            <div className="stagger-portal-row mt-4 pt-2 text-xs text-slate-500 flex items-start gap-2">
+            <div className="stagger-portal-row mt-4 pt-2 text-xs text-slate-600 flex items-start gap-2">
               <UserCheck size={14} className="text-blue-600 shrink-0 mt-0.5" />
               <span>Opens in 1 tap on Android, iPhone, or desktop—users never install a heavy mobile app.</span>
             </div>
@@ -219,7 +219,7 @@ export default function WebAppPortalVisualizer() {
                   <span className="font-bold text-sm text-slate-950">
                     Slot & Onboarding Request
                   </span>
-                  <span className="font-mono text-[10px] text-slate-500 bg-white border border-slate-200 px-1.5 py-0.5 rounded">
+                  <span className="font-mono text-[10px] text-slate-600 bg-white border border-slate-200 px-1.5 py-0.5 rounded">
                     Verified OTP User
                   </span>
                 </div>
@@ -259,16 +259,16 @@ export default function WebAppPortalVisualizer() {
             <div className="stagger-portal-row grid grid-cols-2 gap-4 pt-1 text-xs text-slate-600">
               <div className="border border-slate-200/70 rounded-lg p-2.5 bg-slate-50/50">
                 <span className="font-bold text-slate-900 block mb-0.5">Staff Permissions</span>
-                <span className="text-[11px] text-slate-500">Branch-level view & edit controls</span>
+                <span className="text-[11px] text-slate-600">Branch-level view & edit controls</span>
               </div>
               <div className="border border-slate-200/70 rounded-lg p-2.5 bg-slate-50/50">
                 <span className="font-bold text-slate-900 block mb-0.5">Audit Trail</span>
-                <span className="text-[11px] text-slate-500">Every approval logged with timestamp</span>
+                <span className="text-[11px] text-slate-600">Every approval logged with timestamp</span>
               </div>
             </div>
 
             {/* EXPLANATORY CALLOUT */}
-            <div className="stagger-portal-row mt-4 pt-2 text-xs text-slate-500 flex items-start gap-2">
+            <div className="stagger-portal-row mt-4 pt-2 text-xs text-slate-600 flex items-start gap-2">
               <ShieldCheck size={14} className="text-blue-600 shrink-0 mt-0.5" />
               <span>Team members manage bookings and approvals from one dashboard with granular role permissions.</span>
             </div>

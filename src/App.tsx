@@ -10,7 +10,7 @@ import RouteSeo from './components/shared/RouteSeo';
 import StudioAiModal from './components/shared/StudioAiModal';
 import NetworkStatusGuard from './components/shared/NetworkStatusGuard';
 import AppErrorBoundary from './components/shared/AppErrorBoundary';
-import { BRAND_LOGO } from './content/brandTokens';
+import VoooolabsLogo from './components/shared/VoooolabsLogo';
 
 // Eagerly imported primary landing page for zero-CLS and instant First Paint
 import HomePage from './pages/HomePage';
@@ -47,13 +47,10 @@ function MinimalLoadingFallback() {
       aria-label="Loading page"
     >
       <div className="flex items-center justify-center mb-4">
-        <img
-          src={BRAND_LOGO.webPath}
-          alt={BRAND_LOGO.alt}
-          width={BRAND_LOGO.width}
-          height={BRAND_LOGO.height}
-          fetchPriority="high"
-          className="h-8 sm:h-10 w-auto object-contain"
+        <VoooolabsLogo
+          surface="light"
+          className="h-8 sm:h-10 w-auto"
+          decorative={false}
         />
       </div>
       <div className="flex items-center gap-2">

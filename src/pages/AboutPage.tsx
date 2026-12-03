@@ -952,7 +952,7 @@ export default function AboutPage() {
 
               <Link
                 to="/services"
-                className="text-sm font-semibold text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-colors px-2 py-2"
+                className="text-sm font-semibold text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition-colors px-3 py-2 min-h-[44px] sm:min-h-0"
               >
                 <span>Explore Services</span>
                 <ArrowRight size={15} />

@@ -235,7 +235,7 @@ export default function SeoAiPage() {
                 <span className="font-mono text-sm font-bold text-blue-600">
                   {CHANNELS[0].num}
                 </span>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
                   {CHANNELS[0].badge}
                 </span>
               </div>

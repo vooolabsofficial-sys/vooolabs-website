@@ -297,7 +297,7 @@ export default function AiSearchPage() {
                   
                   {/* LEFT: JSON-LD CODE BLOCK */}
                   <div className="lg:col-span-7 bg-black/60 border border-white/10 rounded-xl p-5 font-mono text-xs space-y-2 overflow-x-auto text-slate-300">
-                    <div className="text-slate-500 pb-1 border-b border-white/10 flex items-center justify-between text-[11px]">
+                    <div className="text-slate-400 pb-1 border-b border-white/10 flex items-center justify-between text-[11px]">
                       <span>application/ld+json</span>
                       <span className="text-purple-400 font-bold">Schema.org Graph</span>
                     </div>

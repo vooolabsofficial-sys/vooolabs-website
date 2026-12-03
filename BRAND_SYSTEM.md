@@ -10,8 +10,9 @@ This document is the permanent repository reference for **VOOO LABS** (`vooolabs
 
 - **Approved Option:** **Palette #1 — Website Brand Match (`Blue -> AI Violet -> Tech Orange`)**
 - **Style:** Continuous connected 8-letter `VOOOLABS` 3D folded ribbon monogram (`O-O-O` infinity chain)
-- **Web Production Asset:** `public/images/vooolabs-logo.png` (`879 x 136 px`, alpha-transparent halo-decontaminated PNG)
-- **Master Transparent PNG:** `vooolabs-logo-master-transparent.png` (`1189 x 184 px`, archived in session brain artifacts)
+- **Inline Production Vector Component:** `src/components/shared/VoooolabsLogo.tsx` (`viewBox="0 0 1188 184"`, infinite-sharp 3D folded ribbons + Gaussian overlap depth, tuned `light`/`dark` surface adaptation)
+- **Web Retina Fallback PNG:** `public/images/vooolabs-logo.png` (`1782 x 276 px`, alpha-transparent PNG rendered natively from vector master)
+- **Master Transparent PNG:** `vooolabs-logo-master-transparent.png` (`1782 x 276 px`, archived in session brain artifacts)
 - **Source Render:** `vooolabs_palette_1_brand_1796189083107.jpg`
 - **Safe Usage Surfaces:**
   - Light header & cards: `#FFFFFF`, `#F8F9FC`

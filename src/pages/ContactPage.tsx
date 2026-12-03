@@ -239,7 +239,7 @@ Looking forward to discussing scope and next steps.`;
                 <div className="flex items-center justify-between gap-2">
                   <a
                     href={`mailto:${COMPANY.email}`}
-                    className="font-semibold text-slate-950 hover:text-blue-600 transition-colors truncate"
+                    className="inline-flex items-center min-h-[44px] sm:min-h-0 font-semibold text-slate-950 hover:text-blue-600 transition-colors truncate"
                   >
                     {COMPANY.email}
                   </a>

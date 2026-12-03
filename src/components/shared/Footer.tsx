@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { openStudioAi } from '../../content/studioAiData';
-import { BRAND_LOGO } from '../../content/brandTokens';
+import VoooolabsLogo from './VoooolabsLogo';
 import {
   COMPANY,
   LOCATION,
@@ -32,15 +32,10 @@ export default function Footer() {
           
           {/* COLUMN 1: BRAND IDENTITY & STUDIO TELEMETRY (lg:col-span-4) */}
           <div className="lg:col-span-4 space-y-5">
-            <Link to="/" className="inline-flex items-center group" aria-label="VOOO LABS Home">
-              <img
-                src={BRAND_LOGO.webPath}
-                alt={BRAND_LOGO.alt}
-                width={BRAND_LOGO.width}
-                height={BRAND_LOGO.height}
-                loading="lazy"
-                decoding="async"
-                className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+            <Link to="/" className="inline-flex items-center min-h-[44px] sm:min-h-0 group" aria-label="VOOO LABS Home">
+              <VoooolabsLogo
+                surface="dark"
+                className="h-8 sm:h-9 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
               />
             </Link>
 
@@ -315,17 +310,16 @@ export default function Footer() {
 
         {/* ══════════════════════════════════════════════════════
             SIGNATURE ARCHITECTURAL BRAND WATERMARK
-            (Positioned lower down, directly above the bottom line, zero text clash)
+            (Precision ghosted vector ribbon silhouette matching header mark)
            ══════════════════════════════════════════════════════ */}
-        <div 
-          className="relative w-full overflow-hidden select-none pointer-events-none pt-2 sm:pt-4 pb-1 sm:pb-2 flex justify-center items-center"
+        <div
+          className="relative w-full overflow-hidden select-none pointer-events-none pt-4 sm:pt-6 pb-2 sm:pb-3 flex justify-center items-center"
           aria-hidden="true"
         >
-          <span 
-            className="text-[13.5vw] sm:text-[14.5vw] font-crazyblocks tracking-[0.06em] leading-none select-none pointer-events-none text-center bg-gradient-to-b from-white/[0.09] via-white/[0.025] to-transparent bg-clip-text text-transparent blur-[1.2px] block"
-          >
-            VOOO LABS
-          </span>
+          <VoooolabsLogo
+            variant="watermark"
+            className="w-full max-w-5xl h-auto select-none pointer-events-none"
+          />
         </div>
 
       </div>

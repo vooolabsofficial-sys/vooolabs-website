@@ -136,7 +136,7 @@ export default function OperationsPipelineVisualizer() {
                 <p className="text-sm font-bold text-slate-950">
                   Batch Order #4082 · North Branch
                 </p>
-                <span className="font-mono text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                <span className="font-mono text-[10px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">
                   Commercial
                 </span>
               </div>
@@ -228,7 +228,7 @@ export default function OperationsPipelineVisualizer() {
         </div>
 
         {/* EXPLANATORY CALLOUT */}
-        <div className="stagger-pipe-row mt-4 pt-2 text-xs text-slate-500 flex items-start justify-between gap-2 border-t border-slate-100">
+        <div className="stagger-pipe-row mt-4 pt-2 text-xs text-slate-600 flex items-start justify-between gap-2 border-t border-slate-100">
           <span>Every edit, stock change, and approval is logged without spreadsheet clutter.</span>
           <span className="text-[10px] text-blue-600 font-mono font-medium shrink-0">
             Step {currentStageIndex + 1} of 3

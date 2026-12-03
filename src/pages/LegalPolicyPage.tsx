@@ -277,7 +277,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                     {/* MILESTONE 3 */}
                     <div className="p-4 sm:p-5 rounded-xl bg-[#F8F9FC] border border-slate-200/80">
                       <div className="flex items-baseline justify-between mb-2">
-                        <span className="font-mono text-xs font-bold text-emerald-600 uppercase tracking-wider">
+                        <span className="font-mono text-xs font-bold text-emerald-700 uppercase tracking-wider">
                           Milestone 03 · 30% Final Settlement
                         </span>
                         <span className="font-mono text-xs font-semibold text-slate-500">

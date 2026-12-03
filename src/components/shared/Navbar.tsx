@@ -5,7 +5,7 @@ import { Menu, X, ArrowRight, MessageSquare } from 'lucide-react';
 import { whatsappLink } from '../../content/company';
 import LiquidButton from './LiquidButton';
 import { useScrollChoreography } from '../../hooks/useScrollChoreography';
-import { BRAND_LOGO } from '../../content/brandTokens';
+import VoooolabsLogo from './VoooolabsLogo';
 
 const navLinks = [
   { path: '/', label: 'Home' },
@@ -73,20 +73,15 @@ export default function Navbar() {
           role="navigation"
           aria-label="Main navigation"
         >
-          {/* BRAND LOGO — TRANSPARENT WORDMARK IMAGE */}
+          {/* BRAND LOGO — PRECISION 3D VECTOR WORDMARK */}
           <Link
             to="/"
-            className="flex items-center group select-none py-1 transition-transform duration-200 hover:scale-[1.02] shrink-0"
+            className="flex items-center group select-none py-1 min-h-[44px] sm:min-h-0 transition-transform duration-200 hover:scale-[1.02] shrink-0"
             aria-label="VOOO LABS Home"
           >
-            <img
-              src={BRAND_LOGO.webPath}
-              alt={BRAND_LOGO.alt}
-              width={BRAND_LOGO.width}
-              height={BRAND_LOGO.height}
-              fetchPriority="high"
-              decoding="async"
-              className="h-[22px] sm:h-[26px] w-auto object-contain"
+            <VoooolabsLogo
+              surface="light"
+              className="h-[24px] sm:h-[26px] w-auto"
             />
           </Link>
 
@@ -167,15 +162,12 @@ export default function Navbar() {
               <Link
                 to="/"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center select-none shrink-0"
+                className="flex items-center min-h-[44px] select-none shrink-0"
                 aria-label="VOOO LABS Home"
               >
-                <img
-                  src={BRAND_LOGO.webPath}
-                  alt={BRAND_LOGO.alt}
-                  width={BRAND_LOGO.width}
-                  height={BRAND_LOGO.height}
-                  className="h-[24px] sm:h-7 w-auto object-contain"
+                <VoooolabsLogo
+                  surface="light"
+                  className="h-[24px] sm:h-7 w-auto"
                 />
               </Link>
               <button
