@@ -413,7 +413,7 @@ export default function AiSearchPage() {
       </section>
 
 
-      <ServiceMiniFaq routePath="/seo-ai/ai-search" />
+      <ServiceMiniFaq routePath="/seo-ai/ai-search" accent="purple" />
 
       {/* ══════════════════════════════════════════════════════
           SECTION 4: DARK TECHNICAL CONTRAST & NEXT PAGE BRIDGE

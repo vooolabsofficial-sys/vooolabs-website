@@ -333,15 +333,16 @@ export default function Footer() {
           {/* LEFT SIDE: COPYRIGHT */}
           <div className="text-slate-300 font-normal text-center sm:text-left">
             {copyrightLine()}
-            <span className="text-slate-500 ml-2">
-              · Updated <time dateTime="2026-12-12">Dec 12, 2026</time>
-            </span>
           </div>
 
-          {/* RIGHT SIDE: STUDIO HUBS & SERVICE REGION */}
-          <div className="font-mono text-[11px] text-slate-400 flex items-center gap-1.5 text-center sm:text-right">
+          {/* RIGHT SIDE: STUDIO HUBS, SERVICE REGION & RECENCY */}
+          <div className="font-mono text-[11px] text-slate-400 flex flex-wrap items-center justify-center sm:justify-end gap-x-2 gap-y-1 text-center sm:text-right">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse shrink-0" />
             <span>Maharashtra · Satara · Pune · Nashik · Kolhapur</span>
+            <span className="text-white/20 select-none" aria-hidden="true">·</span>
+            <span className="text-slate-500">
+              Updated <time dateTime="2026-12-12">Dec 12, 2026</time>
+            </span>
           </div>
 
         </div>

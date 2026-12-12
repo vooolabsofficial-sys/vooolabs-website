@@ -1,54 +1,47 @@
 import serviceFaqs from '../../content/serviceFaqs.json';
+import FaqAccordionList from '../shared/FaqAccordionList';
 
 type ServiceFaqRoute = keyof typeof serviceFaqs;
 
 interface ServiceMiniFaqProps {
   routePath: ServiceFaqRoute;
   headingId?: string;
+  accent?: 'blue' | 'purple';
 }
 
 export default function ServiceMiniFaq({
   routePath,
   headingId = 'service-faq',
+  accent = 'blue',
 }: ServiceMiniFaqProps) {
   const items = serviceFaqs[routePath];
   if (!items || items.length === 0) return null;
 
+  const accentTextClass = accent === 'purple' ? 'text-purple-600' : 'text-blue-600';
+
   return (
     <section
       aria-labelledby={headingId}
-      className="bg-slate-50/70 border-t border-slate-200/80 py-14 sm:py-16 px-6 text-left"
+      className="bg-white border-t border-slate-200/80 py-16 sm:py-20 px-6 text-left"
     >
-      <div className="max-w-4xl mx-auto">
-        <div className="mb-8">
-          <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="lg:col-span-5">
+          <span className={`font-mono text-xs font-bold ${accentTextClass} uppercase tracking-widest block mb-2.5`}>
             COMMON QUESTIONS
           </span>
           <h2
             id={headingId}
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950"
+            className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 leading-tight mb-3"
           >
             Key Answers About This Service
           </h2>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Clear answers on architecture, launch timelines, and ownership before you scope your project.
+          </p>
         </div>
 
-        <div className="space-y-4">
-          {items.map((item) => (
-            <article
-              key={item.id}
-              className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs"
-            >
-              <h3
-                id={item.id}
-                className="text-base sm:text-lg font-bold text-slate-950 mb-2"
-              >
-                {item.question}
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {item.answer}
-              </p>
-            </article>
-          ))}
+        <div className="lg:col-span-7">
+          <FaqAccordionList items={items} accent={accent} defaultOpenIndex={0} />
         </div>
       </div>
     </section>
