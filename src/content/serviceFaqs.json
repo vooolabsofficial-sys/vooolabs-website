@@ -1,0 +1,77 @@
+{
+  "/services/websites": [
+    {
+      "id": "faq-website-speed",
+      "question": "Why does VOOO LABS build custom React websites instead of WordPress templates?",
+      "answer": "WordPress templates rely on heavy plugins that slow down mobile browsing and require frequent security patches. A custom React and TypeScript site loads quickly on 4G/5G networks and gives you clean source code."
+    },
+    {
+      "id": "faq-website-timeline",
+      "question": "How long does a custom business website take to launch?",
+      "answer": "Most business websites launch within 2 to 3 weeks, starting with a live staging prototype so you can review the layout and copy before final handover."
+    },
+    {
+      "id": "faq-website-ownership",
+      "question": "Do I get full ownership of my website domain and source code?",
+      "answer": "Yes. Upon final milestone settlement, the domain, cloud hosting setup, and private GitHub repository are transferred directly to your company."
+    }
+  ],
+  "/services/web-apps": [
+    {
+      "id": "faq-webapp-download",
+      "question": "Do customers need to download anything from the Play Store or App Store?",
+      "answer": "No. Your custom web app opens directly in any mobile or desktop browser from a single link, and users can save it to their home screen without app store friction."
+    },
+    {
+      "id": "faq-webapp-updates",
+      "question": "How fast can new features or fixes be released to users?",
+      "answer": "Updates deploy straight to the cloud in minutes without waiting days for App Store or Play Store review approvals, so every user immediately sees the latest version."
+    },
+    {
+      "id": "faq-webapp-timeline",
+      "question": "How long does it take to build a custom web app or client portal?",
+      "answer": "Most custom web apps and portals ship in 4 to 6 weeks, including role-based login, cloud database integration, and a 30-day post-launch warranty."
+    }
+  ],
+  "/services/business-software": [
+    {
+      "id": "faq-software-spreadsheets",
+      "question": "Can custom business software replace our existing Excel sheets and WhatsApp tracking?",
+      "answer": "Yes. We map your exact quote, order, inventory, and dispatch workflows into one central system with timestamped staff updates and automated WhatsApp alerts."
+    },
+    {
+      "id": "faq-software-rent",
+      "question": "Are there per-user monthly software fees after launch?",
+      "answer": "No. Unlike rigid SaaS subscriptions that charge per employee seat every month, you pay for a custom build and own the database and source code outright."
+    },
+    {
+      "id": "faq-software-timeline",
+      "question": "How are internal operations systems rolled out without disrupting staff?",
+      "answer": "Larger systems ship in phased milestones over 6 to 10 weeks, starting with an interactive frontend prototype so your team can test workflows early."
+    }
+  ],
+  "/seo-ai/google-seo": [
+    {
+      "id": "faq-google-seo-difference",
+      "question": "How is Technical Google SEO different from adding an SEO plugin?",
+      "answer": "SEO plugins only edit surface meta tags while leaving slow themes and messy HTML intact. Technical Google SEO builds pre-rendered static pages, clean URLs, and structured schema directly into the code."
+    },
+    {
+      "id": "faq-google-seo-pages",
+      "question": "Why create separate pages for each service and city instead of one homepage?",
+      "answer": "Google ranks dedicated, focused pages far higher than a single crowded homepage. Separate service pages match exact buyer search intent and make your offerings clear to crawlers."
+    }
+  ],
+  "/seo-ai/ai-search": [
+    {
+      "id": "faq-ai-search-geo-aeo",
+      "question": "What is the difference between GEO and AEO?",
+      "answer": "GEO (Generative Engine Optimization) helps AI assistants like ChatGPT and Perplexity understand and recommend your brand using structured JSON-LD and llms.txt. AEO (Answer Engine Optimization) formats direct Q&A facts so AI Overviews cite your answers verbatim."
+    },
+    {
+      "id": "faq-ai-search-crawlers",
+      "question": "How does VOOO LABS make a website readable for AI crawlers?",
+      "answer": "We deploy clean llms.txt and llms-full.txt files at your root domain, configure robots.txt to welcome AI search bots, and embed matching FAQPage and Organization JSON-LD schemas."
+    }
+  ]
+}

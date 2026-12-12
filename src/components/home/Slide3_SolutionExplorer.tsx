@@ -242,7 +242,7 @@ export default function Slide3_SolutionExplorer() {
           <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2.5">
             CAPABILITIES & REAL-WORLD FIT
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+          <h2 id="core-solutions" className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
             Four Core Systems. Built to Solve Real Bottlenecks.
           </h2>
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl mt-3 font-normal leading-relaxed">

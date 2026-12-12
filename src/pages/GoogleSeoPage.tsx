@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { COMPANY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
+import ServiceMiniFaq from '../components/services/ServiceMiniFaq';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -192,7 +193,7 @@ export default function GoogleSeoPage() {
             transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
             className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto"
           >
-            A single slow homepage rarely ranks for specific commercial searches. We engineer fast, semantically structured pages for each core service you offer.
+            Technical Google SEO is the practice of engineering clean HTML, fast page load speed, and dedicated URL structures so search engines rank your exact services. We build dedicated pages for every core offering you sell.
           </motion.p>
 
           {/* ACTION BUTTONS */}
@@ -427,6 +428,8 @@ export default function GoogleSeoPage() {
         </div>
       </section>
 
+
+      <ServiceMiniFaq routePath="/seo-ai/google-seo" />
 
       {/* ══════════════════════════════════════════════════════
           SECTION 4: DARK TECHNICAL CONTRAST & NEXT PAGE BRIDGE

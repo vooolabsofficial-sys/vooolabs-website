@@ -12,6 +12,7 @@ import { COMPANY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
 import { DuotoneCheckIcon } from '../components/shared/StudioIcons';
 import OperationsPipelineVisualizer from '../components/services/OperationsPipelineVisualizer';
+import ServiceMiniFaq from '../components/services/ServiceMiniFaq';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -180,7 +181,7 @@ export default function BusinessSoftwareServicePage() {
                 transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
                 className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-xl"
               >
-                Stop running critical operations on fragile spreadsheets and scattered WhatsApp groups. We build custom internal systems (typically 6–10 weeks in phased rollouts) for leads, orders, inventory, and multi-branch control.
+                Custom business software is a private internal operations platform built around your exact leads, orders, inventory, and multi-branch rules. Delivered in phased rollouts over 6–10 weeks, it replaces fragile spreadsheets and scattered WhatsApp groups.
               </motion.p>
 
               {/* ACTION ROW */}
@@ -385,6 +386,8 @@ export default function BusinessSoftwareServicePage() {
         </div>
       </section>
 
+
+      <ServiceMiniFaq routePath="/services/business-software" />
 
       {/* ══════════════════════════════════════════════════════
           SECTION 5: CLOSING CONVERSION BAND

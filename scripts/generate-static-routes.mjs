@@ -10,6 +10,7 @@ const projectRoot = path.resolve(__dirname, '..');
 const distDir = path.join(projectRoot, 'dist');
 const templatePath = path.join(distDir, 'index.html');
 const metadataPath = path.join(projectRoot, 'src', 'content', 'routesMetadata.json');
+const serviceFaqsPath = path.join(projectRoot, 'src', 'content', 'serviceFaqs.json');
 
 if (!fs.existsSync(templatePath)) {
   console.error(`[static-routes] Error: ${templatePath} not found. Run 'vite build' first.`);
@@ -23,6 +24,9 @@ if (!fs.existsSync(metadataPath)) {
 
 const templateHtml = fs.readFileSync(templatePath, 'utf8');
 const routes = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+const serviceFaqs = fs.existsSync(serviceFaqsPath)
+  ? JSON.parse(fs.readFileSync(serviceFaqsPath, 'utf8'))
+  : {};
 
 const SITE_URL = 'https://vooolabs.in';
 
@@ -159,6 +163,10 @@ for (const route of routes) {
       description,
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      author: { '@id': `${SITE_URL}/#organization` },
+      datePublished: '2026-01-15',
+      dateModified: '2026-12-12',
       ...(routePath === '/about' ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
       speakable: {
         '@type': 'SpeakableSpecification',
@@ -223,6 +231,20 @@ for (const route of routes) {
         position: idx + 1,
         name: c.name,
         item: c.url,
+      })),
+    });
+  }
+
+  if (Array.isArray(serviceFaqs[routePath]) && serviceFaqs[routePath].length > 0) {
+    routeGraph.push({
+      '@type': 'FAQPage',
+      mainEntity: serviceFaqs[routePath].map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
       })),
     });
   }

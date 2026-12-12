@@ -333,6 +333,9 @@ export default function Footer() {
           {/* LEFT SIDE: COPYRIGHT */}
           <div className="text-slate-300 font-normal text-center sm:text-left">
             {copyrightLine()}
+            <span className="text-slate-500 ml-2">
+              · Updated <time dateTime="2026-12-12">Dec 12, 2026</time>
+            </span>
           </div>
 
           {/* RIGHT SIDE: STUDIO HUBS & SERVICE REGION */}

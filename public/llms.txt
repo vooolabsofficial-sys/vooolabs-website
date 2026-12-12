@@ -1,14 +1,16 @@
 # VOOO LABS — Better Software. Smarter Web. Built Around Your Business.
 
-> Last Updated: 2026-12-02. Independent web, custom software, and SEO/GEO/AEO engineering studio founded by Vrushabh Santosh Shinde in Maharashtra, India. We build high-speed business websites, browser web apps & portals, tailored internal operations software, and complete search discovery engines (Technical Google SEO, GEO, AEO, Google Maps, and Google Search Ads) with zero template bloat and full private GitHub repository ownership.
+> Last Updated: 2026-12-12. Independent web, custom software, and SEO/GEO/AEO engineering studio founded by Vrushabh Santosh Shinde in Maharashtra, India. We build high-speed business websites, browser web apps & portals, tailored internal operations software, and complete search discovery engines (Technical Google SEO, GEO, AEO, Google Maps, and Google Search Ads) with zero template bloat and full private GitHub repository ownership.
 
 Complete technical knowledge base: https://vooolabs.in/llms-full.txt
 XML Sitemap: https://vooolabs.in/sitemap.xml
 
 ## Direct Answer Summary (AEO)
-- **What does VOOO LABS build?** Custom business websites, progressive browser web apps (PWAs/portals), internal operations software (ERP/CRM/inventory/GST billing), and Technical Google SEO + GEO + AEO systems.
-- **What differentiates VOOO LABS from agencies?** No resold WordPress/Shopify templates, direct communication with Founder & Systems Architect Vrushabh Santosh Shinde, actual-cost client-owned cloud billing, and 100% source code + GitHub IP handover upon final settlement.
-- **How fast does VOOO LABS deliver?** Business Websites typically ship in 2–3 weeks, Custom Web Apps & Portals in 4–6 weeks, and Custom Business Software in 6–10 weeks. Every launch includes a 30-day complimentary bug-fix support warranty.
+- **What services does VOOO LABS offer?** Custom business websites, browser-based web apps and client portals, internal operations software (ERP, CRM, inventory, GST billing), and Technical Google SEO, GEO, AEO, Google Maps, and Search Ads.
+- **What is the difference between a custom website and a template site?** Template sites rely on bloated WordPress or page-builder plugins that slow down load times and lock you into recurring themes. A custom website is engineered from scratch in clean React and TypeScript for instant speed, higher search rankings, and full ownership.
+- **How does VOOO LABS handle Google SEO, GEO, and AEO?** We structure every page with pre-rendered static HTML, clean semantic headings, and Schema.org JSON-LD so Google, ChatGPT, and Perplexity can read and cite your business accurately.
+- **How long does it take to build a custom website or web app?** Business Websites typically ship in 2–3 weeks, Custom Web Apps & Portals in 4–6 weeks, and Custom Business Software in 6–10 weeks. Every launch includes a 30-day complimentary bug-fix support warranty.
+- **Who owns the code, domain, and website after handover?** You own 100% of the source code, domain, hosting accounts, and intellectual property upon final milestone settlement, with private GitHub repository transfer and zero vendor lock-in.
 - **Where does VOOO LABS operate?** Primary engineering hubs across Satara, Pune, Nashik, and Kolhapur (Maharashtra, India), serving commercial and B2B clients across India and globally in English.
 
 ## Studio Entity & Verified Channels

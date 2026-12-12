@@ -12,6 +12,7 @@ import { COMPANY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
 import { DuotoneCheckIcon } from '../components/shared/StudioIcons';
 import WebsiteLeadSignalVisualizer from '../components/services/WebsiteLeadSignalVisualizer';
+import ServiceMiniFaq from '../components/services/ServiceMiniFaq';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -190,7 +191,7 @@ export default function WebsiteServicePage() {
                 transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
                 className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-xl"
               >
-                Most business websites act as slow brochures that leave you guessing where inquiries come from. We build fast websites with built-in Google SEO, GEO &amp; AEO visibility, direct WhatsApp tracking, and typical 2–3 week delivery.
+                A custom business website is a fast, search-ready platform engineered from scratch around your buyers—never a bloated template. We build flagship sites with built-in Google SEO, GEO &amp; AEO visibility, direct WhatsApp tracking, and 2–3 week delivery.
               </motion.p>
 
               {/* ACTION ROW */}
@@ -395,6 +396,8 @@ export default function WebsiteServicePage() {
         </div>
       </section>
 
+
+      <ServiceMiniFaq routePath="/services/websites" />
 
       {/* ══════════════════════════════════════════════════════
           SECTION 5: CLOSING CONVERSION BAND

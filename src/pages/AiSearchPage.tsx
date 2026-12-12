@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { COMPANY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
+import ServiceMiniFaq from '../components/services/ServiceMiniFaq';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -143,7 +144,7 @@ export default function AiSearchPage() {
             transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
             className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-3xl"
           >
-            AI assistants extract verified facts, not marketing hype. We combine Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) with JSON-LD schema and llms.txt directly in your code.
+            GEO (Generative Engine Optimization) and AEO (Answer Engine Optimization) structure your website with Schema.org JSON-LD and llms.txt so ChatGPT, Google AI Overviews, and Perplexity extract verified facts and cite your business directly.
           </motion.p>
 
           {/* CTAs */}
@@ -411,6 +412,8 @@ export default function AiSearchPage() {
         </div>
       </section>
 
+
+      <ServiceMiniFaq routePath="/seo-ai/ai-search" />
 
       {/* ══════════════════════════════════════════════════════
           SECTION 4: DARK TECHNICAL CONTRAST & NEXT PAGE BRIDGE

@@ -12,6 +12,7 @@ import { COMPANY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
 import { DuotoneCheckIcon } from '../components/shared/StudioIcons';
 import WebAppPortalVisualizer from '../components/services/WebAppPortalVisualizer';
+import ServiceMiniFaq from '../components/services/ServiceMiniFaq';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -180,7 +181,7 @@ export default function WebAppsServicePage() {
                 transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
                 className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-xl"
               >
-                Modern businesses don’t need heavy Play Store or App Store apps that customers hesitate to download. We build fast browser web apps (typically 4–6 weeks) where clients log in instantly while your team manages operations from one dashboard.
+                A custom web app is an interactive browser portal that customers open in one tap without downloading a heavy Play Store or App Store app. We build fast browser web apps in 4–6 weeks so clients log in instantly while your team manages operations from one dashboard.
               </motion.p>
 
               {/* ACTION ROW */}
@@ -385,6 +386,8 @@ export default function WebAppsServicePage() {
         </div>
       </section>
 
+
+      <ServiceMiniFaq routePath="/services/web-apps" />
 
       {/* ══════════════════════════════════════════════════════
           SECTION 5: CLOSING CONVERSION BAND

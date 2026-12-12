@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ROUTE_SEO_MAP, type RouteMetadata } from '../../content/routesMetadata';
+import serviceFaqs from '../../content/serviceFaqs.json';
+
+type ServiceFaqRoute = keyof typeof serviceFaqs;
 
 interface BreadcrumbItem {
   name: string;
@@ -141,6 +144,10 @@ function setRouteJsonLd(
       description: meta.description,
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      author: { '@id': `${SITE_URL}/#organization` },
+      datePublished: '2026-01-15',
+      dateModified: '2026-12-12',
       ...(resolvedPath === '/about' ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
       speakable: {
         '@type': 'SpeakableSpecification',
@@ -205,6 +212,21 @@ function setRouteJsonLd(
         position: idx + 1,
         name: crumb.name,
         item: crumb.url,
+      })),
+    });
+  }
+
+  const matchedServiceFaqs = serviceFaqs[resolvedPath as ServiceFaqRoute];
+  if (matchedServiceFaqs && matchedServiceFaqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: matchedServiceFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
       })),
     });
   }

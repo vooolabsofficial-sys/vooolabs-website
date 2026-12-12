@@ -114,14 +114,17 @@ export default function Slide1_Hero() {
           <span className="shimmer-text">Built Around Your Business.</span>
         </h1>
 
-        {/* SUBHEADING WITH ROTATING TYPEWRITER IN THE MIDDLE */}
+        {/* SUBHEADING WITH ROTATING TYPEWRITER + CONCISE LEAD SUMMARY */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.32, ease: EASING }}
         >
-          <p className="font-normal text-base sm:text-lg md:text-xl text-slate-600 max-w-xl mx-auto leading-relaxed mb-8">
+          <p className="font-normal text-base sm:text-lg md:text-xl text-slate-600 max-w-xl mx-auto leading-relaxed mb-3">
             <span className="font-light text-slate-500">We build high-performance</span> <CleanTypewriter />
+          </p>
+          <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
+            VOOO LABS designs and builds custom business websites, browser web apps, and internal operations software. We also engineer Technical Google SEO, GEO, and AEO so buyers find you first.
           </p>
         </motion.div>
 
