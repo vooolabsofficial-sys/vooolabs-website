@@ -46,7 +46,7 @@ const CHAPTERS: ChapterData[] = [
     serviceParam: 'websites',
     serviceState: 'Business Websites',
     route: '/services/websites',
-    facts: ['Ready in 2–3 weeks', '100% code is yours', '30-day bug-fix warranty'],
+    facts: ['Ready in time per project', '100% code is yours', '30-day bug-fix warranty'],
     icon: Laptop,
     accent: '#4285F4',
     bottleneck:
@@ -92,7 +92,7 @@ const CHAPTERS: ChapterData[] = [
     serviceParam: 'web-apps',
     serviceState: 'Custom Web Apps & Portals',
     route: '/services/web-apps',
-    facts: ['Ready in 4–6 weeks', '100% code is yours', '30-day bug-fix warranty'],
+    facts: ['Time decided per project', '100% code is yours', '30-day bug-fix warranty'],
     icon: Layers,
     accent: '#5B5BD6',
     bottleneck:
@@ -138,7 +138,7 @@ const CHAPTERS: ChapterData[] = [
     serviceParam: 'software',
     serviceState: 'Custom Business Software',
     route: '/services/business-software',
-    facts: ['Ready in 6–10 weeks', '100% code is yours', '30-day bug-fix warranty'],
+    facts: ['Time decided per project', '100% code is yours', '30-day bug-fix warranty'],
     icon: Cpu,
     accent: '#7C3AED',
     bottleneck:

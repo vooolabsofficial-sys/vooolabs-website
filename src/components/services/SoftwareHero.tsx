@@ -82,7 +82,7 @@ const STEPS = [
 ] as const;
 
 const FACTS = [
-  { icon: Clock3, text: 'Ready in 6–10 weeks' },
+  { icon: Clock3, text: 'Time decided per project' },
   { icon: KeyRound, text: '100% code & data in your name' },
   { icon: FileSpreadsheet, text: 'Excel to system, step by step' },
 ] as const;

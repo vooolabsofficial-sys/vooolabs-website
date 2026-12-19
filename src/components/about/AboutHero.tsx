@@ -24,8 +24,8 @@ const ORANGE = '#F97316';
 const LETTERS = [BLUE, INDIGO, PURPLE, ORANGE] as const;
 
 const PROMISES = [
-  'Direct founder on WhatsApp and call — no sales team',
-  'Clear price and time before we start',
+  'Message the company — our team handles your project',
+  'Clear price and time, confirmed before we start',
   '100% code, domain and data in your name',
 ] as const;
 
@@ -60,13 +60,13 @@ function MaskLine({
 export default function AboutHero() {
   const reduce = useReducedMotion();
   const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
-    'Hello Vrushabh, I saw the About page of VOOO LABS. I want to talk about my business.',
+    'Hello VOOO LABS, I saw the About page of VOOO LABS. I want to talk about my business.',
   )}`;
 
   return (
     <section
       className="relative bg-[#F5F6FE]"
-      aria-label="About VOOO LABS — you talk to the builder"
+      aria-label="About VOOO LABS — built for growing businesses"
     >
       <CinematicPortrait whatsapp={whatsapp} reduce={!!reduce} />
     </section>
@@ -125,14 +125,14 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
             </motion.span>
 
             <h1 className="mt-6 text-[44px] font-black leading-[1.02] tracking-tight text-slate-950 sm:text-6xl xl:text-7xl">
-              <MaskLine delay={0.1}>You talk to</MaskLine>
+              <MaskLine delay={0.1}>Built for growing</MaskLine>
               <MaskLine delay={0.22}>
-                the{' '}
+                businesses,{' '}
                 <span
                   className="bg-clip-text text-transparent"
                   style={{ backgroundImage: `linear-gradient(90deg, ${BLUE}, ${PURPLE} 55%, ${ORANGE})` }}
                 >
-                  builder.
+                  by our team.
                 </span>
               </MaskLine>
             </h1>
@@ -143,11 +143,11 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
               transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
               className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl"
             >
-              I&apos;m <strong className="text-slate-900">Vrushabh Shinde</strong>, founder of VOOO
-              LABS — an online web &amp; software studio serving Maharashtra. We are a small
-              team of two, with no sales team and no
-              middleman: the person who answers you is the person who builds your website, portal
-              or software.
+              <strong className="text-slate-900">VOOO LABS</strong> is an online web &amp; software
+              company serving Maharashtra, started in 2025 by founder{' '}
+              <strong className="text-slate-900">Vrushabh Shinde</strong>. Our team handles your
+              project step by step — website, portal or software — with clear price, clear
+              time and proper billing for every payment.
             </motion.p>
 
             <motion.ul
@@ -188,7 +188,7 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3.5 text-[16px] font-bold text-white shadow-xl shadow-emerald-600/25 transition-transform hover:-translate-y-0.5"
               >
-                <MessageCircle size={19} /> Talk to Vrushabh on WhatsApp
+                <MessageCircle size={19} /> Message VOOO LABS on WhatsApp
               </a>
               <Link
                 to="/services"
@@ -244,7 +244,7 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
               style={{ x: reduce ? 0 : farX, y: reduce ? 0 : farY }}
               className="pointer-events-none absolute -top-14 left-[46%] z-0 -translate-x-1/2 select-none whitespace-nowrap text-[19vw] font-black leading-none tracking-tighter text-indigo-500/[0.13] sm:text-[150px] lg:text-[168px]"
             >
-              {'BUILDER'.split('').map((letter, i) => (
+              {'COMPANY'.split('').map((letter, i) => (
                 <motion.span
                   key={i}
                   className="inline-block"
@@ -304,7 +304,7 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
                     <source srcSet="/images/vrushabh-shinde.webp" type="image/webp" />
                     <img
                       src="/images/vrushabh-shinde.jpg"
-                      alt={`${FOUNDER.name} — founder and builder of VOOO LABS`}
+                      alt={`${FOUNDER.name} — founder of VOOO LABS`}
                       className="aspect-[4/5] w-full object-cover object-top"
                       width={800}
                       height={1000}
@@ -325,7 +325,7 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
                       transition={{ duration: 0.8, delay: 1.18, ease: EASE }}
                       className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[14px] font-semibold text-white/85"
                     >
-                      Founder &amp; builder · VOOO LABS
+                      Founder · VOOO LABS
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2 py-0.5 text-[12px] font-bold backdrop-blur">
                         <span className="relative flex h-2 w-2" aria-hidden="true">
                           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
@@ -360,10 +360,10 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
                     className="ml-7 mt-2 rounded-2xl rounded-br-md bg-[#0A0F1E] p-3 text-white shadow-xl shadow-indigo-900/25"
                   >
                     <p className="text-[11px] font-black uppercase tracking-wide text-orange-300">
-                      Vrushabh · founder
+                      VOOO LABS team
                     </p>
                     <p className="mt-0.5 flex items-end gap-1.5 text-[14px] font-semibold leading-snug text-white">
-                      Sure — let&apos;s talk today.
+                      Sure — our team will talk today.
                       <CheckCheck size={15} className="shrink-0 text-sky-400" aria-hidden="true" />
                     </p>
                   </motion.div>

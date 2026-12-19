@@ -23,8 +23,8 @@ const FAQS = [
   },
   {
     q: 'How will I know the price and time?',
-    a: 'First we understand how you work today on one call. Then you get a clear price and time before any work starts. Most systems are ready in 6 to 10 weeks.',
-    ticks: ['Clear price first', 'Ready in 6–10 weeks', 'No surprise charges'],
+    a: 'First we understand how you work today on one call. Then you get a clear price and time before any work starts. The time for your system is decided after we see your project.',
+    ticks: ['Clear price first', 'Time decided per project', 'No surprise charges'],
   },
   {
     q: 'Who owns the code and data?',
@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: 'Will I get support after launch?',
-    a: 'Yes. Every system includes a 30-day bug-fix warranty after launch, and you talk directly to the person who built it.',
+    a: 'Yes. Every system includes a 30-day bug-fix warranty after launch, and our team stays with you for support.',
     ticks: ['30-day warranty', 'Direct support', 'Small changes guided'],
   },
   {

@@ -130,9 +130,9 @@ export const CURATED_KNOWLEDGE: CuratedQA[] = [
     keywords: ['agency', 'traditional', 'why vooo', 'benefit', 'compare', 'retainer', 'freelancer', 'advantage'],
     badge: 'Studio vs Agency Comparison',
     answer:
-      'Traditional agencies resell bloated WordPress templates, outsource work to junior subcontractors, charge monthly retainers just to keep your site online, and lock you into proprietary hosting. VOOO LABS operates as a founder-led architecture studio under Vrushabh Shinde: you collaborate directly with the engineer building your system, receive clean TypeScript/React code with 100% IP ownership, and pay direct at-cost cloud hosting.',
+      'Traditional agencies resell bloated WordPress templates, outsource work to junior subcontractors, charge monthly retainers just to keep your site online, and lock you into proprietary hosting. VOOO LABS: our team handles your project step by step, you receive clean TypeScript/React code with 100% IP ownership, a proper bill for every payment from our own billing software, and direct at-cost cloud hosting.',
     keyPoints: [
-      'Direct collaboration with Founder & Systems Architect Vrushabh Shinde',
+      'Company team process, proper bill from our own billing software',
       '100% custom TypeScript/React engineering (zero bloated page-builder plugins)',
       'Zero ongoing software rental fees — complete freedom and portability',
     ],
@@ -141,14 +141,14 @@ export const CURATED_KNOWLEDGE: CuratedQA[] = [
   },
   {
     id: 'start_project',
-    question: 'How do I start a project with Vrushabh?',
-    keywords: ['start', 'contact', 'hire', 'vrushabh', 'inquire', 'quote', 'blueprint', 'estimate', 'pricing', 'timeline', 'warranty'],
+    question: 'How do I start a project with VOOO LABS?',
+    keywords: ['start', 'contact', 'hire', 'vooo labs', 'inquire', 'quote', 'blueprint', 'estimate', 'pricing', 'timeline', 'warranty'],
     badge: 'Direct Kickoff & Timelines',
     answer:
-      'Share your project goal on our Contact page or message Vrushabh directly on WhatsApp. Typical timelines are 2–3 weeks for Business Websites, 4–6 weeks for Web Apps, and 6–10 weeks for Custom Software, backed by a 30-day post-launch bug-fix support window.',
+      'Share your project goal on our Contact page or message VOOO LABS on WhatsApp. Time is decided after we see your project and shared clearly before work starts, backed by a 30-day post-launch bug-fix support window.',
     keyPoints: [
       'Share your goal, budget band, and brief on vooolabs.in/contact',
-      'Founder reviews scope directly (zero sales middlemen)',
+      'Our team reviews your project and shares clear price and time',
       'Clear written scope, fixed milestones, mutual NDA, and 30-day post-launch warranty',
     ],
     routeLink: '/contact',

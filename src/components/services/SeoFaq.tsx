@@ -30,7 +30,7 @@ const META = [
     color: '#7C3AED',
     soft: '#F1EAFE',
     snippet: 'Ads from day one. SEO and AI take weeks. Full picture inside…',
-    ticks: ['Ads: calls from day one', 'Maps: starts in days', 'SEO & AI: grows in weeks'],
+    ticks: ['Ads: ads showing from day one', 'Maps: starts in days', 'SEO & AI: grows in weeks'],
   },
   {
     icon: Wallet,
@@ -58,7 +58,7 @@ const META = [
     color: '#7C3AED',
     soft: '#F1EAFE',
     snippet: 'Yes. Start with Maps or Ads, website when ready…',
-    ticks: ['Maps profile can start first', 'Ads page works without website', 'Website ready in 2–3 weeks'],
+    ticks: ['Maps profile can start first', 'Ads page works without website', 'Website time decided per project'],
   },
   {
     icon: Megaphone,

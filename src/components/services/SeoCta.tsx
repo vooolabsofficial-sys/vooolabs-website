@@ -63,7 +63,7 @@ const WAYS = [
     id: 'ads',
     label: 'Google Ads',
     tag: 'ADS',
-    benefit: 'Calls from day one',
+    benefit: 'Ads can show from day one',
     color: '#0A0F1E',
     soft: '#FFE9D6',
     tint: '#FFF4E8',

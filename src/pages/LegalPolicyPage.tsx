@@ -151,6 +151,21 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
           </nav>
         </div>
 
+        {/* Company facts — same on every legal page */}
+        <div className="editorial-reveal mb-12 grid gap-3 rounded-3xl border border-slate-200 bg-[#F8F9FC] p-5 sm:grid-cols-2 sm:p-6">
+          {[
+            ['Company', 'VOOO LABS — online company, serving Maharashtra. No fixed office address.'],
+            ['Registration', 'Udyam Registered MSME. Non-GST.'],
+            ['Billing', 'Every payment is billed properly through our own billing software.'],
+            ['Project time', 'Decided after we see your project and shared clearly before work starts. No fixed-day guarantee for every project.'],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80">
+              <p className="text-xs font-black uppercase tracking-widest text-[#5B5BD6]">{k}</p>
+              <p className="mt-1 text-sm font-semibold leading-relaxed text-slate-700">{v}</p>
+            </div>
+          ))}
+        </div>
+
         {/* ══════════════════════════════════════════════════════
             POLICY 1: SCOPE, MILESTONES & DELIVERY TERMS (/legal/terms)
            ══════════════════════════════════════════════════════ */}
@@ -209,7 +224,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                     quotations prior to implementation.
                   </p>
                   <div className="p-4 rounded-xl bg-[#F8F9FC] border border-slate-200/80 text-xs sm:text-sm text-slate-700 font-medium">
-                    <strong className="text-slate-950">Fixed Quote Guarantee:</strong> We
+                    <strong className="text-slate-950">Fixed quote, in writing:</strong> We
                     never bill unapproved hours or surprise overages. If a requirement
                     was not captured in the signed written scope, it will never be secretly added to an invoice.
                   </div>
@@ -347,7 +362,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                     financial penalty or breach of timeline on the part of {COMPANY.legalName}.
                   </p>
                   <p>
-                    For official contract notices, terms clarification, or governance queries, contact our founder &amp; contracts desk directly at{' '}
+                    For official contract notices, terms clarification, or governance queries, contact our team at{' '}
                     <a href={`mailto:${COMPANY.legalEmail}`} className="font-semibold text-slate-900 hover:text-blue-600 underline decoration-slate-300">
                       {COMPANY.legalEmail}
                     </a>.
@@ -823,7 +838,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                     <strong>{LOCATION.region}, India</strong>.
                   </p>
                   <p>
-                    For privacy inquiries, data subject rights, mutual NDA requests, or compliance notices under the DPDP Act, contact our Founder &amp; DPDP Grievance Desk directly at{' '}
+                    For privacy inquiries, data subject rights, mutual NDA requests, or compliance notices under the DPDP Act, contact our team at{' '}
                     <a href={`mailto:${COMPANY.legalEmail}`} className="font-semibold text-slate-900 hover:text-blue-600 underline decoration-slate-300">
                       {COMPANY.legalEmail}
                     </a>.

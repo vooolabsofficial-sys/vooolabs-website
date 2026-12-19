@@ -260,7 +260,7 @@ function setRouteJsonLd(
           name: 'What are typical delivery timelines and post-launch support terms?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Business Websites typically take 2–3 weeks, Custom Web Apps take 4–6 weeks, and Custom Business Software takes 6–10 weeks in phased rollouts. Every launch includes a 30-day complimentary bug-fix support window so your team settles in smoothly.',
+            text: 'Project time is decided after we see the project and is shared clearly, in writing with the price, before work starts. We do not promise the same fixed time for every project. Every launch includes a 30-day complimentary bug-fix support window so your team settles in smoothly.',
           },
         },
         {
@@ -268,7 +268,7 @@ function setRouteJsonLd(
           name: 'Who will work directly on my project?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'You collaborate directly with Vrushabh Santosh Shinde (Founder & Systems Architect) online, serving businesses across Maharashtra—with zero sales middlemen and mutual NDA protection.',
+            text: 'VOOO LABS is an online company serving businesses across Maharashtra. Our team handles your project step by step, with a proper bill for every payment from our own billing software. Project time is decided after we see the project.',
           },
         },
       ],

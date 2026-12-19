@@ -209,7 +209,7 @@ const MODULES: Module[] = [
 const TRUST = [
   {
     icon: CalendarClock,
-    title: 'Ready in 6–10 weeks',
+    title: 'Time decided per project',
     line: 'Clear time and price before we start.',
   },
   {
@@ -668,7 +668,7 @@ export default function SoftwareIncluded() {
                 Time + trust
               </p>
               <h3 className="mt-2 text-2xl font-extrabold leading-tight text-slate-950 sm:text-3xl">
-                Ready in 6–10 weeks.
+                Time decided after we see your project.
                 <span className="block" style={{ color: PURPLE }}>Built around your work.</span>
               </h3>
               <div className="mt-5 flex items-center gap-1.5" aria-hidden="true">
@@ -685,7 +685,7 @@ export default function SoftwareIncluded() {
               </div>
               <div className="mt-2 flex justify-between text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
                 <span>Week 1</span>
-                <span>Launch by week 6–10</span>
+                <span>Launch step by step</span>
               </div>
             </div>
 

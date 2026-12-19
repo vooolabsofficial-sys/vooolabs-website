@@ -94,10 +94,10 @@ const PARTS: Part[] = [
   {
     id: 'time',
     icon: CalendarClock,
-    title: 'Live in 2–3 weeks',
+    title: 'Time decided per project',
     short: 'Clear time before we start',
     detail:
-      'A business website typically goes live in 2–3 weeks. Price and time are clear before work begins. No surprises.',
+      'Time is decided after we see your project. Price and time are clear before work begins. No surprises.',
   },
   {
     id: 'warranty',
@@ -105,7 +105,7 @@ const PARTS: Part[] = [
     title: '30-day warranty',
     short: 'Support after launch',
     detail:
-      'After launch, any bug is fixed free for 30 days. You talk directly to the person who built your website.',
+      'After launch, any bug is fixed free for 30 days. Our team supports your website.',
   },
 ];
 
@@ -140,7 +140,7 @@ function PhoneAnatomy({ activeId, reduce }: { activeId: string; reduce: boolean 
         }`}
         aria-hidden="true"
       >
-        <CalendarClock className="h-3.5 w-3.5" /> Live in 2–3 weeks
+        <CalendarClock className="h-3.5 w-3.5" /> Time decided per project
       </motion.div>
       <motion.div
         animate={reduce ? undefined : { y: [0, -5, 0], rotate: on('warranty') ? 2 : -4 }}

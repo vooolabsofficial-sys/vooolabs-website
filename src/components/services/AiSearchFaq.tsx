@@ -8,7 +8,7 @@ const TICKS: string[][] = [
   ['No fake promise', 'Proper setup, clear facts', 'Monthly report shows truth'],
   ['Weeks, not days', 'Trust builds month by month', 'Report shows movement'],
   ['Clear price before start', 'No surprise charges', 'No long lock-in'],
-  ['Website helps most', 'We can build in 2–3 weeks', 'Start with facts & profiles'],
+  ['Website helps most', 'We can build it for you', 'Start with facts & profiles'],
   ['Everything in your name', 'We only get access', 'Data stays with you'],
 ];
 

@@ -6,7 +6,7 @@ import serviceFaqs from '../../content/serviceFaqs.json';
 const META = [
   { color: '#F97316', soft: '#FFF1E4', ticks: ['Proper work, no shortcuts', 'Real movement in report', 'No “#1 tomorrow” promise'] },
   { color: '#4285F4', soft: '#E8F0FE', ticks: ['Maps starts in days', 'SEO climbs in weeks', 'Monthly movement report'] },
-  { color: '#7C3AED', soft: '#F1EAFE', ticks: ['Free honest check first', 'New website in 2–3 weeks', 'SEO setup included'] },
+  { color: '#7C3AED', soft: '#F1EAFE', ticks: ['Free honest check first', 'New website, time per project', 'SEO setup included'] },
   { color: '#5B5BD6', soft: '#ECECFC', ticks: ['Clear price before start', 'No surprise charges', 'No lock-in contract'] },
   { color: '#F97316', soft: '#FFF1E4', ticks: ['Search Console yours', 'Maps profile yours', 'Leave anytime'] },
   { color: '#4285F4', soft: '#E8F0FE', ticks: ['Position on Google', 'Calls counted', 'Next plan in simple words'] },

@@ -43,8 +43,8 @@ const HOME_FAQS = [
   {
     id: 'faq-timeline', icon: Clock3, accent: '#5B5BD6', soft: '#F0F0FF',
     question: 'How long will it take?',
-    answer: 'A business website usually takes 2 to 3 weeks. A web app or customer portal takes 4 to 6 weeks. Bigger business software takes 6 to 10 weeks, built step by step so you can start using it early.',
-    short: ['Website · 2–3 weeks', 'Web app · 4–6 weeks', 'Software · 6–10 weeks'],
+    answer: 'There is no fixed time for every project. We first see your project, then tell you the clear time before work starts — in writing, with the price.',
+    short: ['Time after we see it', 'Clear before start', 'No fixed-day promise'],
   },
   {
     id: 'faq-what-to-give', icon: MessageCircle, accent: '#7C3AED', soft: '#F5F0FF',
@@ -67,7 +67,7 @@ const HOME_FAQS = [
   {
     id: 'faq-support', icon: HandHeart, accent: '#5B5BD6', soft: '#F0F0FF',
     question: 'Will I get support after launch?',
-    answer: 'Yes. Every launch includes a 30-day bug-fix warranty, so small launch problems are fixed free. After that, we agree a simple support plan together — and you always talk directly to the person who built it.',
+    answer: 'Yes. Every launch includes a 30-day bug-fix warranty, so small launch problems are fixed free. After that, we agree a simple support plan together — and our team stays with you for support.',
     short: ['30-day warranty', 'Direct support', 'No call-centre'],
   },
   {

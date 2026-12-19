@@ -12,9 +12,8 @@ import {
   Server,
   SlidersHorizontal,
   Code2,
-  UserCheck,
+  ReceiptText,
 } from 'lucide-react';
-import { FOUNDER } from '../../content/company';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -70,12 +69,12 @@ const VALUES: ValueItem[] = [
     soft: '#F4EFFD',
   },
   {
-    id: 'founder',
+    id: 'company',
     index: '04',
-    icon: UserCheck,
-    title: 'You talk to the person building it',
+    icon: ReceiptText,
+    title: 'A company you can work with, step by step',
     description:
-      'No sales team, no middleman. The founder who builds your system is the person who answers you.',
+      'You message VOOO LABS and our team handles your project step by step. Every payment is billed properly through our own billing software.',
     accent: '#F97316',
     soft: '#FEF3E8',
   },
@@ -237,22 +236,16 @@ function Scene({ item, reduce }: { item: ValueItem; reduce: boolean }) {
   return (
     <div>
       <div className="flex items-center gap-4">
-        <img
-          src="/images/vrushabh-shinde.webp"
-          alt={FOUNDER.name}
-          width={76}
-          height={76}
-          loading="lazy"
-          className="h-[76px] w-[76px] shrink-0 rounded-3xl object-cover ring-4"
-          style={{ ['--tw-ring-color' as string]: `${accent}33` }}
-        />
+        <span className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-3xl bg-white ring-4" style={{ ['--tw-ring-color' as string]: `${accent}33` }}>
+          <img src="/images/vooolabs-logo.png" alt="VOOO LABS" width={1203} height={201} className="w-16" />
+        </span>
         <div className="min-w-0">
-          <p className="text-base font-black leading-tight text-slate-900">{FOUNDER.name}</p>
+          <p className="text-base font-black leading-tight text-slate-900">VOOO LABS</p>
           <p className="mt-0.5 text-xs font-bold" style={{ color: accent }}>
-            Founder &amp; engineer, VOOO LABS
+            Udyam Registered MSME · Online, Maharashtra
           </p>
           <p className="mt-1 text-xs leading-snug text-slate-500">
-            Online studio, working across Maharashtra.
+            Proper billing for every payment, through our own billing software.
           </p>
         </div>
       </div>
@@ -272,12 +265,12 @@ function Scene({ item, reduce }: { item: ValueItem; reduce: boolean }) {
           transition={{ duration: 0.4, delay: 0.55, ease: EASING }}
           className="w-fit max-w-[88%] rounded-2xl rounded-bl-md border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800"
         >
-          Tell me how your shop works today. I will share an honest plan and time.
+          Tell us how your shop works today. Our team will share a clear price and time.
         </motion.p>
       </div>
       <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs font-semibold text-slate-500">
         <MessageCircle size={13} style={{ color: accent }} />
-        Your message reaches the founder directly.
+        Your message reaches our team.
       </p>
     </div>
   );
@@ -325,8 +318,7 @@ export default function Slide2_ValueStrip() {
             No lock-in. <span className="text-blue-600">Everything stays in your name.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-            Tap each point and see exactly what you get — setup, daily work, ownership and the
-            person behind it.
+            Tap each point and see exactly what you get — setup, daily work, ownership and proper billing.
           </p>
         </motion.div>
 

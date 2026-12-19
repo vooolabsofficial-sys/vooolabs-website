@@ -53,7 +53,7 @@ export default function SoftwareCta() {
           </p>
           <ul className="mt-6 space-y-2.5">
             {[
-              'Ready in 6–10 weeks',
+              'Time decided per project',
               '100% code and data in your name',
               'Built around your daily work',
             ].map((point) => (

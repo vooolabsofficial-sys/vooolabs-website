@@ -168,7 +168,7 @@ const MODULES: {
 const TRUST = [
   {
     icon: CalendarClock,
-    title: 'Ready in 4–6 weeks',
+    title: 'Time decided per project',
     line: 'Clear price and time before we start.',
   },
   {
@@ -540,7 +540,7 @@ export default function WebAppsIncluded() {
                         Customer sees it. You control it.
                       </span>
                       <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold">
-                        4–6 weeks
+                        time per project
                       </span>
                     </div>
                   </motion.div>
@@ -565,14 +565,14 @@ export default function WebAppsIncluded() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h3 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-                Ready in 4–6 weeks. Built around your customers.
+                Built around your customers. Time decided after we see your project.
               </h3>
               <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">
                 We first understand your booking and status steps, then build
                 only what your business needs.
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-1.5" aria-label="Four to six week timeline">
+            <div className="flex shrink-0 items-center gap-1.5" aria-label="Project steps">
               {[1, 2, 3, 4, 5, 6].map((week) => (
                 <span
                   key={week}
@@ -582,7 +582,7 @@ export default function WebAppsIncluded() {
                   {week}
                 </span>
               ))}
-              <span className="ml-1 text-xs font-bold text-slate-500">weeks</span>
+              <span className="ml-1 text-xs font-bold text-slate-500">steps</span>
             </div>
           </div>
 

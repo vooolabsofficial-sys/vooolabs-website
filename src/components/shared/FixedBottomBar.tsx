@@ -16,7 +16,7 @@ function getPageContext(pathname: string): PageContextSpec {
     return {
       label: '01 · Business Websites',
       waLabel: 'Discuss Website',
-      waText: 'Hi Vrushabh, I want to discuss building a high-speed business website with VOOO LABS.',
+      waText: 'Hello VOOO LABS, I want to discuss building a high-speed business website with VOOO LABS.',
       selectedService: 'Business Websites',
     };
   }
@@ -24,7 +24,7 @@ function getPageContext(pathname: string): PageContextSpec {
     return {
       label: '02 · Custom Web Apps',
       waLabel: 'Discuss Web App',
-      waText: 'Hi Vrushabh, I want to discuss building a custom web app or client portal with VOOO LABS.',
+      waText: 'Hello VOOO LABS, I want to discuss building a custom web app or client portal with VOOO LABS.',
       selectedService: 'Custom Web Apps & Portals',
     };
   }
@@ -32,7 +32,7 @@ function getPageContext(pathname: string): PageContextSpec {
     return {
       label: '03 · Business Software',
       waLabel: 'Discuss Software',
-      waText: 'Hi Vrushabh, I want to discuss custom business software for internal operations with VOOO LABS.',
+      waText: 'Hello VOOO LABS, I want to discuss custom business software for internal operations with VOOO LABS.',
       selectedService: 'Custom Business Software',
     };
   }
@@ -40,7 +40,7 @@ function getPageContext(pathname: string): PageContextSpec {
     return {
       label: 'Core Systems Overview',
       waLabel: 'Discuss Systems',
-      waText: 'Hi Vrushabh, I would like to review the 4 Core Systems for my business.',
+      waText: 'Hello VOOO LABS, I would like to review the 4 Core Systems for my business.',
       selectedService: 'Business Websites',
     };
   }
@@ -48,7 +48,7 @@ function getPageContext(pathname: string): PageContextSpec {
     return {
       label: '04.1 · Technical Google SEO',
       waLabel: 'Ask About SEO',
-      waText: 'Hi Vrushabh, I want to discuss technical Google SEO and crawl architecture for my business.',
+      waText: 'Hello VOOO LABS, I want to discuss technical Google SEO and crawl architecture for my business.',
       selectedService: 'Google SEO, GEO, AEO & Ads',
     };
   }
@@ -56,7 +56,7 @@ function getPageContext(pathname: string): PageContextSpec {
     return {
       label: '04.2 · ChatGPT, GEO & AEO',
       waLabel: 'Ask About GEO/AEO',
-      waText: 'Hi Vrushabh, I want to discuss Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), JSON-LD schema, and llms.txt.',
+      waText: 'Hello VOOO LABS, I want to discuss Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), JSON-LD schema, and llms.txt.',
       selectedService: 'Google SEO, GEO, AEO & Ads',
     };
   }
@@ -64,7 +64,7 @@ function getPageContext(pathname: string): PageContextSpec {
     return {
       label: '04.3 · Google Maps Local',
       waLabel: 'Discuss Maps',
-      waText: 'Hi Vrushabh, I want to discuss Google Maps 3-Pack and local geo presence optimization.',
+      waText: 'Hello VOOO LABS, I want to discuss Google Maps 3-Pack and local geo presence optimization.',
       selectedService: 'Google SEO, GEO, AEO & Ads',
     };
   }
@@ -72,7 +72,7 @@ function getPageContext(pathname: string): PageContextSpec {
     return {
       label: '04.4 · Targeted Google Ads',
       waLabel: 'Discuss Ads',
-      waText: 'Hi Vrushabh, I want to discuss targeted Google Search Ads and attributed landing pages.',
+      waText: 'Hello VOOO LABS, I want to discuss targeted Google Search Ads and attributed landing pages.',
       selectedService: 'Google SEO, GEO, AEO & Ads',
     };
   }
@@ -80,29 +80,29 @@ function getPageContext(pathname: string): PageContextSpec {
     return {
       label: '04 · SEO, GEO, AEO & Ads',
       waLabel: 'Ask About Discovery',
-      waText: 'Hi Vrushabh, I want to discuss Google SEO, GEO (Generative Engine Optimization), AEO, and Ads with VOOO LABS.',
+      waText: 'Hello VOOO LABS, I want to discuss Google SEO, GEO (Generative Engine Optimization), AEO, and Ads with VOOO LABS.',
       selectedService: 'Google SEO, GEO, AEO & Ads',
     };
   }
   if (pathname === '/about') {
     return {
-      label: 'Studio Manifesto · Vrushabh Shinde',
-      waLabel: 'Chat with Founder',
-      waText: 'Hi Vrushabh, I read your studio manifesto and would like to connect directly.',
+      label: 'About VOOO LABS',
+      waLabel: 'Chat with VOOO LABS',
+      waText: 'Hello VOOO LABS, I read about VOOO LABS and would like to discuss my business.',
     };
   }
   if (pathname === '/contact') {
     return {
       label: 'Scope & Project Inquiry',
       waLabel: 'Direct WhatsApp',
-      waText: 'Hi Vrushabh, I am preparing a project inquiry and would like to connect on WhatsApp.',
+      waText: 'Hello VOOO LABS, I am preparing a project inquiry and would like to connect on WhatsApp.',
     };
   }
   if (pathname.startsWith('/legal')) {
     return {
       label: 'IP Rights & Source Code Transfer',
       waLabel: 'Legal Inquiries',
-      waText: 'Hi Vrushabh, I have a question regarding code ownership and contract terms.',
+      waText: 'Hello VOOO LABS, I have a question regarding code ownership and contract terms.',
     };
   }
   return {

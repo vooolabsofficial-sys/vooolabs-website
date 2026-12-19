@@ -67,12 +67,12 @@ export default function NotFoundPage() {
 
         {/* HEADLINE */}
         <h1 className="notfound-reveal text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] text-slate-950 leading-[1.12] mb-5 max-w-3xl">
-          Sorry, We Could Not Find That Page.
+          This page is not here.
         </h1>
 
         {/* SUBHEADLINE */}
         <p className="notfound-reveal text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed mb-10 font-normal">
-          The link may have moved, expired, or been mistyped. Jump to one of our core pages below or reach out directly via our Contact page.
+          The link may have moved or been typed wrong. Go to the home page, see our services, or message VOOO LABS on WhatsApp — our team will help.
         </p>
 
         {/* DUAL LIQUID CTAS */}
@@ -84,7 +84,7 @@ export default function NotFoundPage() {
             size="lg"
             magnetic={true}
           >
-            <span>Back to Studio Home</span>
+            <span>Back to Home</span>
             <ArrowRight size={16} />
           </LiquidButton>
 
@@ -95,7 +95,18 @@ export default function NotFoundPage() {
             size="lg"
             magnetic={true}
           >
-            <span>Request Scope &amp; Quote</span>
+            <span>Contact VOOO LABS</span>
+          </LiquidButton>
+          <LiquidButton
+            href={`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent('Hello VOOO LABS, I came to a page that is not working. I want to talk about my business.')}`}
+            target="_blank"
+            rel="noreferrer"
+            variant="whatsapp"
+            rounded="pill"
+            size="lg"
+            magnetic={true}
+          >
+            <span>Message on WhatsApp</span>
           </LiquidButton>
         </div>
 
@@ -111,7 +122,7 @@ export default function NotFoundPage() {
               className="group p-4 rounded-xl border border-slate-200/80 bg-[#F8F9FC] hover:bg-white hover:border-slate-300 transition-all flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[11px] text-blue-600 font-semibold">01 · ARCHITECTURE</span>
+                <span className="font-mono text-[11px] text-blue-600 font-semibold">01 · SERVICES</span>
                 <Layers size={14} className="text-slate-400 group-hover:text-blue-600 transition-colors" />
               </div>
               <div>
@@ -125,12 +136,12 @@ export default function NotFoundPage() {
               className="group p-4 rounded-xl border border-slate-200/80 bg-[#F8F9FC] hover:bg-white hover:border-slate-300 transition-all flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[11px] text-purple-600 font-semibold">02 · DISCOVERY</span>
+                <span className="font-mono text-[11px] text-purple-600 font-semibold">02 · GOOGLE & AI</span>
                 <Search size={14} className="text-slate-400 group-hover:text-purple-600 transition-colors" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-950 mb-1">Google SEO & AI Search</h3>
-                <p className="text-xs text-slate-500 font-normal">Machine-readable schema, Google Maps, and AI citations.</p>
+                <p className="text-xs text-slate-500 font-normal">Google Search, Maps, Ads and AI answers.</p>
               </div>
             </Link>
 
@@ -139,12 +150,12 @@ export default function NotFoundPage() {
               className="group p-4 rounded-xl border border-slate-200/80 bg-[#F8F9FC] hover:bg-white hover:border-slate-300 transition-all flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[11px] text-orange-600 font-semibold">03 · STUDIO</span>
+                <span className="font-mono text-[11px] text-orange-600 font-semibold">03 · COMPANY</span>
                 <Building2 size={14} className="text-slate-400 group-hover:text-orange-600 transition-colors" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-950 mb-1">About VOOO LABS</h3>
-                <p className="text-xs text-slate-500 font-normal">Direct founder engineering and full IP ownership.</p>
+                <p className="text-xs text-slate-500 font-normal">Our team, proper billing and full IP ownership.</p>
               </div>
             </Link>
           </div>
@@ -154,9 +165,9 @@ export default function NotFoundPage() {
         <div className="notfound-reveal mt-12 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500 font-mono">
           <div className="flex items-center gap-2">
             <Compass size={13} className="text-blue-600" />
-            <span>VOOO LABS Client Routing Engine</span>
+            <span>VOOO LABS · Online company, Maharashtra</span>
           </div>
-          <span>Direct Desk: {COMPANY.email}</span>
+          <span>Email: {COMPANY.email}</span>
         </div>
 
       </div>

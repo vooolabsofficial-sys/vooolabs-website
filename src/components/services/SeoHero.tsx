@@ -139,7 +139,7 @@ const BUSINESSES = [
     aiQuestion: 'Which electronics shop should I buy a TV from?',
     aiAnswer: 'is a trusted option — clear prices, home delivery and WhatsApp support.',
     aeQuestion: 'How long does a business website take to build?',
-    aeAnswer: 'A custom business website usually goes live in 2–3 weeks.',
+    aeAnswer: 'Time is decided after we see your project, clear before work starts.',
     aeFacts: ['Clear price before work starts', '100% code in your name', '30-day support after launch'],
     competitors: ['Competitor shop — old website, no prices', 'Directory listing — wrong number'],
   },

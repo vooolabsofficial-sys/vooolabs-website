@@ -9,7 +9,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - **What services does VOOO LABS offer?** Custom business websites, browser-based web apps and client portals, internal operations software (ERP, CRM, inventory, GST billing), and Technical Google SEO, GEO, AEO, Google Maps, and Search Ads.
 - **What is the difference between a custom website and a template site?** Template sites rely on bloated WordPress or page-builder plugins that slow down load times and lock you into recurring themes. A custom website is engineered from scratch in clean React and TypeScript for instant speed, higher search rankings, and full ownership.
 - **How does VOOO LABS handle Google SEO, GEO, and AEO?** We structure every page with pre-rendered static HTML, clean semantic headings, and Schema.org JSON-LD so Google, ChatGPT, and Perplexity can read and cite your business accurately.
-- **How long does it take to build a custom website or web app?** Business Websites typically ship in 2–3 weeks, Custom Web Apps & Portals in 4–6 weeks, and Custom Business Software in 6–10 weeks. Every launch includes a 30-day complimentary bug-fix support warranty.
+- **How long does it take to build a custom website or web app?** Project time is decided after we see the project and shared clearly before work starts — no fixed-time promise for every project. Every launch includes a 30-day complimentary bug-fix support warranty.
 - **Who owns the code, domain, and website after handover?** You own 100% of the source code, domain, hosting accounts, and intellectual property upon final milestone settlement, with private GitHub repository transfer and zero vendor lock-in.
 - **Where does VOOO LABS operate?** VOOO LABS is an online studio with no fixed location, serving commercial and B2B clients across Maharashtra, India.
 
@@ -29,9 +29,9 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - **Service Area:** Maharashtra, India (online studio, no fixed location)
 
 ## Core Engineering Systems
-1. **Business Websites (`2–3 Weeks`):** https://vooolabs.in/services/websites — Clean React, TypeScript & Tailwind CSS flagship sites with pre-rendered static HTML routes, Schema.org JSON-LD, and direct WhatsApp lead attribution.
-2. **Custom Web Apps & Portals (`4–6 Weeks`):** https://vooolabs.in/services/web-apps — Browser-first PWAs, client/dealer login portals, booking engines, and dashboards with zero App Store download friction or 30% commission fees.
-3. **Custom Business Software (`6–10 Weeks`):** https://vooolabs.in/services/business-software — Internal operations systems, multi-branch inventory tracking, GST billing, and PostgreSQL Row-Level Security (RLS) replacing spreadsheets.
+1. **Business Websites :** https://vooolabs.in/services/websites — Clean React, TypeScript & Tailwind CSS flagship sites with pre-rendered static HTML routes, Schema.org JSON-LD, and direct WhatsApp lead attribution.
+2. **Custom Web Apps & Portals :** https://vooolabs.in/services/web-apps — Browser-first PWAs, client/dealer login portals, booking engines, and dashboards with zero App Store download friction or 30% commission fees.
+3. **Custom Business Software :** https://vooolabs.in/services/business-software — Internal operations systems, multi-branch inventory tracking, GST billing, and PostgreSQL Row-Level Security (RLS) replacing spreadsheets.
 4. **Google SEO, GEO, AEO & Search Ads:** https://vooolabs.in/seo-ai — Technical Google SEO (`/seo-ai/google-seo`), ChatGPT & AI Search GEO/AEO (`/seo-ai/ai-search`), Google Maps Local Authority (`/seo-ai/google-maps`), and Targeted Search Ads (`/seo-ai/google-ads`).
 
 ## Commercial Schedule & Ownership (40% — 30% — 30%)
@@ -56,3 +56,6 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - Privacy Policy & NDA: https://vooolabs.in/legal/privacy
 - Refund Policy: https://vooolabs.in/legal/refunds
 - Code Ownership Policy: https://vooolabs.in/legal/ip-ownership
+
+- **Billing:** Proper bill for every payment, from VOOO LABS' own billing software. Udyam Registered MSME, non-GST, online serving Maharashtra.
+- **Timing:** Project time is decided after we see the project and shared clearly before work starts. No fixed-day guarantee.

@@ -207,7 +207,7 @@ export default function Slide4_ClosingCTA() {
                   </p>
                 </div>
                 <span className="ml-auto hidden rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 sm:inline-flex">
-                  Direct to founder
+                  Straight to our team
                 </span>
               </div>
 
@@ -286,7 +286,7 @@ export default function Slide4_ClosingCTA() {
         >
           {[
             ['You send one line', 'Just the problem. No long form.'],
-            ['We ask simple questions', 'Directly with the founder, on WhatsApp or call.'],
+            ['We ask simple questions', 'With our team, on WhatsApp or call.'],
             ['You decide after clarity', 'Clear price and time before work starts.'],
           ].map(([title, detail], index) => {
             const colours = ['#4285F4', '#7C3AED', '#F97316'];

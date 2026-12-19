@@ -99,10 +99,10 @@ const WAYS = [
     tab: 'Google Ads',
     word: 'DAY ONE',
     title: 'Google Ads',
-    what: 'Your ad shows on top of Google from day one. One tap opens a fast page, next tap is WhatsApp to you.',
-    benefit: 'Calls from day one — budget in your control.',
+    what: 'Your ad can show on top of Google from day one, after Google approval. One tap opens a fast page, next tap is WhatsApp to you.',
+    benefit: 'Ads can show from day one — budget in your control.',
     ticks: ['You set the daily budget', 'Fast page made for enquiries', 'Every enquiry tracked'],
-    time: 'Works day one',
+    time: 'Can show day one',
     link: '/seo-ai/google-ads',
     linkLabel: 'See Google Ads',
     color: '#0A0F1E',
@@ -448,7 +448,7 @@ const SCENES: Record<Way['id'], React.ComponentType<{ still: boolean }>> = {
 
 /* ── Honest timeline ───────────────────────────────────────────────── */
 const TIMELINE = [
-  { label: 'Google Ads', note: 'Calls from day one', width: '14%', color: '#0A0F1E', bar: '#F97316' },
+  { label: 'Google Ads', note: 'Ads can show from day one', width: '14%', color: '#0A0F1E', bar: '#F97316' },
   { label: 'Google Maps', note: 'Profile live in days', width: '34%', color: '#4F46C8', bar: '#5B5BD6' },
   { label: 'Google Search · SEO', note: 'Climbs over weeks', width: '78%', color: '#EA580C', bar: '#F97316' },
   { label: 'AI Search · GEO/AEO', note: 'AI learns over weeks', width: '92%', color: '#6D28D9', bar: '#7C3AED' },
@@ -747,7 +747,7 @@ export default function SeoWays() {
             Honest time
           </p>
           <h3 className="relative mt-2 max-w-2xl text-3xl font-black leading-tight tracking-tight text-slate-950 sm:text-4xl">
-            SEO takes weeks, not days. Ads work from day one.
+            SEO takes weeks, not days. Ads can show from day one.
           </h3>
           <p className="relative mt-3 max-w-2xl text-base font-medium leading-relaxed text-slate-700 sm:text-lg">
             Anyone promising “#1 tomorrow” is not telling the truth. We set everything up

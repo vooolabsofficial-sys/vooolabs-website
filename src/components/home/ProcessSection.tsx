@@ -8,9 +8,9 @@ import {
 const EASING = [0.22, 1, 0.36, 1] as const;
 
 const PROJECTS = [
-  { id: 'website', label: 'Website', time: '2–3 weeks', note: 'From first call to live website' },
-  { id: 'webapp', label: 'Web app / portal', time: '4–6 weeks', note: 'From first call to customer login' },
-  { id: 'software', label: 'Business software', time: '6–10 weeks', note: 'Built in phases, used step by step' },
+  { id: 'website', label: 'Website', time: 'Time per project', note: 'Time decided after we see your project' },
+  { id: 'webapp', label: 'Web app / portal', time: 'Time per project', note: 'Clear price and time before we start' },
+  { id: 'software', label: 'Business software', time: 'Time per project', note: 'Built step by step, used as it grows' },
 ] as const;
 
 type ProjectId = (typeof PROJECTS)[number]['id'];
@@ -259,7 +259,7 @@ export default function ProcessSection() {
         </div>
 
         <p className="mt-6 text-center text-sm font-semibold text-slate-600">
-          Websites <strong className="text-slate-950">2–3 weeks</strong> · Web apps <strong className="text-slate-950">4–6 weeks</strong> · Business software <strong className="text-slate-950">6–10 weeks</strong> · Every launch includes a <strong className="text-slate-950">30-day bug-fix warranty</strong>.
+          Time is <strong className="text-slate-950">decided after we see your project</strong> and clear before work starts · Every launch includes a <strong className="text-slate-950">30-day bug-fix warranty</strong>.
         </p>
 
         <ol className="sr-only">

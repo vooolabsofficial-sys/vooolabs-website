@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Check, CheckCheck, Mail, MessageCircle, Phone } from 'lucide-react';
-import { COMPANY, FOUNDER } from '../../content/company';
+import { COMPANY } from '../../content/company';
 
 const PROBLEMS = [
-  { id: 'website', label: 'I need a website', color: '#4285F4', msg: 'Hello Vrushabh, I need a website for my business. What will it cost and how long will it take?', reply: 'Sure. Tell me about your business — I will share a clear price and time before we start.' },
-  { id: 'excel', label: 'Excel is a mess', color: '#7C3AED', msg: 'Hello Vrushabh, our customers and orders are in Excel and we keep missing follow-ups. Can you build a system?', reply: 'Yes. We will first understand how you work today, then build only what you need — at a price that fits.' },
-  { id: 'google', label: 'Not found on Google', color: '#F97316', msg: 'Hello Vrushabh, customers cannot find my business on Google. Can you help?', reply: 'Yes. I will check where you stand today and tell you honestly what will work — no fake promises.' },
-  { id: 'portal', label: 'Customers keep calling', color: '#5B5BD6', msg: 'Hello Vrushabh, customers keep calling to ask status. I want one link they can open.', reply: 'That is exactly a client portal. One link, no app download. Let us talk about your business first.' },
+  { id: 'website', label: 'I need a website', color: '#4285F4', msg: 'Hello VOOO LABS, I need a website for my business. What will it cost and how long will it take?', reply: 'Sure. Tell us about your business — we will share a clear price and time before we start.' },
+  { id: 'excel', label: 'Excel is a mess', color: '#7C3AED', msg: 'Hello VOOO LABS, our customers and orders are in Excel and we keep missing follow-ups. Can you build a system?', reply: 'Yes. We will first understand how you work today, then build only what you need — at a price that fits.' },
+  { id: 'google', label: 'Not found on Google', color: '#F97316', msg: 'Hello VOOO LABS, customers cannot find my business on Google. Can you help?', reply: 'Yes. Our team will check where you stand today and tell you honestly what will work — no fake promises.' },
+  { id: 'portal', label: 'Customers keep calling', color: '#5B5BD6', msg: 'Hello VOOO LABS, customers keep calling to ask status. I want one link they can open.', reply: 'That is exactly a client portal. One link, no app download. Tell us about your business first.' },
 ] as const;
 
-const STEPS = ['You message', 'Founder replies', 'Clear price & time', 'You decide'] as const;
+const STEPS = ['You message', 'Our team replies', 'Clear price & time', 'You decide'] as const;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function ContactHero() {
@@ -42,7 +42,7 @@ export default function ContactHero() {
           </h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">
             Good design should not cost a fortune. Pick your problem — your message is ready.
-            It goes straight to the founder, not a sales team.
+            It goes to the VOOO LABS team, who will understand your work first.
           </p>
 
           <div className="mt-7 grid grid-cols-2 gap-3" role="group" aria-label="Pick your problem">
@@ -81,10 +81,10 @@ export default function ContactHero() {
             className="relative mx-auto w-full max-w-[400px] rounded-[2.2rem] border border-slate-200 bg-white p-3 shadow-[0_35px_70px_-25px_rgba(10,15,30,0.35)] [transform-style:preserve-3d]">
             <div className="rounded-[1.8rem] bg-[#F4F6FB] p-4" style={{ background: `linear-gradient(160deg, ${problem.color}14, #F4F6FB 55%)` }}>
               <div className="flex items-center gap-3 border-b border-slate-200/80 pb-3">
-                <img src="/images/vrushabh-shinde.webp" alt={FOUNDER.name} className="h-11 w-11 rounded-full object-cover ring-2 ring-white" />
+                <img src="/images/vooolabs-logo.png" alt="VOOO LABS" className="h-11 w-11 rounded-full bg-white object-contain p-1 ring-2 ring-white" />
                 <div>
-                  <p className="text-sm font-extrabold text-slate-950">Vrushabh · Founder</p>
-                  <p className="text-xs font-semibold" style={{ color: problem.color }}>VOOO LABS · replies himself</p>
+                  <p className="text-sm font-extrabold text-slate-950">VOOO LABS Team</p>
+                  <p className="text-xs font-semibold" style={{ color: problem.color }}>VOOO LABS · team replies</p>
                 </div>
                 <span className="ml-auto rounded-full bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 shadow-sm">Demo chat</span>
               </div>

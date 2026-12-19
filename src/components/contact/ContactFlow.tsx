@@ -4,7 +4,7 @@ import {
   ArrowRight, Check, CheckCheck, Globe, LineChart, Mail, MessageCircle,
   Phone, Search, Sparkles, UserRound,
 } from 'lucide-react';
-import { COMPANY, FOUNDER } from '../../content/company';
+import { COMPANY } from '../../content/company';
 
 const PROBLEMS = [
   { id: 'website', label: 'I need a website', icon: Globe, color: '#4285F4', line: 'I need a website for my business.' },
@@ -36,7 +36,7 @@ export default function ContactFlow() {
 
   const message = useMemo(() => {
     const lines = [
-      `Hello Vrushabh, I am ${name.trim() || '…'}.`,
+      `Hello VOOO LABS, I am ${name.trim() || '…'}.`,
       problem.line,
     ];
     if (business.trim()) lines.push(`Business: ${business.trim()}`);
@@ -183,8 +183,8 @@ export default function ContactFlow() {
             <MessageCircle size={20} /> Open WhatsApp — message ready <ArrowRight size={18} />
           </motion.button>
           <p className="mt-3 text-center text-sm leading-relaxed text-slate-500">
-            This page sends nothing. WhatsApp opens with your message ready — you press send.
-            The founder replies himself. No sales team, no pressure.
+            This page sends nothing. WhatsApp opens with your message ready — you press send. Every payment is billed properly.
+            Our team replies. No pressure, no fake urgency.
           </p>
           {opened && (
             <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
@@ -204,12 +204,12 @@ export default function ContactFlow() {
             <div className="rounded-[1.8rem] p-4 transition-colors duration-500"
               style={{ background: `linear-gradient(165deg, ${problem.color}16, #F4F6FB 55%)` }}>
               <div className="flex items-center gap-3 border-b border-slate-200/80 pb-3">
-                <img src="/images/vrushabh-shinde.webp" alt={FOUNDER.name}
-                  className="h-11 w-11 rounded-full object-cover ring-2 ring-white" />
+                <img src="/images/vooolabs-logo.png" alt="VOOO LABS"
+                  className="h-11 w-11 rounded-full bg-white object-contain p-1 ring-2 ring-white" />
                 <div>
-                  <p className="text-sm font-extrabold text-slate-950">Vrushabh · Founder</p>
+                  <p className="text-sm font-extrabold text-slate-950">VOOO LABS Team</p>
                   <p className="text-xs font-semibold transition-colors" style={{ color: problem.color }}>
-                    VOOO LABS · replies himself
+                    VOOO LABS · team replies
                   </p>
                 </div>
                 <span className="ml-auto rounded-full bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 shadow-sm">
@@ -233,7 +233,7 @@ export default function ContactFlow() {
                     transition={{ type: 'spring', stiffness: 260, damping: 17 }}
                     className="mt-3 flex items-center gap-2 rounded-xl bg-[#0A0F1E] px-4 py-3 text-sm font-bold text-white shadow-lg">
                     <Sparkles size={16} style={{ color: problem.color }} />
-                    Ready! One tap and it reaches the founder.
+                    Ready! One tap and it reaches VOOO LABS.
                   </motion.div>
                 ) : (
                   <p className="mt-3 text-center text-sm font-semibold text-slate-500">
@@ -277,7 +277,7 @@ export default function ContactFlow() {
           </span>
           <span>
             <span className="block text-base font-extrabold text-slate-950">Call us</span>
-            <span className="block text-sm font-semibold text-slate-500">Talk to the founder directly</span>
+            <span className="block text-sm font-semibold text-slate-500">Talk to our team</span>
           </span>
         </a>
         <a href={mailUrl}

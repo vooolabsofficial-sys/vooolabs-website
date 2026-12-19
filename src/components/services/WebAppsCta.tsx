@@ -47,7 +47,7 @@ export default function WebAppsCta() {
           </p>
           <ul className="mt-6 space-y-2.5">
             {[
-              'Ready in 4–6 weeks',
+              'Time decided per project',
               'No app download for customers',
               '100% code in your name',
             ].map((point) => (

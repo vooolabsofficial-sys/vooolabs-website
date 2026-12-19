@@ -23,7 +23,7 @@ const TICKS: string[][] = [
   ['Opens from one link', 'Save to home screen', 'No Play Store wait'],
   ['Mobile number + OTP', 'No password to forget', 'Only their own data'],
   ['UPI and card payment', 'Receipt saved inside', 'Payment status clear'],
-  ['Clear price first', 'Ready in 4–6 weeks', 'No surprise charges'],
+  ['Clear price first', 'Time decided per project', 'No surprise charges'],
   ['100% code yours', 'Customer data yours', 'No per-user rent'],
   ['30-day warranty', 'Direct support', 'Updates without app store'],
   ['Your rules first', 'Your booking steps', 'Zero templates'],

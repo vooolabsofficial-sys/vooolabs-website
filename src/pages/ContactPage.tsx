@@ -58,7 +58,7 @@ export default function ContactPage() {
             })}
           </div>
           <p className="mt-8 text-center text-sm font-semibold text-slate-500">
-            Online studio · Serving Maharashtra · Udyam Registered MSME · Started 2025, team of two
+            Online studio · Serving Maharashtra · Udyam Registered MSME · Started 2025
           </p>
         </section>
       </div>

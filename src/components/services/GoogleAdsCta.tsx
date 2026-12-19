@@ -5,7 +5,7 @@ import { ArrowRight, Check, Mail, Megaphone, MessageCircle, Phone, Zap } from 'l
 import { COMPANY } from '../../content/company';
 
 const PROBLEMS = [
-  { id: 'nocalls', label: 'No calls coming', word: 'CALLS', color: '#F97316', soft: '#FFF1E6', msg: 'Hello VOOO LABS, I want Google Ads that bring calls from day one. Please share price and time.' },
+  { id: 'nocalls', label: 'No calls coming', word: 'CALLS', color: '#F97316', soft: '#FFF1E6', msg: 'Hello VOOO LABS, I want Google Ads that bring ads showing from day one. Please share price and time.' },
   { id: 'waste', label: 'Ad money is wasted', word: 'HONEST', color: '#0A0F1E', soft: '#E9EBF2', msg: 'Hello VOOO LABS, my ad money is being wasted with no clear result. I want honest tracking and budget control. Please share price and time.' },
   { id: 'rival', label: 'Competitor ad shows first', word: 'FIRST', color: '#4285F4', soft: '#E8F0FE', msg: 'Hello VOOO LABS, my competitor ad shows first on Google. I want my ad on top with a fast page. Please share price and time.' },
   { id: 'slow', label: 'Website is slow', word: 'FAST', color: '#7C3AED', soft: '#F1EAFE', msg: 'Hello VOOO LABS, my website is slow and ad visitors leave. I want a fast landing page with WhatsApp. Please share price and time.' },
@@ -42,7 +42,7 @@ export default function GoogleAdsCta() {
             })}
           </div>
           <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-bold text-slate-600">
-            <span className="flex items-center gap-1.5"><Check size={17} style={{ color: p.color }} strokeWidth={3.2} /> Calls from day one</span>
+            <span className="flex items-center gap-1.5"><Check size={17} style={{ color: p.color }} strokeWidth={3.2} /> Ads can show from day one</span>
             <span className="flex items-center gap-1.5"><Check size={17} style={{ color: p.color }} strokeWidth={3.2} /> Budget in your hands</span>
             <span className="flex items-center gap-1.5"><Check size={17} style={{ color: p.color }} strokeWidth={3.2} /> Account in your name</span>
           </p>

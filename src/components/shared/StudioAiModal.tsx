@@ -67,8 +67,8 @@ export default function StudioAiModal() {
   const currentQuestionForWhatsapp = activeDisplay ? activeDisplay.question : searchQuery.trim();
   const whatsappUrl = `${whatsappLink}?text=${encodeURIComponent(
     currentQuestionForWhatsapp
-      ? `Hi Vrushabh, I checked VOOO LABS online and wanted to ask: "${currentQuestionForWhatsapp}"`
-      : 'Hi Vrushabh, I checked VOOO LABS online and want to discuss a project.'
+      ? `Hello VOOO LABS, I checked VOOO LABS online and wanted to ask: "${currentQuestionForWhatsapp}"`
+      : 'Hello VOOO LABS, I checked VOOO LABS online and want to discuss a project.'
   )}`;
 
   const chatGptVerifyUrl = `https://chatgpt.com/?q=${encodeURIComponent(
@@ -276,7 +276,7 @@ export default function StudioAiModal() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs transition-colors shadow-sm cursor-pointer"
               >
                 <MessageSquare size={13} />
-                <span>Ask Vrushabh on WhatsApp →</span>
+                <span>Ask VOOO LABS on WhatsApp →</span>
               </a>
             </div>
           </motion.div>

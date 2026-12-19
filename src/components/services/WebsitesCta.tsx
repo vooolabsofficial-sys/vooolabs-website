@@ -43,7 +43,7 @@ export default function WebsitesCta() {
 
           <ul className="mt-6 space-y-2.5">
             {[
-              'Live in 2–3 weeks',
+              'Time decided per project',
               '100% code and domain in your name',
               'Zero templates, zero lock-in',
             ].map((point) => (

@@ -58,7 +58,7 @@ const SERVICES: Service[] = [
     href: '/services/websites',
     color: '#4285F4',
     tint: '#EEF4FE',
-    time: '2–3 weeks',
+    time: 'Time per project',
     description: 'A website that helps customers call or message you.',
     gets: [
       'Opens fast and well on any phone',
@@ -74,7 +74,7 @@ const SERVICES: Service[] = [
     href: '/services/web-apps',
     color: '#5B5BD6',
     tint: '#EFEFFB',
-    time: '4–6 weeks',
+    time: 'Time per project',
     description:
       'Customers log in and check their booking or order status themselves.',
     gets: [
@@ -91,7 +91,7 @@ const SERVICES: Service[] = [
     href: '/services/business-software',
     color: '#7C3AED',
     tint: '#F3EEFD',
-    time: '6–10 weeks',
+    time: 'Time per project',
     description: 'Your daily work in one screen, instead of Excel and registers.',
     gets: [
       'Customers, follow-up reminders and orders',

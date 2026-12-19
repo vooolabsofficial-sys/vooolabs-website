@@ -5,7 +5,7 @@ import serviceFaqs from '../../content/serviceFaqs.json';
 
 const TICKS: string[][] = [
   ['You set the daily limit', 'Example ₹500/day', 'Pause anytime'],
-  ['Ads show from day one', 'Calls can start same day', 'No waiting for weeks'],
+  ['Ads can show from day one', 'Enquiries tracked honestly', 'No waiting for weeks'],
   ['No fake call guarantee', 'Honest spend tracking', 'Real enquiry count'],
   ['Clear price before start', 'Ad spend separate, yours', 'No surprise charges'],
   ['Account in your name', 'Billing stays yours', 'We only get access'],
@@ -58,7 +58,7 @@ export default function GoogleAdsFaq() {
                 <motion.div key={item.id} initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -12 }} transition={{ duration: 0.32 }}>
                   <p className="flex items-center gap-2.5">
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl text-white" style={{ background: color }}><Megaphone size={22} /></span>
-                    <span><span className="block font-black text-slate-950">Straight answer</span><span className="block text-sm font-semibold" style={{ color }}>Google Ads · Calls from day one</span></span>
+                    <span><span className="block font-black text-slate-950">Straight answer</span><span className="block text-sm font-semibold" style={{ color }}>Google Ads · Ads can show from day one</span></span>
                   </p>
                   <p className="mt-5 text-lg font-semibold leading-relaxed text-slate-700">{item.answer}</p>
                   <div className="mt-5 space-y-2.5">

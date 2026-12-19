@@ -32,24 +32,24 @@
    Upon Milestone 03 final settlement, full copyright and custom repository ownership transfer cleanly to the client's GitHub organization with zero code rental or exit penalties.
 3. **Direct Client-Owned Infrastructure Billing:**
    Domains, Vercel/AWS/Cloudflare hosting, and PostgreSQL/Supabase databases stay registered directly in the client's name and billed at actual provider cost.
-4. **Founder-Led Accountability & Written Scope Lock:**
-   Clients communicate directly with the engineer building their system (`Vrushabh Santosh Shinde`) under written scope agreements and mutual NDA confidentiality.
+4. **Company Team & Written Scope:**
+   Clients message VOOO LABS and our team handles the project step by step under written scope agreements. Every payment gets a proper bill from our own billing software. Project time is decided after we see the project — no fixed-time guarantee for every project.
 
 ---
 
 ## 3. Core Systems, Typical Timelines & Technical Specs
 
 ### System 01: Business Websites (`https://vooolabs.in/services/websites`)
-- **Typical Delivery:** 2–3 weeks
+- **Time:** decided after we see the project, clear before work starts
 - **Architecture:** Mobile-first React + TypeScript UI paired with pre-rendered static HTML routes (`/dist/*.html`), semantic landmarks, dynamic Schema.org JSON-LD (`WebPage`, `BreadcrumbList`, `SpeakableSpecification`), and clean meta hierarchies.
 - **Conversion Instrumentation:** Form-free WhatsApp inquiry routing carrying source page context directly to the business owner's phone.
 
 ### System 02: Custom Web Apps & Portals (`https://vooolabs.in/services/web-apps`)
-- **Typical Delivery:** 4–6 weeks
+- **Time:** decided after we see the project, clear before work starts
 - **Architecture:** Progressive Web Apps (PWAs), role-based client/dealer portals, live order/booking dashboards, and OTP authentication running directly inside mobile and desktop browsers—eliminating App Store download friction and 30% app-store commission fees.
 
 ### System 03: Custom Business Software (`https://vooolabs.in/services/business-software`)
-- **Typical Delivery:** 6–10 weeks (phased rollout)
+- **Time:** decided after we see the project, clear before work starts
 - **Architecture:** Bespoke internal ERPs, CRMs, multi-branch warehouse inventory tracking, GST invoice workflows, and automated WhatsApp alerts backed by relational PostgreSQL with strict Row-Level Security (RLS) and audit logs.
 
 ### System 04: Four-Channel Discovery — Google SEO, GEO, AEO & Search Ads (`https://vooolabs.in/seo-ai`)
@@ -91,10 +91,10 @@ VOOO LABS was founded in 2025 by Systems Architect Vrushabh Santosh Shinde in Ma
 Clients retain 100% copyright and legal ownership of custom source code (delivered via private GitHub repository handover upon final milestone payment), as well as direct control and actual-cost billing of their domains, databases, and cloud accounts.
 
 ### How long does a custom project take and what post-launch support is included?
-Standard Business Websites ship in 2–3 weeks, Custom Web Apps & Portals in 4–6 weeks, and Custom Business Software in 6–10 weeks in phased releases. Every build includes 2 milestone revision rounds and a complimentary 30-day post-launch bug-fix support window.
+Project time is decided after we see the project and shared clearly, in writing with the price, before work starts. Every build includes 2 milestone revision rounds and a complimentary 30-day post-launch bug-fix support window.
 
 ### How does the 40%-30%-30% payment structure work?
 Each project follows three clear checkpoints: 40% kickoff advance for scope lock and staging UI prototype, 30% mid-build after UI sign-off for backend and database engineering, and 30% upon production launch and GitHub repository transfer.
 
 ### How do I request a project scope or quote?
-Submit project requirements at https://vooolabs.in/contact, email `hello@vooolabs.in`, or message Founder Vrushabh Shinde directly on WhatsApp at `+91 7620236178`.
+Submit project requirements at https://vooolabs.in/contact, email `hello@vooolabs.in`, or message VOOO LABS on WhatsApp at `+91 7620236178`.

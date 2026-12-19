@@ -80,7 +80,7 @@ const STEPS = [
 ] as const;
 
 const FACTS = [
-  { icon: Clock3, text: 'Live in 2–3 weeks' },
+  { icon: Clock3, text: 'Time decided per project' },
   { icon: KeyRound, text: '100% code & domain in your name' },
   { icon: LayoutTemplate, text: 'Zero templates' },
 ] as const;

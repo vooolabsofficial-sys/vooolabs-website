@@ -171,13 +171,13 @@ export default function GoogleAdsHero() {
   };
 
   const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
-    'Hello VOOO LABS, I want Google Ads that bring calls from day one, with the budget in my control. Please share price and time.',
+    'Hello VOOO LABS, I want Google Ads that bring ads showing from day one, with the budget in my control. Please share price and time.',
   )}`;
 
   return (
     <section
       className="relative overflow-hidden bg-[#FFF6EE] pt-28 pb-14 sm:pt-32"
-      aria-label="Google Ads — calls from day one, budget in your hands"
+      aria-label="Google Ads — ads showing from day one, budget in your hands"
     >
       {/* dotted grid + orbs + giant word */}
       <div
@@ -219,7 +219,7 @@ export default function GoogleAdsHero() {
               <Sparkles size={15} style={{ color: ORANGE }} /> Google Ads
             </span>
             <h1 className="mt-5 text-[42px] font-black leading-[1.04] tracking-tight text-slate-950 sm:text-6xl">
-              Calls from day one.{' '}
+              Ads can show from day one.{' '}
               <span style={{ color: ORANGE }}>Budget in your hands.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
@@ -323,7 +323,7 @@ export default function GoogleAdsHero() {
 
             <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold text-slate-700">
               <li className="inline-flex items-center gap-1.5">
-                <CalendarClock size={17} style={{ color: ORANGE }} /> Works from day one
+                <CalendarClock size={17} style={{ color: ORANGE }} /> Can show from day one
               </li>
               <li className="inline-flex items-center gap-1.5">
                 <ShieldCheck size={17} style={{ color: ORANGE }} /> Honest spend, no fake promise

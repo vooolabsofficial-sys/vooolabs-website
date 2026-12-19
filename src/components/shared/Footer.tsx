@@ -5,7 +5,6 @@ import {
   COMPANY,
   LOCATION,
   SOCIALS,
-  FOUNDER,
   whatsappLink,
   copyrightLine,
 } from '../../content/company';
@@ -184,7 +183,7 @@ export default function Footer() {
                 to="/about"
                 className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-white hover:translate-x-0.5 transition-all w-fit text-xs text-slate-400 pt-1"
               >
-                Lead Architect: Vrushabh Shinde
+                Proper billing · Udyam Registered MSME
               </Link>
               <button
                 type="button"
@@ -241,14 +240,14 @@ export default function Footer() {
               </svg>
             </a>
 
-            {/* 3. FOUNDER PORTFOLIO */}
+            {/* 3. INSTAGRAM */}
             <a
-              href={FOUNDER.portfolio}
+              href="https://www.instagram.com/vooolabs.in/"
               target="_blank"
               rel="noopener noreferrer"
               className="w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.09] hover:border-[#4285F4]/50 text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 active:scale-95"
-              aria-label="Founder Engineering Portfolio"
-              title="Founder Portfolio"
+              aria-label="VOOO LABS Instagram"
+              title="Instagram"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />

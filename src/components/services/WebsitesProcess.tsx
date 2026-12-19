@@ -60,7 +60,7 @@ const STEPS: Step[] = [
     id: 'launch',
     icon: Rocket,
     title: 'Launch',
-    when: 'Week 2–3 · live',
+    when: 'Final step · live',
     daysFilled: 18,
     youDo: 'Check the final website and say “go live”.',
     weDo: 'Put it live on your domain with the security lock and hosting.',
@@ -205,7 +205,7 @@ function Calendar({ filled, reduce }: { filled: number; reduce: boolean }) {
   return (
     <div className="mx-auto mt-10 w-[320px] max-w-full rounded-3xl bg-white p-4 shadow-[0_25px_50px_-30px_rgba(15,23,42,0.45)] ring-1 ring-slate-200">
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-slate-500">Your 3 weeks</p>
+        <p className="text-xs font-extrabold uppercase tracking-widest text-slate-500">Your project steps</p>
         <p className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-extrabold text-[#4285F4]">
           Day {Math.min(filled, 21)} of 21
         </p>
@@ -254,7 +254,7 @@ export default function WebsitesProcess() {
     <section
       id="website-process"
       className="relative scroll-mt-20 overflow-hidden bg-[#F4F8FF] py-16 text-left sm:py-20"
-      aria-label="How your website is built, live in 2 to 3 weeks"
+      aria-label="How your website is built, step by step"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -264,14 +264,14 @@ export default function WebsitesProcess() {
         className="pointer-events-none absolute -top-4 left-0 select-none text-[110px] font-black leading-none tracking-tight text-blue-100/80 sm:text-[160px]"
         aria-hidden="true"
       >
-        2–3 WEEKS
+        STEP BY STEP
       </span>
       <div className="relative mx-auto max-w-6xl px-6">
         <span className="mb-2.5 block text-xs font-extrabold uppercase tracking-widest" style={{ color: BLUE }}>
           How it works
         </span>
         <h2 className="max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">
-          Live in 2–3 weeks. Watch it fill up.
+          Built step by step. Watch it fill up.
         </h2>
         <p className="mt-3 max-w-xl text-base font-medium text-slate-600">
           Tap each step. The calendar fills, and your website poster fills with it — from the first call to the first
@@ -372,7 +372,7 @@ export default function WebsitesProcess() {
               </div>
               <p className="mt-2.5 text-sm font-semibold text-slate-600">
                 Step {active + 1} of {STEPS.length} — price and time are clear before we start. Most websites are live
-                in 2–3 weeks, then 30 days of free bug-fix support.
+                step by step, then 30 days of free bug-fix support.
               </p>
             </div>
           </div>

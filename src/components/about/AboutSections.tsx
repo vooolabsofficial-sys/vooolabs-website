@@ -84,7 +84,7 @@ const SERVICES = [
     colour: BLUE,
     name: 'Business Websites',
     line: 'A fast website that explains your business in seconds and brings WhatsApp enquiries.',
-    time: 'Live in 2–3 weeks',
+    time: 'Time decided per project',
     to: '/services/websites',
   },
   {
@@ -92,7 +92,7 @@ const SERVICES = [
     colour: INDIGO,
     name: 'Web Apps & Customer Portals',
     line: 'Your customers log in, see their order or booking status, and stop calling for updates.',
-    time: 'Ready in 4–6 weeks',
+    time: 'Time decided per project',
     to: '/services/web-apps',
   },
   {
@@ -100,7 +100,7 @@ const SERVICES = [
     colour: PURPLE,
     name: 'Business Software',
     line: 'CRM, orders, stock and GST billing in one system — built around how you already work.',
-    time: 'Ready in 6–10 weeks',
+    time: 'Time decided per project',
     to: '/services/business-software',
   },
   {
@@ -143,14 +143,14 @@ const TRUST = [
   {
     icon: Users,
     colour: ORANGE,
-    title: 'Founder, directly',
-    line: 'A small team of two, no sales team or middleman. You talk to the person building your project.',
+    title: 'Proper billing',
+    line: 'Every payment gets a proper bill from our own billing software. Udyam Registered MSME, online across Maharashtra.',
   },
 ] as const;
 
 export default function AboutSections() {
   const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
-    'Hello Vrushabh, I saw the About page of VOOO LABS. I want to talk about my business.',
+    'Hello VOOO LABS, I saw the About page of VOOO LABS. I want to talk about my business.',
   )}`;
 
   return (
@@ -162,7 +162,7 @@ export default function AboutSections() {
             kicker="Who we are"
             colour={BLUE}
             title="An online studio for business owners in Maharashtra."
-            copy="VOOO LABS is a small team of two, working online with no fixed office and no sales team. We work with shops, clinics, traders, institutes and service businesses across Maharashtra — on call, video and WhatsApp, with preview links at every step."
+            copy="VOOO LABS works online with shops, clinics, traders, institutes and service businesses across Maharashtra — on call, video and WhatsApp, with preview links at every step."
           />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {[
@@ -298,7 +298,7 @@ export default function AboutSections() {
             kicker="Why trust us"
             colour={ORANGE}
             title="Everything stays in your name."
-            copy={`Started in ${COMPANY.foundedYear}. A team of two. Udyam Registered MSME. No fake numbers, no borrowed logos — judge us by the work you see on this website.`}
+            copy={`Started in ${COMPANY.foundedYear}. Udyam Registered MSME. No fake numbers, no borrowed logos — judge us by the work you see on this website.`}
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {TRUST.map((t, i) => (
@@ -327,7 +327,7 @@ export default function AboutSections() {
               <div className="overflow-hidden rounded-[28px] shadow-[0_30px_70px_rgba(10,15,30,0.16)]">
                 <img
                   src="/images/vrushabh-shinde.webp"
-                  alt={`${FOUNDER.name} — founder and builder of VOOO LABS`}
+                  alt={`${FOUNDER.name} — founder of VOOO LABS`}
                   width={400}
                   height={500}
                   loading="lazy"
@@ -337,7 +337,7 @@ export default function AboutSections() {
               </div>
               <p className="mt-5 text-xl font-black text-slate-950">{FOUNDER.name}</p>
               <p className="mt-1 text-[14px] font-bold uppercase tracking-[0.12em] text-indigo-600">
-                Founder &amp; builder · VOOO LABS
+                Founder · VOOO LABS
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {[
@@ -375,15 +375,15 @@ export default function AboutSections() {
                 </p>
                 <p>
                   <strong className="font-bold text-slate-900">How we keep it honest: </strong>
-                  we are a small team of two, with no sales team and no big office costs to pass
-                  on to you. You talk directly to the founder, the price and time are clear
+                  we keep our costs small, so the price stays within a small business budget.
+                  Our team handles your project, and the price and time are clear
                   before we start, and everything we build is handed over in your name.
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-2.5">
                 {[
                   `Started ${COMPANY.foundedYear}`,
-                  'Team of two',
+                  'Udyam Registered MSME',
                   'Affordable, not cheap',
                   'Online · Serving Maharashtra',
                 ].map((chip) => (
@@ -421,7 +421,7 @@ export default function AboutSections() {
               Tell us your problem in one line.
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
-              Message on WhatsApp. The founder replies himself, asks simple questions, and gives a
+              Message VOOO LABS on WhatsApp. Our team replies, asks simple questions, and gives a
               clear price and time — then you decide.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">

@@ -589,7 +589,7 @@ function SearchStage({ accent, industryLabel }: { accent: string; industryLabel:
             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.3, ease: EASING }} className="rounded-2xl border-2 bg-white p-4 shadow-[0_18px_36px_-16px_rgba(10,15,30,0.35)]" style={{ borderColor: accent }}>
               <p className="text-[11px] font-extrabold uppercase tracking-wider" style={{ color: accent }}>Direct answer · from your website</p>
               <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                A custom business website typically launches in <span className="font-extrabold text-slate-950">2–3 weeks</span>.
+                The time is decided after we see your project — clear before work starts.
                 With <span className="font-extrabold text-slate-950">Your Business</span>, you own 100% of the code —
                 no templates, no lock-in.
               </p>

@@ -63,7 +63,7 @@ export const mailtoLink = `mailto:${COMPANY.email}`;
  * person. A promise that cannot be kept costs more than a vague one.
  */
 export const RESPONSE_COPY =
-  'Every inquiry goes straight to the founder. We review your work first and share an honest plan and realistic timeline.';
+  'Our team reviews your work first, then shares a clear price and the time your project needs — decided after we see it, before we start.';
 
 export const copyrightLine = () =>
   `© ${new Date().getFullYear()} ${COMPANY.legalName}. All rights reserved.`;
