@@ -1,124 +1,313 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, ShieldCheck, Server, Sparkles, UserCheck } from 'lucide-react';
-import LiquidButton from '../shared/LiquidButton';
+import { useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  CheckCheck,
+  Mail,
+  MessageCircle,
+  MonitorSmartphone,
+  PencilLine,
+  Search,
+  Sheet,
+  ShieldCheck,
+} from 'lucide-react';
+import { COMPANY } from '../../content/company';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
+const PROBLEMS = [
+  {
+    id: 'excel',
+    icon: Sheet,
+    accent: '#7C3AED',
+    soft: '#F5F0FF',
+    label: 'Customers get lost in Excel',
+    detail: 'Follow-ups, orders and bills are hard to track.',
+    message:
+      'Hi VOOO LABS, customers are getting lost in Excel. Follow-ups and orders are hard to track. What can you build for my business?',
+  },
+  {
+    id: 'google',
+    icon: Search,
+    accent: '#F97316',
+    soft: '#FFF4EA',
+    label: 'Customers cannot find us on Google',
+    detail: 'Competitors show first when people search.',
+    message:
+      'Hi VOOO LABS, customers cannot find my business on Google. Competitors show first. Can you help us get found?',
+  },
+  {
+    id: 'website',
+    icon: MonitorSmartphone,
+    accent: '#4285F4',
+    soft: '#EEF4FF',
+    label: 'We need a website that brings enquiries',
+    detail: 'A clear website customers can use on any phone.',
+    message:
+      'Hi VOOO LABS, I need a website that brings enquiries, not just visitors. Please tell me the price and time.',
+  },
+  {
+    id: 'portal',
+    icon: MessageCircle,
+    accent: '#5B5BD6',
+    soft: '#F0F0FF',
+    label: 'Customers keep calling for updates',
+    detail: 'They should see order or booking status themselves.',
+    message:
+      'Hi VOOO LABS, customers keep calling us for updates. I want a simple portal where they can check status themselves.',
+  },
+] as const;
+
+type ProblemId = (typeof PROBLEMS)[number]['id'];
+
 export default function Slide4_ClosingCTA() {
+  const reduceMotion = useReducedMotion();
+  const [selectedId, setSelectedId] = useState<ProblemId>('excel');
+  const [ownWords, setOwnWords] = useState('');
+
+  const selected = PROBLEMS.find((problem) => problem.id === selectedId) ?? PROBLEMS[0];
+  const trimmedOwnWords = ownWords.trim();
+
+  const whatsappMessage = useMemo(() => {
+    if (!trimmedOwnWords) return selected.message;
+    return `Hi VOOO LABS, ${trimmedOwnWords} Can you tell me what you can build, and the price and time?`;
+  }, [selected.message, trimmedOwnWords]);
+
+  const whatsappUrl = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
+  const emailUrl = `mailto:${COMPANY.email}?subject=${encodeURIComponent('My business problem')}&body=${encodeURIComponent(whatsappMessage)}`;
+
   return (
-    <motion.section 
-      initial={{ scale: 0.97, opacity: 0.85 }}
-      whileInView={{ scale: 1, opacity: 1 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, ease: EASING }}
-      className="bg-[#0A0F1E] text-white py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden"
-      aria-label="Start Your Project"
+    <section
+      aria-labelledby="homepage-cta"
+      className="relative overflow-hidden border-t border-slate-200/80 bg-[#F7F9FF] px-4 pb-32 pt-20 sm:px-6 sm:py-24"
     >
-      {/* AMBIENT GLOW BACKDROP */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full bg-blue-500/10 blur-[140px] pointer-events-none" 
-        aria-hidden="true" 
-      />
+      {/* Four small logo-colour lights — the section itself stays light. */}
+      <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-[#4285F4]/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-24 bottom-10 h-64 w-64 rounded-full bg-[#F97316]/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-[#7C3AED]/10 blur-3xl" aria-hidden="true" />
 
-      <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
-        
-        {/* STUDIO PHILOSOPHY (MATCHED SCALE, BOLD & BRAND ACCENT COLOR) */}
+      <div className="relative mx-auto max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.05, ease: EASING }}
-          className="inline-flex items-center gap-2 text-sm sm:text-base md:text-lg tracking-tight mb-4 select-none"
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: reduceMotion ? 0 : 0.55, ease: EASING }}
+          className="mb-10 text-left sm:mb-12 sm:text-center"
         >
-          <span className="font-bold text-white">
-            Build with purpose,
+          <span className="mb-2.5 block font-mono text-xs font-bold uppercase tracking-widest text-[#4285F4]">
+            START WITH ONE LINE
           </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" aria-hidden="true" />
-          <span className="font-medium text-slate-300">
-            scale with
-          </span>
-          <span className="font-extrabold text-blue-400">
-            precision.
-          </span>
-        </motion.div>
-
-        {/* HEADLINE: UNDER 8 WORDS (BOLD & CRISP) */}
-        <motion.h2 
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.12, ease: EASING }}
-          className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-4"
-        >
-          Built Clean. Delivered On Time. <br />
-          <span className="shimmer-text">100% Owned by You.</span>
-        </motion.h2>
-
-        {/* SUBHEADLINE */}
-        <motion.p 
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.20, ease: EASING }}
-          className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto mb-10 font-normal leading-relaxed"
-        >
-          <span className="font-medium text-white">Senior engineering directly with the founder</span>—replacing slow templates, spreadsheet silos, and <span className="font-bold text-blue-400">sites invisible to AI search</span>.
-        </motion.p>
-
-        {/* BUTTON CTAS WITH LIQUID MAGNETIC PHYSICS */}
-        <motion.div 
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.28, ease: EASING }}
-          className="flex flex-wrap gap-3.5 justify-center items-center mb-12"
-        >
-          <LiquidButton
-            to="/contact"
-            variant="white"
-            rounded="pill"
-            size="lg"
-            magnetic={true}
+          <h2
+            id="homepage-cta"
+            className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
           >
-            <span>Start a Project</span>
-            <ArrowRight size={16} />
-          </LiquidButton>
-
-          <LiquidButton
-            to="/seo-ai"
-            variant="dark"
-            rounded="pill"
-            size="lg"
-            magnetic={true}
-          >
-            <Sparkles size={16} className="text-purple-400" />
-            <span>Explore SEO, GEO &amp; AI Visibility</span>
-          </LiquidButton>
+            Tell us your problem <span className="text-[#7C3AED]">in one line.</span>
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:mx-auto sm:text-base">
+            No perfect words needed. Pick the problem closest to yours — we will prepare the
+            WhatsApp message for you.
+          </p>
         </motion.div>
 
-        {/* 3 FACTUAL TRUST SIGNALS */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.35 }}
-          className="flex flex-wrap justify-center items-center gap-6 sm:gap-8 text-xs text-slate-400 font-mono"
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
+          {/* LEFT: pick the problem, or write it simply */}
+          <div className="lg:col-span-6">
+            <p className="mb-3 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-slate-400">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#4285F4] text-[11px] text-white">1</span>
+              Pick your problem
+            </p>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Pick your business problem">
+              {PROBLEMS.map((problem) => {
+                const active = problem.id === selected.id && !trimmedOwnWords;
+                return (
+                  <button
+                    key={problem.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => {
+                      setSelectedId(problem.id);
+                      setOwnWords('');
+                    }}
+                    className={`min-h-[104px] rounded-3xl border p-4 text-left transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4285F4]/25 ${
+                      active
+                        ? 'bg-white shadow-[0_22px_45px_-28px_rgba(10,15,30,0.45)]'
+                        : 'border-slate-200 bg-white/75 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white'
+                    }`}
+                    style={active ? { borderColor: problem.accent, boxShadow: `0 22px 45px -28px ${problem.accent}` } : undefined}
+                  >
+                    <span className="flex items-start justify-between gap-3">
+                      <span
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl"
+                        style={{ backgroundColor: problem.soft, color: problem.accent }}
+                      >
+                        <problem.icon size={19} />
+                      </span>
+                      <span
+                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-white transition-colors"
+                        style={{
+                          backgroundColor: active ? problem.accent : 'transparent',
+                          borderColor: active ? problem.accent : '#CBD5E1',
+                        }}
+                        aria-hidden="true"
+                      >
+                        {active && <Check size={13} strokeWidth={3} />}
+                      </span>
+                    </span>
+                    <span className="mt-3 block text-[15px] font-extrabold leading-snug text-slate-900">
+                      {problem.label}
+                    </span>
+                    <span className="mt-1 block text-xs leading-relaxed text-slate-500">{problem.detail}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <label className="mt-4 block rounded-3xl border border-dashed border-slate-300 bg-white/80 p-4 focus-within:border-[#4285F4] focus-within:ring-4 focus-within:ring-[#4285F4]/15">
+              <span className="flex items-center gap-2 text-sm font-extrabold text-slate-800">
+                <PencilLine size={16} className="text-[#4285F4]" />
+                Or write it in your own words
+              </span>
+              <input
+                value={ownWords}
+                onChange={(event) => setOwnWords(event.target.value.slice(0, 140))}
+                placeholder="Example: We forget some phone orders…"
+                className="mt-2 min-h-[48px] w-full bg-transparent text-base text-slate-800 outline-none placeholder:text-slate-400 sm:text-sm"
+                aria-label="Write your business problem in one line"
+              />
+              <span className="mt-1 block text-right text-[11px] font-semibold text-slate-400">
+                {ownWords.length}/140
+              </span>
+            </label>
+          </div>
+
+          {/* RIGHT: the exact message that will open in WhatsApp */}
+          <div className="lg:col-span-6 lg:sticky lg:top-28">
+            <p className="mb-3 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-slate-400">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F97316] text-[11px] text-white">2</span>
+              Check the message
+            </p>
+
+            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_30px_70px_-38px_rgba(10,15,30,0.45)]">
+              <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#0A0F1E] text-sm font-black tracking-tight" aria-hidden="true">
+                  <span className="text-[#4285F4]">V</span>
+                  <span className="text-[#F97316]">O</span>
+                </span>
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1.5 font-extrabold text-slate-900">
+                    VOOO LABS
+                    <BadgeCheck size={15} className="shrink-0 text-[#4285F4]" aria-label="VOOO LABS" />
+                  </p>
+                  <p className="truncate text-xs font-medium text-slate-500">
+                    Online studio · Serving Maharashtra
+                  </p>
+                </div>
+                <span className="ml-auto hidden rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 sm:inline-flex">
+                  Direct to founder
+                </span>
+              </div>
+
+              <div className="bg-[#F3F7F2] px-4 py-5 sm:px-5">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={whatsappMessage}
+                    initial={{ opacity: 0, y: reduceMotion ? 0 : 12, scale: reduceMotion ? 1 : 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.32, ease: EASING }}
+                    className="ml-auto max-w-[92%] rounded-3xl rounded-br-md bg-[#DCF8C6] p-4 shadow-sm sm:max-w-[86%]"
+                  >
+                    <p className="text-sm leading-relaxed text-slate-800 sm:text-[15px]">{whatsappMessage}</p>
+                    <p className="mt-2 flex items-center justify-end gap-1 text-[10px] font-semibold text-slate-500">
+                      Ready to send <CheckCheck size={13} className="text-[#4285F4]" />
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="mt-4 flex items-start gap-2.5 rounded-2xl bg-white/85 p-3.5 text-xs leading-relaxed text-slate-600">
+                  <ShieldCheck size={16} className="mt-0.5 shrink-0 text-emerald-600" />
+                  <p>
+                    Nothing is sent from this page. WhatsApp opens first, and you press send only
+                    when the message looks right.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 sm:p-5">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-full bg-[#16A34A] px-6 py-4 text-base font-extrabold text-white shadow-[0_18px_35px_-18px_rgba(22,163,74,0.8)] transition-all hover:-translate-y-0.5 hover:bg-[#15803D] focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30 active:translate-y-0"
+                  aria-label="Send this message on WhatsApp"
+                >
+                  <MessageCircle size={21} />
+                  Send this on WhatsApp
+                  <ArrowRight size={18} />
+                </a>
+
+                <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <a
+                    href={emailUrl}
+                    className="flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-extrabold text-slate-700 transition-colors hover:border-[#4285F4] hover:text-[#4285F4] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4285F4]/20"
+                  >
+                    <Mail size={17} /> Email instead
+                  </a>
+                  <a
+                    href="/contact"
+                    className="flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-extrabold text-slate-700 transition-colors hover:border-[#7C3AED] hover:text-[#7C3AED] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#7C3AED]/20"
+                  >
+                    Use contact form <ArrowRight size={16} />
+                  </a>
+                </div>
+
+                <p className="mt-4 text-center text-xs leading-relaxed text-slate-500">
+                  Email: <a className="font-bold text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-[#4285F4]" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+                  <span aria-hidden="true"> · </span>
+                  First we understand your work, then share a clear price and time.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* What happens next — removes the fear of starting */}
+        <motion.ol
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: reduceMotion ? 0 : 0.5, ease: EASING }}
+          className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-3"
+          aria-label="What happens after you message us"
         >
-          <span className="flex items-center gap-2">
-            <ShieldCheck size={15} className="text-emerald-400" />
-            <span><strong className="font-bold text-emerald-400">Zero</strong> Template Bloat</span>
-          </span>
-          <span className="flex items-center gap-2">
-            <Server size={15} className="text-blue-400" />
-            <span><strong className="font-bold text-blue-400">Built-In</strong> SEO, GEO &amp; AEO</span>
-          </span>
-          <span className="flex items-center gap-2">
-            <UserCheck size={15} className="text-orange-400" />
-            <span><strong className="font-bold text-orange-400">Direct</strong> Founder Engineering</span>
-          </span>
-        </motion.div>
-
+          {[
+            ['You send one line', 'Just the problem. No long form.'],
+            ['We ask simple questions', 'Directly with the founder, on WhatsApp or call.'],
+            ['You decide after clarity', 'Clear price and time before work starts.'],
+          ].map(([title, detail], index) => {
+            const colours = ['#4285F4', '#7C3AED', '#F97316'];
+            return (
+              <li key={title} className="flex gap-3 rounded-3xl border border-slate-200/90 bg-white/80 p-4 text-left">
+                <span
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black text-white"
+                  style={{ backgroundColor: colours[index] }}
+                  aria-hidden="true"
+                >
+                  {index + 1}
+                </span>
+                <span>
+                  <strong className="block text-sm font-extrabold text-slate-900">{title}</strong>
+                  <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{detail}</span>
+                </span>
+              </li>
+            );
+          })}
+        </motion.ol>
       </div>
-    </motion.section>
+    </section>
   );
 }

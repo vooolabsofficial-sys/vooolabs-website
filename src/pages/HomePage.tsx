@@ -1,4 +1,5 @@
 import Slide1_Hero from '../components/home/Slide1_Hero';
+import ProblemSection from '../components/home/ProblemSection';
 import Slide2_ValueStrip from '../components/home/Slide2_ValueStrip';
 import Slide3_SolutionExplorer from '../components/home/Slide3_SolutionExplorer';
 import WorkDemoSection from '../components/home/WorkDemoSection';
@@ -10,6 +11,7 @@ export default function HomePage() {
   return (
     <div className="page-wrap">
       <Slide1_Hero />
+      <ProblemSection />
       <Slide2_ValueStrip />
       <Slide3_SolutionExplorer />
       <WorkDemoSection />

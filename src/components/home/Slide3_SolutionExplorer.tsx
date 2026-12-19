@@ -25,6 +25,7 @@ interface ChapterData {
   bottleneck: string;
   solution: string;
   pillars: Pillar[];
+  facts: string[];
   adoptionExamples: Record<string, string>;
 }
 
@@ -45,41 +46,42 @@ const CHAPTERS: ChapterData[] = [
     serviceParam: 'websites',
     serviceState: 'Business Websites',
     route: '/services/websites',
+    facts: ['Ready in 2–3 weeks', '100% code is yours', '30-day bug-fix warranty'],
     icon: Laptop,
     accent: '#4285F4',
     bottleneck:
-      'Generic template websites load slowly on mobile, bury key details, and lose high-intent visitors within seconds.',
+      'Template websites are slow on mobile and hide the important details. Visitors leave in seconds, without calling you.',
     solution:
-      'We engineer fast, clarity-first web platforms built to earn immediate buyer trust and route inquiries straight to your WhatsApp and phone.',
+      'We build a fast, clear website that makes people trust you quickly — and sends enquiries straight to your WhatsApp and phone.',
     pillars: [
       {
-        title: 'Clarity-First Brand Architecture',
-        description: 'Structured so any visitor understands your credibility and offerings within seconds.',
+        title: 'Clear in 5 seconds',
+        description: 'Any visitor understands what you do and why to trust you, within seconds.',
       },
       {
-        title: 'Mobile-Speed & Conversion Engineering',
-        description: 'Built clean from scratch for fast mobile browsing and frictionless inquiries.',
+        title: 'Fast on mobile',
+        description: 'Built from scratch, so it opens fast on any phone and enquiry is one tap.',
       },
       {
-        title: 'Complete Technical Infrastructure',
-        description: 'Domain registration, DNS routing, SSL security, and 24/7 cloud deployment handled end-to-end.',
+        title: 'Domain, security, hosting — done',
+        description: 'Domain, SSL security and hosting — we set up everything for you.',
       },
       {
-        title: 'Full IP & GitHub Transfer',
-        description: 'Clean custom codebase handed over directly to your own GitHub and cloud accounts with zero lock-in.',
+        title: '100% code is yours',
+        description: 'You get the full code in your own account. No lock-in, ever.',
       },
     ],
     adoptionExamples: {
       manufacturing:
-        'Showcase ISO certifications, detailed machinery catalog specs, and route bulk quotation requests directly to sales executives.',
+        'A factory shows its machines and certificates, and bulk quotation requests come straight to the sales team.',
       healthcare:
-        'Publish doctor credentials, treatment specializations, and enable 1-tap WhatsApp consultation scheduling for local patients.',
+        'A clinic shows doctor details and treatments, and patients book on WhatsApp in one tap.',
       education:
-        'Present accredited curricula, fee breakdowns, and virtual tour walk-throughs that convert visiting parents into campus inquiries.',
+        'An institute shows courses and fees clearly, so parents enquire instead of just visiting.',
       realestate:
-        'Highlight RERA credentials, high-res floor plans, and capture site visit bookings with automated location maps.',
+        'A builder shows floor plans and location, and site-visit bookings come with the map attached.',
       b2b:
-        'Demonstrate verified case studies, client ROI testimonials, and pre-qualify corporate RFP inquiries with upfront scope details.',
+        'A service company shows real work and results, so serious clients send proper enquiries.',
     },
   },
   {
@@ -90,28 +92,29 @@ const CHAPTERS: ChapterData[] = [
     serviceParam: 'web-apps',
     serviceState: 'Custom Web Apps & Portals',
     route: '/services/web-apps',
+    facts: ['Ready in 4–6 weeks', '100% code is yours', '30-day bug-fix warranty'],
     icon: Layers,
-    accent: '#7C3AED',
+    accent: '#5B5BD6',
     bottleneck:
-      'Teams waste hours every day answering repetitive status calls, sending manual PDFs, and managing disconnected booking requests.',
+      'Your team spends hours daily answering the same calls — "What is my status?", "Please send the bill again."',
     solution:
-      'We build dedicated customer and staff login portals where bookings, project progress, and documents update live in one place.',
+      'We build a simple login page for your customers and staff — bookings, status and documents, all updated live in one place.',
     pillars: [
       {
-        title: 'Dedicated Client & Admin Logins',
-        description: 'Secure, role-based access tailored separately for your team and your customers.',
+        title: 'Separate logins',
+        description: 'Your team sees everything. Each customer sees only their own work.',
       },
       {
-        title: 'Self-Service Tracking & Bookings',
-        description: 'Live schedules, status updates, and document access that eliminate repetitive calls.',
+        title: 'Customers check themselves',
+        description: 'Live status and documents, so the repeat phone calls stop.',
       },
       {
-        title: 'Reliable Cloud Data Architecture',
-        description: 'Built to handle growing users and daily transactions smoothly.',
+        title: 'Safe and always on',
+        description: 'Works smoothly as your customers and daily work grow.',
       },
       {
-        title: 'Automated Status Alerts',
-        description: 'Instant WhatsApp and email updates triggered automatically by real user actions.',
+        title: 'Automatic updates',
+        description: 'WhatsApp and email updates go automatically when something changes.',
       },
     ],
     adoptionExamples: {
@@ -135,28 +138,29 @@ const CHAPTERS: ChapterData[] = [
     serviceParam: 'software',
     serviceState: 'Custom Business Software',
     route: '/services/business-software',
+    facts: ['Ready in 6–10 weeks', '100% code is yours', '30-day bug-fix warranty'],
     icon: Cpu,
-    accent: '#10B981',
+    accent: '#7C3AED',
     bottleneck:
-      'Outgrowing spreadsheets leads to stock mismatches, delayed GST invoices, missed follow-ups, and zero real-time visibility for owners.',
+      'Excel starts failing: stock does not match, GST bills are late, follow-ups are forgotten, and you cannot see what is happening.',
     solution:
-      'We engineer unified internal operations, inventory, and GST billing software shaped precisely around your company’s daily workflow.',
+      'We build software around how your business actually works — customers, orders, stock and GST billing in one place.',
     pillars: [
       {
-        title: 'Workflow-Exact System Design',
-        description: 'Engineered around how your staff, branches, and approvals actually operate.',
+        title: 'Made for your way of working',
+        description: 'Shaped around your staff, your branches and your approvals.',
       },
       {
-        title: 'Automated GST Invoicing & Ledgers',
-        description: 'Accurate tax billing, order logs, and payment tracking without spreadsheet errors.',
+        title: 'GST billing without errors',
+        description: 'Correct bills, order records and payment tracking — no spreadsheet mistakes.',
       },
       {
-        title: 'Real-Time Owner Command View',
-        description: 'Live visibility into daily sales, pending orders, and team accountability from anywhere.',
+        title: 'See everything, from anywhere',
+        description: 'Daily sales, pending orders and team work — live on your phone.',
       },
       {
-        title: 'Full GitHub & Cloud Handover',
-        description: 'Complete intellectual property and system control retained by your company.',
+        title: '100% code is yours',
+        description: 'The software and its code belong to your company, fully.',
       },
     ],
     adoptionExamples: {
@@ -180,28 +184,29 @@ const CHAPTERS: ChapterData[] = [
     serviceParam: 'seo-ai',
     serviceState: 'Google SEO, GEO, AEO & Ads',
     route: '/seo-ai',
+    facts: ['Google + Maps + AI', 'Monthly report', 'No fake ranking promises'],
     icon: Search,
     accent: '#F97316',
     bottleneck:
-      'Buyers now ask ChatGPT, Perplexity, Google AI Overviews, and Google Maps who to hire—leaving unstructured sites invisible while ad budgets leak.',
+      'Customers now ask Google, Google Maps and ChatGPT who to choose. If you do not show up there, they choose your competitor.',
     solution:
-      'We engineer complete Technical SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), and focused search campaigns built to capture ready-to-buy customers.',
+      'We make your business show up on Google, Maps and AI answers — and run focused ads for people ready to buy.',
     pillars: [
       {
-        title: 'Technical SEO + GEO & AEO Visibility',
-        description: 'Machine-readable JSON-LD entity graphs, llms.txt & direct Q&As so Google, ChatGPT, and Perplexity cite you.',
+        title: 'Found on Google and AI',
+        description: 'Your website is set up so Google and ChatGPT can read it and recommend you.',
       },
       {
-        title: 'Google Maps & Local Search Authority',
-        description: 'High-trust regional and city presence where local buyers look first.',
+        title: 'Found near you',
+        description: 'A proper Google Maps presence where nearby customers look first.',
       },
       {
-        title: 'High-Intent Search & AI Campaigns',
-        description: 'Precision ad targeting focused on buyers actively searching for your service.',
+        title: 'Ads for ready buyers',
+        description: 'Ads shown only to people actively searching for your service.',
       },
       {
-        title: 'Dedicated Conversion Landing Pages',
-        description: 'Fast, focused pages engineered to turn ad clicks into direct calls and WhatsApp leads.',
+        title: 'Pages that bring calls',
+        description: 'Fast, simple pages that turn clicks into calls and WhatsApp enquiries.',
       },
     ],
     adoptionExamples: {
@@ -220,7 +225,11 @@ const CHAPTERS: ChapterData[] = [
 ];
 
 export default function Slide3_SolutionExplorer() {
-  const [activeChapterIndex, setActiveChapterIndex] = useState(0);
+  const [activeChapterIndex, setActiveChapterIndex] = useState(() => {
+    const sol = new URLSearchParams(window.location.search).get('sol');
+    const i = CHAPTERS.findIndex((c) => c.id === sol);
+    return i >= 0 ? i : 0;
+  });
   const [activeIndustry, setActiveIndustry] = useState<string>('manufacturing');
 
   const activeChapter = CHAPTERS[activeChapterIndex];
@@ -241,226 +250,153 @@ export default function Slide3_SolutionExplorer() {
           className="text-left mb-14 sm:mb-16"
         >
           <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2.5">
-            CAPABILITIES & REAL-WORLD FIT
+            WHAT WE BUILD FOR YOU
           </span>
           <h2 id="core-solutions" className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
-            Four Core Systems. Built to Solve Real Bottlenecks.
+            Four services. One goal: more customers, less manual work.
           </h2>
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl mt-3 font-normal leading-relaxed">
-            Every growing business hits digital friction—slow sites, manual follow-ups, spreadsheet chaos, or invisibility on AI search. We engineer the exact system to replace it.
+            Slow website, forgotten follow-ups, Excel chaos, or not found on Google — pick your problem above, and see exactly what we build to fix it.
           </p>
         </motion.div>
 
-        {/* ASYMMETRIC 2-COLUMN LAYOUT (lg:col-span-4 RAIL / lg:col-span-8 WORKSPACE) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          
-          {/* ══════════════════════════════════════════════════════
-              LEFT COLUMN (lg:col-span-4 — LIQUID 4-SYSTEM CHAPTER RAIL)
-             ══════════════════════════════════════════════════════ */}
-          <div className="lg:col-span-4 flex flex-col divide-y divide-slate-200/80 border-y border-slate-200/80">
-            {CHAPTERS.map((chapter, idx) => {
-              const isActive = idx === activeChapterIndex;
-              const ChapterIcon = chapter.icon;
-
-              return (
-                <button
-                  key={chapter.id}
-                  onClick={() => setActiveChapterIndex(idx)}
-                  className={`group relative text-left py-5 px-4 transition-all duration-200 flex items-start gap-4 outline-none ${
-                    isActive ? 'text-slate-900 bg-blue-50/40' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50/60'
-                  }`}
-                >
-                  {/* LIQUID-SMOOTH SHARED-ELEMENT STUDIO BLUE ACTIVE BAR */}
-                  {isActive && (
-                    <motion.div
-                      layoutId="capability-active-bar"
-                      transition={{ type: 'spring', stiffness: 380, damping: 34 }}
-                      className="absolute left-0 top-3 bottom-3 w-1 bg-blue-600 rounded-r-full"
-                    />
-                  )}
-
-                  {/* CHAPTER ICON CONTAINER */}
-                  <div 
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 ${
-                      isActive ? 'scale-105' : 'group-hover:scale-105'
-                    }`}
-                    style={{ 
-                      backgroundColor: isActive ? `${chapter.accent}16` : '#F1F5F9',
-                      color: isActive ? chapter.accent : '#64748B'
-                    }}
-                  >
-                    <ChapterIcon size={18} />
-                  </div>
-
-                  {/* CHAPTER TITLES */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className={`font-mono text-xs font-bold ${isActive ? 'text-blue-600' : 'text-slate-600'}`}>
-                        {chapter.index}
-                      </span>
-                      <span className="text-xs font-medium text-slate-500 truncate">
-                        {chapter.subtitle}
-                      </span>
-                    </div>
-                    <h3 className={`text-sm sm:text-base font-bold tracking-tight leading-snug truncate ${
-                      isActive ? 'text-slate-950' : 'text-slate-700'
-                    }`}>
-                      {chapter.title}
-                    </h3>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* ══════════════════════════════════════════════════════
-              RIGHT COLUMN (lg:col-span-8 — SINGLE ARCHITECTURAL WORKSPACE)
-             ══════════════════════════════════════════════════════ */}
-          <div className="lg:col-span-8">
-            <div className="rounded-[24px] bg-[#F8F9FC] border border-slate-200/80 p-7 sm:p-10 shadow-2xs">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeChapter.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.35, ease: EASING }}
-                >
-                  {/* PRODUCT UI PREVIEW — tab badalla ki khara UI badalto */}
-                  <SolutionProductPreview
-                    chapterId={activeChapter.id}
-                    accent={activeChapter.accent}
-                    industryLabel={INDUSTRIES.find((i) => i.id === activeIndustry)?.label ?? 'Your Business'}
-                  />
-
-                  {/* LAYER A: THE REAL PROBLEM TODAY VS. THE VOOO LABS SOLUTION */}
-                  <div className="space-y-4 mb-8">
-                    <div className="border-l-2 border-slate-300 pl-4 py-0.5">
-                      <div className="flex items-center gap-2 mb-1">
-                        <DuotoneProblemIcon size={15} />
-                        <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
-                          The Bottleneck Today
-                        </span>
-                      </div>
-                      <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
-                        {activeChapter.bottleneck}
-                      </p>
-                    </div>
-
-                    <div className="border-l-2 border-[#4285F4] pl-4 py-0.5">
-                      <div className="flex items-center gap-2 mb-1">
-                        <DuotoneSolutionIcon size={15} accentColor={activeChapter.accent} />
-                        <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600">
-                          The VOOO LABS Solution
-                        </span>
-                      </div>
-                      <p className="text-sm sm:text-base text-slate-900 leading-relaxed font-medium">
-                        {activeChapter.solution}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* LAYER B: 4 ENGINEERED PILLARS (2x2 TYPOGRAPHIC GRID, ZERO BOXES) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 mb-8 pt-6 border-t border-slate-200/80">
-                    {activeChapter.pillars.map((pillar, pIdx) => (
-                      <div key={pIdx} className="flex items-start gap-3">
-                        <DuotoneCheckIcon size={20} accentColor={activeChapter.accent} className="shrink-0 mt-0.5" />
-                        <div>
-                          <p className="text-sm sm:text-base font-bold text-slate-900 leading-snug mb-1">
-                            {pillar.title}
-                          </p>
-                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                            {pillar.description}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* LAYER C: INTERACTIVE CROSS-INDUSTRY ADOPTION STRIP */}
-                  <div className="border-t border-slate-200/80 pt-6">
-                    <span className="font-mono text-xs font-bold uppercase tracking-widest text-slate-500 block mb-3.5">
-                      HOW DIFFERENT BUSINESSES ADOPT THIS
-                    </span>
-
-                    {/* 5 TACTILE INDUSTRY PILLS */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {INDUSTRIES.map((ind) => {
-                        const isSelected = activeIndustry === ind.id;
-                        return (
-                          <button
-                            key={ind.id}
-                            type="button"
-                            onClick={() => setActiveIndustry(ind.id)}
-                            className={`px-3.5 py-2.5 sm:py-2 min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center rounded-[12px] text-xs font-medium transition-all duration-200 outline-none ${
-                              isSelected
-                                ? 'bg-slate-900 text-white shadow-xs'
-                                : 'bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                            }`}
-                          >
-                            {ind.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {/* ADOPTION EXAMPLE DISPLAY */}
-                    <div className="bg-white rounded-[14px] border border-slate-200/80 p-4">
-                      <AnimatePresence mode="wait">
-                        <motion.p
-                          key={`${activeChapter.id}-${activeIndustry}`}
-                          initial={{ opacity: 0, y: 4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -4 }}
-                          transition={{ duration: 0.2, ease: EASING }}
-                          className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium"
-                        >
-                          <span className="font-bold text-blue-600">
-                            {INDUSTRIES.find((i) => i.id === activeIndustry)?.label}:{' '}
-                          </span>
-                          {activeChapter.adoptionExamples[activeIndustry]}
-                        </motion.p>
-                      </AnimatePresence>
-                    </div>
-                  </div>
-
-                  {/* BOTTOM ACTION ROW */}
-                  <div className="pt-6 mt-6 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <LiquidButton
-                        to={`/contact?service=${activeChapter.serviceParam}`}
-                        state={{ selectedService: activeChapter.serviceState }}
-                        variant="primary"
-                        rounded="pill"
-                        size="md"
-                        magnetic={true}
-                      >
-                        <span>Get Scope &amp; Timeline</span>
-                        <ArrowRight size={16} />
-                      </LiquidButton>
-
-                      <LiquidButton
-                        to={activeChapter.route}
-                        variant="secondary"
-                        rounded="pill"
-                        size="md"
-                        magnetic={true}
-                      >
-                        <span>See Full Details</span>
-                      </LiquidButton>
-                    </div>
-
-                    <span className="font-mono text-xs text-slate-500">
-                      Custom-built from clean code · Zero recurring software lock-in
-                    </span>
-                  </div>
-
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-
+        {/* SERVICE TABS — pick a service, watch it work on the right */}
+        <div className="mb-8 grid grid-cols-2 gap-2.5 lg:grid-cols-4" role="tablist" aria-label="Our four services">
+          {CHAPTERS.map((chapter, idx) => {
+            const isActive = idx === activeChapterIndex;
+            const ChapterIcon = chapter.icon;
+            return (
+              <button
+                key={chapter.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveChapterIndex(idx)}
+                className={`relative overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 ${
+                  isActive ? 'border-transparent text-white shadow-[0_18px_36px_-16px_rgba(10,15,30,0.45)]' : 'border-slate-200 bg-white text-slate-600 hover:-translate-y-0.5 hover:text-slate-950'
+                }`}
+                style={isActive ? { backgroundColor: chapter.accent } : undefined}
+              >
+                <span className="flex items-center justify-between">
+                  <ChapterIcon size={20} style={isActive ? undefined : { color: chapter.accent }} />
+                  <span className={`font-mono text-xs font-extrabold ${isActive ? 'text-white/80' : 'text-slate-300'}`}>{chapter.index}</span>
+                </span>
+                <span className="mt-2.5 block text-sm font-extrabold leading-snug sm:text-base">{chapter.title}</span>
+                <span className={`mt-0.5 block text-[11px] font-semibold leading-snug ${isActive ? 'text-white/85' : 'text-slate-400'}`}>{chapter.subtitle}</span>
+                {isActive && (
+                  <motion.span layoutId="service-tab-glow" className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/20 blur-xl" aria-hidden="true" />
+                )}
+              </button>
+            );
+          })}
         </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeChapter.id}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.4, ease: EASING }}
+            className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
+          >
+            {/* LEFT — plain-English explanation */}
+            <div className="lg:col-span-5">
+              <div className="space-y-4">
+                <div className="border-l-2 border-slate-300 py-0.5 pl-4">
+                  <div className="mb-1 flex items-center gap-2">
+                    <DuotoneProblemIcon size={15} />
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">The problem today</span>
+                  </div>
+                  <p className="text-base leading-relaxed text-slate-700">{activeChapter.bottleneck}</p>
+                </div>
+                <div className="border-l-2 py-0.5 pl-4" style={{ borderColor: activeChapter.accent }}>
+                  <div className="mb-1 flex items-center gap-2">
+                    <DuotoneSolutionIcon size={15} accentColor={activeChapter.accent} />
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider" style={{ color: activeChapter.accent }}>What we build for you</span>
+                  </div>
+                  <p className="text-base font-medium leading-relaxed text-slate-900">{activeChapter.solution}</p>
+                </div>
+              </div>
+
+              <div className="mt-7 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                {activeChapter.pillars.map((pillar) => (
+                  <div key={pillar.title} className="flex items-start gap-3">
+                    <DuotoneCheckIcon size={20} accentColor={activeChapter.accent} className="mt-0.5 shrink-0" />
+                    <div>
+                      <p className="mb-1 text-sm font-bold leading-snug text-slate-900 sm:text-base">{pillar.title}</p>
+                      <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">{pillar.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-7 flex flex-wrap gap-2">
+                {activeChapter.facts.map((f) => (
+                  <span key={f} className="rounded-full px-3 py-1.5 text-xs font-extrabold" style={{ backgroundColor: `${activeChapter.accent}16`, color: activeChapter.accent }}>
+                    {f}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <LiquidButton to={`/contact?service=${activeChapter.serviceParam}`} state={{ selectedService: activeChapter.serviceState }} variant="primary" rounded="pill" size="md" magnetic={true}>
+                  <span>Ask price &amp; time</span>
+                  <ArrowRight size={16} />
+                </LiquidButton>
+                <LiquidButton to={activeChapter.route} variant="secondary" rounded="pill" size="md" magnetic={true}>
+                  <span>See this service</span>
+                </LiquidButton>
+              </div>
+            </div>
+
+            {/* RIGHT — the service, alive: step through how it actually works */}
+            <div className="lg:col-span-7">
+              <SolutionProductPreview
+                chapterId={activeChapter.id}
+                accent={activeChapter.accent}
+                industryLabel={INDUSTRIES.find((i) => i.id === activeIndustry)?.label ?? 'Your Business'}
+              />
+              <div className="mt-5 rounded-[18px] border border-slate-200/80 bg-[#F8F9FC] p-4 sm:p-5">
+                <span className="mb-3 block font-mono text-xs font-bold uppercase tracking-widest text-slate-500">
+                  How businesses like yours use this
+                </span>
+                <div className="mb-3.5 flex flex-wrap gap-2">
+                  {INDUSTRIES.map((ind) => {
+                    const isSelected = activeIndustry === ind.id;
+                    return (
+                      <button
+                        key={ind.id}
+                        type="button"
+                        onClick={() => setActiveIndustry(ind.id)}
+                        className={`inline-flex min-h-[40px] items-center justify-center rounded-[12px] px-3.5 py-2 text-xs font-medium transition-all duration-200 ${
+                          isSelected ? 'bg-slate-900 text-white shadow-xs' : 'border border-slate-200/80 bg-white text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        {ind.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={`${activeChapter.id}-${activeIndustry}`}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: EASING }}
+                    className="text-sm font-medium leading-relaxed text-slate-800"
+                  >
+                    <span className="font-bold" style={{ color: activeChapter.accent }}>
+                      {INDUSTRIES.find((i) => i.id === activeIndustry)?.label}:{' '}
+                    </span>
+                    {activeChapter.adoptionExamples[activeIndustry]}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
 
       </div>
     </section>
