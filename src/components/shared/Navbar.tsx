@@ -1,52 +1,120 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowRight, MessageSquare } from 'lucide-react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+} from 'framer-motion';
+import { Menu, X, ChevronDown, ArrowRight, ArrowUpRight, MessageSquare } from 'lucide-react';
 import { whatsappLink } from '../../content/company';
-import LiquidButton from './LiquidButton';
 import { useScrollChoreography } from '../../hooks/useScrollChoreography';
 import VoooolabsLogo from './VoooolabsLogo';
 
+/* Logo colours — one colour per lane, never green. */
+const C = {
+  blue: '#4285F4',
+  indigo: '#5B5BD6',
+  purple: '#7C3AED',
+  orange: '#F97316',
+  navy: '#0A0F1E',
+};
+
 const navLinks = [
-  { path: '/', label: 'Home' },
-  { path: '/services', label: 'Services', isParent: true },
-  { path: '/seo-ai', label: 'SEO, GEO & AI', isParent: true },
-  { path: '/about', label: 'About' },
-  { path: '/contact', label: 'Contact' },
+  { path: '/', label: 'Home', color: C.blue },
+  { path: '/services', label: 'Services', color: C.purple, mega: 'services' as const },
+  { path: '/seo-ai', label: 'Google & AI', color: C.orange, mega: 'seo' as const },
+  { path: '/about', label: 'About', color: C.indigo },
+  { path: '/contact', label: 'Contact', color: C.navy },
 ];
+
+type MegaKey = 'services' | 'seo';
+
+const megaPanels: Record<
+  MegaKey,
+  { items: { path: string; label: string; line: string; color: string }[] }
+> = {
+  services: {
+    items: [
+      { path: '/services/websites', label: 'Business Websites', line: 'A website that brings enquiries', color: C.blue },
+      { path: '/services/web-apps', label: 'Web Apps & Portals', line: 'Customers open it in one tap', color: C.indigo },
+      { path: '/services/business-software', label: 'Business Software', line: 'Stop losing customers in Excel', color: C.purple },
+      { path: '/seo-ai', label: 'SEO, GEO & AEO', line: 'Be found. Be chosen.', color: C.orange },
+    ],
+  },
+  seo: {
+    items: [
+      { path: '/seo-ai/google-seo', label: 'Google SEO', line: 'Climb to the first call', color: C.orange },
+      { path: '/seo-ai/ai-search', label: 'AI Search · GEO/AEO', line: 'When customers ask AI, hear your name', color: C.purple },
+      { path: '/seo-ai/google-maps', label: 'Google Maps', line: 'Nearby customers find you first', color: C.indigo },
+      { path: '/seo-ai/google-ads', label: 'Google Ads', line: 'Budget in your hands', color: C.navy },
+    ],
+  },
+};
+
+/* Liquid glass — transparent, blur + saturate, aat chamak. Fakt pill/panel var. */
+const glass = (strong: boolean): React.CSSProperties => ({
+  background: strong
+    ? 'linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.66) 55%, rgba(255,255,255,0.8))'
+    : 'linear-gradient(180deg, rgba(255,255,255,0.66), rgba(255,255,255,0.4) 55%, rgba(255,255,255,0.56))',
+  backdropFilter: 'blur(24px) saturate(1.9)',
+  WebkitBackdropFilter: 'blur(24px) saturate(1.9)',
+  boxShadow: strong
+    ? 'inset 0 1px 0 rgba(255,255,255,0.98), inset 0 -1px 0 rgba(255,255,255,0.55), inset 0 0 0 1px rgba(255,255,255,0.65), 0 24px 50px -20px rgba(10,15,30,0.42)'
+    : 'inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.5), inset 0 0 0 1px rgba(255,255,255,0.6), 0 16px 38px -18px rgba(10,15,30,0.32)',
+});
+
+/* Pill chya khali 4-rang resha — scroll barobar ek-ek rang bharato. */
+function ProgressSegment({
+  progress,
+  index,
+  color,
+}: {
+  progress: ReturnType<typeof useSpring>;
+  index: number;
+  color: string;
+}) {
+  const scaleX = useTransform(progress, [index / 4, (index + 1) / 4], [0, 1]);
+  return (
+    <span className="relative h-full flex-1 overflow-hidden" style={{ background: `${color}22` }}>
+      <motion.span className="absolute inset-0 origin-left" style={{ scaleX, background: color }} />
+    </span>
+  );
+}
 
 export default function Navbar() {
   const location = useLocation();
-  const { showTopNav, scrollY } = useScrollChoreography();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { scrollY } = useScrollChoreography();
+  const reduce = useReducedMotion();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [mega, setMega] = useState<MegaKey | null>(null);
   const [prevPathname, setPrevPathname] = useState(location.pathname);
+
+  const scrolled = scrollY > 24;
 
   if (prevPathname !== location.pathname) {
     setPrevPathname(location.pathname);
-    if (isMobileMenuOpen) setIsMobileMenuOpen(false);
+    if (menuOpen) setMenuOpen(false);
+    if (mega) setMega(null);
   }
 
-  // Lock body scroll when mobile menu is open
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
+
   useEffect(() => {
-    if (!isMobileMenuOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const onKeyDown = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsMobileMenuOpen(false);
+        setMega(null);
+        setMenuOpen(false);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isMobileMenuOpen]);
-
-  // Smart parent route active detector
   const checkIsActive = (path: string) => {
     if (path === '/') return location.pathname === '/';
     if (path === '/services') return location.pathname.startsWith('/services');
@@ -54,175 +122,334 @@ export default function Navbar() {
     return location.pathname === path;
   };
 
+  const panel = mega ? megaPanels[mega] : null;
+  const spring = reduce
+    ? { duration: 0 }
+    : { type: 'spring' as const, stiffness: 320, damping: 32 };
+
   return (
-    <>
-      <header className="fixed top-4 sm:top-5 inset-x-0 z-[1000] flex justify-center px-3 sm:px-4 pointer-events-none select-none">
+    /* Baher extra bar kahich nahi — fakt center var floating pill. */
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-[1000] select-none px-3 pt-3 sm:px-5 sm:pt-4">
+      <motion.div
+        initial={reduce ? false : { y: -70, opacity: 0, scale: 0.97 }}
+        animate={{ y: 0, opacity: 1, scale: 1 }}
+        transition={spring}
+        className="pointer-events-auto relative mx-auto w-full max-w-[1120px]"
+        onMouseLeave={() => {
+          setMega(null);
+          setHovered(null);
+        }}
+      >
+        {/* Floating liquid-glass pill */}
         <motion.nav
-          initial={{ y: 0, opacity: 1 }}
-          animate={{
-            y: showTopNav ? 0 : -104,
-            opacity: showTopNav ? 1 : 0,
-          }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          style={{ pointerEvents: showTopNav ? 'auto' : 'none' }}
-          className={`pointer-events-auto flex items-center justify-between w-full max-w-5xl rounded-full border p-2 pl-5 transition-[background-color,border-color,box-shadow] duration-200 backdrop-blur-xl ${
-            scrollY > 30
-              ? 'shadow-[0_8px_30px_rgba(15,23,42,0.06)] bg-white/95 border-slate-200/90'
-              : 'shadow-[0_4px_20px_rgba(15,23,42,0.04)] bg-white/90 border-slate-200/70'
-          }`}
           role="navigation"
           aria-label="Main navigation"
+          animate={reduce ? undefined : { scale: scrolled ? 0.985 : 1 }}
+          transition={spring}
+          className="relative overflow-hidden rounded-full transition-[background,box-shadow] duration-300"
+          style={glass(scrolled || !!panel || menuOpen)}
         >
-          {/* BRAND LOGO — PRECISION 3D VECTOR WORDMARK */}
-          <Link
-            to="/"
-            className="flex items-center group select-none py-1 min-h-[44px] sm:min-h-0 transition-transform duration-200 hover:scale-[1.02] shrink-0"
-            aria-label="VOOO LABS Home"
+          {/* Aat chamak + rang glow */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-6 top-0 h-1/2 rounded-full bg-gradient-to-b from-white/60 to-transparent"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(360px 70px at 10% 0%, rgba(66,133,244,0.16), transparent 70%), radial-gradient(360px 70px at 90% 0%, rgba(249,115,22,0.15), transparent 70%)',
+            }}
+          />
+          <div
+            className={`relative flex items-center justify-between gap-3 pl-5 pr-2.5 transition-[height] duration-300 sm:pl-6 sm:pr-3 ${
+              scrolled ? 'h-[58px]' : 'h-[66px]'
+            }`}
           >
-            <VoooolabsLogo
-              surface="light"
-              className="h-[24px] sm:h-[26px] w-auto"
-            />
-          </Link>
-
-          {/* DESKTOP NAV LINKS CONTAINER — 100% CLEAN DROPDOWN-FREE FLOATING PILL */}
-          <div className="hidden md:flex items-center gap-1.5 p-1 rounded-full bg-slate-100/60 border border-slate-200/60 relative backdrop-blur-sm">
-            {navLinks.map((link) => {
-              const isActive = checkIsActive(link.path);
-              return (
-                <NavLink
-                  key={link.path}
-                  to={link.path}
-                  className={`relative px-4 py-2 rounded-full font-sans font-semibold text-[13.5px] tracking-[-0.01em] transition-all duration-200 select-none z-10 flex items-center gap-1.5 ${
-                    isActive
-                      ? 'text-blue-600 shadow-xs'
-                      : 'text-slate-700 hover:text-slate-950 hover:bg-white/60'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="nav-pill"
-                      className="absolute inset-0 bg-white rounded-full border border-blue-100 shadow-[0_2px_10px_rgba(59,130,246,0.14)] z-[-1]"
-                      transition={{ type: 'spring', stiffness: 360, damping: 32, mass: 0.8 }}
-                    />
-                  )}
-                  <span>{link.label}</span>
-                  {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#4285F4] animate-pulse" />
-                  )}
-                </NavLink>
-              );
-            })}
-          </div>
-
-          {/* CTA & MOBILE MENU TOGGLE */}
-          <div className="flex items-center gap-2 flex-shrink-0">
-            <div className="hidden sm:inline-block">
-              <LiquidButton
-                to="/contact"
-                variant="primary"
-                rounded="pill"
-                size="sm"
-                className="font-medium text-[13px] px-5 py-2.5 whitespace-nowrap"
-              >
-                <span>Start a Project</span>
-                <ArrowRight size={13} className="flex-shrink-0" />
-              </LiquidButton>
-            </div>
-
-            {/* MOBILE HAMBURGER BUTTON */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="btn-liquid-base btn-liquid-secondary md:hidden w-11 h-11 rounded-full border border-slate-200 bg-white/90 flex items-center justify-center text-slate-800 hover:bg-slate-50 transition-all cursor-pointer"
-              aria-label="Toggle navigation menu"
-              aria-expanded={isMobileMenuOpen}
+            <Link
+              to="/"
+              className="flex min-h-[48px] shrink-0 items-center rounded-full outline-none transition-transform duration-200 hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+              aria-label="VOOO LABS Home"
             >
-              <Menu size={19} />
-            </button>
-          </div>
+              <VoooolabsLogo surface="light" className="h-[28px] w-auto lg:h-[32px]" />
+            </Link>
 
-        </motion.nav>
-      </header>
-
-      {/* MOBILE FULLSCREEN DRAWER */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            animate={{ opacity: 1, backdropFilter: 'blur(24px)' }}
-            exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="fixed inset-0 z-[9500] flex flex-col justify-between bg-white/98 backdrop-blur-2xl p-6 sm:p-8 overflow-y-auto"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation menu"
-          >
-            {/* TOP BAR */}
-            <div className="flex items-center justify-between w-full max-w-lg mx-auto flex-shrink-0">
-              <Link
-                to="/"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center min-h-[44px] select-none shrink-0"
-                aria-label="VOOO LABS Home"
-              >
-                <VoooolabsLogo
-                  surface="light"
-                  className="h-[24px] sm:h-7 w-auto"
-                />
-              </Link>
-              <button
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
-                aria-label="Close menu"
-              >
-                <X size={19} />
-              </button>
-            </div>
-
-            {/* DIRECT NAV LINKS */}
-            <div className="flex flex-col gap-3 py-8 w-full max-w-sm mx-auto my-auto text-center">
+            {/* Desktop links — proper, vachayla sopa font */}
+            <div
+              className="relative hidden items-center gap-0.5 lg:flex"
+              onMouseLeave={() => setHovered(null)}
+            >
               {navLinks.map((link) => {
                 const isActive = checkIsActive(link.path);
+                const isHovered = hovered === link.path;
                 return (
-                  <Link
+                  <NavLink
                     key={link.path}
                     to={link.path}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`font-sans font-semibold text-2xl py-2.5 transition-colors ${
-                      isActive ? 'text-blue-600' : 'text-slate-900 hover:text-blue-600'
-                    }`}
+                    onMouseEnter={() => {
+                      setHovered(link.path);
+                      setMega(link.mega ?? null);
+                    }}
+                    onFocus={() => {
+                      setHovered(link.path);
+                      if (link.mega) setMega(link.mega);
+                    }}
+                    aria-haspopup={link.mega ? 'true' : undefined}
+                    aria-expanded={link.mega ? mega === link.mega : undefined}
+                    aria-current={isActive ? 'page' : undefined}
+                    className="relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 text-[16px] font-semibold tracking-[-0.01em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                    style={{ color: isActive || isHovered ? link.color : '#1E293B' }}
                   >
-                    {link.label}
-                  </Link>
+                    {(isHovered || isActive) && (
+                      <motion.span
+                        layoutId={isHovered ? 'nav-hover-pill' : undefined}
+                        className="absolute inset-0 -z-10 rounded-full"
+                        style={{
+                          background: `${link.color}${isHovered ? '1F' : '14'}`,
+                          boxShadow: `inset 0 1px 0 rgba(255,255,255,0.85), inset 0 0 0 1px ${link.color}33`,
+                        }}
+                        transition={{ type: 'spring', stiffness: 450, damping: 36 }}
+                      />
+                    )}
+                    {isActive && (
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ background: link.color }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{link.label}</span>
+                    {link.mega && (
+                      <ChevronDown
+                        size={16}
+                        aria-hidden="true"
+                        className={`transition-transform duration-300 ${
+                          mega === link.mega ? 'rotate-180' : ''
+                        }`}
+                      />
+                    )}
+                  </NavLink>
                 );
               })}
             </div>
 
-            {/* BOTTOM ACTIONS */}
-            <div className="w-full max-w-sm mx-auto flex-shrink-0 pt-4 border-t border-slate-200 flex flex-col gap-2.5">
+            <div className="flex shrink-0 items-center gap-2">
               <Link
                 to="/contact"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="btn-liquid-base btn-liquid-primary w-full rounded-full bg-[#0A0F1E] hover:bg-[#4285F4] text-white font-medium text-sm py-3.5 flex items-center justify-center gap-2 shadow-md transition-all"
+                className="group relative hidden items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-[15px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] sm:flex"
+                style={{
+                  background: `linear-gradient(120deg, ${C.navy} 30%, ${C.indigo} 75%, ${C.purple})`,
+                  boxShadow: '0 12px 28px -10px rgba(10,15,30,0.55), inset 0 1px 0 rgba(255,255,255,0.35)',
+                }}
               >
-                <span>Start a Project</span>
-                <ArrowRight size={15} />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -translate-x-[130%] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[130%]"
+                />
+                <span className="relative">Start a Project</span>
+                <ArrowRight
+                  size={16}
+                  className="relative transition-transform duration-300 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="btn-liquid-base btn-liquid-secondary w-full rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-medium text-sm py-3 flex items-center justify-center gap-2"
-              >
-                <MessageSquare size={15} className="text-emerald-600" />
-                <span>Chat on WhatsApp</span>
-              </a>
-            </div>
 
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+              {/* Mobile menu button — pill madhech */}
+              <button
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={menuOpen}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] lg:hidden"
+                style={{
+                  background: 'linear-gradient(145deg, rgba(255,255,255,0.85), rgba(255,255,255,0.45))',
+                  boxShadow:
+                    'inset 0 1px 0 rgba(255,255,255,0.95), inset 0 0 0 1px rgba(255,255,255,0.7), 0 8px 20px -8px rgba(10,15,30,0.35)',
+                }}
+              >
+                {menuOpen ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
+              </button>
+            </div>
+          </div>
+
+          {/* Pill khali 4-colour scroll progress */}
+          <div aria-hidden="true" className="absolute inset-x-8 bottom-0 flex h-[3px]">
+            <ProgressSegment progress={progress} index={0} color={C.blue} />
+            <ProgressSegment progress={progress} index={1} color={C.indigo} />
+            <ProgressSegment progress={progress} index={2} color={C.purple} />
+            <ProgressSegment progress={progress} index={3} color={C.orange} />
+          </div>
+        </motion.nav>
+
+        {/* Mega glass panel — pill khali tarangto */}
+        <AnimatePresence initial={false}>
+          {panel && (
+            <motion.div
+              key={mega}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99 }}
+              transition={spring}
+              className="absolute inset-x-0 top-[calc(100%+10px)] hidden overflow-hidden rounded-[28px] lg:block"
+              style={glass(true)}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-10 top-0 h-16 rounded-full bg-gradient-to-b from-white/55 to-transparent"
+              />
+              <div className="relative grid grid-cols-4 gap-3 p-4">
+                {panel.items.map((item, i) => (
+                  <motion.div
+                    key={item.path}
+                    initial={reduce ? false : { y: 14, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: i * 0.05, type: 'spring', stiffness: 340, damping: 28 }}
+                  >
+                    <Link
+                      to={item.path}
+                      onClick={() => setMega(null)}
+                      className="group relative block h-full overflow-hidden rounded-2xl p-5 outline-none transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2"
+                      style={{
+                        background:
+                          'linear-gradient(160deg, rgba(255,255,255,0.88), rgba(255,255,255,0.52))',
+                        boxShadow: `inset 0 1px 0 rgba(255,255,255,0.95), inset 0 0 0 1px rgba(255,255,255,0.7), 0 14px 30px -16px ${item.color}66`,
+                        ['--tw-ring-color' as string]: item.color,
+                      }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-0 h-1.5"
+                        style={{ background: item.color }}
+                      />
+                      <span className="block text-[17px] font-bold leading-snug text-slate-900">
+                        {item.label}
+                      </span>
+                      <span className="mt-1.5 block text-[14px] leading-snug text-slate-500">
+                        {item.line}
+                      </span>
+                      <ArrowUpRight
+                        size={18}
+                        aria-hidden="true"
+                        className="mt-3 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        style={{ color: item.color }}
+                      />
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Mobile glass menu — pill khali tarangto */}
+        <AnimatePresence initial={false}>
+          {menuOpen && (
+            <motion.div
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99 }}
+              transition={spring}
+              className="absolute inset-x-0 top-[calc(100%+10px)] max-h-[calc(100dvh-110px)] overflow-y-auto rounded-[28px] lg:hidden"
+              style={glass(true)}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-10 top-0 h-16 rounded-full bg-gradient-to-b from-white/55 to-transparent"
+              />
+              <div className="relative px-4 pb-5 pt-3">
+                <nav aria-label="Mobile menu">
+                  {navLinks.map((link, i) => {
+                    const isActive = checkIsActive(link.path);
+                    return (
+                      <motion.span
+                        key={link.path}
+                        initial={reduce ? false : { x: 20, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        transition={{ delay: 0.04 + i * 0.05, type: 'spring', stiffness: 360, damping: 28 }}
+                        className="block"
+                      >
+                        <Link
+                          to={link.path}
+                          onClick={() => setMenuOpen(false)}
+                          aria-current={isActive ? 'page' : undefined}
+                          className="flex min-h-[54px] items-center gap-3.5 rounded-2xl px-4 text-[19px] font-bold text-slate-800 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#4285F4] active:bg-slate-900/[0.06]"
+                          style={
+                            isActive
+                              ? { color: link.color, background: `${link.color}14` }
+                              : undefined
+                          }
+                        >
+                          <span
+                            className="h-3 w-3 shrink-0 rounded-full"
+                            style={{ background: link.color }}
+                            aria-hidden="true"
+                          />
+                          {link.label}
+                          {isActive && (
+                            <span
+                              className="ml-auto rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-white"
+                              style={{ background: link.color }}
+                            >
+                              You are here
+                            </span>
+                          )}
+                        </Link>
+                      </motion.span>
+                    );
+                  })}
+                </nav>
+
+                <div className="mt-3 grid grid-cols-2 gap-2.5">
+                  {megaPanels.services.items.map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex min-h-[48px] items-center gap-2.5 rounded-xl px-3.5 text-[14.5px] font-semibold text-slate-700 outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                      style={{
+                        background: 'rgba(255,255,255,0.65)',
+                        boxShadow: `inset 0 0 0 1px ${item.color}33`,
+                      }}
+                    >
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ background: item.color }}
+                        aria-hidden="true"
+                      />
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex gap-2.5">
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[54px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#0A0F1E] px-2 text-[15px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] active:scale-[0.98]"
+                  >
+                    <MessageSquare size={17} className="shrink-0" aria-hidden="true" /> WhatsApp team
+                  </a>
+                  <Link
+                    to="/contact"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex min-h-[54px] flex-1 items-center justify-center gap-2 rounded-2xl text-[16px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] active:scale-[0.98]"
+                    style={{
+                      background: `linear-gradient(120deg, ${C.indigo}, ${C.purple} 60%, ${C.orange})`,
+                    }}
+                  >
+                    Start a Project <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                </div>
+                <p className="pt-4 text-center text-[12px] text-slate-500">
+                  Online studio · Serving Maharashtra · Proper billing
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </header>
   );
 }
