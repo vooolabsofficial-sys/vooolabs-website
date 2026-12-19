@@ -55,19 +55,39 @@
   ],
   "/services/business-software": [
     {
-      "id": "faq-software-spreadsheets",
-      "question": "Can custom business software replace our existing Excel sheets and WhatsApp tracking?",
-      "answer": "Yes. We map your exact quote, order, inventory, and dispatch workflows into one central system with timestamped staff updates and automated WhatsApp alerts."
+      "id": "faq-software-excel-data",
+      "question": "Will our Excel data come into the system?",
+      "answer": "Yes. Your customer list, stock and old records from Excel are cleaned and moved into the system, so your team starts from day one with the same data."
     },
     {
-      "id": "faq-software-rent",
-      "question": "Are there per-user monthly software fees after launch?",
-      "answer": "No. Unlike rigid SaaS subscriptions that charge per employee seat every month, you pay for a custom build and own the database and source code outright."
+      "id": "faq-software-staff",
+      "question": "Can our staff learn it easily?",
+      "answer": "Yes. The screens are made simple, in the words your team already uses. We train your staff and stay available while they get used to it."
     },
     {
-      "id": "faq-software-timeline",
-      "question": "How are internal operations systems rolled out without disrupting staff?",
-      "answer": "Larger systems ship in phased milestones over 6 to 10 weeks, starting with an interactive frontend prototype so your team can test workflows early."
+      "id": "faq-software-mobile",
+      "question": "Will it work on mobile?",
+      "answer": "Yes. Your team can check orders, stock and follow-ups from any phone. No app download is needed — it opens from a link."
+    },
+    {
+      "id": "faq-software-price-time",
+      "question": "How will I know the price and time?",
+      "answer": "First we understand how you work today on one call. Then you get a clear price and time before any work starts. Most systems are ready in 6 to 10 weeks."
+    },
+    {
+      "id": "faq-software-ownership",
+      "question": "Who owns the code and data?",
+      "answer": "You do. 100% of the source code and your full business data stay in your name. No monthly rent per staff member, no lock-in."
+    },
+    {
+      "id": "faq-software-support",
+      "question": "Will I get support after launch?",
+      "answer": "Yes. Every system includes a 30-day bug-fix warranty after launch, and you talk directly to the person who built it."
+    },
+    {
+      "id": "faq-software-our-way",
+      "question": "Will it be made our way?",
+      "answer": "Yes. Your rules, approvals and daily steps come first. The software is shaped around how your business actually works — not a ready template you must adjust to."
     }
   ],
   "/seo-ai/google-seo": [
