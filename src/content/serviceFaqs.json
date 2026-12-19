@@ -210,5 +210,37 @@
       "question": "How much budget do Google Ads need?",
       "answer": "You set the daily budget — start small and see the enquiries first. The money goes from your account directly to Google; we never hold your ad money. You can pause or stop anytime, and the monthly report shows what your budget brought."
     }
+  ],
+  "/seo-ai/google-maps": [
+    {
+      "id": "faq-maps-time",
+      "question": "How fast will customers find me on Maps?",
+      "answer": "Profile setup takes days, not weeks. Once verified and complete, nearby customers start finding you. Calls and direction requests grow month by month as reviews and posts build trust."
+    },
+    {
+      "id": "faq-maps-reviews",
+      "question": "Will you give me fake 5-star reviews?",
+      "answer": "No — never. Fake reviews can get your profile removed by Google. We set a simple one-tap WhatsApp system so your real happy customers leave genuine reviews easily. That trust lasts."
+    },
+    {
+      "id": "faq-maps-noshop",
+      "question": "I have no shop. Can I still be on Maps?",
+      "answer": "Yes. If you go to customers, we set you up as a service-area business. Customers see the areas you serve, and your home address stays hidden. This is the correct, Google-approved way."
+    },
+    {
+      "id": "faq-maps-price",
+      "question": "How much does it cost?",
+      "answer": "It depends on whether a profile exists and how much fixing it needs. Before work begins, we give a clear price and time in writing — no surprise charges and no long lock-in. Message us on WhatsApp for your price."
+    },
+    {
+      "id": "faq-maps-accounts",
+      "question": "Who owns the Google profile?",
+      "answer": "You do. The profile is created in your Google account, in your name. We only get access to do the work. If you ever leave, your profile, reviews and photos stay with you."
+    },
+    {
+      "id": "faq-maps-wrong",
+      "question": "My profile has wrong details. Can you fix it?",
+      "answer": "Yes. Wrong phone numbers, old timings, duplicate profiles and wrong categories are common. We correct everything, merge duplicates where possible, and make your website and profile tell the same story."
+    }
   ]
 }
