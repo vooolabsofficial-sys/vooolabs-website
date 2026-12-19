@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import ServicesHero from '../components/services/ServicesHero';
-import ServicesDirectory from '../components/services/ServicesDirectory';
-import ServicesDeliveryRail from '../components/services/ServicesDeliveryRail';
+import ServicesCompare from '../components/services/ServicesCompare';
 import ServicesClosingBand from '../components/services/ServicesClosingBand';
 
 export default function ServicesPage() {
@@ -29,8 +28,7 @@ export default function ServicesPage() {
   return (
     <div className="page-wrap bg-white min-h-screen text-slate-900">
       <ServicesHero />
-      <ServicesDirectory />
-      <ServicesDeliveryRail />
+      <ServicesCompare />
       <ServicesClosingBand />
     </div>
   );
