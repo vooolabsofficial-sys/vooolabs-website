@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Server, SlidersHorizontal, Code2, UserCheck } from 'lucide-react';
+import { Server, SlidersHorizontal, Code2, UserCheck, Check, ArrowRight, GitBranch } from 'lucide-react';
+import { FOUNDER } from '../../content/company';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -65,6 +66,79 @@ const itemVariants = {
     },
   },
 };
+
+/** Lahan visual pratyek column sathi — shabda peksha purava. */
+function ValueVisual({ index, accent }: { index: string; accent: string }) {
+  const wrap =
+    'mt-5 rounded-2xl border border-slate-200/90 bg-white p-3 shadow-[0_10px_24px_-12px_rgba(10,15,30,0.22)] transition-transform duration-300 group-hover:-translate-y-1';
+  if (index === '01') {
+    return (
+      <div className={wrap} aria-hidden="true">
+        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold text-slate-700">
+          {['Domain', 'DNS', 'SSL', 'Live'].map((step, i, arr) => (
+            <span key={step} className="flex items-center gap-1.5">
+              <span className="flex items-center gap-1 rounded-full bg-[#F8F9FC] px-2 py-1">
+                <Check size={10} style={{ color: accent }} /> {step}
+              </span>
+              {i < arr.length - 1 && <ArrowRight size={10} className="text-slate-300" />}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (index === '02') {
+    return (
+      <div className={wrap} aria-hidden="true">
+        <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-700">
+          {['Workflow', 'Screens', 'Reports'].map((step, i, arr) => (
+            <span key={step} className="flex flex-1 items-center gap-1.5 last:flex-none">
+              <span
+                className="rounded-lg px-2 py-1.5 text-white"
+                style={{ backgroundColor: i === 1 ? accent : '#0A0F1E' }}
+              >
+                {step}
+              </span>
+              {i < arr.length - 1 && <span className="h-0.5 flex-1 rounded-full bg-slate-200" />}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (index === '03') {
+    return (
+      <div className={wrap} aria-hidden="true">
+        <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-slate-700">
+          <GitBranch size={11} style={{ color: accent }} />
+          your-github / your-project
+        </p>
+        <p className="mt-1.5 text-[10px] font-semibold text-slate-500">
+          100% source code · domain · hosting — <span className="text-slate-900">owned by you</span>
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className={wrap}>
+      <div className="flex items-center gap-2.5">
+        <img
+          src="/images/vrushabh-shinde.webp"
+          alt={FOUNDER.name}
+          width={40}
+          height={40}
+          loading="lazy"
+          className="h-10 w-10 shrink-0 rounded-full object-cover ring-2"
+          style={{ ['--tw-ring-color' as string]: accent }}
+        />
+        <span className="min-w-0">
+          <span className="block truncate text-[11px] font-bold text-slate-900">{FOUNDER.name}</span>
+          <span className="block truncate text-[10px] text-slate-500">{FOUNDER.role}</span>
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export default function Slide2_ValueStrip() {
   return (
@@ -138,6 +212,8 @@ export default function Slide2_ValueStrip() {
                 <p className="text-sm text-slate-600 leading-relaxed font-normal">
                   {item.description}
                 </p>
+
+                <ValueVisual index={item.index} accent={item.accent} />
               </motion.div>
             );
           })}

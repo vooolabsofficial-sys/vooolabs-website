@@ -3,34 +3,25 @@
  *
  * Single source of truth for approved UI colors, gradients, and wordmark dimensions.
  *
- * Approved Official Brand Logo Palette: Website Brand Match (Electric Blue -> AI Violet -> Tech Orange).
+ * Approved Official Brand Logo: chunky VOOO LABS wordmark, locked letter colours.
  */
 
 export const BRAND_LOGO = {
-  wordmark: 'VOOOLABS',
+  wordmark: 'VOOO LABS',
   brandDisplayName: 'VOOO LABS',
-  alt: 'VOOOLABS',
+  alt: 'VOOO LABS',
   componentPath: 'src/components/shared/VoooolabsLogo.tsx',
-  svgViewBox: '0 0 1188 184',
+  svgViewBox: '-4 0 764 150',
   webPath: '/images/vooolabs-logo.png',
-  width: 1188,
-  height: 184,
+  width: 764,
+  height: 150,
   masterDimensions: {
-    width: 1782,
-    height: 276,
+    width: 1203,
+    height: 201,
   },
-  paletteId: 'palette-1-website-brand-match',
-  paletteName: 'Website Brand Match (Electric Blue -> AI Violet -> Tech Orange)',
-  horizontalStopsHex: [
-    '#2579F2',
-    '#1F79E1',
-    '#475BEC',
-    '#742BEB',
-    '#3B1598',
-    '#E6705A',
-    '#0A45D1',
-    '#D66213',
-  ],
+  paletteId: 'vooo-labs-chunky-wordmark',
+  paletteName: 'VOOO LABS chunky wordmark (V blue, O indigo, O purple, O orange, LABS navy/white)',
+  horizontalStopsHex: ['#4285F4', '#5B5BD6', '#7C3AED', '#F97316', '#0A0F1E'],
 } as const;
 
 export const WEBSITE_UI_COLORS = {
@@ -68,21 +59,15 @@ export const WEBSITE_UI_COLORS = {
 } as const;
 
 /**
- * Exact RGBA alpha=255 pixel hex stops sampled directly from the locked
- * Palette 1 connected VOOOLABS 3D folded ribbon master render.
+ * Locked letter colours of the real chunky VOOO LABS wordmark.
  */
 export const PALETTE_1_LOGO_LETTER_STOPS = {
-  V_left_blue: '#2172E7',
-  V_highlight_cyan: '#38ABF9',
-  O1_cobalt_blue: '#0D5ADA',
-  O2_lavender_violet: '#4161E3',
-  O3_violet: '#742CE4',
-  L_indigo_violet: '#4519A4',
-  A_outer_purple: '#7240DB',
-  A_inner_orange: '#F57011',
-  B_royal_blue: '#0C46CE',
-  S_cobalt_body: '#1755E0',
-  S_amber_orange: '#CC6C0E',
+  V_blue: '#4285F4',
+  O1_indigo: '#5B5BD6',
+  O2_purple: '#7C3AED',
+  O3_orange: '#F97316',
+  LABS_navy: '#0A0F1E',
+  LABS_white_on_dark: '#FFFFFF',
 } as const;
 
 export const BRAND_TOKENS = {

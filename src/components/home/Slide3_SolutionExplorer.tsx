@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Laptop, Layers, Cpu, Search, ArrowRight } from 'lucide-react';
 import LiquidButton from '../shared/LiquidButton';
+import SolutionProductPreview from './SolutionProductPreview';
 import { DuotoneCheckIcon, DuotoneProblemIcon, DuotoneSolutionIcon } from '../shared/StudioIcons';
 
 const EASING = [0.16, 1, 0.3, 1] as const;
@@ -325,6 +326,13 @@ export default function Slide3_SolutionExplorer() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.35, ease: EASING }}
                 >
+                  {/* PRODUCT UI PREVIEW — tab badalla ki khara UI badalto */}
+                  <SolutionProductPreview
+                    chapterId={activeChapter.id}
+                    accent={activeChapter.accent}
+                    industryLabel={INDUSTRIES.find((i) => i.id === activeIndustry)?.label ?? 'Your Business'}
+                  />
+
                   {/* LAYER A: THE REAL PROBLEM TODAY VS. THE VOOO LABS SOLUTION */}
                   <div className="space-y-4 mb-8">
                     <div className="border-l-2 border-slate-300 pl-4 py-0.5">

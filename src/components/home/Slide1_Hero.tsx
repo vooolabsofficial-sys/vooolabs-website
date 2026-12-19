@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useMotionTemplate, useTransform } from 'framer-motion';
-import { Globe, Laptop, Cpu, Smartphone, Search, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import LiquidButton from '../shared/LiquidButton';
+import HeroProductMockup from './HeroProductMockup';
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -76,13 +76,23 @@ export default function Slide1_Hero() {
   return (
     <section 
       onMouseMove={handleMouseMove}
-      className="snap-section min-h-screen bg-white flex flex-col justify-between relative overflow-hidden border-b border-slate-200/80 pt-32 sm:pt-36 pb-8"
+      className="snap-section bg-white flex flex-col justify-between relative overflow-hidden border-b border-slate-200/80 pt-32 sm:pt-36"
       aria-label="Hero — VOOO LABS Introduction"
     >
       {/* CURSOR-REACTIVE STUDIO BLUE AMBIENT LIGHT GRADIENT */}
       <motion.div
         className="pointer-events-none absolute inset-0 z-0"
         style={{ background: bgGradient }}
+        aria-hidden="true"
+      />
+
+      {/* BRAND GRADIENT MESH — soft colour depth, no heavy blur on mobile */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(560px circle at 12% 8%, rgba(66,133,244,0.10), transparent 65%), radial-gradient(520px circle at 88% 12%, rgba(124,58,237,0.09), transparent 65%), radial-gradient(480px circle at 78% 88%, rgba(249,115,22,0.08), transparent 65%)',
+        }}
         aria-hidden="true"
       />
 
@@ -157,113 +167,51 @@ export default function Slide1_Hero() {
             <span>Explore Services</span>
           </LiquidButton>
         </motion.div>
-      </div>
-
-      {/* CAPABILITIES STRIP — OPEN ARCHITECTURAL (NO HEAVY BOXY BORDERS) */}
-      <div className="relative z-10 w-full flex flex-col items-center justify-end mt-10 mb-2">
-        <div className="w-full max-w-6xl px-6">
-          <motion.div 
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.48, ease: EASING }}
-            className="py-3 border-y border-slate-200/70 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6 items-center"
-          >
-            <Link 
-              to="/services/web-apps" 
-              className="group relative flex items-center gap-2.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 text-left transition-colors"
-            >
-              <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                <Globe size={14} />
-              </div>
-              <div className="min-w-0">
-                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-blue-600 transition-colors">Web Apps</span>
-                <span className="text-[10px] text-slate-500 block truncate font-normal">SaaS & Portals</span>
-              </div>
-              <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-blue-600 group-hover:w-full transition-all duration-200 rounded-full" />
-            </Link>
-
-            <Link 
-              to="/services/websites" 
-              className="group relative flex items-center gap-2.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 text-left transition-colors"
-            >
-              <div className="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                <Laptop size={14} />
-              </div>
-              <div className="min-w-0">
-                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-purple-600 transition-colors">Websites</span>
-                <span className="text-[10px] text-slate-500 block truncate font-normal">Fast &amp; SEO Ready</span>
-              </div>
-              <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-purple-600 group-hover:w-full transition-all duration-200 rounded-full" />
-            </Link>
-
-            <Link 
-              to="/services/business-software" 
-              className="group relative flex items-center gap-2.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 text-left transition-colors"
-            >
-              <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                <Cpu size={14} />
-              </div>
-              <div className="min-w-0">
-                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-emerald-700 transition-colors">Software</span>
-                <span className="text-[10px] text-slate-500 block truncate font-normal">Workflows & GST</span>
-              </div>
-              <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-emerald-600 group-hover:w-full transition-all duration-200 rounded-full" />
-            </Link>
-
-            <Link 
-              to="/services/web-apps" 
-              className="group relative flex items-center gap-2.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 text-left transition-colors"
-            >
-              <div className="w-7 h-7 rounded-lg bg-orange-50 text-orange-700 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                <Smartphone size={14} />
-              </div>
-              <div className="min-w-0">
-                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-orange-700 transition-colors">Mobile Ready</span>
-                <span className="text-[10px] text-slate-500 block truncate font-normal">PWA & Responsive</span>
-              </div>
-              <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-orange-600 group-hover:w-full transition-all duration-200 rounded-full" />
-            </Link>
-
-            <Link 
-              to="/seo-ai" 
-              className="col-span-2 sm:col-span-1 group relative flex items-center gap-2.5 min-h-[44px] sm:min-h-0 py-2 sm:py-1 text-left transition-colors"
-            >
-              <div className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                <Search size={14} />
-              </div>
-              <div className="min-w-0">
-                <span className="font-semibold text-xs text-slate-900 block truncate group-hover:text-indigo-600 transition-colors">SEO, GEO &amp; AEO</span>
-                <span className="text-[10px] text-slate-500 block truncate font-normal">Search, AI &amp; Ads</span>
-              </div>
-              <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-indigo-600 group-hover:w-full transition-all duration-200 rounded-full" />
-            </Link>
-          </motion.div>
+        {/* PRODUCT MOCKUP — enquiry → follow-up → order → GST invoice */}
+        <div className="mt-12 sm:mt-14 w-full px-1 pb-10 sm:pb-12">
+          <HeroProductMockup />
         </div>
       </div>
 
-      {/* BOTTOM STUDIO COMMITMENT STRIP — ZERO DUPLICATION */}
-      <div className="relative z-20 px-6 pb-2 flex flex-col sm:flex-row justify-between items-center sm:items-end gap-3 w-full max-w-6xl mx-auto border-t border-slate-100 pt-4">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.55 }}
-          className="font-mono text-[11px] sm:text-xs text-slate-500 uppercase tracking-widest leading-relaxed flex items-center gap-2 text-center sm:text-left"
-        >
+      {/* MARQUEE BAND — services in one glance, brand colours on navy.
+          Motion meaning: the studio is active and the offer is wide;
+          it pauses on hover so every word stays readable. */}
+      <div className="relative z-10 w-full overflow-hidden bg-[#0A0F1E] py-3.5" aria-label="Services: Websites, Web Apps, CRM, ERP, Inventory, GST Billing, SEO, GEO, AEO">
+        <div className="animate-marquee-left items-center gap-0" aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0 items-center">
+              {[
+                ['Websites', '#4285F4'],
+                ['Web Apps & Portals', '#5B5BD6'],
+                ['CRM', '#7C3AED'],
+                ['ERP & Inventory', '#F97316'],
+                ['GST Billing', '#4285F4'],
+                ['Google SEO', '#5B5BD6'],
+                ['GEO · AEO', '#7C3AED'],
+                ['Zero Templates · Zero Lock-In', '#F97316'],
+              ].map(([label, color]) => (
+                <span key={`${copy}-${label}`} className="flex items-center whitespace-nowrap">
+                  <span className="px-5 text-sm font-bold tracking-wide text-white sm:text-base">{label}</span>
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* BOTTOM STUDIO COMMITMENT STRIP */}
+      <div className="relative z-20 px-6 py-4 flex flex-col sm:flex-row justify-between items-center sm:items-end gap-2 w-full max-w-6xl mx-auto">
+        <div className="font-mono text-[11px] sm:text-xs text-slate-500 uppercase tracking-widest leading-relaxed flex items-center gap-2 text-center sm:text-left">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
           <span>
             <span className="text-slate-700 font-semibold">Zero Templates or Lock-In</span>
-            <span className="text-slate-500"> · </span>
-            <span className="text-slate-500 font-normal">Custom Workflows · Built-In SEO, GEO &amp; AEO</span>
+            <span className="text-slate-500"> · Custom Workflows · Built-In SEO, GEO &amp; AEO</span>
           </span>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.55 }}
-          className="font-mono text-[11px] text-slate-500 text-center sm:text-right"
-        >
-          Independent Digital Engineering Studio · India
-        </motion.div>
+        </div>
+        <div className="font-mono text-[11px] text-slate-500 text-center sm:text-right">
+          Online Studio · Serving Maharashtra
+        </div>
       </div>
 
     </section>
