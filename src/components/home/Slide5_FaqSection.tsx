@@ -104,65 +104,57 @@ export default function Slide5_FaqSection() {
             </h2>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200/90 bg-white shadow-xs">
-            <table className="w-full min-w-[640px] text-left border-collapse">
-              <thead>
-                <tr className="border-b border-slate-200/90">
-                  <th
-                    scope="col"
-                    className="py-4 px-5 sm:px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 bg-[#F8F9FC] w-[22%]"
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+            {/* GENERIC TEMPLATES — muted, flat */}
+            <div className="order-2 rounded-3xl border border-dashed border-slate-300 bg-[#F8F9FC] p-5 text-left sm:p-7 md:order-1">
+              <h3 className="text-base font-extrabold text-slate-500 sm:text-lg">Generic Templates / Agency Lock-in</h3>
+              <p className="mt-1 text-xs font-medium text-slate-400">What usually happens with a template build</p>
+              <ul className="mt-5 divide-y divide-slate-200/80">
+                {COMPARISON_ROWS.map((row, i) => (
+                  <motion.li
+                    key={row.factor}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-30px' }}
+                    transition={{ duration: 0.45, delay: i * 0.07, ease: EASING }}
+                    className="flex items-start gap-2.5 py-3"
                   >
-                    Factor
-                  </th>
-                  <th
-                    scope="col"
-                    className="py-4 px-5 sm:px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-blue-700 bg-blue-50/50 border-x border-blue-100/80 w-[41%]"
-                  >
-                    VOOO LABS Custom Build
-                  </th>
-                  <th
-                    scope="col"
-                    className="py-4 px-5 sm:px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 bg-[#F8F9FC] w-[37%]"
-                  >
-                    Generic Templates / Agency Lock-in
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200/80 text-sm">
-                {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.factor} className="group transition-colors hover:bg-slate-50/40">
-                    <th
-                      scope="row"
-                      className="py-4 sm:py-5 px-5 sm:px-6 font-semibold text-slate-950 align-top bg-white"
-                    >
-                      {row.factor}
-                    </th>
-                    <td className="py-4 sm:py-5 px-5 sm:px-6 text-slate-700 leading-relaxed align-top bg-blue-50/25 border-x border-blue-100/60">
-                      <div className="flex items-start gap-2.5">
-                        <span
-                          className="w-5 h-5 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        >
-                          <Check size={12} strokeWidth={2.5} />
-                        </span>
-                        <span>{row.voooLabs}</span>
-                      </div>
-                    </td>
-                    <td className="py-4 sm:py-5 px-5 sm:px-6 text-slate-500 leading-relaxed align-top">
-                      <div className="flex items-start gap-2.5">
-                        <span
-                          className="w-5 h-5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        >
-                          <Minus size={12} strokeWidth={2.5} />
-                        </span>
-                        <span>{row.generic}</span>
-                      </div>
-                    </td>
-                  </tr>
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-200/80 text-slate-400" aria-hidden="true">
+                      <Minus size={12} strokeWidth={2.5} />
+                    </span>
+                    <span className="text-sm leading-relaxed text-slate-500">
+                      <strong className="font-semibold text-slate-600">{row.factor}: </strong>{row.generic}
+                    </span>
+                  </motion.li>
                 ))}
-              </tbody>
-            </table>
+              </ul>
+            </div>
+
+            {/* VOOO LABS — raised, brand colour */}
+            <div className="relative order-1 overflow-hidden rounded-3xl bg-[#0A0F1E] p-5 text-left shadow-[0_28px_60px_-28px_rgba(10,15,30,0.65)] sm:p-7 md:order-2">
+              <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#7C3AED]/30 blur-3xl" aria-hidden="true" />
+              <h3 className="relative text-base font-extrabold text-white sm:text-lg">VOOO LABS Custom Build</h3>
+              <p className="relative mt-1 text-xs font-medium text-slate-400">Zero templates · Zero lock-in · 100% yours</p>
+              <ul className="relative mt-5 divide-y divide-white/10">
+                {COMPARISON_ROWS.map((row, i) => (
+                  <motion.li
+                    key={row.factor}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-30px' }}
+                    transition={{ duration: 0.45, delay: i * 0.07, ease: EASING }}
+                    className="flex items-start gap-2.5 py-3"
+                  >
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400" aria-hidden="true">
+                      <Check size={12} strokeWidth={2.5} />
+                    </span>
+                    <span className="text-sm leading-relaxed text-slate-200">
+                      <strong className="font-semibold text-white">{row.factor}: </strong>{row.voooLabs}
+                    </span>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
           </div>
         </motion.div>
 

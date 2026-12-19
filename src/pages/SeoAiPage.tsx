@@ -18,6 +18,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import LiquidButton from '../components/shared/LiquidButton';
+import SeoVisibilityVisualizer from '../components/services/SeoVisibilityVisualizer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -215,6 +216,9 @@ export default function SeoAiPage() {
 
         </div>
       </section>
+
+
+      <SeoVisibilityVisualizer />
 
 
       {/* ══════════════════════════════════════════════════════

@@ -71,7 +71,7 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
       initial="initial"
       animate="animate"
       exit="exit"
-      className="min-h-screen pb-24 overflow-x-hidden w-full outline-none focus:outline-none"
+      className="min-h-screen pb-24 overflow-x-clip w-full outline-none focus:outline-none"
     >
       <Suspense fallback={<MinimalLoadingFallback />}>
         {children}
