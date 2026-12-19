@@ -242,5 +242,37 @@
       "question": "My profile has wrong details. Can you fix it?",
       "answer": "Yes. Wrong phone numbers, old timings, duplicate profiles and wrong categories are common. We correct everything, merge duplicates where possible, and make your website and profile tell the same story."
     }
+  ],
+  "/seo-ai/google-ads": [
+    {
+      "id": "faq-ads-budget",
+      "question": "How much budget do I need?",
+      "answer": "You decide the daily limit — many businesses start with an example budget like ₹500 per day to test. You can raise, lower or pause it anytime. Spend stops fully when paused."
+    },
+    {
+      "id": "faq-ads-time",
+      "question": "How fast will calls start?",
+      "answer": "Ads can show from day one, unlike SEO which takes weeks. Once the ad and fast landing page are ready and approved by Google, customers searching for your work can call or message the same day."
+    },
+    {
+      "id": "faq-ads-guarantee",
+      "question": "Will you guarantee calls?",
+      "answer": "No honest company can guarantee a fixed number of calls. What we guarantee is honest setup: right keywords, budget guard, WhatsApp and call tracking, and a clear monthly report of spend and enquiries."
+    },
+    {
+      "id": "faq-ads-price",
+      "question": "What will it cost in total?",
+      "answer": "Two parts, both clear before start: our setup and management price, and your ad spend which you pay Google directly from your own account. No surprise charges."
+    },
+    {
+      "id": "faq-ads-account",
+      "question": "Whose name is the ad account in?",
+      "answer": "Yours. The Google Ads account, billing and campaign history stay in your business name. We only get access to manage it, and everything stays with you."
+    },
+    {
+      "id": "faq-ads-website",
+      "question": "My website is slow. Will ads still work?",
+      "answer": "We make a fast landing page for the ad, so visitors open it quickly and tap WhatsApp or Call. A slow homepage will not waste your ad money."
+    }
   ]
 }
