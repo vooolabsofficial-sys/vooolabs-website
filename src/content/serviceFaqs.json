@@ -144,14 +144,34 @@
   ],
   "/seo-ai/ai-search": [
     {
-      "id": "faq-ai-search-geo-aeo",
+      "id": "faq-aisearch-diff",
       "question": "What is the difference between GEO and AEO?",
-      "answer": "GEO (Generative Engine Optimization) helps AI assistants like ChatGPT and Perplexity understand and recommend your brand using structured JSON-LD and llms.txt. AEO (Answer Engine Optimization) formats direct Q&A facts so AI Overviews cite your answers verbatim."
+      "answer": "GEO helps AI assistants recommend your business by name when customers ask who to choose. AEO makes your clear answer the direct answer when customers ask a question. Together: AI names you, and your answer comes first."
     },
     {
-      "id": "faq-ai-search-crawlers",
-      "question": "How does VOOO LABS make a website readable for AI crawlers?",
-      "answer": "We deploy clean llms.txt and llms-full.txt files at your root domain, configure robots.txt to welcome AI search bots, and embed matching FAQPage and Organization JSON-LD schemas."
+      "id": "faq-aisearch-guarantee",
+      "question": "Will AI definitely recommend my business?",
+      "answer": "Nobody can promise that — AI answers are not in anyone's control. What we do is proper work: clear facts, correct information everywhere, question-answer pages and the right setup, so AI can understand and trust your business. The monthly report shows real AI answers."
+    },
+    {
+      "id": "faq-aisearch-time",
+      "question": "How long does AI search take?",
+      "answer": "Weeks, not days. AI tools need time to read your pages and trust your information. We set everything up first, then mentions build month by month. Anyone promising AI recommendations tomorrow is selling a shortcut."
+    },
+    {
+      "id": "faq-aisearch-price",
+      "question": "How much does it cost?",
+      "answer": "It depends on your business and how much fixing your information needs. Before work begins, we give a clear price and time in writing — no surprise charges and no long lock-in contract. Message us on WhatsApp for your price."
+    },
+    {
+      "id": "faq-aisearch-nowebsite",
+      "question": "I don't have a website. Can AI still name me?",
+      "answer": "A website helps the most, because AI reads your facts and answers from it. We can build one in 2–3 weeks. Until then, we start by fixing your Google, Maps and social information so every place tells the same story."
+    },
+    {
+      "id": "faq-aisearch-accounts",
+      "question": "Who owns the accounts and data?",
+      "answer": "You do. Your website, domain, Google accounts and business profiles stay in your name. We only get access to do the work. If you ever leave, everything stays with you."
     }
   ],
   "/seo-ai": [
