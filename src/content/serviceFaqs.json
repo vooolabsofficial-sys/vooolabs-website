@@ -133,5 +133,42 @@
       "question": "How does VOOO LABS make a website readable for AI crawlers?",
       "answer": "We deploy clean llms.txt and llms-full.txt files at your root domain, configure robots.txt to welcome AI search bots, and embed matching FAQPage and Organization JSON-LD schemas."
     }
+  ],
+  "/seo-ai": [
+    {
+      "id": "faq-seo-guarantee",
+      "question": "Will you guarantee #1 on Google?",
+      "answer": "No — and be careful with anyone who does. Nobody controls Google or AI answers. What we guarantee is proper work: fast pages, clear facts, correct setup, and a monthly report that shows real movement. If someone promises #1 tomorrow, they are selling a shortcut that can hurt your business."
+    },
+    {
+      "id": "faq-seo-time",
+      "question": "How long before I see results?",
+      "answer": "It depends on the way. Google Ads can bring calls from day one. Google Maps usually starts showing in days. SEO and AI search take weeks to grow, because Google and AI need time to trust your pages. We set everything up first, then improvement builds month by month — the monthly report shows exactly where you stand."
+    },
+    {
+      "id": "faq-seo-price",
+      "question": "How much does it cost?",
+      "answer": "It depends on which way you pick and how much work your business needs. Before any work begins, we give you a clear price and time in writing — no surprise charges later, and no long lock-in contract. Message us on WhatsApp and we will tell you the price for your business."
+    },
+    {
+      "id": "faq-seo-report",
+      "question": "What report will I get every month?",
+      "answer": "One simple monthly report in plain words: where your business shows on Google, Maps and AI answers, how many calls and enquiries came, what work we did that month, and what we will do next month. No confusing graphs and no fake numbers."
+    },
+    {
+      "id": "faq-seo-accounts",
+      "question": "Who owns the accounts?",
+      "answer": "You do. Google Search Console, Analytics, your Maps business profile and your Ads account are all created in your name and your email. We only get access to do the work. If you ever leave, everything — accounts, data and history — stays with you."
+    },
+    {
+      "id": "faq-seo-no-website",
+      "question": "I don't have a website. Can we still start?",
+      "answer": "Yes. We can start with your Google Maps profile so nearby customers find you, and Ads can run on a fast page we make for enquiries. A website helps SEO and AI search the most, and we can build one in 2–3 weeks when you are ready. Start with what fits your business today."
+    },
+    {
+      "id": "faq-seo-ads-budget",
+      "question": "How much budget do Google Ads need?",
+      "answer": "You set the daily budget — start small and see the enquiries first. The money goes from your account directly to Google; we never hold your ad money. You can pause or stop anytime, and the monthly report shows what your budget brought."
+    }
   ]
 }
