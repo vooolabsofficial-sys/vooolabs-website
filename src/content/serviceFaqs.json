@@ -274,5 +274,27 @@
       "question": "My website is slow. Will ads still work?",
       "answer": "We make a fast landing page for the ad, so visitors open it quickly and tap WhatsApp or Call. A slow homepage will not waste your ad money."
     }
+  ],
+  "/contact": [
+    {
+      "id": "faq-contact-price",
+      "question": "How will I know the price?",
+      "answer": "Message us your problem on WhatsApp. The founder replies himself and shares a clear price and time before any work starts. Then you decide — no pressure."
+    },
+    {
+      "id": "faq-contact-reply",
+      "question": "Who will reply to my message?",
+      "answer": "Vrushabh, the founder of VOOO LABS, replies himself. There is no sales team in between. VOOO LABS is a small team of two, online, serving Maharashtra."
+    },
+    {
+      "id": "faq-contact-time",
+      "question": "How long does a project take?",
+      "answer": "A business website typically takes 2–3 weeks, a web app or client portal 4–6 weeks, and business software 6–10 weeks. You get your exact time before work starts."
+    },
+    {
+      "id": "faq-contact-own",
+      "question": "Who owns the website or software?",
+      "answer": "You do — 100% of the code, domain and data stays in your name, with zero templates and no lock-in. Every launch includes a 30-day bug-fix warranty."
+    }
   ]
 }

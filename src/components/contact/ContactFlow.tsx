@@ -1,0 +1,296 @@
+import { useMemo, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowRight, Check, CheckCheck, Globe, LineChart, Mail, MessageCircle,
+  Phone, Search, Sparkles, UserRound,
+} from 'lucide-react';
+import { COMPANY, FOUNDER } from '../../content/company';
+
+const PROBLEMS = [
+  { id: 'website', label: 'I need a website', icon: Globe, color: '#4285F4', line: 'I need a website for my business.' },
+  { id: 'excel', label: 'Excel is a mess', icon: LineChart, color: '#7C3AED', line: 'Our customers and orders are in Excel and we keep missing follow-ups. I need a proper system.' },
+  { id: 'google', label: 'Not found on Google', icon: Search, color: '#F97316', line: 'Customers cannot find my business on Google. I need help to be found.' },
+  { id: 'portal', label: 'Customers keep calling', icon: UserRound, color: '#5B5BD6', line: 'Customers keep calling to ask status. I want one link they can open — no app download.' },
+] as const;
+
+type Problem = (typeof PROBLEMS)[number];
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const formatPhone = (digits: string) =>
+  digits.length > 5 ? `${digits.slice(0, 5)} ${digits.slice(5)}` : digits;
+
+export default function ContactFlow() {
+  const reduce = useReducedMotion();
+  const [problem, setProblem] = useState<Problem>(PROBLEMS[0]);
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [business, setBusiness] = useState('');
+  const [note, setNote] = useState('');
+  const [opened, setOpened] = useState(false);
+
+  const phoneDigits = phone.replace(/\D/g, '').slice(-10);
+  const phoneOk = phoneDigits.length === 10;
+  const nameOk = name.trim().length >= 2;
+  const detailsDone = nameOk && phoneOk;
+  const ready = detailsDone;
+
+  const message = useMemo(() => {
+    const lines = [
+      `Hello Vrushabh, I am ${name.trim() || '…'}.`,
+      problem.line,
+    ];
+    if (business.trim()) lines.push(`Business: ${business.trim()}`);
+    if (note.trim()) lines.push(note.trim());
+    if (phoneOk) lines.push(`My number: +91 ${formatPhone(phoneDigits)}`);
+    lines.push('Please share a clear price and time.');
+    return lines.join('\n');
+  }, [name, problem, business, note, phoneOk, phoneDigits]);
+
+  const waUrl = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(message)}`;
+  const callUrl = `tel:+${COMPANY.whatsapp}`;
+  const mailUrl = `mailto:${COMPANY.email}?subject=${encodeURIComponent(
+    `Project enquiry — ${business.trim() || name.trim() || 'VOOO LABS'}`
+  )}&body=${encodeURIComponent(message)}`;
+
+  const steps = [
+    { label: 'Pick your problem', done: true },
+    { label: 'Your name & number', done: detailsDone },
+    { label: 'Message ready', done: ready },
+  ];
+
+  const inputCls =
+    'w-full min-h-[54px] rounded-2xl border-2 border-slate-200 bg-white px-4 text-base font-semibold text-slate-950 placeholder:font-medium placeholder:text-slate-400 outline-none transition-all focus:border-[var(--c)] focus:ring-4 focus:ring-[color:var(--c)]/10';
+
+  return (
+    <section className="relative mt-16" aria-label="Send your message in 2 minutes"
+      style={{ ['--c' as string]: problem.color }}>
+      <div className="max-w-3xl">
+        <p className="text-xs font-bold uppercase tracking-widest" style={{ color: problem.color }}>
+          2-minute message · No long form · No captcha
+        </p>
+        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+          Type a little.<br />Your WhatsApp message builds itself.
+        </h2>
+        <p className="mt-3 text-lg leading-relaxed text-slate-600">
+          Three small steps. Watch your message appear on the phone as you type —
+          then one tap opens WhatsApp with everything ready.
+        </p>
+      </div>
+
+      {/* Progress 1-2-3 */}
+      <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-3" aria-label="Progress">
+        {steps.map((s, i) => (
+          <div key={s.label}>
+            <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+              <motion.div className="h-full rounded-full" style={{ background: problem.color }}
+                initial={false}
+                animate={{ width: s.done ? '100%' : i === 1 && (nameOk || phoneOk) ? '50%' : '12%' }}
+                transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 20 }} />
+            </div>
+            <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-slate-700 sm:text-sm">
+              <motion.span key={String(s.done)}
+                initial={reduce ? false : { scale: 0.5 }} animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 16 }}
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-white"
+                style={{ background: s.done ? problem.color : '#CBD5E1' }}>
+                {s.done ? <Check size={12} strokeWidth={3.5} /> : i + 1}
+              </motion.span>
+              <span className="leading-tight">{s.label}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
+        {/* ── Form ── */}
+        <form
+          className="rounded-[1.8rem] border border-slate-200 bg-[#F8F9FC] p-5 shadow-sm sm:p-7"
+          onSubmit={(e) => { e.preventDefault(); setOpened(true); window.open(waUrl, '_blank', 'noopener,noreferrer'); }}
+        >
+          <p className="flex items-center gap-2 text-base font-extrabold text-slate-950">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-black text-white" style={{ background: problem.color }}>1</span>
+            What do you need?
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-2.5" role="group" aria-label="Pick your problem">
+            {PROBLEMS.map((p) => {
+              const Icon = p.icon;
+              const active = problem.id === p.id;
+              return (
+                <motion.button key={p.id} type="button" whileTap={reduce ? undefined : { scale: 0.97 }}
+                  onClick={() => setProblem(p)} aria-pressed={active}
+                  className={`flex min-h-[58px] items-center gap-2.5 rounded-2xl border-2 px-3.5 text-left text-[15px] font-bold transition-all ${active ? 'bg-white shadow-lg' : 'border-slate-200 bg-white/70 text-slate-600 hover:border-slate-300'}`}
+                  style={active ? { borderColor: p.color, color: '#0A0F1E' } : undefined}>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: p.color }}>
+                    <Icon size={16} />
+                  </span>
+                  {p.label}
+                </motion.button>
+              );
+            })}
+          </div>
+
+          <p className="mt-7 flex items-center gap-2 text-base font-extrabold text-slate-950">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-black text-white"
+              style={{ background: detailsDone ? problem.color : '#0A0F1E' }}>
+              {detailsDone ? <Check size={13} strokeWidth={3.5} /> : 2}
+            </span>
+            Who are you?
+          </p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="cf-name" className="mb-1.5 block text-sm font-bold text-slate-800">Your name</label>
+              <input id="cf-name" name="name" type="text" autoComplete="name" value={name}
+                onChange={(e) => setName(e.target.value)} placeholder="e.g. Ramesh Patil" className={inputCls} />
+            </div>
+            <div>
+              <label htmlFor="cf-phone" className="mb-1.5 flex items-center justify-between text-sm font-bold text-slate-800">
+                WhatsApp number
+                {phoneOk && (
+                  <motion.span initial={reduce ? false : { scale: 0.4 }} animate={{ scale: 1 }}
+                    transition={{ type: 'spring', stiffness: 340, damping: 15 }}
+                    className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-600">
+                    <Check size={14} strokeWidth={3.5} /> Looks right
+                  </motion.span>
+                )}
+              </label>
+              <div className="relative">
+                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base font-bold text-slate-500">+91</span>
+                <input id="cf-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel-national"
+                  value={formatPhone(phoneDigits)}
+                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(-10))}
+                  placeholder="98XXX XXXXX" className={`${inputCls} pl-14 tracking-wide`} />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="cf-business" className="mb-1.5 block text-sm font-bold text-slate-800">
+                Business name <span className="font-semibold text-slate-400">(optional)</span>
+              </label>
+              <input id="cf-business" name="business" type="text" autoComplete="organization" value={business}
+                onChange={(e) => setBusiness(e.target.value)} placeholder="e.g. Patil Traders" className={inputCls} />
+            </div>
+            <div>
+              <label htmlFor="cf-note" className="mb-1.5 block text-sm font-bold text-slate-800">
+                One line more <span className="font-semibold text-slate-400">(optional)</span>
+              </label>
+              <input id="cf-note" name="note" type="text" value={note}
+                onChange={(e) => setNote(e.target.value)} placeholder="Anything we should know?" className={inputCls} />
+            </div>
+          </div>
+
+          <motion.button type="submit" whileTap={reduce ? undefined : { scale: 0.98 }}
+            className="mt-6 flex min-h-[58px] w-full items-center justify-center gap-2 rounded-full px-6 text-base font-extrabold text-white shadow-xl transition-transform hover:-translate-y-0.5 sm:text-lg"
+            style={{ background: problem.color, boxShadow: `0 18px 35px -12px ${problem.color}90` }}>
+            <MessageCircle size={20} /> Open WhatsApp — message ready <ArrowRight size={18} />
+          </motion.button>
+          <p className="mt-3 text-center text-sm leading-relaxed text-slate-500">
+            This page sends nothing. WhatsApp opens with your message ready — you press send.
+            The founder replies himself. No sales team, no pressure.
+          </p>
+          {opened && (
+            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+              className="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-center text-sm font-bold text-emerald-800">
+              WhatsApp should be open. If not,{' '}
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" className="underline">tap here to open it</a>.
+            </motion.p>
+          )}
+        </form>
+
+        {/* ── Live phone preview ── */}
+        <div className="[perspective:1200px] lg:sticky lg:top-28">
+          <motion.div
+            animate={reduce ? undefined : { rotateY: 6, rotateX: 2 }}
+            transition={{ type: 'spring', stiffness: 55, damping: 16 }}
+            className="relative mx-auto w-full max-w-[400px] rounded-[2.2rem] border border-slate-200 bg-white p-3 shadow-[0_35px_70px_-25px_rgba(10,15,30,0.35)] [transform-style:preserve-3d]">
+            <div className="rounded-[1.8rem] p-4 transition-colors duration-500"
+              style={{ background: `linear-gradient(165deg, ${problem.color}16, #F4F6FB 55%)` }}>
+              <div className="flex items-center gap-3 border-b border-slate-200/80 pb-3">
+                <img src="/images/vrushabh-shinde.webp" alt={FOUNDER.name}
+                  className="h-11 w-11 rounded-full object-cover ring-2 ring-white" />
+                <div>
+                  <p className="text-sm font-extrabold text-slate-950">Vrushabh · Founder</p>
+                  <p className="text-xs font-semibold transition-colors" style={{ color: problem.color }}>
+                    VOOO LABS · replies himself
+                  </p>
+                </div>
+                <span className="ml-auto rounded-full bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 shadow-sm">
+                  Live preview
+                </span>
+              </div>
+
+              <div className="min-h-[230px] py-4">
+                <motion.div layout transition={{ duration: 0.4, ease: EASE }}
+                  className="ml-auto max-w-[92%] whitespace-pre-line rounded-2xl rounded-br-md px-4 py-3 text-[15px] leading-relaxed text-white shadow-md transition-colors duration-500"
+                  style={{ background: problem.color }}>
+                  {message}
+                  <span className="mt-1.5 flex items-center justify-end gap-1 text-[11px] opacity-90">
+                    You <CheckCheck size={13} />
+                  </span>
+                </motion.div>
+
+                {ready ? (
+                  <motion.div initial={reduce ? false : { opacity: 0, scale: 0.85, y: 8 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 17 }}
+                    className="mt-3 flex items-center gap-2 rounded-xl bg-[#0A0F1E] px-4 py-3 text-sm font-bold text-white shadow-lg">
+                    <Sparkles size={16} style={{ color: problem.color }} />
+                    Ready! One tap and it reaches the founder.
+                  </motion.div>
+                ) : (
+                  <p className="mt-3 text-center text-sm font-semibold text-slate-500">
+                    {!nameOk && !phoneOk
+                      ? 'Add your name and number — watch this message complete itself.'
+                      : !nameOk ? 'Just your name now…' : 'Just your 10-digit number now…'}
+                  </p>
+                )}
+              </div>
+
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpened(true)}
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-full px-5 text-base font-extrabold text-white shadow-lg transition-all hover:-translate-y-0.5"
+                style={{ background: problem.color }}>
+                <MessageCircle size={18} /> Send this on WhatsApp
+              </a>
+            </div>
+          </motion.div>
+          <p className="mt-4 text-center text-sm font-semibold text-slate-500">
+            Step 3 happens by itself — the message writes as you type.
+          </p>
+        </div>
+      </div>
+
+      {/* ── Three direct ways ── */}
+      <div className="mt-12 grid gap-3 sm:grid-cols-3">
+        <a href={waUrl} target="_blank" rel="noopener noreferrer"
+          className="group flex min-h-[76px] items-center gap-3.5 rounded-3xl border-2 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+          style={{ borderColor: `${problem.color}55` }}>
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white" style={{ background: problem.color }}>
+            <MessageCircle size={20} />
+          </span>
+          <span>
+            <span className="block text-base font-extrabold text-slate-950">WhatsApp direct</span>
+            <span className="block text-sm font-semibold text-slate-500">Fastest — message ready above</span>
+          </span>
+        </a>
+        <a href={callUrl}
+          className="group flex min-h-[76px] items-center gap-3.5 rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#0A0F1E] text-white">
+            <Phone size={20} />
+          </span>
+          <span>
+            <span className="block text-base font-extrabold text-slate-950">Call us</span>
+            <span className="block text-sm font-semibold text-slate-500">Talk to the founder directly</span>
+          </span>
+        </a>
+        <a href={mailUrl}
+          className="group flex min-h-[76px] items-center gap-3.5 rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F97316] text-white">
+            <Mail size={20} />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-base font-extrabold text-slate-950">Email us</span>
+            <span className="block truncate text-sm font-semibold text-slate-500">{COMPANY.email}</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  );
+}
