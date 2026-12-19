@@ -39,18 +39,38 @@
   "/services/web-apps": [
     {
       "id": "faq-webapp-download",
-      "question": "Do customers need to download anything from the Play Store or App Store?",
-      "answer": "No. Your custom web app opens directly in any mobile or desktop browser from a single link, and users can save it to their home screen without app store friction."
+      "question": "Do customers need to download an app?",
+      "answer": "No. Your portal opens from one link in any phone browser. Customers can save it to their home screen like an app — no Play Store, no waiting."
     },
     {
-      "id": "faq-webapp-updates",
-      "question": "How fast can new features or fixes be released to users?",
-      "answer": "Updates deploy straight to the cloud in minutes without waiting days for App Store or Play Store review approvals, so every user immediately sees the latest version."
+      "id": "faq-webapp-login",
+      "question": "How do customers log in?",
+      "answer": "With their mobile number and a one-time OTP code. No password to remember, and every customer sees only their own booking, documents and payment."
     },
     {
-      "id": "faq-webapp-timeline",
-      "question": "How long does it take to build a custom web app or client portal?",
-      "answer": "Most custom web apps and portals ship in 4 to 6 weeks, including role-based login, cloud database integration, and a 30-day post-launch warranty."
+      "id": "faq-webapp-payment",
+      "question": "Can customers pay inside it?",
+      "answer": "Yes. We can add UPI and card payment inside the portal, so the receipt is saved in the customer's login and you see the payment status clearly."
+    },
+    {
+      "id": "faq-webapp-price-time",
+      "question": "How will I know the price and time?",
+      "answer": "First we understand what your customers need on one call. Then you get a clear price and time before any work starts. Most portals are ready in 4 to 6 weeks."
+    },
+    {
+      "id": "faq-webapp-ownership",
+      "question": "Who owns the code and customer data?",
+      "answer": "You do. 100% of the source code and your full customer data stay in your name. No monthly rent per customer, no lock-in."
+    },
+    {
+      "id": "faq-webapp-support",
+      "question": "Will I get support after launch?",
+      "answer": "Yes. Every portal includes a 30-day bug-fix warranty after launch, and updates go live for every customer at once — no app store approval wait."
+    },
+    {
+      "id": "faq-webapp-our-way",
+      "question": "Will it be made our way?",
+      "answer": "Yes. Your booking steps, status names and rules come first. The portal is shaped around how your business actually works — not a ready template you must adjust to."
     }
   ],
   "/services/business-software": [
