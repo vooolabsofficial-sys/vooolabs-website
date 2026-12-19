@@ -112,14 +112,34 @@
   ],
   "/seo-ai/google-seo": [
     {
-      "id": "faq-google-seo-difference",
-      "question": "How is Technical Google SEO different from adding an SEO plugin?",
-      "answer": "SEO plugins only edit surface meta tags while leaving slow themes and messy HTML intact. Technical Google SEO builds pre-rendered static pages, clean URLs, and structured schema directly into the code."
+      "id": "faq-gseo-guarantee",
+      "question": "Will you guarantee #1 on Google?",
+      "answer": "No honest company can guarantee #1 — Google decides. What we guarantee is proper work: fast pages, correct information, Search Console setup and a monthly report showing real movement. Anyone promising #1 tomorrow is fooling you."
     },
     {
-      "id": "faq-google-seo-pages",
-      "question": "Why create separate pages for each service and city instead of one homepage?",
-      "answer": "Google ranks dedicated, focused pages far higher than a single crowded homepage. Separate service pages match exact buyer search intent and make your offerings clear to crawlers."
+      "id": "faq-gseo-time",
+      "question": "How long before I show on Google?",
+      "answer": "SEO takes weeks, not days. First your pages get into Google's list, then they climb as Google trusts them. Maps usually starts showing in days. We show the movement every month in a simple report."
+    },
+    {
+      "id": "faq-gseo-website",
+      "question": "My website is old. Will SEO still work?",
+      "answer": "Sometimes yes, sometimes the website is too slow or unclear. We check first and tell you honestly. If a new website is needed, it is ready in 2–3 weeks and SEO setup comes with it."
+    },
+    {
+      "id": "faq-gseo-price",
+      "question": "How will I know the price?",
+      "answer": "We check your website and competitors first, then give one clear price before work starts. No surprise charges later, and no long lock-in contract."
+    },
+    {
+      "id": "faq-gseo-account",
+      "question": "Who owns the Google accounts?",
+      "answer": "You do. Search Console, Analytics and your Maps profile stay in your name. We only take access to do the work, so everything stays with you if you ever leave."
+    },
+    {
+      "id": "faq-gseo-report",
+      "question": "How will I know it is working?",
+      "answer": "Every month you get one simple report: where you show on Google, how many calls and enquiries came, and what we will do next month. No confusing graphs, no fake numbers."
     }
   ],
   "/seo-ai/ai-search": [
