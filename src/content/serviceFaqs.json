@@ -1,19 +1,39 @@
 {
   "/services/websites": [
     {
-      "id": "faq-website-speed",
-      "question": "Why does VOOO LABS build custom React websites instead of WordPress templates?",
-      "answer": "WordPress templates rely on heavy plugins that slow down mobile browsing and require frequent security patches. A custom React and TypeScript site loads quickly on 4G/5G networks and gives you clean source code."
+      "id": "faq-website-price",
+      "question": "How will I know the price?",
+      "answer": "First we talk about your business on one call. Then you get a clear price and time before any work starts. No surprise charges later."
     },
     {
       "id": "faq-website-timeline",
-      "question": "How long does a custom business website take to launch?",
-      "answer": "Most business websites launch within 2 to 3 weeks, starting with a live staging prototype so you can review the layout and copy before final handover."
+      "question": "How long will my website take?",
+      "answer": "Most business websites go live in 2 to 3 weeks. You see a design preview first, so you know exactly what is coming."
+    },
+    {
+      "id": "faq-website-inputs",
+      "question": "What do I need to give you?",
+      "answer": "Just your logo, photos and price list. Send them on WhatsApp — that is all. We handle the design, words and full setup."
     },
     {
       "id": "faq-website-ownership",
-      "question": "Do I get full ownership of my website domain and source code?",
-      "answer": "Yes. Upon final milestone settlement, the domain, cloud hosting setup, and private GitHub repository are transferred directly to your company."
+      "question": "Who owns the code and domain?",
+      "answer": "You do. The domain, hosting and 100% of the source code stay in your name. Zero templates, zero lock-in — you can move anytime."
+    },
+    {
+      "id": "faq-website-google",
+      "question": "When will I show on Google?",
+      "answer": "Your website is set up for Google, Maps and AI search from day one. Showing up takes some time and no one can promise a date or #1 rank — we set it up properly and report honestly."
+    },
+    {
+      "id": "faq-website-support",
+      "question": "Will I get support after launch?",
+      "answer": "Yes. Every website includes a 30-day bug-fix warranty after launch, and you talk directly to the person who built it."
+    },
+    {
+      "id": "faq-website-online",
+      "question": "You are online. How will we meet?",
+      "answer": "On call, video or WhatsApp — wherever you are in Maharashtra. You get preview links to check everything on your own phone before launch."
     }
   ],
   "/services/web-apps": [
