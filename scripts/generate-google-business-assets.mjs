@@ -530,16 +530,12 @@ const htmlCoverDark = `<!DOCTYPE html>
   <!-- Bottom info -->
   <div class="bottom-hub">
     <div class="locations-list">
-      <span class="hub-label">Hubs:</span>
+      <span class="hub-label">Service area:</span>
       <span>Maharashtra</span>
-      <span class="dot">&bull;</span>
-      <span>Satara</span>
-      <span class="dot">&bull;</span>
-      <span>Pune</span>
-      <span class="dot">&bull;</span>
-      <span>Nashik</span>
-      <span class="dot">&bull;</span>
-      <span>Kolhapur</span>
+      
+      
+      
+      
     </div>
     <div class="studio-contacts">
       <span>Web: <b>vooolabs.in</b></span>
@@ -817,16 +813,12 @@ const htmlCoverWhite = `<!DOCTYPE html>
   <!-- Bottom info -->
   <div class="bottom-hub">
     <div class="locations-list">
-      <span class="hub-label">Hubs:</span>
+      <span class="hub-label">Service area:</span>
       <span>Maharashtra</span>
-      <span class="dot">&bull;</span>
-      <span>Satara</span>
-      <span class="dot">&bull;</span>
-      <span>Pune</span>
-      <span class="dot">&bull;</span>
-      <span>Nashik</span>
-      <span class="dot">&bull;</span>
-      <span>Kolhapur</span>
+      
+      
+      
+      
     </div>
     <div class="studio-contacts">
       <span>Web: <b>vooolabs.in</b></span>

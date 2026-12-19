@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   ChevronDown,
 } from 'lucide-react';
-import { COMPANY, FOUNDER, LOCATION, RESPONSE_COPY } from '../content/company';
+import { COMPANY, FOUNDER, RESPONSE_COPY } from '../content/company';
 import LiquidButton from '../components/shared/LiquidButton';
 
 type ServiceCategory =
@@ -57,7 +57,7 @@ const CONTACT_FAQS = [
   },
   {
     q: 'Who will work directly on my project?',
-    a: `You collaborate directly with ${FOUNDER.name} (${FOUNDER.role}) across ${LOCATION.hubs.join(', ')}—with zero sales middlemen and mutual NDA protection.`,
+    a: `You collaborate directly with ${FOUNDER.name} (${FOUNDER.role}) online, serving businesses across Maharashtra—with zero sales middlemen and mutual NDA protection.`,
   },
 ];
 
@@ -266,12 +266,12 @@ Looking forward to discussing scope and next steps.`;
 
               <div className="py-4 space-y-1.5">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">
-                  STUDIO HUBS
+                  SERVICE AREA
                 </span>
                 <div className="flex items-start gap-2.5 text-slate-800">
                   <MapPin size={16} className="text-blue-600 shrink-0 mt-0.5" />
                   <span className="font-medium leading-relaxed">
-                    Pune · Nashik · Satara · Kolhapur, Maharashtra
+                    Online · Serving Maharashtra, India
                   </span>
                 </div>
               </div>

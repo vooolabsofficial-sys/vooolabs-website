@@ -213,10 +213,6 @@ for (const route of routes) {
       description,
       provider: { '@id': `${SITE_URL}/#organization` },
       areaServed: [
-        { '@type': 'City', name: 'Satara' },
-        { '@type': 'City', name: 'Pune' },
-        { '@type': 'City', name: 'Nashik' },
-        { '@type': 'City', name: 'Kolhapur' },
         { '@type': 'State', name: 'Maharashtra' },
         { '@type': 'Country', name: 'India' },
       ],
@@ -265,6 +261,8 @@ for (const route of routes) {
     <div class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
       <h1>${escapeHtml(h1)}</h1>
       <p>${escapeHtml(summary)}</p>
+      <p>VOOO LABS is an online web and software studio serving businesses across Maharashtra, India. Custom business websites, web apps and client portals, CRM, ERP, GST and inventory software, and technical Google SEO, GEO and AEO — zero templates, zero lock-in, 100% code ownership.</p>
+      ${(serviceFaqs[routePath] || []).map((item) => `<h2>${escapeHtml(item.question)}</h2><p>${escapeHtml(item.answer)}</p>`).join('')}
       <nav aria-label="Quick links">
         <a href="/">Home</a>
         <a href="/services">Services</a>

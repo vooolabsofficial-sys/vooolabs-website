@@ -20,7 +20,7 @@
 - **Billing & Milestones Email:** billing@vooolabs.in
 - **Legal & Compliance Email:** legal@vooolabs.in
 - **WhatsApp Direct:** +91 7620236178 (`https://wa.me/917620236178`)
-- **Primary Service Hubs:** Satara, Pune, Nashik, Kolhapur (Maharashtra, India) — serving businesses across India and internationally in English.
+- **Service Area:** Online studio serving Maharashtra, India (no fixed location).
 
 ---
 
@@ -85,7 +85,7 @@ VOOO LABS builds four core digital systems: (1) fast custom Business Websites, (
 Technical Google SEO structures fast HTML pages, canonicals, and intent-specific service URLs to rank in Google organic results. GEO (Generative Engine Optimization) builds verified entity graphs (`@graph` JSON-LD, `sameAs`, `llms.txt`) so AI assistants recognize and recommend your brand reliably. AEO (Answer Engine Optimization) shapes direct question-and-answer blocks and `SpeakableSpecification` data so Google AI Overviews, Perplexity, and ChatGPT Search extract crisp, factual citations.
 
 ### Who founded VOOO LABS and where is the studio located?
-VOOO LABS was founded in 2025 by Systems Architect Vrushabh Santosh Shinde in Maharashtra, India, operating across Satara, Pune, Nashik, and Kolhapur while serving commercial and B2B clients across India and globally.
+VOOO LABS was founded in 2025 by Systems Architect Vrushabh Santosh Shinde in Maharashtra, India, operating online with no fixed location, serving commercial and B2B clients across Maharashtra, India.
 
 ### Who owns the custom source code and cloud hosting accounts?
 Clients retain 100% copyright and legal ownership of custom source code (delivered via private GitHub repository handover upon final milestone payment), as well as direct control and actual-cost billing of their domains, databases, and cloud accounts.

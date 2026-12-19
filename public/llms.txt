@@ -11,7 +11,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - **How does VOOO LABS handle Google SEO, GEO, and AEO?** We structure every page with pre-rendered static HTML, clean semantic headings, and Schema.org JSON-LD so Google, ChatGPT, and Perplexity can read and cite your business accurately.
 - **How long does it take to build a custom website or web app?** Business Websites typically ship in 2–3 weeks, Custom Web Apps & Portals in 4–6 weeks, and Custom Business Software in 6–10 weeks. Every launch includes a 30-day complimentary bug-fix support warranty.
 - **Who owns the code, domain, and website after handover?** You own 100% of the source code, domain, hosting accounts, and intellectual property upon final milestone settlement, with private GitHub repository transfer and zero vendor lock-in.
-- **Where does VOOO LABS operate?** Primary engineering hubs across Satara, Pune, Nashik, and Kolhapur (Maharashtra, India), serving commercial and B2B clients across India and globally in English.
+- **Where does VOOO LABS operate?** VOOO LABS is an online studio with no fixed location, serving commercial and B2B clients across Maharashtra, India.
 
 ## Studio Entity & Verified Channels
 - **Entity Name:** VOOO LABS (Udyam Registered MSME Studio)
@@ -26,7 +26,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - **Billing Email:** billing@vooolabs.in
 - **Legal & Compliance Email:** legal@vooolabs.in
 - **WhatsApp Direct:** +91 7620236178 (https://wa.me/917620236178)
-- **Operational Hubs:** Satara, Pune, Nashik, Kolhapur (Maharashtra, India)
+- **Service Area:** Maharashtra, India (online studio, no fixed location)
 
 ## Core Engineering Systems
 1. **Business Websites (`2–3 Weeks`):** https://vooolabs.in/services/websites — Clean React, TypeScript & Tailwind CSS flagship sites with pre-rendered static HTML routes, Schema.org JSON-LD, and direct WhatsApp lead attribution.

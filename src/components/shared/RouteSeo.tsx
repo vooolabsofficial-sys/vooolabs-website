@@ -194,10 +194,6 @@ function setRouteJsonLd(
       description: meta.description,
       provider: { '@id': `${SITE_URL}/#organization` },
       areaServed: [
-        { '@type': 'City', name: 'Satara' },
-        { '@type': 'City', name: 'Pune' },
-        { '@type': 'City', name: 'Nashik' },
-        { '@type': 'City', name: 'Kolhapur' },
         { '@type': 'State', name: 'Maharashtra' },
         { '@type': 'Country', name: 'India' },
       ],
@@ -272,7 +268,7 @@ function setRouteJsonLd(
           name: 'Who will work directly on my project?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'You collaborate directly with Vrushabh Santosh Shinde (Founder & Systems Architect) across Satara, Pune, Nashik, Kolhapur—with zero sales middlemen and mutual NDA protection.',
+            text: 'You collaborate directly with Vrushabh Santosh Shinde (Founder & Systems Architect) online, serving businesses across Maharashtra—with zero sales middlemen and mutual NDA protection.',
           },
         },
       ],

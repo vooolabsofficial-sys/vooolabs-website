@@ -606,7 +606,7 @@ export default function AboutPage() {
                   {FOUNDER.role.toUpperCase()}, VOOO LABS
                 </div>
                 <div className="mt-3 text-xs font-medium text-slate-600">
-                  Maharashtra, India · Pune · Nashik · Satara · Kolhapur
+                  Online studio · Serving Maharashtra, India
                 </div>
                 <div className="mt-1.5 text-xs font-mono text-slate-600">
                   Udyam Registered MSME · Custom Software &amp; Web Studio

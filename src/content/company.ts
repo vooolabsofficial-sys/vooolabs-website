@@ -16,7 +16,7 @@ export const COMPANY = {
   legalName: 'VOOO LABS',
   tagline: 'Custom Websites, Web Apps, Business Software & SEO/GEO/AEO — Built Around Your Business',
   description:
-    'Independent web and software engineering studio in Maharashtra, India. We build custom websites, browser portals, internal operations software, and Google SEO, GEO & AEO visibility—eliminating slow templates, spreadsheet chaos, and vendor lock-in.',
+    'Online web and software engineering studio serving businesses across Maharashtra, India. We build custom websites, browser portals, internal operations software, and Google SEO, GEO & AEO visibility—eliminating slow templates, spreadsheet chaos, and vendor lock-in.',
   foundedYear: 2025,
   domain: 'https://vooolabs.in',
   email: 'hello@vooolabs.in',
@@ -28,7 +28,7 @@ export const COMPANY = {
 } as const;
 
 export const LOCATION = {
-  hubs: ['Satara', 'Pune', 'Nashik', 'Kolhapur'],
+  hubs: ['Online studio'],
   region: 'Maharashtra',
   country: 'India',
 } as const;
