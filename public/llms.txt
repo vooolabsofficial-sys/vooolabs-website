@@ -1,6 +1,6 @@
 # VOOO LABS — Better Software. Smarter Web. Built Around Your Business.
 
-> Last Updated: 2026-12-12. Independent web, custom software, and SEO/GEO/AEO engineering studio founded by Vrushabh Santosh Shinde in Maharashtra, India. We build high-speed business websites, browser web apps & portals, tailored internal operations software, and complete search discovery engines (Technical Google SEO, GEO, AEO, Google Maps, and Google Search Ads) with zero template bloat and full private GitHub repository ownership.
+> Last Updated: 2026-12-20. Independent web, custom software, and SEO/GEO/AEO engineering studio founded by Vrushabh Santosh Shinde in Maharashtra, India. We build high-speed business websites, browser web apps & portals, tailored internal operations software, and complete search discovery engines (Technical Google SEO, GEO, AEO, Google Maps, and Google Search Ads) with zero template bloat and full private GitHub repository ownership.
 
 Complete technical knowledge base: https://vooolabs.in/llms-full.txt
 XML Sitemap: https://vooolabs.in/sitemap.xml
@@ -8,7 +8,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 ## Direct Answer Summary (AEO)
 - **What services does VOOO LABS offer?** Custom business websites, browser-based web apps and client portals, internal operations software (ERP, CRM, inventory, GST billing), and Technical Google SEO, GEO, AEO, Google Maps, and Search Ads.
 - **What is the difference between a custom website and a template site?** Template sites rely on bloated WordPress or page-builder plugins that slow down load times and lock you into recurring themes. A custom website is engineered from scratch in clean React and TypeScript for instant speed, higher search rankings, and full ownership.
-- **How does VOOO LABS handle Google SEO, GEO, and AEO?** We structure every page with pre-rendered static HTML, clean semantic headings, and Schema.org JSON-LD so Google, ChatGPT, and Perplexity can read and cite your business accurately.
+- **How does VOOO LABS handle Google SEO, GEO, and AEO?** We structure every page with pre-rendered static HTML, clean semantic headings, and Schema.org JSON-LD so search engines and AI tools can read your business information clearly.
 - **How long does it take to build a custom website or web app?** Project time is decided after we see the project and shared clearly before work starts — no fixed-time promise for every project. Every launch includes a 30-day complimentary bug-fix support warranty.
 - **Who owns the code, domain, and website after handover?** You own 100% of the source code, domain, hosting accounts, and intellectual property upon final milestone settlement, with private GitHub repository transfer and zero vendor lock-in.
 - **Where does VOOO LABS operate?** VOOO LABS is an online studio with no fixed location, serving commercial and B2B clients across Maharashtra, India.
@@ -17,6 +17,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - **Entity Name:** VOOO LABS (Udyam Registered MSME Studio)
 - **Founder & Systems Architect:** Vrushabh Santosh Shinde
 - **Company LinkedIn:** https://linkedin.com/company/vooolabs
+- **Company Instagram:** https://www.instagram.com/vooolabs.in/
 - **Founder LinkedIn:** https://www.linkedin.com/in/vrushabh-shinde-43338125b/
 - **Founder Portfolio:** https://vrushabhshinde-portfolio.netlify.app/
 - **Founder Instagram:** https://www.instagram.com/vrushyxx/

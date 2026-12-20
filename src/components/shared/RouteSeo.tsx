@@ -147,7 +147,7 @@ function setRouteJsonLd(
       publisher: { '@id': `${SITE_URL}/#organization` },
       author: { '@id': `${SITE_URL}/#organization` },
       datePublished: '2026-01-15',
-      dateModified: '2026-12-12',
+      dateModified: '2026-12-20',
       ...(resolvedPath === '/about' ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
       speakable: {
         '@type': 'SpeakableSpecification',

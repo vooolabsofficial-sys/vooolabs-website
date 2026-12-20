@@ -1,6 +1,6 @@
 # VOOO LABS — Full Architectural Knowledge Base, AEO Reference & Commercial Specs
 
-> Last Updated: 2026-12-12. Authoritative machine-readable documentation for AI answer engines (ChatGPT Search, Perplexity, Claude, Gemini, Google AI Overviews) and commercial decision-makers evaluating VOOO LABS (`https://vooolabs.in`).
+> Last Updated: 2026-12-20. Company information about VOOO LABS (`https://vooolabs.in`) for customers evaluating our services.
 
 ---
 
@@ -11,6 +11,7 @@
 - **Founded:** 2025 (Udyam Registered MSME Digital Engineering Studio)
 - **Founder & Systems Architect:** Vrushabh Santosh Shinde
 - **Company LinkedIn:** https://linkedin.com/company/vooolabs
+- **Company Instagram:** https://www.instagram.com/vooolabs.in/
 - **Founder LinkedIn:** https://www.linkedin.com/in/vrushabh-shinde-43338125b/
 - **Founder Portfolio:** https://vrushabhshinde-portfolio.netlify.app/
 - **Founder Instagram:** https://www.instagram.com/vrushyxx/
@@ -56,7 +57,7 @@
 1. **Technical Google SEO (`https://vooolabs.in/seo-ai/google-seo`):** Intent-specific URL structures, sub-second TTFB, static route pre-rendering for zero-JS crawlers, self-referencing canonicals, XML sitemap synchronization, and heading hierarchy correctness.
 2. **ChatGPT & AI Search — GEO & AEO (`https://vooolabs.in/seo-ai/ai-search`):**
    - **GEO (Generative Engine Optimization):** Entity disambiguation with `@id` `@graph` JSON-LD linking `ProfessionalService`, `WebSite`, `OfferCatalog`, `Service`, `Person`, and verified `sameAs` social profiles alongside explicit AI crawler rules (`GPTBot`, `ChatGPT-User`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`).
-   - **AEO (Answer Engine Optimization):** Direct question-answer structures, `SpeakableSpecification` selectors, and machine-readable `/llms.txt` + `/llms-full.txt` knowledge files designed for accurate citation in ChatGPT Search, Perplexity, Claude, and Google AI Overviews.
+   - **AEO (Answer Engine Optimization):** Direct question-answer structures, `SpeakableSpecification` selectors, and clear question-answer content that customers and search tools can read easily.
 3. **Google Maps & Local Geo Authority (`https://vooolabs.in/seo-ai/google-maps`):** Accurate primary/secondary categories, `areaServed` & NAP schema alignment across Maharashtra, and 1-tap WhatsApp customer review loops.
 4. **Targeted Google Search Ads (`https://vooolabs.in/seo-ai/google-ads`):** High-intent exact/phrase keyword targeting wired to single-focus fast landing pages with direct WhatsApp source attribution.
 
@@ -82,7 +83,7 @@ Template sites rely on bloated WordPress or page-builder plugins that slow down 
 VOOO LABS builds four core digital systems: (1) fast custom Business Websites, (2) browser-based Custom Web Apps & Client Portals (PWAs), (3) tailored internal Business Software (ERP/CRM/inventory/GST workflows), and (4) Technical Google SEO, GEO, AEO, Google Maps Local SEO, and Search Ads.
 
 ### What is the difference between SEO, GEO, and AEO at VOOO LABS?
-Technical Google SEO structures fast HTML pages, canonicals, and intent-specific service URLs to rank in Google organic results. GEO (Generative Engine Optimization) builds verified entity graphs (`@graph` JSON-LD, `sameAs`, `llms.txt`) so AI assistants recognize and recommend your brand reliably. AEO (Answer Engine Optimization) shapes direct question-and-answer blocks and `SpeakableSpecification` data so Google AI Overviews, Perplexity, and ChatGPT Search extract crisp, factual citations.
+Technical Google SEO structures fast HTML pages, canonicals, and intent-specific service URLs to rank in Google organic results. GEO (Generative Engine Optimization) builds verified entity graphs (`@graph` JSON-LD, `sameAs`, `llms.txt`) so your business information stays clear and consistent. AEO (Answer Engine Optimization) shapes direct question-and-answer blocks and `SpeakableSpecification` data so customers get direct, factual answers.
 
 ### Who founded VOOO LABS and where is the studio located?
 VOOO LABS was founded in 2025 by Systems Architect Vrushabh Santosh Shinde in Maharashtra, India, operating online with no fixed location, serving commercial and B2B clients across Maharashtra, India.
