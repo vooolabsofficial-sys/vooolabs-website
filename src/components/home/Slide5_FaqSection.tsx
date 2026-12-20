@@ -14,11 +14,16 @@ import {
   BadgeCheck,
   Check,
   Clock3,
+  Globe,
+  Hammer,
   HandHeart,
   KeyRound,
+  LayoutDashboard,
+  Lock,
+  MapPin,
   MessageCircle,
-  Minus,
   Search,
+  Users,
   Video,
   Wallet,
 } from 'lucide-react';
@@ -30,7 +35,7 @@ const EASING = [0.16, 1, 0.3, 1] as const;
  * Chip-button / accordion click kahich nahi: scroll kela ki prashna-
  * uttar ekamagun ek ughadtat, mage scroll kela ki mage yetat.
  * Prashna-uttar shabda tasach — FAQ schema (index.html) shi julatat.
- * Comparison: fika template card mage, navy VOOO LABS card pudhe (depth).
+ * Comparison: don buildings — template toch, custom majle vadhtat.
  */
 
 const COMPARISON_ROWS = [
@@ -147,77 +152,423 @@ function Chip({ p, from, label, accent, soft }: {
   );
 }
 
-/* ───────────────────────── comparison (depth) ───────────────────────── */
+/* ───────────────── comparison: don buildings ─────────────────
+ * "Your business grows. Which one grows with you?"
+ * Left: grey template box — size toch, bhinti crack, lock agency
+ * kadey, rent meter chalu, "Rebuild needed" board.
+ * Right: VOOO LABS custom building — business vadhla ki majla
+ * (floor) vadhto, shevti chavi "In your name".
+ * Fakt scroll var pudhe-mage; pratyek stage hold plateau madhe
+ * purna vachta yeto. Bullet cards nahit.
+ */
+
+const STAGE_CAPTIONS = [
+  { text: 'Day one — both look fine.', accent: '#4285F4' },
+  { text: 'Your business grows. The template stays the same size.', accent: '#5B5BD6' },
+  { text: 'Rent keeps running, the lock stays with the agency — rebuild needed.', accent: '#F97316' },
+  { text: 'A custom build adds a floor only when you need it.', accent: '#7C3AED' },
+  { text: 'And the keys — code, domain, data — stay in your name.', accent: '#F97316' },
+] as const;
+
+const FLOORS = [
+  { name: 'Website', sub: 'Your shop, online', accent: '#4285F4', soft: '#EEF4FF', icon: Globe, at: -0.08, visual: 'browser' },
+  { name: 'Customer Portal', sub: 'Customers check status', accent: '#5B5BD6', soft: '#F0F0FF', icon: Users, at: 0.2, visual: 'portal' },
+  { name: 'Business Software', sub: 'Billing, stock, reports', accent: '#7C3AED', soft: '#F5F0FF', icon: LayoutDashboard, at: 0.4, visual: 'bars' },
+  { name: 'Found on Google & AI', sub: 'Google, Maps, AI', accent: '#F97316', soft: '#FFF4EA', icon: Search, at: 0.6, visual: 'search' },
+] as const;
+
+/** Scroll var pop honara badge/board. at = progress jithe disayla suru hoto. */
+function Pop({
+  p, at, rotate = 0, className, children,
+}: {
+  p: MotionValue<number>; at: number; rotate?: number;
+  className?: string; children: React.ReactNode;
+}) {
+  const opacity = useTransform(p, [at, at + 0.05], [0, 1]);
+  const scale = useTransform(p, [at, at + 0.07], [0.7, 1]);
+  const y = useTransform(p, [at, at + 0.07], [14, 0]);
+  return (
+    <motion.div className={className} style={{ opacity, scale, y, rotate }}>
+      {children}
+    </motion.div>
+  );
+}
+
+function FloorVisual({ kind, accent }: { kind: string; accent: string }) {
+  const box = 'relative w-[44px] shrink-0 sm:w-[78px]';
+  if (kind === 'browser') {
+    return (
+      <div className={box} aria-hidden="true">
+        <div className="rounded-md border border-slate-200 bg-white p-1.5 shadow-sm">
+          <div className="flex gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FACC15]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+          </div>
+          <div className="mt-1.5 h-1.5 w-4/5 rounded-full" style={{ backgroundColor: accent }} />
+          <div className="mt-1 h-1 w-3/5 rounded-full bg-slate-200" />
+          <div className="mt-1 hidden h-1 w-2/3 rounded-full bg-slate-200 sm:block" />
+        </div>
+        <span className="absolute -bottom-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#25D366] text-white shadow sm:h-5 sm:w-5">
+          <MessageCircle size={10} strokeWidth={2.5} />
+        </span>
+      </div>
+    );
+  }
+  if (kind === 'portal') {
+    return (
+      <div className={`${box} space-y-1 rounded-md border border-slate-200 bg-white p-1.5 shadow-sm`} aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className={`flex items-center gap-1 ${i === 2 ? 'hidden sm:flex' : ''}`}>
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} />
+            <span className="h-1 flex-1 rounded-full bg-slate-200" />
+            <Check size={9} strokeWidth={3.5} className="shrink-0 text-emerald-500" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (kind === 'bars') {
+    return (
+      <div className={`${box} rounded-md border border-slate-200 bg-white p-1.5 shadow-sm`} aria-hidden="true">
+        <div className="flex h-[22px] items-end gap-1 sm:h-[28px]">
+          {[9, 15, 12, 21].map((h, i) => (
+            <span
+              key={i}
+              className="flex-1 rounded-t-sm"
+              style={{ height: h, backgroundColor: i === 3 ? accent : `${accent}66` }}
+            />
+          ))}
+        </div>
+        <div className="mt-1 h-px bg-slate-200" />
+      </div>
+    );
+  }
+  return (
+    <div className={box} aria-hidden="true">
+      <div className="flex items-center gap-1 rounded-full border border-slate-200 bg-white px-1.5 py-1 shadow-sm">
+        <Search size={9} strokeWidth={3} style={{ color: accent }} />
+        <span className="h-1 flex-1 rounded-full bg-slate-200" />
+      </div>
+      <div className="mt-1.5 flex items-center gap-1 pl-1">
+        <MapPin size={11} strokeWidth={2.5} style={{ color: accent }} />
+        <span className="h-1 w-3/5 rounded-full bg-slate-300" />
+      </div>
+    </div>
+  );
+}
+
+function Floor({
+  p, floor, index,
+}: {
+  p: MotionValue<number>; floor: (typeof FLOORS)[number]; index: number;
+}) {
+  const opacity = useTransform(p, [floor.at, floor.at + 0.06], [0, 1]);
+  const y = useTransform(p, [floor.at, floor.at + 0.08], [-30, 0]);
+  const scale = useTransform(p, [floor.at, floor.at + 0.08], [0.94, 1]);
+  const Icon = floor.icon;
+  return (
+    <motion.div
+      className="absolute inset-x-0 flex h-[calc(var(--fh)-5px)] items-center gap-2 rounded-xl border-2 bg-white px-2 shadow-[0_14px_30px_-18px_rgba(10,15,30,0.45)] sm:gap-3 sm:px-4"
+      style={{
+        bottom: `calc(30px + ${index} * var(--fh))`,
+        borderColor: floor.accent,
+        backgroundColor: floor.soft,
+        opacity, y, scale,
+      }}
+    >
+      <span
+        className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white sm:flex"
+        style={{ backgroundColor: floor.accent }}
+        aria-hidden="true"
+      >
+        <Icon size={18} />
+      </span>
+      <span className="min-w-0 flex-1 text-left">
+        <span className="block text-[12.5px] font-extrabold leading-tight text-[#0A0F1E] sm:text-base">
+          {floor.name}
+        </span>
+        <span className="mt-0.5 block text-[10px] font-semibold leading-tight text-slate-500 sm:text-xs">
+          {floor.sub}
+        </span>
+      </span>
+      <FloorVisual kind={floor.visual} accent={floor.accent} />
+    </motion.div>
+  );
+}
+
+function Cloud({ p, drift, className }: { p: MotionValue<number>; drift: number; className?: string }) {
+  const x = useTransform(p, [0, 1], ['0vw', `${drift}vw`]);
+  return (
+    <motion.div className={`absolute ${className ?? ''}`} style={{ x }} aria-hidden="true">
+      <div className="flex items-end">
+        <span className="h-6 w-10 rounded-full bg-white/90 sm:h-8 sm:w-14" />
+        <span className="-ml-4 h-9 w-12 rounded-full bg-white/90 sm:-ml-6 sm:h-12 sm:w-16" />
+        <span className="-ml-4 h-6 w-10 rounded-full bg-white/90 sm:-ml-6 sm:h-8 sm:w-14" />
+      </div>
+    </motion.div>
+  );
+}
+
+function Tree({ p, className }: { p: MotionValue<number>; className?: string }) {
+  const scale = useTransform(p, [0.15, 0.75], [0.55, 1.1]);
+  return (
+    <motion.div
+      className={`absolute origin-bottom ${className ?? ''}`}
+      style={{ scale }}
+      aria-hidden="true"
+    >
+      <div className="flex flex-col items-center">
+        <span className="block h-9 w-9 rounded-full bg-[#7BC98A] sm:h-12 sm:w-12" />
+        <span className="-mt-5 block h-7 w-7 rounded-full bg-[#5FB873] sm:-mt-7 sm:h-9 sm:w-9" />
+        <span className="block h-4 w-1.5 rounded bg-[#A97C50]" />
+      </div>
+    </motion.div>
+  );
+}
+
+const SKYLINE = [46, 78, 58, 96, 64, 84, 52, 110, 70, 60, 92, 56, 104, 66, 80, 50, 98, 62, 86, 54, 74, 100, 58, 68];
+
+function CompareScene({ p, stage }: { p: MotionValue<number>; stage: number }) {
+  const sunY = useTransform(p, [0, 1], [64, -96]);
+  const crack1 = useTransform(p, [0.2, 0.3], [0, 1]);
+  const crack2 = useTransform(p, [0.42, 0.52], [0, 1]);
+  const rentFill = useTransform(p, [0.2, 0.85], [0.08, 1]);
+  const caption = STAGE_CAPTIONS[stage];
+
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden bg-[linear-gradient(180deg,#EAF3FF_0%,#F6FAFF_46%,#FFFFFF_78%)]">
+      {/* sky: sun + clouds scroll var halu halu pudhe */}
+      <motion.div
+        className="absolute bottom-[96px] left-1/2 -ml-6 h-12 w-12 rounded-full bg-[#FFC94D] shadow-[0_0_0_14px_rgba(255,201,77,0.22)] sm:-ml-8 sm:h-16 sm:w-16"
+        style={{ y: sunY }}
+        aria-hidden="true"
+      />
+      <Cloud p={p} drift={6} className="left-[4%] top-[36%] sm:top-[31%]" />
+      <Cloud p={p} drift={-5} className="right-[4%] top-[34%] scale-75 sm:top-[37%]" />
+
+      {/* heading + stage caption */}
+      <div className="relative z-20 px-4 pt-[92px] text-center sm:pt-[96px]">
+        <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-[#4285F4] sm:text-xs">
+          Custom build vs template
+        </span>
+        <h2
+          id="custom-vs-template"
+          className="mx-auto mt-2 max-w-3xl text-[30px] font-extrabold leading-[1.12] tracking-tight text-[#0A0F1E] sm:text-4xl lg:text-[44px]"
+        >
+          Your business grows.{' '}
+          <span className="bg-[linear-gradient(90deg,#4285F4,#5B5BD6,#7C3AED,#F97316)] bg-clip-text text-transparent">
+            Which one grows with you?
+          </span>
+        </h2>
+        <div className="mx-auto mt-3 flex min-h-[46px] max-w-xl items-start justify-center sm:min-h-[32px]">
+          <motion.p
+            key={stage}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: EASING }}
+            className="text-[15px] font-bold leading-snug sm:text-xl"
+            style={{ color: caption.accent }}
+            aria-hidden="true"
+          >
+            {caption.text}
+          </motion.p>
+        </div>
+        <div className="mt-1 flex items-center justify-center gap-1.5" aria-hidden="true">
+          {STAGE_CAPTIONS.map((s, i) => (
+            <span
+              key={s.text}
+              className="h-1.5 rounded-full transition-all duration-300"
+              style={{
+                width: i === stage ? 22 : 7,
+                backgroundColor: i === stage ? s.accent : '#CBD5E1',
+              }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* scene: don buildings ekach ground var, full width */}
+      <div className="relative z-10 min-h-0 flex-1">
+        {/* durche shahar — horizon */}
+        <div className="absolute inset-x-0 bottom-[52px] flex items-end gap-1 px-1" aria-hidden="true">
+          {SKYLINE.map((h, i) => (
+            <span
+              key={i}
+              className="flex-1 rounded-t-md bg-[#DCE9FA]"
+              style={{ height: h * 0.85 }}
+            />
+          ))}
+        </div>
+
+        <Tree p={p} className="bottom-[40px] left-[1%] sm:left-[2%]" />
+        <Tree p={p} className="bottom-[40px] right-[1%] sm:right-[2%]" />
+        <Tree p={p} className="bottom-[40px] left-[46%] hidden lg:block" />
+
+        {/* ground + road, bottom bar chya mage paryant */}
+        <div className="absolute inset-x-0 -bottom-[90px] h-[142px]" aria-hidden="true">
+          <div className="h-[16px] bg-[#DDF0DF]" />
+          <div className="h-full bg-[#E8ECF3]">
+            <div className="mt-[22px] border-t-[3px] border-dashed border-white" />
+          </div>
+        </div>
+
+        <div className="absolute inset-x-0 bottom-[38px] flex items-end justify-center gap-3 px-3 sm:gap-[7vw]">
+          {/* ── LEFT: template box, size toch rahato ── */}
+          <div className="relative w-[140px] shrink-0 sm:w-[300px]">
+            <div className="relative h-[164px] rounded-t-lg border-2 border-slate-300 bg-[linear-gradient(180deg,#EEF1F6,#E2E7F0)] shadow-[0_18px_36px_-22px_rgba(10,15,30,0.4)] sm:h-[182px]">
+              <div className="absolute -inset-x-1.5 -top-2.5 h-3 rounded bg-slate-400" aria-hidden="true" />
+              <p className="pt-4 text-center text-[13px] font-black tracking-[0.28em] text-slate-500 sm:pt-5 sm:text-lg">
+                TEMPLATE
+              </p>
+              <div className="mx-auto mt-3 grid w-fit grid-cols-3 gap-1.5 sm:mt-4 sm:gap-2.5" aria-hidden="true">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <span key={i} className="h-5 w-6 rounded-[3px] bg-slate-300/80 sm:h-8 sm:w-10" />
+                ))}
+              </div>
+              {/* bhinti crack — scroll var */}
+              <motion.svg
+                className="absolute inset-0 h-full w-full"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                style={{ opacity: crack1 }}
+                aria-hidden="true"
+              >
+                <polyline points="12,30 17,44 12,56 19,70" fill="none" stroke="#8A97AC" strokeWidth="0.9" />
+              </motion.svg>
+              <motion.svg
+                className="absolute inset-0 h-full w-full"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                style={{ opacity: crack2 }}
+                aria-hidden="true"
+              >
+                <polyline points="88,28 83,42 89,54 82,68" fill="none" stroke="#8A97AC" strokeWidth="0.9" />
+                <polyline points="83,42 74,48" fill="none" stroke="#8A97AC" strokeWidth="0.7" />
+              </motion.svg>
+              {/* rent meter — bharat rahato, amount nahi */}
+              <div className="absolute inset-x-0 bottom-0 border-t border-slate-300 bg-white/75 px-2.5 py-2 sm:px-4 sm:py-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500 sm:text-xs">
+                    Rent
+                  </span>
+                  <span className="relative h-2 flex-1 overflow-hidden rounded-full bg-slate-200 sm:h-2.5">
+                    <motion.span
+                      className="absolute inset-0 origin-left rounded-full bg-[linear-gradient(90deg,#F97316,#EF4444)]"
+                      style={{ scaleX: rentFill }}
+                    />
+                  </span>
+                  <Clock3 size={13} className="shrink-0 text-slate-400" aria-hidden="true" />
+                </div>
+              </div>
+            </div>
+            {/* lock badge */}
+            <Pop p={p} at={0.4} rotate={3} className="absolute -right-2 -top-6 z-10 sm:-right-5">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-slate-700 px-2.5 py-1.5 text-[10.5px] font-extrabold text-white shadow-lg sm:px-3.5 sm:text-[13px]">
+                <Lock size={12} strokeWidth={2.5} /> Locked with agency
+              </span>
+            </Pop>
+            {/* rebuild board */}
+            <Pop p={p} at={0.48} rotate={-6} className="absolute -left-3 bottom-11 z-10 sm:-left-8 sm:bottom-12">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border-2 border-amber-400 bg-amber-50 px-2.5 py-1.5 text-[10.5px] font-extrabold text-amber-700 shadow-md sm:px-3.5 sm:text-[13px]">
+                <Hammer size={12} strokeWidth={2.5} /> Rebuild needed
+              </span>
+            </Pop>
+            {/* grahak ranga — template kadey adakleli */}
+            <Pop p={p} at={0.2} className="absolute inset-x-0 top-full mt-2 flex justify-center">
+              <span className="flex gap-1.5" aria-hidden="true">
+                {[0, 1, 2, 3].map((i) => (
+                  <span key={i} className="h-2.5 w-2.5 rounded-full bg-slate-400" />
+                ))}
+              </span>
+            </Pop>
+          </div>
+
+          {/* ── RIGHT: VOOO LABS custom — majle vadhtat ── */}
+          <div className="relative h-[calc(var(--fh)*4+30px)] w-[186px] shrink-0 [--fh:74px] sm:w-[340px] sm:[--fh:72px]">
+            {FLOORS.map((floor, i) => (
+              <Floor key={floor.name} p={p} floor={floor} index={i} />
+            ))}
+            {/* name plate */}
+            <div className="absolute inset-x-0 bottom-0 flex h-[26px] items-center justify-center gap-2 rounded-lg bg-[#0A0F1E]">
+              <span className="flex gap-0.5 sm:gap-1" aria-hidden="true">
+                <span className="h-2 w-2 rounded-full bg-[#4285F4]" />
+                <span className="h-2 w-2 rounded-full bg-[#5B5BD6]" />
+                <span className="h-2 w-2 rounded-full bg-[#7C3AED]" />
+                <span className="h-2 w-2 rounded-full bg-[#F97316]" />
+              </span>
+              <span className="whitespace-nowrap text-[10px] font-black tracking-wide text-white sm:text-[13px]">
+                VOOO LABS <span className="font-bold text-slate-400">· custom build</span>
+              </span>
+            </div>
+            {/* chavi badge — shevti */}
+            <div className="absolute inset-x-0 bottom-[calc(var(--fh)*4+42px)] flex justify-center">
+              <Pop p={p} at={0.8}>
+                <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#0A0F1E] px-3.5 py-2 text-[12px] font-extrabold text-white shadow-[0_16px_34px_-14px_rgba(10,15,30,0.7)] sm:px-5 sm:py-2.5 sm:text-[15px]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F97316] sm:h-7 sm:w-7">
+                    <KeyRound size={14} strokeWidth={2.5} />
+                  </span>
+                  In your name
+                </span>
+              </Pop>
+            </div>
+            {/* grahak — aat yetat */}
+            <Pop p={p} at={0.2} className="absolute inset-x-0 top-full mt-2 flex justify-center">
+              <span className="flex gap-1.5" aria-hidden="true">
+                {['#4285F4', '#5B5BD6', '#7C3AED', '#F97316'].map((c) => (
+                  <span key={c} className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: c }} />
+                ))}
+              </span>
+            </Pop>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function Comparison({ reduce }: { reduce: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
-  // Scroll var fika template card mage sarakto, navy card pudhe yeto.
-  const genericX = useTransform(scrollYProgress, [0, 1], [0, -14]);
-  const genericScale = useTransform(scrollYProgress, [0, 1], [1, 0.97]);
-  const genericOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.82]);
-  const navyX = useTransform(scrollYProgress, [0, 1], [26, 0]);
-  const navyScale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
-  const navyY = useTransform(scrollYProgress, [0, 1], [22, 0]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  // Entry / exit hold: pahila stage purna dislyavarach pudhe,
+  // shevatcha stage vachun zalyavarach scene sutto.
+  const progress = useTransform(scrollYProgress, [0, 0.03, 0.97, 1], [0, 0, 1, 1]);
+  const [stage, setStage] = useState(0);
+  const staticProgress = useMotionValue(1);
+
+  useMotionValueEvent(progress, 'change', (v) => {
+    const i = Math.min(STAGE_CAPTIONS.length - 1, Math.max(0, Math.floor(v * STAGE_CAPTIONS.length)));
+    setStage((prev) => (prev === i ? prev : i));
+  });
 
   return (
-    <div ref={ref} className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
-      {/* GENERIC TEMPLATES — fika, mage sarakto */}
-      <motion.div
-        style={reduce ? undefined : { x: genericX, scale: genericScale, opacity: genericOpacity }}
-        className="order-2 rounded-3xl border border-dashed border-slate-300 bg-[#F8F9FC] p-5 text-left sm:p-7 md:order-1"
-      >
-        <h3 className="text-base font-extrabold text-slate-500 sm:text-lg">Generic Templates / Agency Lock-in</h3>
-        <p className="mt-1 text-xs font-medium text-slate-400">What usually happens with a template build</p>
-        <ul className="mt-5 divide-y divide-slate-200/80">
-          {COMPARISON_ROWS.map((row, i) => (
-            <motion.li
-              key={row.factor}
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.45, delay: i * 0.07, ease: EASING }}
-              className="flex items-start gap-2.5 py-3"
-            >
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-200/80 text-slate-400" aria-hidden="true">
-                <Minus size={12} strokeWidth={2.5} />
-              </span>
-              <span className="text-sm leading-relaxed text-slate-500">
-                <strong className="font-semibold text-slate-600">{row.factor}: </strong>{row.generic}
-              </span>
-            </motion.li>
+    <div>
+      {/* comparison facts crawlers / screen readers sathi */}
+      <div className="sr-only">
+        <h3>VOOO LABS custom build vs generic templates</h3>
+        <ul>
+          {COMPARISON_ROWS.map((row) => (
+            <li key={row.factor}>
+              {row.factor}: VOOO LABS — {row.voooLabs} Generic templates — {row.generic}
+            </li>
           ))}
         </ul>
-      </motion.div>
+        {STAGE_CAPTIONS.map((s) => (
+          <p key={s.text}>{s.text}</p>
+        ))}
+      </div>
 
-      {/* VOOO LABS — navy, pudhe yeto */}
-      <motion.div
-        style={reduce ? undefined : { x: navyX, y: navyY, scale: navyScale }}
-        className="relative z-10 order-1 overflow-hidden rounded-3xl bg-[#0A0F1E] p-5 text-left shadow-[0_28px_60px_-28px_rgba(10,15,30,0.65)] sm:p-7 md:order-2"
-      >
-        <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full" style={{ background: 'radial-gradient(circle, #7C3AED4c, transparent 70%)' }} aria-hidden="true" />
-        <h3 className="relative text-base font-extrabold text-white sm:text-lg">VOOO LABS Custom Build</h3>
-        <p className="relative mt-1 text-xs font-medium text-slate-400">Zero templates · Zero lock-in · 100% yours</p>
-        <ul className="relative mt-5 divide-y divide-white/10">
-          {COMPARISON_ROWS.map((row, i) => (
-            <motion.li
-              key={row.factor}
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.45, delay: i * 0.07, ease: EASING }}
-              className="flex items-start gap-2.5 py-3"
-            >
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400" aria-hidden="true">
-                <Check size={12} strokeWidth={2.5} />
-              </span>
-              <span className="text-sm leading-relaxed text-slate-200">
-                <strong className="font-semibold text-white">{row.factor}: </strong>{row.voooLabs}
-              </span>
-            </motion.li>
-          ))}
-        </ul>
-      </motion.div>
+      {reduce ? (
+        <div className="relative h-[100dvh] min-h-[620px] overflow-hidden pb-[84px]">
+          <CompareScene p={staticProgress} stage={STAGE_CAPTIONS.length - 1} />
+        </div>
+      ) : (
+        <div ref={ref} id="compare-scene" className="relative h-[380dvh] sm:h-[400dvh]">
+          <div className="sticky top-0 h-[100dvh] overflow-hidden pb-[84px]">
+            <CompareScene p={progress} stage={stage} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -443,30 +794,10 @@ export default function Slide5_FaqSection() {
         ))}
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
-        {/* PART 1: comparison */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.6, ease: EASING }}
-          className="mb-16 sm:mb-20"
-        >
-          <div className="mb-10 text-left sm:mb-12 sm:text-center">
-            <span className="mb-2.5 block font-mono text-xs font-bold uppercase tracking-widest text-blue-600">
-              Side-by-side comparison
-            </span>
-            <h2
-              id="custom-vs-template"
-              className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
-            >
-              VOOO LABS Custom Build <br className="hidden sm:inline" />
-              <span className="text-blue-600">vs. Generic Templates.</span>
-            </h2>
-          </div>
-          <Comparison reduce={reduce} />
-        </motion.div>
+      {/* PART 1: comparison — full-screen don buildings scene */}
+      <Comparison reduce={reduce} />
 
+      <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
         {/* PART 2 heading */}
         <div className="mb-4 text-left sm:text-center">
           <span className="mb-2.5 block font-mono text-xs font-bold uppercase tracking-widest text-[#7C3AED]">
