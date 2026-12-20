@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUp, MessageSquare } from 'lucide-react';
 import { COMPANY } from '../../content/company';
@@ -114,7 +114,9 @@ function getPageContext(pathname: string): PageContextSpec {
 
 export default function FixedBottomBar() {
   const location = useLocation();
-  const { showBottomDock, scrollProgress } = useScrollChoreography();
+  const { showBottomDock } = useScrollChoreography();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.35 });
 
   const ctx = getPageContext(location.pathname);
   const waUrl = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(ctx.waText)}`;
@@ -133,13 +135,13 @@ export default function FixedBottomBar() {
         }}
         transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         style={{ pointerEvents: showBottomDock ? 'auto' : 'none' }}
-        className="relative pointer-events-auto flex items-center justify-between gap-3 sm:gap-5 rounded-full border border-slate-200/90 bg-white/95 px-3.5 sm:px-5 py-2 shadow-[0_10px_35px_rgba(15,23,42,0.08)] backdrop-blur-xl max-w-[95vw] sm:max-w-2xl overflow-hidden"
+        className="relative pointer-events-auto flex items-center justify-between gap-3 sm:gap-5 rounded-full border border-slate-200/90 bg-white px-3.5 sm:px-5 py-2 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.28)] max-w-[95vw] sm:max-w-2xl overflow-hidden"
       >
         {/* 2PX LIVE SCROLL PROGRESS BEAM ALONG TOP EDGE */}
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-slate-100 overflow-hidden pointer-events-none">
-          <div
-            className="h-full bg-gradient-to-r from-[#4285F4] to-[#7C3AED] transition-all duration-150 ease-out origin-left"
-            style={{ width: `${Math.round(scrollProgress * 100)}%` }}
+          <motion.div
+            className="h-full origin-left bg-gradient-to-r from-[#4285F4] via-[#7C3AED] to-[#F97316]"
+            style={{ scaleX: progress }}
           />
         </div>
 
@@ -147,7 +149,6 @@ export default function FixedBottomBar() {
         <div className="flex items-center gap-2.5 min-w-0">
           {/* STUDIO BLUE STATUS DOT */}
           <div className="relative flex items-center justify-center shrink-0">
-            <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-blue-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#4285F4]" />
           </div>
 

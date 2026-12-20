@@ -57,13 +57,13 @@ const megaPanels: Record<
 /* Liquid glass — transparent, blur + saturate, aat chamak. Fakt pill/panel var. */
 const glass = (strong: boolean): React.CSSProperties => ({
   background: strong
-    ? 'linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.66) 55%, rgba(255,255,255,0.8))'
-    : 'linear-gradient(180deg, rgba(255,255,255,0.66), rgba(255,255,255,0.4) 55%, rgba(255,255,255,0.56))',
-  backdropFilter: 'blur(24px) saturate(1.9)',
-  WebkitBackdropFilter: 'blur(24px) saturate(1.9)',
+    ? 'linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.78) 55%, rgba(255,255,255,0.86))'
+    : 'linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.62) 55%, rgba(255,255,255,0.74))',
+  backdropFilter: 'blur(16px) saturate(1.55)',
+  WebkitBackdropFilter: 'blur(16px) saturate(1.55)',
   boxShadow: strong
-    ? 'inset 0 1px 0 rgba(255,255,255,0.98), inset 0 -1px 0 rgba(255,255,255,0.55), inset 0 0 0 1px rgba(255,255,255,0.65), 0 24px 50px -20px rgba(10,15,30,0.42)'
-    : 'inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.5), inset 0 0 0 1px rgba(255,255,255,0.6), 0 16px 38px -18px rgba(10,15,30,0.32)',
+    ? 'inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(10,15,30,0.08), 0 22px 44px -20px rgba(10,15,30,0.38)'
+    : 'inset 0 1px 0 rgba(255,255,255,0.98), inset 0 0 0 1px rgba(10,15,30,0.07), 0 14px 34px -18px rgba(10,15,30,0.3)',
 });
 
 /* Pill chya khali 4-rang resha — scroll barobar ek-ek rang bharato. */
@@ -86,14 +86,13 @@ function ProgressSegment({
 
 export default function Navbar() {
   const location = useLocation();
-  const { scrollY } = useScrollChoreography();
+  const { scrolled } = useScrollChoreography();
   const reduce = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [mega, setMega] = useState<MegaKey | null>(null);
   const [prevPathname, setPrevPathname] = useState(location.pathname);
 
-  const scrolled = scrollY > 24;
 
   if (prevPathname !== location.pathname) {
     setPrevPathname(location.pathname);
@@ -129,12 +128,12 @@ export default function Navbar() {
 
   return (
     /* Baher extra bar kahich nahi — fakt center var floating pill. */
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-[1000] select-none px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-[1000] select-none px-3 pt-3 sm:px-5">
       <motion.div
         initial={reduce ? false : { y: -70, opacity: 0, scale: 0.97 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
         transition={spring}
-        className="pointer-events-auto relative mx-auto w-full max-w-[1120px]"
+        className="pointer-events-auto relative mx-auto w-full max-w-[1160px]"
         onMouseLeave={() => {
           setMega(null);
           setHovered(null);
@@ -144,9 +143,7 @@ export default function Navbar() {
         <motion.nav
           role="navigation"
           aria-label="Main navigation"
-          animate={reduce ? undefined : { scale: scrolled ? 0.985 : 1 }}
-          transition={spring}
-          className="relative overflow-hidden rounded-full transition-[background,box-shadow] duration-300"
+className="relative overflow-hidden rounded-full"
           style={glass(scrolled || !!panel || menuOpen)}
         >
           {/* Aat chamak + rang glow */}
@@ -163,16 +160,14 @@ export default function Navbar() {
             }}
           />
           <div
-            className={`relative flex items-center justify-between gap-3 pl-5 pr-2.5 transition-[height] duration-300 sm:pl-6 sm:pr-3 ${
-              scrolled ? 'h-[58px]' : 'h-[66px]'
-            }`}
+className="relative flex h-[60px] items-center justify-between gap-2 pl-4 pr-2 sm:h-[64px] sm:pl-6 sm:pr-2.5 lg:gap-4"
           >
             <Link
               to="/"
               className="flex min-h-[48px] shrink-0 items-center rounded-full outline-none transition-transform duration-200 hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#4285F4]"
               aria-label="VOOO LABS Home"
             >
-              <VoooolabsLogo surface="light" className="h-[28px] w-auto lg:h-[32px]" />
+              <VoooolabsLogo surface="light" className="h-[27px] w-auto sm:h-[30px]" />
             </Link>
 
             {/* Desktop links — proper, vachayla sopa font */}
@@ -198,7 +193,7 @@ export default function Navbar() {
                     aria-haspopup={link.mega ? 'true' : undefined}
                     aria-expanded={link.mega ? mega === link.mega : undefined}
                     aria-current={isActive ? 'page' : undefined}
-                    className="relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 text-[16px] font-semibold tracking-[-0.01em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                    className="relative z-10 flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[15.5px] font-semibold tracking-[-0.01em] outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] xl:px-4"
                     style={{ color: isActive || isHovered ? link.color : '#1E293B' }}
                   >
                     {(isHovered || isActive) && (
@@ -237,7 +232,7 @@ export default function Navbar() {
             <div className="flex shrink-0 items-center gap-2">
               <Link
                 to="/contact"
-                className="group relative hidden items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-[15px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] sm:flex"
+                className="group relative hidden h-11 items-center gap-2 overflow-hidden rounded-full px-5 text-[15px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] sm:flex"
                 style={{
                   background: `linear-gradient(120deg, ${C.navy} 30%, ${C.indigo} 75%, ${C.purple})`,
                   boxShadow: '0 12px 28px -10px rgba(10,15,30,0.55), inset 0 1px 0 rgba(255,255,255,0.35)',
@@ -261,7 +256,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen((v) => !v)}
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
-                className="flex h-11 w-11 items-center justify-center rounded-full text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] lg:hidden"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] lg:hidden"
                 style={{
                   background: 'linear-gradient(145deg, rgba(255,255,255,0.85), rgba(255,255,255,0.45))',
                   boxShadow:
@@ -291,14 +286,14 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99 }}
               transition={spring}
-              className="absolute inset-x-0 top-[calc(100%+10px)] hidden overflow-hidden rounded-[28px] lg:block"
+              className="absolute right-0 top-[calc(100%+10px)] hidden w-[min(940px,100%)] overflow-hidden rounded-[26px] lg:block"
               style={glass(true)}
             >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-10 top-0 h-16 rounded-full bg-gradient-to-b from-white/55 to-transparent"
               />
-              <div className="relative grid grid-cols-4 gap-3 p-4">
+              <div className="relative grid grid-cols-4 gap-2.5 p-3">
                 {panel.items.map((item, i) => (
                   <motion.div
                     key={item.path}
@@ -309,7 +304,7 @@ export default function Navbar() {
                     <Link
                       to={item.path}
                       onClick={() => setMega(null)}
-                      className="group relative block h-full overflow-hidden rounded-2xl p-5 outline-none transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2"
+                      className="group relative block h-full min-h-[104px] overflow-hidden rounded-2xl p-4 outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2"
                       style={{
                         background:
                           'linear-gradient(160deg, rgba(255,255,255,0.88), rgba(255,255,255,0.52))',
@@ -322,7 +317,7 @@ export default function Navbar() {
                         className="absolute inset-x-0 top-0 h-1.5"
                         style={{ background: item.color }}
                       />
-                      <span className="block text-[17px] font-bold leading-snug text-slate-900">
+                      <span className="block text-[16px] font-bold leading-snug text-slate-900">
                         {item.label}
                       </span>
                       <span className="mt-1.5 block text-[14px] leading-snug text-slate-500">
@@ -350,7 +345,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99 }}
               transition={spring}
-              className="absolute inset-x-0 top-[calc(100%+10px)] max-h-[calc(100dvh-110px)] overflow-y-auto rounded-[28px] lg:hidden"
+              className="absolute inset-x-0 top-[calc(100%+10px)] max-h-[calc(100dvh-96px)] overflow-y-auto overscroll-contain rounded-[26px] lg:hidden"
               style={glass(true)}
             >
               <span
@@ -373,7 +368,7 @@ export default function Navbar() {
                           to={link.path}
                           onClick={() => setMenuOpen(false)}
                           aria-current={isActive ? 'page' : undefined}
-                          className="flex min-h-[54px] items-center gap-3.5 rounded-2xl px-4 text-[19px] font-bold text-slate-800 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#4285F4] active:bg-slate-900/[0.06]"
+                          className="flex min-h-[52px] items-center gap-3.5 rounded-2xl px-4 text-[18px] font-bold text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] active:bg-slate-900/[0.06]"
                           style={
                             isActive
                               ? { color: link.color, background: `${link.color}14` }
@@ -406,7 +401,7 @@ export default function Navbar() {
                       key={item.path}
                       to={item.path}
                       onClick={() => setMenuOpen(false)}
-                      className="flex min-h-[48px] items-center gap-2.5 rounded-xl px-3.5 text-[14.5px] font-semibold text-slate-700 outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
+                      className="flex min-h-[48px] items-center gap-2.5 rounded-xl px-3 text-[13.5px] font-semibold leading-tight text-slate-700 outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]"
                       style={{
                         background: 'rgba(255,255,255,0.65)',
                         boxShadow: `inset 0 0 0 1px ${item.color}33`,

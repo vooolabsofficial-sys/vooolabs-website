@@ -2,90 +2,78 @@ import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export interface ScrollChoreographyState {
-  scrollY: number;
-  scrollProgress: number; // 0 to 1
+  /** True once the page has scrolled past the nav threshold. */
+  scrolled: boolean;
   isAtTop: boolean;
   isScrollingDown: boolean;
   showTopNav: boolean;
   showBottomDock: boolean;
 }
 
-const SCROLL_DELTA_THRESHOLD = 14; // Prevents micro-scroll jitter
+const SCROLL_DELTA_THRESHOLD = 14;
 const TOP_OFFSET_THRESHOLD = 80;
+const SCROLLED_THRESHOLD = 24;
 
+/**
+ * Boolean-only scroll state.
+ * The old version stored scrollY + progress in React state on every
+ * animation frame, re-rendering the navbar and bottom bar ~60x/second
+ * while scrolling — a direct cause of scroll jank. Now state only
+ * changes when a boolean actually flips. Continuous progress belongs
+ * in framer-motion MotionValues (see FixedBottomBar / Navbar).
+ */
 export function useScrollChoreography(): ScrollChoreographyState {
   const location = useLocation();
-  const [scrollY, setScrollY] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [isScrollingDown, setIsScrollingDown] = useState(false);
-
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
 
   useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      const y = Math.max(0, window.scrollY);
-      lastScrollY.current = y;
-      setScrollY(y);
-      setIsAtTop(y <= TOP_OFFSET_THRESHOLD);
-      setIsScrollingDown(false);
-    });
-    return () => window.cancelAnimationFrame(rafId);
+    lastScrollY.current = Math.max(0, window.scrollY);
+    setScrolled(lastScrollY.current > SCROLLED_THRESHOLD);
+    setIsAtTop(lastScrollY.current <= TOP_OFFSET_THRESHOLD);
+    setIsScrollingDown(false);
   }, [location.pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (!ticking.current) {
-        window.requestAnimationFrame(() => {
-          const currentY = Math.max(0, window.scrollY);
-          const maxScroll = Math.max(
-            1,
-            document.documentElement.scrollHeight - window.innerHeight
-          );
-          const progress = Math.min(1, Math.max(0, currentY / maxScroll));
-
-          setScrollY(currentY);
-          setScrollProgress(progress);
-
-          const atTop = currentY <= TOP_OFFSET_THRESHOLD;
-          setIsAtTop(atTop);
-
-          if (atTop) {
-            setIsScrollingDown(false);
-          } else {
-            const delta = currentY - lastScrollY.current;
-            if (delta > SCROLL_DELTA_THRESHOLD) {
-              setIsScrollingDown(true);
-            } else if (delta < -SCROLL_DELTA_THRESHOLD) {
-              setIsScrollingDown(false);
-            }
-          }
-
-          lastScrollY.current = currentY;
-          ticking.current = false;
+      if (ticking.current) return;
+      ticking.current = true;
+      window.requestAnimationFrame(() => {
+        const y = Math.max(0, window.scrollY);
+        const atTop = y <= TOP_OFFSET_THRESHOLD;
+        setScrolled((prev) => {
+          const next = y > SCROLLED_THRESHOLD;
+          return prev === next ? prev : next;
         });
-        ticking.current = true;
-      }
+        setIsAtTop((prev) => (prev === atTop ? prev : atTop));
+        if (atTop) {
+          setIsScrollingDown((prev) => (prev ? false : prev));
+        } else {
+          const delta = y - lastScrollY.current;
+          if (delta > SCROLL_DELTA_THRESHOLD) {
+            setIsScrollingDown((prev) => (prev ? prev : true));
+            lastScrollY.current = y;
+          } else if (delta < -SCROLL_DELTA_THRESHOLD) {
+            setIsScrollingDown((prev) => (prev ? false : prev));
+            lastScrollY.current = y;
+          }
+        }
+        ticking.current = false;
+      });
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const showTopNav = isAtTop || !isScrollingDown;
-  const showBottomDock = !isAtTop && isScrollingDown;
-
   return {
-    scrollY,
-    scrollProgress,
+    scrolled,
     isAtTop,
     isScrollingDown,
-    showTopNav,
-    showBottomDock,
+    showTopNav: isAtTop || !isScrollingDown,
+    showBottomDock: !isAtTop && isScrollingDown,
   };
 }

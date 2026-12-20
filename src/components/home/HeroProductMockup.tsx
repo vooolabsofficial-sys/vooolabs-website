@@ -1,10 +1,10 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import {
   motion,
-  useMotionValue,
-  useSpring,
   useTransform,
   useReducedMotion,
+  motionValue,
+  type MotionValue,
 } from 'framer-motion';
 import {
   Bell,
@@ -63,24 +63,24 @@ const SIDEBAR = [
 function FloatingCard({
   className,
   delay,
+  x,
+  y,
   children,
 }: {
   className: string;
   delay: number;
+  /* Scroll parallax — each card travels at its own speed (front layer). */
+  x?: MotionValue<number>;
+  y?: MotionValue<number>;
   children: React.ReactNode;
 }) {
-  const reduce = useReducedMotion();
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.65, delay, ease: EASING }}
-      className={`absolute z-20 ${className}`}
-    >
+    <motion.div style={{ x, y }} className={`absolute z-20 will-change-transform ${className}`}>
       <motion.div
-        animate={reduce ? undefined : { y: [0, -6, 0] }}
-        transition={{ duration: 5.5, delay, repeat: Infinity, ease: 'easeInOut' }}
-        className="flex items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white/95 px-3.5 py-2.5 shadow-[0_18px_40px_-12px_rgba(10,15,30,0.28)] backdrop-blur"
+        initial={{ opacity: 0, y: 18, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.65, delay, ease: EASING }}
+        className="flex items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-[0_18px_40px_-12px_rgba(10,15,30,0.28)]"
       >
         {children}
       </motion.div>
@@ -88,44 +88,48 @@ function FloatingCard({
   );
 }
 
-export default function HeroProductMockup() {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const sx = useSpring(mx, { stiffness: 90, damping: 20 });
-  const sy = useSpring(my, { stiffness: 90, damping: 20 });
-  // Gentle tilt only: the product feels alive, text stays readable.
-  const rotateY = useTransform(sx, [0, 1], [-4, 4]);
-  const rotateX = useTransform(sy, [0, 1], [3, -3]);
+const stillProgress = motionValue(0);
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduce || !window.matchMedia('(pointer: fine)').matches) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - rect.left) / rect.width);
-    my.set((e.clientY - rect.top) / rect.height);
-  };
-  const handleLeave = () => {
-    mx.set(0.5);
-    my.set(0.5);
-  };
+export default function HeroProductMockup({
+  progress,
+}: {
+  /* Hero scroll progress (0→1). Undefined = static (reduced motion). */
+  progress?: MotionValue<number>;
+}) {
+  const reduce = useReducedMotion();
+  const still = progress === undefined;
+  /* Layer speeds: glow slowest (back), frame straightens (middle),
+     proof cards fastest and drift outward (front) — walking in. */
+  const glowY = useTransform(progress ?? stillProgress, [0, 0.12, 1], [0, 0, 44]);
+  const glowScale = useTransform(progress ?? stillProgress, [0, 1], [1, 1.08]);
+  const frameRotateX = useTransform(progress ?? stillProgress, [0, 0.12, 0.6], [5, 5, 0]);
+  const enquiryX = useTransform(progress ?? stillProgress, [0, 0.12, 1], [0, 0, -20]);
+  const enquiryY = useTransform(progress ?? stillProgress, [0, 0.12, 1], [0, 0, -58]);
+  const googleX = useTransform(progress ?? stillProgress, [0, 0.12, 1], [0, 0, 24]);
+  const googleY = useTransform(progress ?? stillProgress, [0, 0.12, 1], [0, 0, -98]);
+  const invoiceX = useTransform(progress ?? stillProgress, [0, 0.12, 1], [0, 0, 16]);
+  const invoiceY = useTransform(progress ?? stillProgress, [0, 0.12, 1], [0, 0, -34]);
 
   return (
     <div
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      className="relative mx-auto w-full max-w-3xl [perspective:1200px]"
+      className="relative mx-auto w-full max-w-2xl [perspective:1200px] xl:max-w-3xl"
       role="img"
       aria-label="Demo preview of a VOOO LABS customer follow-up dashboard: website enquiry, CRM customer list, follow-up reminder, order tracking and GST invoice"
     >
       {/* Gradient mesh glow behind the product — brand colours, soft depth */}
-      <div
-        className="pointer-events-none absolute -inset-8 sm:-inset-12 rounded-[48px] opacity-70 blur-2xl"
+      <motion.div
         style={{
+          ...(still ? {} : { y: glowY, scale: glowScale }),
           background:
             'radial-gradient(420px circle at 18% 20%, rgba(66,133,244,0.20), transparent 65%), radial-gradient(420px circle at 82% 15%, rgba(124,58,237,0.18), transparent 65%), radial-gradient(380px circle at 70% 90%, rgba(249,115,22,0.16), transparent 65%)',
         }}
+        className="pointer-events-none absolute -inset-8 rounded-[48px] opacity-70 will-change-transform sm:-inset-12"
+        aria-hidden="true"
+      />
+
+      {/* Back plate — the middle depth layer behind the browser frame. */}
+      <div
+        className="absolute inset-0 z-0 translate-x-3 translate-y-4 rotate-[0.6deg] rounded-[22px] border border-slate-200/70 bg-gradient-to-br from-blue-50 via-white to-orange-50 shadow-[0_24px_50px_-24px_rgba(10,15,30,0.25)] sm:translate-x-5 sm:translate-y-6"
         aria-hidden="true"
       />
 
@@ -133,7 +137,7 @@ export default function HeroProductMockup() {
         initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.55, ease: EASING }}
-        style={reduce ? undefined : { rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        style={still || reduce ? undefined : { rotateX: frameRotateX, transformStyle: 'preserve-3d' }}
         className="relative z-10 overflow-hidden rounded-[22px] border border-slate-200 bg-white text-left shadow-[0_40px_90px_-24px_rgba(10,15,30,0.35),0_12px_28px_-12px_rgba(10,15,30,0.18)]"
       >
         {/* Browser frame */}
@@ -231,7 +235,7 @@ export default function HeroProductMockup() {
       </motion.div>
 
       {/* Floating proof cards — each one is a step of the same story */}
-      <FloatingCard className="-top-6 left-1 sm:-left-10 sm:top-16" delay={1.25}>
+      <FloatingCard className="-top-9 left-2 sm:-left-16 sm:top-24" delay={1.25} x={still ? undefined : enquiryX} y={still ? undefined : enquiryY}>
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-white">
           <MessageCircle size={15} />
         </span>
@@ -241,7 +245,7 @@ export default function HeroProductMockup() {
         </span>
       </FloatingCard>
 
-      <FloatingCard className="hidden sm:block sm:-right-10 sm:top-32" delay={1.55}>
+      <FloatingCard className="hidden sm:block sm:-right-16 sm:top-24" delay={1.55} x={still ? undefined : googleX} y={still ? undefined : googleY}>
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4285F4] text-white">
           <Search size={15} />
         </span>
@@ -251,7 +255,7 @@ export default function HeroProductMockup() {
         </span>
       </FloatingCard>
 
-      <FloatingCard className="-bottom-6 right-2 sm:-right-6 sm:bottom-8" delay={1.85}>
+      <FloatingCard className="-bottom-6 right-2 sm:-right-12 sm:bottom-4" delay={1.85} x={still ? undefined : invoiceX} y={still ? undefined : invoiceY}>
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F97316] text-white">
           <FileText size={15} />
         </span>

@@ -1,5 +1,11 @@
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useMemo, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import {
   ArrowRight,
   BadgeCheck,
@@ -26,7 +32,7 @@ const PROBLEMS = [
     label: 'Customers get lost in Excel',
     detail: 'Follow-ups, orders and bills are hard to track.',
     message:
-      'Hi VOOO LABS, customers are getting lost in Excel. Follow-ups and orders are hard to track. What can you build for my business?',
+      'Hello VOOO LABS, customers are getting lost in Excel. Follow-ups and orders are hard to track. What can you build for my business?',
   },
   {
     id: 'google',
@@ -36,7 +42,7 @@ const PROBLEMS = [
     label: 'Customers cannot find us on Google',
     detail: 'Competitors show first when people search.',
     message:
-      'Hi VOOO LABS, customers cannot find my business on Google. Competitors show first. Can you help us get found?',
+      'Hello VOOO LABS, customers cannot find my business on Google. Competitors show first. Can you help us get found?',
   },
   {
     id: 'website',
@@ -46,7 +52,7 @@ const PROBLEMS = [
     label: 'We need a website that brings enquiries',
     detail: 'A clear website customers can use on any phone.',
     message:
-      'Hi VOOO LABS, I need a website that brings enquiries, not just visitors. Please tell me the price and time.',
+      'Hello VOOO LABS, I need a website that brings enquiries, not just visitors. Please tell me the price and time.',
   },
   {
     id: 'portal',
@@ -56,7 +62,7 @@ const PROBLEMS = [
     label: 'Customers keep calling for updates',
     detail: 'They should see order or booking status themselves.',
     message:
-      'Hi VOOO LABS, customers keep calling us for updates. I want a simple portal where they can check status themselves.',
+      'Hello VOOO LABS, customers keep calling us for updates. I want a simple portal where they can check status themselves.',
   },
 ] as const;
 
@@ -72,21 +78,39 @@ export default function Slide4_ClosingCTA() {
 
   const whatsappMessage = useMemo(() => {
     if (!trimmedOwnWords) return selected.message;
-    return `Hi VOOO LABS, ${trimmedOwnWords} Can you tell me what you can build, and the price and time?`;
+    return `Hello VOOO LABS, ${trimmedOwnWords} Can you tell me what you can build, and the price and time?`;
   }, [selected.message, trimmedOwnWords]);
 
   const whatsappUrl = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
   const emailUrl = `mailto:${COMPANY.email}?subject=${encodeURIComponent('My business problem')}&body=${encodeURIComponent(whatsappMessage)}`;
 
+  // Scroll gives the phone its depth: it straightens as it comes into
+  // full view, and the 1-2-3 line below fills as you scroll past it.
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'center center'],
+  });
+  const phoneRotateY = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [-9, 0]);
+  const phoneRotateX = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [4, 0]);
+  const phoneY = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [36, 0]);
+  const stepsRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: stepsProgress } = useScroll({
+    target: stepsRef,
+    offset: ['start 92%', 'start 45%'],
+  });
+  const stepsFill = useTransform(stepsProgress, [0, 1], reduceMotion ? [1, 1] : [0, 1]);
+
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="homepage-cta"
-      className="relative overflow-hidden border-t border-slate-200/80 bg-[#F7F9FF] px-4 pb-32 pt-20 sm:px-6 sm:py-24"
+      className="relative overflow-hidden border-t border-slate-200/80 bg-[#F7F9FF] px-4 pb-28 pt-16 sm:px-6 sm:py-20"
     >
       {/* Four small logo-colour lights — the section itself stays light. */}
-      <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-[#4285F4]/10 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-24 bottom-10 h-64 w-64 rounded-full bg-[#F97316]/10 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-[#7C3AED]/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full" style={{ background: "radial-gradient(circle, #4285F419, transparent 70%)" }} aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-24 bottom-10 h-64 w-64 rounded-full" style={{ background: "radial-gradient(circle, #F9731619, transparent 70%)" }} aria-hidden="true" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full" style={{ background: "radial-gradient(circle, #7C3AED19, transparent 70%)" }} aria-hidden="true" />
 
       <div className="relative mx-auto max-w-6xl">
         <motion.div
@@ -132,10 +156,10 @@ export default function Slide4_ClosingCTA() {
                       setSelectedId(problem.id);
                       setOwnWords('');
                     }}
-                    className={`min-h-[104px] rounded-3xl border p-4 text-left transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4285F4]/25 ${
+                    className={`min-h-[104px] rounded-3xl border p-4 text-left transition-[transform,opacity,box-shadow,border-color] duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#4285F4]/25 ${
                       active
-                        ? 'bg-white shadow-[0_22px_45px_-28px_rgba(10,15,30,0.45)]'
-                        : 'border-slate-200 bg-white/75 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white'
+                        ? 'z-10 -translate-y-1 scale-[1.02] bg-white shadow-[0_28px_50px_-26px_rgba(10,15,30,0.5)]'
+                        : 'scale-[0.99] border-slate-200 bg-white/75 opacity-80 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white hover:opacity-100'
                     }`}
                     style={active ? { borderColor: problem.accent, boxShadow: `0 22px 45px -28px ${problem.accent}` } : undefined}
                   >
@@ -191,7 +215,29 @@ export default function Slide4_ClosingCTA() {
               Check the message
             </p>
 
-            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_30px_70px_-38px_rgba(10,15,30,0.45)]">
+            <div className="relative [perspective:1200px]">
+              {/* back plate + floating chips give the phone its depth */}
+              <div
+                className="pointer-events-none absolute inset-0 translate-x-3 translate-y-4 rotate-2 rounded-[2rem]"
+                style={{ background: `linear-gradient(135deg, ${selected.accent}2E, #F9731626)` }}
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute -left-2 top-16 z-20 hidden -rotate-3 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700 shadow-[0_16px_34px_-16px_rgba(10,15,30,0.45)] sm:flex"
+                aria-hidden="true"
+              >
+                <span className="h-2 w-2 rounded-full bg-emerald-500" /> Message ready
+              </span>
+              <span
+                className="pointer-events-none absolute -right-2 bottom-24 z-20 hidden rotate-2 items-center gap-1.5 rounded-full bg-[#0A0F1E] px-3 py-1.5 text-[11px] font-extrabold text-white shadow-[0_16px_34px_-16px_rgba(10,15,30,0.6)] sm:flex"
+                aria-hidden="true"
+              >
+                Our team replies
+              </span>
+              <motion.div
+                style={{ rotateY: phoneRotateY, rotateX: phoneRotateX, y: phoneY, transformStyle: 'preserve-3d' }}
+                className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_36px_80px_-38px_rgba(10,15,30,0.5)]"
+              >
               <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#0A0F1E] text-sm font-black tracking-tight" aria-hidden="true">
                   <span className="text-[#4285F4]">V</span>
@@ -271,42 +317,54 @@ export default function Slide4_ClosingCTA() {
                   First we understand your work, then share a clear price and time.
                 </p>
               </div>
+              </motion.div>
             </div>
           </div>
         </div>
 
-        {/* What happens next — removes the fear of starting */}
-        <motion.ol
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: reduceMotion ? 0 : 0.5, ease: EASING }}
-          className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-3"
-          aria-label="What happens after you message us"
-        >
-          {[
-            ['You send one line', 'Just the problem. No long form.'],
-            ['We ask simple questions', 'With our team, on WhatsApp or call.'],
-            ['You decide after clarity', 'Clear price and time before work starts.'],
-          ].map(([title, detail], index) => {
-            const colours = ['#4285F4', '#7C3AED', '#F97316'];
-            return (
-              <li key={title} className="flex gap-3 rounded-3xl border border-slate-200/90 bg-white/80 p-4 text-left">
-                <span
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black text-white"
-                  style={{ backgroundColor: colours[index] }}
-                  aria-hidden="true"
+        {/* What happens next — one line that fills as you scroll */}
+        <div ref={stepsRef} className="mx-auto mt-10 max-w-5xl sm:mt-12">
+          <div className="relative h-1.5 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
+            <motion.div
+              className="absolute inset-0 origin-left rounded-full bg-[linear-gradient(90deg,#4285F4,#7C3AED,#F97316)]"
+              style={{ scaleX: stepsFill }}
+            />
+          </div>
+          <ol
+            className="mt-4 grid grid-cols-1 gap-3 text-left sm:grid-cols-3 sm:gap-6"
+            aria-label="What happens after you message us"
+          >
+            {[
+              ['You send one line', 'Just the problem. No long form.'],
+              ['We ask simple questions', 'With our team, on WhatsApp or call.'],
+              ['You decide after clarity', 'Clear price and time before work starts.'],
+            ].map(([title, detail], index) => {
+              const colours = ['#4285F4', '#7C3AED', '#F97316'];
+              return (
+                <motion.li
+                  key={title}
+                  initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : index * 0.18, ease: EASING }}
+                  className="flex items-start gap-3"
                 >
-                  {index + 1}
-                </span>
-                <span>
-                  <strong className="block text-sm font-extrabold text-slate-900">{title}</strong>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{detail}</span>
-                </span>
-              </li>
-            );
-          })}
-        </motion.ol>
+                  <span
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black text-white shadow-[0_12px_24px_-12px_rgba(10,15,30,0.55)]"
+                    style={{ backgroundColor: colours[index] }}
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+                  <span>
+                    <strong className="block text-sm font-extrabold text-slate-900">{title}</strong>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">{detail}</span>
+                  </span>
+                </motion.li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
     </section>
   );
