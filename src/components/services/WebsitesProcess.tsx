@@ -1,5 +1,14 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion';
 import {
   Check,
   Hammer,
@@ -11,6 +20,13 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
+/**
+ * Websites process — scroll pravas.
+ * No step tabs, no auto-advance, no day-count promise:
+ * the road fills and the website poster fills with it, moved
+ * only by the page scroll. Time is decided per project.
+ */
+
 const BLUE = '#4285F4';
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -19,7 +35,6 @@ type Step = {
   icon: typeof PhoneCall;
   title: string;
   when: string;
-  daysFilled: number;
   youDo: string;
   weDo: string;
   youGet: string;
@@ -30,8 +45,7 @@ const STEPS: Step[] = [
     id: 'talk',
     icon: PhoneCall,
     title: 'Talk',
-    when: 'Day 1 · one call',
-    daysFilled: 1,
+    when: 'Step 1 · one call',
     youDo: 'Tell us about your business and your customers, in simple words.',
     weDo: 'Ask the right questions and understand what your website must do.',
     youGet: 'A clear price and time, before any work starts. No surprises.',
@@ -40,8 +54,7 @@ const STEPS: Step[] = [
     id: 'design',
     icon: Palette,
     title: 'Design preview',
-    when: 'Days 2–5',
-    daysFilled: 5,
+    when: 'Step 2 · you check first',
     youDo: 'Look at the design on your phone and tell us what to change.',
     weDo: 'Design your website around your business — colours, photos, words.',
     youGet: 'A real preview link you can open and check, before we build.',
@@ -50,8 +63,7 @@ const STEPS: Step[] = [
     id: 'build',
     icon: Hammer,
     title: 'Build',
-    when: 'Week 2',
-    daysFilled: 12,
+    when: 'Step 3 · we build',
     youDo: 'Send your logo, photos and price list on WhatsApp. That is all.',
     weDo: 'Build every page, add WhatsApp & Call buttons, set up Google.',
     youGet: 'A fast website that opens well on every phone.',
@@ -60,8 +72,7 @@ const STEPS: Step[] = [
     id: 'launch',
     icon: Rocket,
     title: 'Launch',
-    when: 'Final step · live',
-    daysFilled: 18,
+    when: 'Step 4 · go live',
     youDo: 'Check the final website and say “go live”.',
     weDo: 'Put it live on your domain with the security lock and hosting.',
     youGet: 'Domain, hosting and 100% code — all in your name.',
@@ -71,30 +82,50 @@ const STEPS: Step[] = [
     icon: ShieldCheck,
     title: 'Support',
     when: '30 days after launch',
-    daysFilled: 21,
     youDo: 'Use the website. If anything looks wrong, message us.',
     weDo: 'Fix any bug free for 30 days and help you get started.',
-    youGet: 'Peace of mind, and the same person who built it, on call.',
+    youGet: 'Peace of mind — our team is one message away.',
   },
 ];
 
-function layer(step: number, from: number, reduce: boolean) {
-  const on = step >= from;
-  return {
-    initial: false as const,
-    animate: reduce
-      ? { opacity: on ? 1 : 0.12 }
-      : { opacity: on ? 1 : 0.12, y: on ? 0 : 8, scale: on ? 1 : 0.97 },
-    transition: { duration: 0.55, ease: EASING },
-  };
+const N = STEPS.length;
+
+/** Poster layer that joins when the scroll reaches its step. */
+function Layer({
+  p,
+  step,
+  className,
+  children,
+}: {
+  p: MotionValue<number>;
+  step: number;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const from = step / N;
+  const opacity = useTransform(p, [from, from + 0.09], [0.14, 1]);
+  const y = useTransform(p, [from, from + 0.09], [14, 0]);
+  const scale = useTransform(p, [from, from + 0.09], [0.96, 1]);
+  return (
+    <motion.div className={className} style={{ opacity, y, scale }}>
+      {children}
+    </motion.div>
+  );
 }
 
-function PosterBuild({ step, reduce }: { step: number; reduce: boolean }) {
+function PosterBuild({ p, active }: { p: MotionValue<number>; active: number }) {
+  const liveOpacity = useTransform(p, [3 / N, 3 / N + 0.09], [0.14, 1]);
   return (
-    <div className="relative mx-auto w-[320px] max-w-full [perspective:1100px]">
+    <div className="relative mx-auto w-[300px] max-w-full sm:w-[320px]" style={{ perspective: 1100 }}>
       {/* back layers for 3D depth */}
-      <div className="absolute inset-0 translate-x-4 translate-y-4 rotate-[4deg] rounded-[30px] bg-blue-200/70" aria-hidden="true" />
-      <div className="absolute inset-0 -translate-x-3 translate-y-2 -rotate-[3deg] rounded-[30px] bg-white ring-1 ring-slate-200" aria-hidden="true" />
+      <div
+        className="absolute inset-0 translate-x-4 translate-y-4 rotate-[4deg] rounded-[30px] bg-blue-200/70"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 -translate-x-3 translate-y-2 -rotate-[3deg] rounded-[30px] bg-white ring-1 ring-slate-200"
+        aria-hidden="true"
+      />
 
       <div
         className="relative overflow-hidden rounded-[30px] border border-slate-300 bg-white shadow-[0_45px_80px_-35px_rgba(15,23,42,0.5)] [transform:rotateY(-6deg)_rotateX(2deg)]"
@@ -107,13 +138,13 @@ function PosterBuild({ step, reduce }: { step: number; reduce: boolean }) {
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
           <span className="ml-2 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-slate-600 ring-1 ring-slate-200">
-            <motion.span {...layer(step, 3, reduce)} className="flex items-center">
+            <motion.span style={{ opacity: liveOpacity }} className="flex items-center">
               <Lock className="h-3 w-3 text-emerald-600" />
             </motion.span>
             yourbusiness.in
           </span>
           <motion.span
-            {...layer(step, 3, reduce)}
+            style={{ opacity: liveOpacity }}
             className="ml-auto rounded-full bg-emerald-500 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-white"
           >
             Live
@@ -122,34 +153,39 @@ function PosterBuild({ step, reduce }: { step: number; reduce: boolean }) {
 
         <div className="space-y-3 px-4 py-4" aria-hidden="true">
           {/* talk: call bubble */}
-          <motion.div {...layer(step, 0, reduce)} className="flex items-center gap-2">
+          <Layer p={p} step={0} className="flex items-center gap-2">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-[#4285F4] text-white shadow">
               <PhoneCall className="h-4 w-4" />
             </span>
             <span className="rounded-2xl rounded-bl-md bg-blue-50 px-3 py-2 text-[11px] font-bold text-slate-800 ring-1 ring-blue-100">
               “We sell TVs and fridges…”
             </span>
-          </motion.div>
+          </Layer>
 
-          {/* design: wireframe becomes coloured hero */}
-          <motion.div
-            {...layer(step, 1, reduce)}
-            className={`rounded-2xl px-4 py-4 transition-colors duration-700 ${
-              step >= 2 ? 'bg-[#4285F4] text-white' : 'bg-slate-100 text-slate-500 ring-2 ring-dashed ring-slate-300'
-            }`}
-          >
-            <p className="text-[15px] font-extrabold leading-snug">
-              TVs, fridges &amp; more,
-              <br />
-              at honest prices.
-            </p>
-            <p className={`mt-1 text-[10px] font-semibold ${step >= 2 ? 'text-white/85' : 'text-slate-400'}`}>
-              {step >= 2 ? 'Sharma Electronics · Open today till 9 PM' : 'Design preview — your colours come here'}
-            </p>
-          </motion.div>
+          {/* design: wireframe becomes coloured hero at build */}
+          <Layer p={p} step={1}>
+            <div
+              className={`rounded-2xl px-4 py-4 transition-colors duration-700 ${
+                active >= 2
+                  ? 'bg-[#4285F4] text-white'
+                  : 'bg-slate-100 text-slate-500 ring-2 ring-dashed ring-slate-300'
+              }`}
+            >
+              <p className="text-[15px] font-extrabold leading-snug">
+                TVs, fridges &amp; more,
+                <br />
+                at honest prices.
+              </p>
+              <p className={`mt-1 text-[10px] font-semibold ${active >= 2 ? 'text-white/85' : 'text-slate-400'}`}>
+                {active >= 2
+                  ? 'Sharma Electronics · Open today till 9 PM'
+                  : 'Design preview — your colours come here'}
+              </p>
+            </div>
+          </Layer>
 
           {/* build: products + buttons */}
-          <motion.div {...layer(step, 2, reduce)} className="grid grid-cols-3 gap-2">
+          <Layer p={p} step={2} className="grid grid-cols-3 gap-2">
             {['TV', 'Fridge', 'Washer'].map((name, i) => (
               <div key={name} className="rounded-xl bg-slate-50 p-2 text-center ring-1 ring-slate-200">
                 <div
@@ -159,19 +195,20 @@ function PosterBuild({ step, reduce }: { step: number; reduce: boolean }) {
                 <p className="text-[10px] font-extrabold text-slate-700">{name}</p>
               </div>
             ))}
-          </motion.div>
-          <motion.div {...layer(step, 2, reduce)} className="flex gap-2">
+          </Layer>
+          <Layer p={p} step={2} className="flex gap-2">
             <span className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#25D366] py-2.5 text-[12px] font-extrabold text-white">
               <MessageCircle className="h-4 w-4" /> WhatsApp
             </span>
             <span className="flex flex-1 items-center justify-center rounded-xl bg-slate-900 py-2.5 text-[12px] font-extrabold text-white">
               Call now
             </span>
-          </motion.div>
+          </Layer>
 
           {/* launch: enquiry arrives */}
-          <motion.div
-            {...layer(step, 3, reduce)}
+          <Layer
+            p={p}
+            step={3}
             className="flex items-center gap-2.5 rounded-2xl bg-emerald-50 px-3.5 py-3 ring-1 ring-emerald-200"
           >
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
@@ -183,201 +220,227 @@ function PosterBuild({ step, reduce }: { step: number; reduce: boolean }) {
                 “Hi, what is the price of the 43-inch TV?”
               </span>
             </span>
-          </motion.div>
+          </Layer>
 
           {/* support: warranty stamp */}
-          <motion.div {...layer(step, 4, reduce)} className="flex items-center justify-between">
+          <Layer p={p} step={4} className="flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-[11px] font-extrabold text-slate-700">
               <ShieldCheck className="h-4 w-4 text-[#4285F4]" /> 30-day warranty
             </span>
             <span className="-rotate-6 rounded-md border-2 border-[#4285F4] px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-[#4285F4]">
               In your name
             </span>
-          </motion.div>
+          </Layer>
         </div>
       </div>
-      <div className="pointer-events-none absolute -bottom-5 left-8 right-8 h-5 rounded-full bg-slate-900/15 blur-lg" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute -bottom-5 left-8 right-8 h-5 rounded-full bg-slate-900/15 blur-lg"
+        aria-hidden="true"
+      />
     </div>
   );
 }
 
-function Calendar({ filled, reduce }: { filled: number; reduce: boolean }) {
+function RoadNode({ p, index, active }: { p: MotionValue<number>; index: number; active: number }) {
+  const from = index / N;
+  const scale = useTransform(p, [from, from + 0.07], [0.7, 1]);
+  const step = STEPS[index];
+  const Icon = step.icon;
+  const state = index === active ? 'active' : index < active ? 'done' : 'todo';
   return (
-    <div className="mx-auto mt-10 w-[320px] max-w-full rounded-3xl bg-white p-4 shadow-[0_25px_50px_-30px_rgba(15,23,42,0.45)] ring-1 ring-slate-200">
-      <div className="mb-3 flex items-center justify-between">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-slate-500">Your project steps</p>
-        <p className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-extrabold text-[#4285F4]">
-          Day {Math.min(filled, 21)} of 21
-        </p>
+    <div className="relative z-10 flex w-14 flex-col items-center gap-1.5" aria-hidden="true">
+      <motion.span
+        style={{ scale }}
+        className={`grid h-11 w-11 place-items-center rounded-full shadow-md transition-colors duration-500 ${
+          state === 'todo'
+            ? 'bg-white text-slate-400 ring-1 ring-slate-300'
+            : 'bg-[#4285F4] text-white shadow-blue-500/30'
+        } ${state === 'active' ? 'ring-4 ring-blue-200' : ''}`}
+      >
+        {state === 'done' ? <Check className="h-5 w-5" strokeWidth={3} /> : <Icon className="h-5 w-5" />}
+      </motion.span>
+      <span
+        className={`whitespace-nowrap text-center text-[11px] font-extrabold leading-tight ${
+          state === 'todo' ? 'text-slate-400' : 'text-slate-800'
+        }`}
+      >
+        {step.id === 'design' ? 'Design' : step.title}
+      </span>
+    </div>
+  );
+}
+
+/** The road fills with the scroll — five stops, no day promise. */
+function Road({ p, active }: { p: MotionValue<number>; active: number }) {
+  const fill = useTransform(p, [0, 1], [0.02, 1]);
+  return (
+    <div className="relative mx-auto mt-6 w-full max-w-[560px]">
+      <div className="absolute left-7 right-7 top-[22px] h-2 -translate-y-1/2 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
+        <motion.div className="h-full origin-left rounded-full bg-[#4285F4]" style={{ scaleX: fill }} />
       </div>
-      <div className="grid grid-cols-7 gap-1.5" aria-hidden="true">
-        {Array.from({ length: 21 }, (_, i) => {
-          const day = i + 1;
-          const done = day <= filled;
-          return (
-            <motion.span
-              key={day}
-              animate={reduce ? undefined : { scale: done ? [1, 1.18, 1] : 1 }}
-              transition={{ duration: 0.4, delay: done ? Math.min(i, 6) * 0.03 : 0 }}
-              className={`grid aspect-square place-items-center rounded-lg text-[10px] font-extrabold transition-colors duration-500 ${
-                done ? 'bg-[#4285F4] text-white' : 'bg-slate-100 text-slate-400'
-              }`}
-            >
-              {done ? <Check className="h-3 w-3" /> : day}
-            </motion.span>
-          );
-        })}
-      </div>
-      <div className="mt-3 flex items-center justify-between text-[10px] font-bold text-slate-500" aria-hidden="true">
-        <span>Week 1 · Talk + design</span>
-        <span>Week 2 · Build</span>
-        <span>Week 3 · Live</span>
+      <div className="relative flex items-start justify-between">
+        {STEPS.map((s, i) => (
+          <RoadNode key={s.id} p={p} index={i} active={active} />
+        ))}
       </div>
     </div>
   );
 }
+
+function StepPanel({ step, index }: { step: Step; index: number }) {
+  return (
+    <div className="rounded-3xl bg-white p-5 shadow-[0_25px_50px_-35px_rgba(15,23,42,0.5)] ring-1 ring-slate-200 sm:p-6">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={step.id}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.3, ease: EASING }}
+        >
+          <p className="text-lg font-extrabold text-slate-950 sm:text-xl">
+            {index + 1}. {step.title}{' '}
+            <span className="text-sm font-bold text-[#4285F4] sm:text-base">· {step.when}</span>
+          </p>
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-3">
+            {[
+              { label: 'You do', text: step.youDo, cls: 'bg-slate-50 ring-slate-200' },
+              { label: 'We do', text: step.weDo, cls: 'bg-blue-50 ring-blue-100' },
+              { label: 'You get', text: step.youGet, cls: 'bg-emerald-50 ring-emerald-100' },
+            ].map((col) => (
+              <div key={col.label} className={`rounded-2xl px-2.5 py-2.5 ring-1 sm:p-4 ${col.cls}`}>
+                <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 sm:text-[11px]">{col.label}</p>
+                <p className="mt-1 text-[12px] font-medium leading-snug text-slate-800 sm:text-[14px] sm:leading-relaxed">{col.text}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function StaticPoster() {
+  const end = useMotionValue(1);
+  return <PosterBuild p={end} active={N - 1} />;
+}
+
+/* ───────────────────────── section ───────────────────────── */
 
 export default function WebsitesProcess() {
   const reduce = useReducedMotion() ?? false;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
+  const progress = useTransform(scrollYProgress, [0, 0.05, 0.95, 1], [0, 0, 1, 1]);
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (reduce || paused) return;
-    const t = setInterval(() => setActive((a) => (a + 1) % STEPS.length), 3600);
-    return () => clearInterval(t);
-  }, [reduce, paused]);
-
+  useMotionValueEvent(progress, 'change', (v) => {
+    const i = Math.min(N - 1, Math.max(0, Math.floor(v * N)));
+    setActive((prev) => (prev === i ? prev : i));
+  });
+  const ghostX = useTransform(progress, [0, 1], ['1%', '-9%']);
   const step = STEPS[active];
 
   return (
     <section
       id="website-process"
-      className="relative scroll-mt-20 overflow-hidden bg-[#F4F8FF] py-16 text-left sm:py-20"
+      className="relative scroll-mt-20 bg-[#F4F8FF] text-left"
       aria-label="How your website is built, step by step"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
     >
-      <span
-        className="pointer-events-none absolute -top-4 left-0 select-none text-[110px] font-black leading-none tracking-tight text-blue-100/80 sm:text-[160px]"
-        aria-hidden="true"
-      >
-        STEP BY STEP
-      </span>
-      <div className="relative mx-auto max-w-6xl px-6">
-        <span className="mb-2.5 block text-xs font-extrabold uppercase tracking-widest" style={{ color: BLUE }}>
-          How it works
-        </span>
-        <h2 className="max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">
-          Built step by step. Watch it fill up.
-        </h2>
-        <p className="mt-3 max-w-xl text-base font-medium text-slate-600">
-          Tap each step. The calendar fills, and your website poster fills with it — from the first call to the first
-          enquiry.
+      <div className="sr-only">
+        <ol>
+          {STEPS.map((s) => (
+            <li key={s.id}>
+              {s.title} ({s.when}). You do: {s.youDo} We do: {s.weDo} You get: {s.youGet}
+            </li>
+          ))}
+        </ol>
+        <p>
+          Price and time are clear before we start. Time is decided after we see your project, then
+          30 days of free bug-fix support after launch.
         </p>
+      </div>
 
-        <div className="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div className="lg:sticky lg:top-28">
-            <PosterBuild step={active} reduce={reduce} />
-            <Calendar filled={step.daysFilled} reduce={reduce} />
-            <p className="mt-6 text-center text-[11px] font-bold uppercase tracking-widest text-slate-400">
-              Demo preview · your website, week by week
-            </p>
-          </div>
+      <div className="relative mx-auto max-w-6xl px-5 pt-16 sm:px-6 sm:pt-20">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6, ease: EASING }}
+        >
+          <span className="mb-2.5 block text-xs font-extrabold uppercase tracking-widest" style={{ color: BLUE }}>
+            How it works
+          </span>
+          <h2 className="max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+            Built step by step. Watch it fill up.
+          </h2>
+          <p className="mt-3 max-w-xl text-base font-medium text-slate-600">
+            Just keep scrolling. The road fills, and your website poster fills with it — from the
+            first call to the first enquiry.
+          </p>
+        </motion.div>
+      </div>
 
-          <div>
-            <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Website building steps">
-              {STEPS.map((s, i) => {
-                const SIcon = s.icon;
-                const isActive = i === active;
-                const isDone = i < active;
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => {
-                      setActive(i);
-                      setPaused(true);
-                    }}
-                    className={`flex min-h-[56px] items-center gap-2.5 rounded-2xl px-4 py-2.5 text-left transition-all duration-300 ${
-                      isActive
-                        ? 'bg-[#4285F4] text-white shadow-[0_20px_35px_-18px_rgba(66,133,244,0.85)]'
-                        : 'bg-white text-slate-900 ring-1 ring-slate-200 hover:bg-blue-50 hover:ring-blue-200'
-                    }`}
-                  >
-                    <span
-                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${
-                        isActive
-                          ? 'bg-white/20 text-white'
-                          : isDone
-                            ? 'bg-blue-50 text-[#4285F4]'
-                            : 'bg-slate-50 text-[#4285F4] ring-1 ring-slate-200'
-                      }`}
-                    >
-                      {isDone ? <Check className="h-[18px] w-[18px]" /> : <SIcon className="h-[18px] w-[18px]" />}
-                    </span>
-                    <span>
-                      <span className="block text-[15px] font-extrabold leading-tight">
-                        {i + 1}. {s.title}
-                      </span>
-                      <span className={`block text-[11px] font-bold ${isActive ? 'text-white/85' : 'text-slate-500'}`}>
-                        {s.when}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-5 rounded-3xl bg-white p-6 shadow-[0_25px_50px_-35px_rgba(15,23,42,0.5)] ring-1 ring-slate-200">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={step.id}
-                  initial={reduce ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.35, ease: EASING }}
-                >
-                  <p className="text-xl font-extrabold text-slate-950">
-                    {step.title} <span className="text-base font-bold text-[#4285F4]">· {step.when}</span>
-                  </p>
-                  <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                    {[
-                      { label: 'You do', text: step.youDo, cls: 'bg-slate-50 ring-slate-200' },
-                      { label: 'We do', text: step.weDo, cls: 'bg-blue-50 ring-blue-100' },
-                      { label: 'You get', text: step.youGet, cls: 'bg-emerald-50 ring-emerald-100' },
-                    ].map((col) => (
-                      <div key={col.label} className={`rounded-2xl p-4 ring-1 ${col.cls}`}>
-                        <p className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">{col.label}</p>
-                        <p className="mt-1.5 text-[14px] font-medium leading-relaxed text-slate-800">{col.text}</p>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* progress line */}
-            <div className="mt-6" aria-hidden="true">
-              <div className="h-2 overflow-hidden rounded-full bg-slate-200">
-                <motion.div
-                  className="h-full rounded-full bg-[#4285F4]"
-                  animate={{ width: `${((active + 1) / STEPS.length) * 100}%` }}
-                  transition={{ duration: reduce ? 0 : 0.6, ease: EASING }}
-                />
-              </div>
-              <p className="mt-2.5 text-sm font-semibold text-slate-600">
-                Step {active + 1} of {STEPS.length} — price and time are clear before we start. Most websites are live
-                step by step, then 30 days of free bug-fix support.
+      {reduce ? (
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6">
+          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div>
+              <StaticPoster />
+              <p className="mt-8 text-center text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                Demo preview · your website, step by step
               </p>
+            </div>
+            <div className="space-y-4">
+              {STEPS.map((s, i) => (
+                <StepPanel key={s.id} step={s} index={i} />
+              ))}
+            </div>
+          </div>
+          <p className="mt-8 text-sm font-semibold text-slate-600">
+            Price and time are clear before we start. Time is decided after we see your project,
+            then 30 days of free bug-fix support after launch.
+          </p>
+        </div>
+      ) : (
+        <div ref={trackRef} className="relative h-[340dvh] lg:h-[360dvh]">
+          <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
+            <motion.span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-2 left-0 select-none whitespace-nowrap text-[15vw] font-black leading-none tracking-tight text-blue-100/80 lg:text-[160px]"
+              style={{ x: ghostX }}
+            >
+              STEP BY STEP
+            </motion.span>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{ background: `radial-gradient(680px circle at 20% 40%, ${BLUE}16, transparent 62%)` }}
+            />
+
+            <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-[92px] pt-[92px] sm:px-6 sm:pb-24 lg:pt-[104px]">
+              <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+                <div>
+                  <div className="h-[330px] sm:h-auto">
+                    <div className="origin-top max-sm:scale-[0.76]">
+                      <PosterBuild p={progress} active={active} />
+                    </div>
+                  </div>
+                  <p className="mt-5 hidden text-center text-[11px] font-bold uppercase tracking-widest text-slate-400 lg:block">
+                    Demo preview · your website, step by step
+                  </p>
+                </div>
+                <div>
+                  <StepPanel step={step} index={active} />
+                  <p className="mt-4 hidden text-sm font-semibold text-slate-600 lg:block">
+                    Step {active + 1} of {N} — price and time are clear before we start. Time is
+                    decided after we see your project, then 30 days of free bug-fix support.
+                  </p>
+                </div>
+              </div>
+              <Road p={progress} active={active} />
             </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

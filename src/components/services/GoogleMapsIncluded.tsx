@@ -1,89 +1,219 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { useRef, useState, type ReactNode } from 'react';
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion';
 import { BadgeCheck, Camera, Check, FileBarChart2, LayoutGrid, MapPin, MessageCircle, Navigation, Newspaper, Star } from 'lucide-react';
+
+/**
+ * Google Maps included — scroll scenes.
+ * No tabs, no dots, no auto-rotate: page scroll brings each of the seven
+ * things forward, holds it fully readable, then moves to the next.
+ * Transform/opacity only; state changes only when the scene changes.
+ */
 
 const ITEMS = [
   { id: 'profile', icon: BadgeCheck, color: '#5B5BD6', soft: '#ECECFA', word: 'PROFILE', title: 'Complete profile setup', line: 'Name, phone, timings, website and description — filled properly, verified with Google.', benefit: 'Customers trust a complete profile.', rows: [['Business name & phone', 'Correct everywhere'], ['Timings', 'Right for every day'], ['Verified with Google', 'Profile fully yours']] },
   { id: 'category', icon: LayoutGrid, color: '#4285F4', soft: '#E8F0FE', word: 'SERVICES', title: 'Right category & services', line: 'The correct main category and every service listed, so you show for the right searches.', benefit: 'You appear when they search your work.', rows: [['Main category', 'Exactly your business'], ['All services listed', 'Nothing important missed'], ['Search words matched', '“Near me” finds you']] },
-  { id: 'photos', icon: Camera, color: '#F97316', soft: '#FFF1E6', word: 'PHOTOS', title: 'Real photos that sell', line: 'Shop, work and team photos added properly — customers see before they call.', benefit: 'More calls, less doubt.', rows: [['Shop & work photos', 'Real, not stock'], ['Cover photo', 'Best first look'], ['Regular new photos', 'Profile stays alive']] },
-  { id: 'reviews', icon: Star, color: '#7C3AED', soft: '#F1EAFE', title: 'Genuine review system', word: 'REVIEWS', line: 'A simple one-tap WhatsApp link after service, so happy customers easily leave real reviews.', benefit: 'Trust grows, customers choose you.', rows: [['One-tap review link', 'Sent on WhatsApp'], ['Only genuine reviews', 'No fake ratings, ever'], ['Every review answered', 'Polite, quick replies']] },
+  { id: 'photos', icon: Camera, color: '#F97316', soft: '#FFF1E6', word: 'PHOTOS', title: 'Real photos that sell', line: 'Shop, work and team photos added properly — customers see before they call.', benefit: 'Less doubt before the call.', rows: [['Shop & work photos', 'Real, not stock'], ['Cover photo', 'Best first look'], ['Regular new photos', 'Profile stays alive']] },
+  { id: 'reviews', icon: Star, color: '#7C3AED', soft: '#F1EAFE', word: 'REVIEWS', title: 'Genuine review system', line: 'A simple one-tap WhatsApp link after service, so happy customers easily leave real reviews.', benefit: 'Trust grows, customers choose you.', rows: [['One-tap review link', 'Sent on WhatsApp'], ['Only genuine reviews', 'No fake ratings, ever'], ['Every review answered', 'Polite, quick replies']] },
   { id: 'posts', icon: Newspaper, color: '#5B5BD6', soft: '#ECECFA', word: 'POSTS', title: 'Regular Google posts', line: 'Offers, new work and updates posted on your profile, so it never looks closed or old.', benefit: 'Customers see an active business.', rows: [['Offer posts', 'Seen right on Maps'], ['New work updates', 'Fresh proof of work'], ['Festival greetings', 'Business feels alive']] },
   { id: 'area', icon: Navigation, color: '#F97316', soft: '#FFF1E6', word: 'AREA', title: 'Service area set right', line: 'Shop or no shop — areas you serve are set correctly. No shop? Your home address stays hidden.', benefit: 'Right customers, full privacy.', rows: [['Areas you serve', 'Set town by town'], ['Address hidden option', 'For service businesses'], ['Directions or booking', 'As your work needs']] },
-  { id: 'report', icon: FileBarChart2, color: '#4285F4', soft: '#E8F0FE', word: 'REPORT', title: 'Monthly honest report', line: 'Calls, direction requests and profile views — shown in simple words every month.', benefit: 'You see real customers coming.', rows: [['Calls from Maps', 'Counted clearly'], ['Direction requests', 'People coming to you'], ['Next month plan', 'Simple, clear steps']] },
+  { id: 'report', icon: FileBarChart2, color: '#4285F4', soft: '#E8F0FE', word: 'REPORT', title: 'Monthly honest report', line: 'Calls, direction requests and profile views — shown in simple words every month.', benefit: 'You see what Maps brought.', rows: [['Calls from Maps', 'Counted clearly'], ['Direction requests', 'People coming to you'], ['Next month plan', 'Simple, clear steps']] },
 ] as const;
+
+const N = ITEMS.length;
+
+function SceneLayer({ progress, index, children }: { progress: MotionValue<number>; index: number; children: ReactNode }) {
+  const start = index / N;
+  const end = (index + 1) / N;
+  const fade = 0.16 / N;
+  const inAt = index === 0 ? [0, 0.02] : [start, start + fade];
+  const outAt = index === N - 1 ? [0.98, 1] : [end - fade, end];
+  const opacity = useTransform(
+    progress,
+    [...inAt, ...outAt],
+    index === 0 ? [1, 1, 1, 0] : index === N - 1 ? [0, 1, 1, 1] : [0, 1, 1, 0],
+  );
+  const y = useTransform(progress, [...inAt, ...outAt], index === 0 ? [0, 0, 0, -44] : [44, 0, 0, -44]);
+  const rotateY = useTransform(progress, [...inAt, ...outAt], index === 0 ? [0, 0, 0, -6] : [6, 0, 0, -6]);
+  const visibility = useTransform(opacity, (v) => (v <= 0.01 ? 'hidden' : 'visible'));
+  return (
+    <motion.div className="absolute inset-0" style={{ opacity, y, rotateY, visibility, transformPerspective: 1100, zIndex: index }}>
+      {children}
+    </motion.div>
+  );
+}
+
+function RailSegment({ progress, index, active }: { progress: MotionValue<number>; index: number; active: boolean }) {
+  const fill = useTransform(progress, [index / N, (index + 1) / N], [0, 1]);
+  return (
+    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10" aria-hidden="true">
+      <motion.span
+        className="block h-full origin-left rounded-full transition-colors duration-500"
+        style={{ scaleX: fill, backgroundColor: active ? ITEMS[index].color : '#CBD5E1' }}
+      />
+    </span>
+  );
+}
+
+function ItemPanel({ index }: { index: number }) {
+  const item = ITEMS[index];
+  const Icon = item.icon;
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden rounded-[28px] bg-white p-4 shadow-[0_36px_65px_-30px_rgba(10,15,30,0.5)] ring-1 ring-slate-200/70 sm:p-6">
+      <p aria-hidden="true" className="pointer-events-none absolute -right-2 top-1 select-none text-[64px] font-black leading-none tracking-tighter sm:text-[92px]" style={{ color: `${item.color}14` }}>
+        {item.word}
+      </p>
+      <div className="relative flex items-center gap-3.5">
+        <span
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] text-white shadow-lg sm:h-14 sm:w-14"
+          style={{ background: `radial-gradient(circle at 32% 28%, ${item.color}CC, ${item.color} 65%)`, boxShadow: `0 18px 34px -14px ${item.color}` }}
+        >
+          <Icon size={30} />
+        </span>
+        <div className="min-w-0">
+          <p className="text-[11px] font-black uppercase tracking-widest" style={{ color: item.color }}>
+            {index + 1} of {N} · Demo preview
+          </p>
+          <h3 className="text-lg font-black leading-tight text-slate-950 sm:text-[26px]">{item.title}</h3>
+        </div>
+      </div>
+      <p className="relative mt-2.5 text-[14px] font-semibold leading-snug text-slate-600 sm:mt-2.5 sm:text-[17px] sm:leading-snug">{item.line}</p>
+      <div className="relative mt-3 space-y-2 sm:mt-4 sm:space-y-2.5">
+        {item.rows.map(([a, b]) => (
+          <div key={a} className="flex items-center gap-3 rounded-2xl p-2.5 ring-1 ring-slate-100 sm:p-3" style={{ background: item.soft }}>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white" style={{ background: item.color }}>
+              <Check size={16} strokeWidth={3.2} />
+            </span>
+            <p className="min-w-0">
+              <span className="block truncate font-extrabold text-slate-950">{a}</span>
+              <span className="block text-[13px] font-semibold text-slate-500">{b}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+      <p className="relative mt-auto flex items-center justify-center gap-2 rounded-2xl bg-[#0A0F1E] px-4 py-2.5 text-center text-[14px] leading-tight font-extrabold text-white sm:py-3 sm:text-base">
+        <MessageCircle size={17} className="shrink-0" /> Benefit: {item.benefit}
+      </p>
+    </div>
+  );
+}
 
 export default function GoogleMapsIncluded() {
   const reduce = useReducedMotion() ?? false;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
+  const progress = useTransform(scrollYProgress, [0, 0.03, 0.97, 1], [0, 0, 1, 1]);
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  useMotionValueEvent(progress, 'change', (v) => {
+    const i = Math.min(N - 1, Math.max(0, Math.floor(v * N)));
+    setActive((prev) => (prev === i ? prev : i));
+  });
   const item = ITEMS[active];
-  const timer = useRef<number | undefined>(undefined);
 
-  useEffect(() => {
-    if (reduce || paused) return;
-    timer.current = window.setTimeout(() => setActive((a) => (a + 1) % ITEMS.length), 4200);
-    return () => window.clearTimeout(timer.current);
-  }, [active, paused, reduce]);
+  const header = (
+    <div>
+      <p className="text-sm font-black uppercase tracking-widest transition-colors duration-500" style={{ color: item.color }}>
+        What you get · Demo preview
+      </p>
+      <h2 id="maps-included" className="mt-1.5 max-w-2xl text-[1.35rem] font-black leading-[1.08] tracking-tight text-slate-950 sm:text-4xl lg:text-[40px]">
+        Seven things that bring nearby customers.
+      </h2>
+      <p className="mt-1.5 hidden max-w-2xl text-base text-slate-600 sm:block">
+        Keep scrolling — each one comes forward with its benefit.
+      </p>
+    </div>
+  );
 
-  const mx = useMotionValue(0); const my = useMotionValue(0);
-  const tiltX = useSpring(useTransform(my, [-0.5, 0.5], [5, -3]), { stiffness: 120, damping: 18 });
-  const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, -4]), { stiffness: 120, damping: 18 });
+  const srText = (
+    <div className="sr-only">
+      <ul>
+        {ITEMS.map((it) => (
+          <li key={it.id}>
+            {it.title}. {it.line} Benefit: {it.benefit} {it.rows.map(([a, b]) => `${a} — ${b}`).join('. ')}.
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+
+  if (reduce) {
+    return (
+      <section aria-labelledby="maps-included" className="relative overflow-hidden bg-[#F4F4FD] py-16 sm:py-20">
+        {srText}
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
+          {header}
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {ITEMS.map((_, i) => (
+              <div key={ITEMS[i].id} className="h-[430px]">
+                <ItemPanel index={i} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section aria-labelledby="maps-included" className="relative overflow-hidden py-16 sm:py-20 transition-colors duration-700" style={{ background: item.soft }}>
-      <AnimatePresence mode="wait">
-        <motion.p key={item.word} aria-hidden="true" initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -24 }} transition={{ duration: 0.4 }}
-          className="pointer-events-none absolute -top-3 right-0 select-none text-[15vw] font-black leading-none tracking-tighter lg:text-[170px]" style={{ color: `${item.color}14` }}>{item.word}</motion.p>
-      </AnimatePresence>
-      <div className="relative mx-auto max-w-6xl px-6">
-        <p className="text-sm font-black uppercase tracking-widest" style={{ color: item.color }}>What you get · Demo preview</p>
-        <h2 id="maps-included" className="mt-2 max-w-2xl text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">Seven things that bring nearby customers.</h2>
-        <p className="mt-3 max-w-2xl text-lg text-slate-600">Tap each one — see what we do, and the benefit you get.</p>
+    <section aria-labelledby="maps-included" className="relative transition-colors duration-700" style={{ background: item.soft }}>
+      {srText}
+      <div ref={trackRef} className="relative h-[520dvh] lg:h-[540dvh]">
+        <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
+          <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-[72px] pt-[68px] sm:px-6 lg:pb-16 lg:pt-[88px]">
+            {header}
+            <div className="mt-4 grid items-center gap-4 sm:mt-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+              {/* indicator list — scroll moves it, no clicking needed */}
+              <ol className="order-2 grid grid-cols-2 gap-1.5 lg:order-1 lg:grid-cols-1 lg:gap-2" aria-hidden="true">
+                {ITEMS.map((it, i) => {
+                  const Icon = it.icon;
+                  const on = i === active;
+                  const done = i < active;
+                  return (
+                    <li
+                      key={it.id}
+                      className={`flex items-center gap-2 rounded-2xl px-2.5 py-1.5 transition-all duration-500 lg:gap-2.5 lg:px-4 lg:py-2.5 ${
+                        on ? 'bg-white shadow-xl' : 'bg-white/50'
+                      } ${i === N - 1 ? 'col-span-2 lg:col-span-1' : ''}`}
+                      style={{
+                        transform: on ? 'translateX(4px) scale(1.015)' : 'none',
+                        opacity: on || done ? 1 : 0.62,
+                        boxShadow: on ? `0 18px 36px -20px ${it.color}` : undefined,
+                      }}
+                    >
+                      <span
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white transition-colors duration-500 lg:h-9 lg:w-9 lg:rounded-xl"
+                        style={{ background: on || done ? it.color : '#CBD5E1' }}
+                      >
+                        {done ? <Check size={16} strokeWidth={3.2} /> : <Icon size={16} />}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-[13px] font-black leading-tight text-slate-950 lg:text-[15px]">{it.title}</span>
+                        <span className="hidden truncate text-[12px] font-bold lg:block" style={{ color: it.color }}>{it.benefit}</span>
+                      </span>
+                      {on && <MapPin size={16} className="ml-auto shrink-0" style={{ color: it.color }} />}
+                    </li>
+                  );
+                })}
+              </ol>
 
-        <div className="mt-10 grid items-center gap-10 lg:grid-cols-2" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {ITEMS.map((it, i) => {
-              const Icon = it.icon; const on = i === active;
-              return (
-                <button key={it.id} type="button" onClick={() => setActive(i)} aria-pressed={on}
-                  className={`rounded-3xl p-4 text-left ring-1 transition-all duration-300 ${on ? 'bg-white shadow-xl ring-transparent scale-[1.02]' : 'bg-white/60 ring-slate-200/70 hover:bg-white'} ${i === ITEMS.length - 1 ? 'sm:col-span-2' : ''}`}>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl text-white" style={{ background: it.color }}><Icon size={20} /></span>
-                  <span className="mt-3 block text-lg font-black leading-snug text-slate-950">{it.title}</span>
-                  <span className="mt-1 block text-sm font-semibold" style={{ color: it.color }}>{it.benefit}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div style={{ perspective: 1100 }} onMouseMove={(e) => { if (reduce) return; const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }} onMouseLeave={() => { mx.set(0); my.set(0); }}>
-            <motion.div style={reduce ? undefined : { rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }} className="relative">
-              <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] transition-colors duration-700" style={{ background: item.color }} />
-              <div className="relative rounded-[2rem] bg-white p-6 shadow-2xl ring-1 ring-slate-100 sm:p-8">
-                <AnimatePresence mode="wait">
-                  <motion.div key={item.id} initial={reduce ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -14 }} transition={{ duration: 0.35 }}>
-                    <p className="flex items-center gap-2 text-sm font-black uppercase tracking-widest" style={{ color: item.color }}><MapPin size={17} /> {item.title}</p>
-                    <p className="mt-3 text-lg font-semibold leading-relaxed text-slate-700">{item.line}</p>
-                    <div className="mt-5 space-y-3">
-                      {item.rows.map(([a, b], i) => (
-                        <motion.div key={a} initial={reduce ? false : { opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.12 + i * 0.14, type: 'spring', stiffness: 280, damping: 22 }}
-                          className="flex items-center gap-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-100">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white" style={{ background: item.color }}><Check size={18} strokeWidth={3.2} /></span>
-                          <div><p className="font-extrabold text-slate-950">{a}</p><p className="text-sm text-slate-500">{b}</p></div>
-                        </motion.div>
-                      ))}
-                    </div>
-                    <motion.p initial={reduce ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.55, type: 'spring', stiffness: 300, damping: 20 }}
-                      className="mt-5 flex items-center justify-center gap-2 rounded-2xl bg-[#0A0F1E] px-4 py-3 text-center font-extrabold text-white">
-                      <MessageCircle size={18} /> Benefit: {item.benefit}
-                    </motion.p>
-                    <p className="mt-3 text-sm font-semibold text-slate-400">Demo preview — your business details will show here.</p>
-                  </motion.div>
-                </AnimatePresence>
+              <div className="relative order-1 mx-auto h-[390px] w-full max-w-[560px] sm:h-[432px] lg:order-2 lg:h-[440px]">
+                <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-[28px] transition-colors duration-700" style={{ background: item.color }} />
+                {ITEMS.map((_, i) => (
+                  <SceneLayer key={ITEMS[i].id} progress={progress} index={i}>
+                    <ItemPanel index={i} />
+                  </SceneLayer>
+                ))}
               </div>
-            </motion.div>
-            <div className="mt-6 flex justify-center gap-2">
+            </div>
+            <div className="mt-4 flex items-center gap-2" aria-hidden="true">
               {ITEMS.map((it, i) => (
-                <button key={it.id} type="button" aria-label={`Show ${it.title}`} onClick={() => setActive(i)} className="h-2.5 rounded-full transition-all duration-300" style={{ width: i === active ? 30 : 10, background: i === active ? item.color : '#CBD5E1' }} />
+                <RailSegment key={it.id} progress={progress} index={i} active={i === active} />
               ))}
             </div>
           </div>

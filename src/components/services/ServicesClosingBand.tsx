@@ -91,8 +91,8 @@ export default function ServicesClosingBand() {
     >
       {/* Soft logo-colour light, section stays light */}
       <div
-        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full blur-3xl transition-colors duration-700"
-        style={{ backgroundColor: `${selected.color}14` }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 transition-opacity duration-700"
+        style={{ background: `radial-gradient(560px circle at 50% -10%, ${selected.color}24, transparent 65%)` }}
         aria-hidden="true"
       />
 
@@ -137,7 +137,7 @@ export default function ServicesClosingBand() {
                 animate={
                   reduceMotion
                     ? undefined
-                    : { y: isSelected ? -8 : 0, rotate: isSelected ? -1.5 : 0, scale: isSelected ? 1.04 : 1 }
+                    : { y: isSelected ? -10 : 0, rotate: isSelected ? -1.5 : 0, scale: isSelected ? 1.06 : 0.97, opacity: isSelected ? 1 : 0.72 }
                 }
                 whileHover={reduceMotion ? undefined : { y: isSelected ? -10 : -4 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.97 }}
@@ -188,7 +188,7 @@ export default function ServicesClosingBand() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : 0.1, ease: EASING }}
-          className="relative mx-auto mt-10 max-w-3xl rounded-2xl bg-white shadow-xl shadow-slate-200/80 ring-1 ring-slate-200"
+          className="relative mx-auto mt-10 max-w-3xl rounded-2xl bg-white shadow-[0_36px_70px_-32px_rgba(15,23,42,0.4)] ring-1 ring-slate-200"
         >
           {/* Ticket top strip in the picked colour */}
           <div
@@ -269,7 +269,7 @@ export default function ServicesClosingBand() {
         </motion.div>
 
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-slate-500">
-          You talk directly to the person who will build it. Price and time are clear
+          Our team replies and builds it with you. Price and time are clear
           before we start — no surprises, and 100% of the code and domain stay in your name.
         </p>
       </div>

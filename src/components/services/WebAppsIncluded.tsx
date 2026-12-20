@@ -1,18 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
-  AnimatePresence,
   motion,
-  useMotionValue,
+  motionValue,
+  useMotionValueEvent,
   useReducedMotion,
-  useSpring,
+  useScroll,
   useTransform,
+  type MotionValue,
 } from 'framer-motion';
 import {
   BellRing,
   CalendarCheck2,
   CalendarClock,
   Check,
-  Download,
   FileText,
   GraduationCap,
   HeartPulse,
@@ -29,7 +29,6 @@ import {
 
 const INDIGO = '#5B5BD6';
 const DEEP = '#34348A';
-const EASING = [0.22, 1, 0.36, 1] as const;
 
 const BUSINESSES = [
   {
@@ -104,6 +103,7 @@ const MODULES: {
   id: ModuleId;
   icon: typeof CalendarCheck2;
   title: string;
+  tile: string;
   short: string;
   detail: string;
 }[] = [
@@ -111,6 +111,7 @@ const MODULES: {
     id: 'booking',
     icon: CalendarCheck2,
     title: 'Booking / appointment',
+    tile: 'Booking',
     short: 'Customer books without calling',
     detail: 'The customer picks a time or sends a request. Your team confirms it, and both sides see the same booking.',
   },
@@ -118,6 +119,7 @@ const MODULES: {
     id: 'status',
     icon: Truck,
     title: 'Live status',
+    tile: 'Live status',
     short: 'No “what is my status?” calls',
     detail: 'Every step moves in front of the customer. They check the login instead of calling your office again and again.',
   },
@@ -125,6 +127,7 @@ const MODULES: {
     id: 'documents',
     icon: FileText,
     title: 'Documents & receipts',
+    tile: 'Documents',
     short: 'Reports and bills stay saved',
     detail: 'Reports, receipts, invoices and study material stay inside the customer login — not lost in old chats.',
   },
@@ -132,6 +135,7 @@ const MODULES: {
     id: 'payments',
     icon: IndianRupee,
     title: 'Payments',
+    tile: 'Payments',
     short: 'Paid and pending, clearly',
     detail: 'Fees, bills and balances stay linked to the customer. Receipts are saved and pending amounts are never a guess.',
   },
@@ -139,6 +143,7 @@ const MODULES: {
     id: 'reminders',
     icon: BellRing,
     title: 'Reminders & alerts',
+    tile: 'Reminders',
     short: 'Customer hears it on time',
     detail: 'Booking, report, class, delivery and payment reminders go on WhatsApp when something changes.',
   },
@@ -146,6 +151,7 @@ const MODULES: {
     id: 'owner',
     icon: LayoutDashboard,
     title: 'Owner dashboard',
+    tile: 'Owner',
     short: 'Full business on one screen',
     detail: 'You see today’s bookings, pending work, payments and team updates without asking everyone separately.',
   },
@@ -153,6 +159,7 @@ const MODULES: {
     id: 'roles',
     icon: UserRoundCog,
     title: 'Staff roles',
+    tile: 'Staff roles',
     short: 'Right access for each person',
     detail: 'Reception, teachers, technicians, accounts and owner each see only their work. Responsibility stays clear.',
   },
@@ -160,6 +167,7 @@ const MODULES: {
     id: 'login',
     icon: LockKeyhole,
     title: 'Safe, simple login',
+    tile: 'Safe login',
     short: 'Mobile number + OTP',
     detail: 'Customers open one link and log in with their mobile number. No password to remember, no app to download.',
   },
@@ -188,418 +196,424 @@ const TRUST = [
   },
 ] as const;
 
+const N = MODULES.length;
+
+function exampleRows(biz: (typeof BUSINESSES)[number], id: ModuleId): { label: string; sub: string; tag: string }[] {
+  switch (id) {
+    case 'booking':
+      return [
+        { label: biz.booking, sub: biz.user, tag: 'Booked' },
+        { label: 'Confirmation sent', sub: 'WhatsApp message to customer', tag: 'Sent' },
+        { label: 'Your team sees it', sub: 'No diary, no missed entry', tag: 'Clear' },
+      ];
+    case 'status':
+      return biz.stages.map((stage, i) => ({
+        label: stage,
+        sub: i === 2 ? 'Customer gets an alert' : 'Customer can see this step',
+        tag: i === 2 ? 'Ready' : 'Done',
+      }));
+    case 'documents':
+      return [
+        { label: biz.doc, sub: 'Saved inside customer login', tag: 'Download' },
+        { label: 'Old documents also safe', sub: 'Nothing lost in chat history', tag: 'Saved' },
+        { label: 'Only this customer sees it', sub: 'Private login access', tag: 'Safe' },
+      ];
+    case 'payments':
+      return [
+        { label: biz.payment, sub: biz.user, tag: 'Paid' },
+        { label: 'Receipt in login', sub: 'Customer can download anytime', tag: 'Saved' },
+        { label: 'Pending balance clear', sub: 'Reminder ready when needed', tag: 'Tracked' },
+      ];
+    case 'reminders':
+      return [
+        { label: 'WhatsApp reminder', sub: biz.reminder, tag: 'Sent' },
+        { label: 'Status alert', sub: 'Ready means customer hears first', tag: 'Auto' },
+        { label: 'Fewer missed visits', sub: 'Customer comes prepared', tag: 'Clear' },
+      ];
+    case 'owner':
+      return [
+        { label: biz.owner, sub: 'Today and pending work together', tag: 'Live' },
+        { label: 'Payments and documents', sub: 'No separate files to search', tag: 'Saved' },
+        { label: 'Team updates visible', sub: 'Who did what, clearly recorded', tag: 'Tracked' },
+      ];
+    case 'roles':
+      return [
+        { label: biz.staff, sub: 'Each person sees their own work', tag: 'Roles' },
+        { label: 'Owner sees everything', sub: 'Full control from one login', tag: 'Owner' },
+        { label: 'Customer sees only theirs', sub: 'Private and safe', tag: 'Safe' },
+      ];
+    case 'login':
+      return [
+        { label: 'Open one link', sub: 'WhatsApp, website or QR code', tag: '1 tap' },
+        { label: 'Mobile number + OTP', sub: 'No password to remember', tag: 'Simple' },
+        { label: 'Their own screen opens', sub: 'Booking, status and documents', tag: 'Ready' },
+      ];
+  }
+}
+
+/* ───────────────────────── scroll helpers ───────────────────────── */
+
+/** Module tile scroll var portal madhe jodto, mag hold rahato. Transform/opacity fakt. */
+function JoinTile({
+  progress,
+  index,
+  active,
+  children,
+}: {
+  progress: MotionValue<number> | null;
+  index: number;
+  active: boolean;
+  children: React.ReactNode;
+}) {
+  const from = index === 0 ? -0.01 : index / N - 0.3 / N;
+  const to = index === 0 ? 0 : index / N + 0.3 / N;
+  const opacity = useTransform(progress ?? ZERO, [from, to], [0.16, 1]);
+  const y = useTransform(progress ?? ZERO, [from, to], [16, 0]);
+  const scale = useTransform(progress ?? ZERO, [from, to], [0.92, 1]);
+  const rotate = useTransform(progress ?? ZERO, [from, to], [index % 2 ? 2.5 : -2.5, 0]);
+  return (
+    <motion.div
+      className={`flex items-center gap-2.5 rounded-2xl border-2 px-2 py-1.5 transition-colors duration-300 sm:px-3.5 sm:py-2 ${
+        active ? 'border-[#B9B9EF] bg-[#EEEEFC]' : 'border-slate-100 bg-[#FAFAFF]'
+      }`}
+      style={progress ? { opacity, y, scale, rotate } : undefined}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+// progress nasel (reduced-motion) tar hook sathi sthir zero value
+const ZERO = motionValue(0);
+
+function RailSegment({ progress, index, active }: { progress: MotionValue<number>; index: number; active: boolean }) {
+  const fill = useTransform(progress, [index / N, (index + 1) / N], [0, 1]);
+  return (
+    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10" aria-hidden="true">
+      <motion.span
+        className="block h-full origin-left rounded-full"
+        style={{ scaleX: fill, backgroundColor: active ? INDIGO : '#B9B9EF' }}
+      />
+    </span>
+  );
+}
+
+/* ───────────────────────── section ───────────────────────── */
+
 export default function WebAppsIncluded() {
   const reduce = useReducedMotion() ?? false;
-  const [bizIdx, setBizIdx] = useState(0);
-  const [moduleIdx, setModuleIdx] = useState(1);
-  const [paused, setPaused] = useState(false);
-  const biz = BUSINESSES[bizIdx];
-  const mod = MODULES[moduleIdx];
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
+  // Entry + exit hold; pratyek module la swatacha slice ani hold plateau.
+  const progress = useTransform(scrollYProgress, [0, 0.03, 0.97, 1], [0, 0, 1, 1]);
+  const [active, setActive] = useState(0);
 
-  useEffect(() => {
-    if (reduce || paused) return;
-    const t = window.setInterval(
-      () => setModuleIdx((i) => (i + 1) % MODULES.length),
-      3000,
-    );
-    return () => window.clearInterval(t);
-  }, [reduce, paused]);
-
-  const stageRef = useRef<HTMLDivElement>(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 4]), {
-    stiffness: 120,
-    damping: 16,
-  });
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [5, -2]), {
-    stiffness: 120,
-    damping: 16,
+  useMotionValueEvent(progress, 'change', (v) => {
+    const i = Math.min(N - 1, Math.max(0, Math.floor(v * N)));
+    setActive((prev) => (prev === i ? prev : i));
   });
 
-  const onMouseMove = (e: React.MouseEvent) => {
-    if (reduce || !stageRef.current) return;
-    const r = stageRef.current.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
+  const ghostX = useTransform(progress, [0, 1], ['3%', '-12%']);
+  const stageRotateY = useTransform(progress, [0, 1], [6, -2]);
 
-  const rows: { label: string; sub: string; tag: string }[] = (() => {
-    switch (mod.id) {
-      case 'booking':
-        return [
-          { label: biz.booking, sub: biz.user, tag: 'Booked' },
-          { label: 'Confirmation sent', sub: 'WhatsApp message to customer', tag: 'Sent' },
-          { label: 'Your team sees it', sub: 'No diary, no missed entry', tag: 'Clear' },
-        ];
-      case 'status':
-        return biz.stages.map((stage, i) => ({
-          label: stage,
-          sub: i === 2 ? 'Customer gets an alert' : 'Customer can see this step',
-          tag: i === 2 ? 'Ready' : 'Done',
-        }));
-      case 'documents':
-        return [
-          { label: biz.doc, sub: 'Saved inside customer login', tag: 'Download' },
-          { label: 'Old documents also safe', sub: 'Nothing lost in chat history', tag: 'Saved' },
-          { label: 'Only this customer sees it', sub: 'Private login access', tag: 'Safe' },
-        ];
-      case 'payments':
-        return [
-          { label: biz.payment, sub: biz.user, tag: 'Paid' },
-          { label: 'Receipt in login', sub: 'Customer can download anytime', tag: 'Saved' },
-          { label: 'Pending balance clear', sub: 'Reminder ready when needed', tag: 'Tracked' },
-        ];
-      case 'reminders':
-        return [
-          { label: 'WhatsApp reminder', sub: biz.reminder, tag: 'Sent' },
-          { label: 'Status alert', sub: 'Ready means customer hears first', tag: 'Auto' },
-          { label: 'Fewer missed visits', sub: 'Customer comes prepared', tag: 'Clear' },
-        ];
-      case 'owner':
-        return [
-          { label: biz.owner, sub: 'Today and pending work together', tag: 'Live' },
-          { label: 'Payments and documents', sub: 'No separate files to search', tag: 'Saved' },
-          { label: 'Team updates visible', sub: 'Who did what, clearly recorded', tag: 'Tracked' },
-        ];
-      case 'roles':
-        return [
-          { label: biz.staff, sub: 'Each person sees their own work', tag: 'Roles' },
-          { label: 'Owner sees everything', sub: 'Full control from one login', tag: 'Owner' },
-          { label: 'Customer sees only theirs', sub: 'Private and safe', tag: 'Safe' },
-        ];
-      case 'login':
-        return [
-          { label: 'Open one link', sub: 'WhatsApp, website or QR code', tag: '1 tap' },
-          { label: 'Mobile number + OTP', sub: 'No password to remember', tag: 'Simple' },
-          { label: 'Their own screen opens', sub: 'Booking, status and documents', tag: 'Ready' },
-        ];
-    }
-  })();
+  const shown = reduce ? N - 1 : active;
+  const mod = MODULES[shown];
+  const biz = BUSINESSES[Math.floor(shown / 2)];
+  const rows = exampleRows(biz, mod.id);
+
+  const header = (
+    <div className="relative z-10">
+      <span
+        className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white sm:text-xs"
+        style={{ backgroundColor: INDIGO }}
+      >
+        <LayoutDashboard size={13} /> Who it is for · What you get
+      </span>
+      <h2 className="mt-2.5 max-w-3xl text-[1.45rem] font-extrabold leading-tight tracking-[-0.02em] text-slate-950 sm:mt-4 sm:text-4xl lg:text-[2rem] lg:leading-[1.12]">
+        One login for your customer. <span style={{ color: INDIGO }}>One screen for you.</span>
+      </h2>
+      <p className="mt-2 hidden max-w-2xl text-sm leading-snug text-slate-600 sm:mt-3 sm:block sm:text-[15px] sm:leading-relaxed">
+        Keep scrolling — each part joins the portal, and the example changes to show exactly how it
+        works for your customers.
+      </p>
+    </div>
+  );
+
+  const moduleList = (
+    <div className="mt-3.5 hidden flex-col gap-1 lg:flex" aria-hidden="true">
+      {MODULES.map((m, i) => {
+        const Icon = m.icon;
+        const on = reduce || i === active;
+        const done = !reduce && i < active;
+        return (
+          <div
+            key={m.id}
+            className={`flex min-h-[36px] items-center gap-3 rounded-2xl border px-3 py-0.5 transition-all duration-300 ${
+              on
+                ? 'border-[#B9B9EF] bg-[#EEEEFC] shadow-[0_14px_30px_-20px_rgba(52,52,138,0.55)]'
+                : 'border-slate-200 bg-white'
+            }`}
+            style={on && !reduce ? { transform: 'translateX(10px)' } : undefined}
+          >
+            <span
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white transition-colors duration-300"
+              style={{ backgroundColor: on || done ? INDIGO : '#C7C7F2' }}
+            >
+              <Icon size={18} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[14px] font-extrabold leading-tight text-slate-950">{m.title}</span>
+              <span className="block truncate text-[11px] leading-tight text-slate-500">{m.short}</span>
+            </span>
+            {done && <Check size={17} strokeWidth={3} className="shrink-0" style={{ color: INDIGO }} />}
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  const portal = (animated: boolean) => (
+    <div className="relative mx-auto w-full max-w-[560px]" style={{ perspective: 1200 }}>
+      <div aria-hidden="true" className="absolute -right-2 top-8 h-[88%] w-[88%] rotate-[5deg] rounded-[28px] bg-[#DCDCFA]" />
+      <div aria-hidden="true" className="absolute -left-2 top-5 h-[90%] w-[90%] -rotate-[4deg] rounded-[28px] border border-[#C9C9F2] bg-white" />
+      <motion.div
+        className="relative overflow-hidden rounded-[28px] border border-[#C9C9F2] bg-white shadow-[0_34px_70px_-28px_rgba(52,52,138,0.55)]"
+        style={animated ? { rotateY: stageRotateY, transformStyle: 'preserve-3d' } : undefined}
+      >
+        <div className="px-4 py-2.5 text-white sm:px-6 sm:py-4" style={{ backgroundColor: INDIGO }}>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="truncate text-[10px] font-bold uppercase tracking-[0.14em] text-white/75 sm:text-[11px]">
+                Demo preview · {biz.label}
+              </p>
+              <p className="mt-0.5 truncate text-lg font-black sm:text-2xl leading-tight tracking-tight text-white sm:mt-1">
+                {biz.name}
+              </p>
+              <p className="mt-0.5 text-[12px] font-medium text-white/85 sm:mt-2 sm:text-sm sm:text-sm">Hello, {biz.user}</p>
+            </div>
+            <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold" style={{ color: DEEP }}>
+              {mod.title}
+            </span>
+          </div>
+        </div>
+
+        <div className="px-3.5 py-3 sm:px-6 sm:py-4" aria-hidden="true">
+          {/* module tiles — scroll var ek-ek jodtat */}
+          <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
+            {MODULES.map((m, i) => {
+              const Icon = m.icon;
+              const on = !animated || i === active;
+              const joined = !animated || i <= active;
+              return (
+                <JoinTile key={m.id} progress={animated ? progress : null} index={i} active={on}>
+                  <span
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9 text-white transition-colors duration-300 sm:h-9 sm:w-9 sm:rounded-xl"
+                    style={{ backgroundColor: joined ? INDIGO : '#C7C7F2' }}
+                  >
+                    <Icon size={17} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[11.5px] font-extrabold sm:text-sm leading-snug text-slate-950 sm:text-sm">
+                      {m.tile}
+                    </span>
+                    <span className="hidden truncate text-[11px] leading-snug text-slate-500 sm:block">{m.short}</span>
+                  </span>
+                  {joined && !on && <Check size={15} strokeWidth={3} className="ml-auto shrink-0" style={{ color: INDIGO }} />}
+                </JoinTile>
+              );
+            })}
+          </div>
+
+          {/* active module cha udaharan */}
+          <div className="mt-2.5 flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-[#FAFAFF] p-2.5 sm:mt-4 sm:gap-3 sm:p-3.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white" style={{ backgroundColor: INDIGO }}>
+              <Check size={16} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-extrabold leading-snug text-slate-950 sm:text-[15px]">
+                {rows[0].label}
+              </span>
+              <span className="block truncate text-xs leading-snug text-slate-500 sm:text-[13px]">{rows[0].sub}</span>
+            </span>
+            <span className="shrink-0 rounded-full bg-[#EEEEFC] px-2.5 py-1 text-[11px] font-extrabold" style={{ color: DEEP }}>
+              {rows[0].tag}
+            </span>
+          </div>
+
+          <div
+            className="mt-2.5 flex items-center justify-between gap-3 rounded-2xl px-3.5 py-2 sm:mt-4 sm:px-4 sm:py-3 text-white sm:mt-4 sm:py-3"
+            style={{ backgroundColor: DEEP }}
+          >
+            <span className="text-[12px] font-bold leading-snug sm:text-sm">Customer sees it. You control it.</span>
+            <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold">time per project</span>
+          </div>
+        </div>
+      </motion.div>
+
+      <div
+        aria-hidden="true"
+        className="absolute -right-1 -top-3 z-10 rounded-2xl bg-white px-3.5 py-2.5 text-xs font-extrabold shadow-[0_18px_36px_-18px_rgba(52,52,138,0.6)] sm:-right-2"
+        style={{ color: DEEP, transform: 'rotate(2deg)' }}
+      >
+        100% code yours
+      </div>
+    </div>
+  );
+
+  const detail = (
+    <p className="relative z-10 mt-2.5 rounded-2xl bg-[#F1F1FC] p-3 text-[13px] font-medium leading-relaxed text-slate-700 sm:mt-3 sm:p-3.5 sm:text-[15px] lg:mt-3.5">
+      <strong className="text-slate-950">{mod.title}:</strong> {mod.detail}
+    </p>
+  );
+
+  const trust = (
+    <div className="relative mx-auto max-w-6xl px-5 pb-16 sm:px-6 sm:pb-20">
+      <div className="rounded-[28px] bg-[#F1F1FC] p-5 shadow-[0_30px_60px_-35px_rgba(52,52,138,0.5)] sm:p-7">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h3 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+              Built around your customers. Time decided after we see your project.
+            </h3>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">
+              We first understand your booking and status steps, then build only what your business needs.
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5" aria-label="Project steps">
+            {[1, 2, 3, 4, 5, 6].map((week) => (
+              <span
+                key={week}
+                className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-black text-white"
+                style={{ backgroundColor: week <= 4 ? INDIGO : '#B9B9EF' }}
+              >
+                {week}
+              </span>
+            ))}
+            <span className="ml-1 text-xs font-bold text-slate-500">steps</span>
+          </div>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {TRUST.map((item, i) => (
+            <motion.div
+              key={item.title}
+              initial={reduce ? false : { opacity: 0, y: 22, rotate: i % 2 ? 1 : -1 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-2xl bg-white p-4 shadow-[0_12px_28px_-22px_rgba(52,52,138,0.55)]"
+            >
+              <item.icon size={21} style={{ color: INDIGO }} aria-hidden="true" />
+              <p className="mt-2.5 font-extrabold leading-snug text-slate-950">{item.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">{item.line}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <section
       id="webapps-included"
-      className="relative scroll-mt-24 overflow-hidden bg-white py-16 text-left sm:py-20"
+      className="relative scroll-mt-24 bg-white text-left"
       aria-label="Who a customer portal is for and what is included"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => {
-        setPaused(false);
-        mx.set(0);
-        my.set(0);
-      }}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-3 top-8 select-none text-[92px] font-black leading-none tracking-tight text-[#5B5BD6]/[0.06] sm:text-[150px]"
-      >
-        FOR YOU
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
-        <span
-          className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest text-white"
-          style={{ backgroundColor: INDIGO }}
-        >
-          <LayoutDashboard size={13} /> Who it is for · What you get
-        </span>
-        <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-tight tracking-[-0.02em] text-slate-950 sm:text-4xl lg:text-[2.75rem]">
-          One login for your customer.{' '}
-          <span style={{ color: INDIGO }}>One screen for you.</span>
-        </h2>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          Pick your business, then tap what you need. The poster changes to
-          show exactly how it works for your customers.
+      {/* sagli mahiti screen-reader / crawler sathi */}
+      <div className="sr-only">
+        <p>
+          Keep scrolling — each part joins the portal, and the example changes to show exactly how it
+          works for your customers.
         </p>
-
-        {/* Business examples */}
-        <div className="mt-7 grid grid-cols-2 gap-2.5 lg:grid-cols-4" role="tablist" aria-label="Business examples">
-          {BUSINESSES.map((b, i) => {
-            const Icon = b.icon;
-            const active = i === bizIdx;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setBizIdx(i);
-                  setPaused(true);
-                }}
-                className={`min-h-[76px] rounded-2xl border p-3 text-left transition-all duration-300 sm:p-4 ${
-                  active
-                    ? 'border-transparent text-white shadow-[0_18px_38px_-18px_rgba(52,52,138,0.65)]'
-                    : 'border-slate-200 bg-[#F7F7FE] text-slate-900 hover:-translate-y-0.5 hover:border-[#C9C9F2]'
-                }`}
-                style={active ? { backgroundColor: INDIGO } : undefined}
-              >
-                <Icon size={21} aria-hidden="true" />
-                <span className="mt-2 block text-sm font-extrabold leading-snug sm:text-base">
-                  {b.label}
-                </span>
-                <span className={`mt-0.5 block text-xs leading-snug ${active ? 'text-white/85' : 'text-slate-500'}`}>
-                  {b.name}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 items-center gap-9 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
-          {/* Module buttons */}
-          <div className="order-2 lg:order-1">
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {MODULES.map((m, i) => {
-                const Icon = m.icon;
-                const active = i === moduleIdx;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => {
-                      setModuleIdx(i);
-                      setPaused(true);
-                    }}
-                    className={`flex min-h-[64px] items-center gap-3 rounded-2xl border p-3 text-left transition-all duration-300 ${
-                      active
-                        ? 'border-[#B9B9EF] bg-[#EEEEFC] shadow-[0_14px_30px_-20px_rgba(52,52,138,0.55)]'
-                        : 'border-slate-200 bg-white hover:border-[#C9C9F2] hover:bg-[#FAFAFF]'
-                    }`}
-                  >
-                    <span
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
-                      style={{ backgroundColor: active ? INDIGO : '#A5A5E8' }}
-                    >
-                      <Icon size={19} aria-hidden="true" />
-                    </span>
-                    <span>
-                      <span className="block text-sm font-extrabold leading-snug text-slate-950 sm:text-[15px]">
-                        {m.title}
-                      </span>
-                      <span className="block text-xs leading-snug text-slate-500">
-                        {m.short}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={`${biz.id}-${mod.id}`}
-                initial={reduce ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.3, ease: EASING }}
-                className="mt-5 rounded-2xl bg-[#F1F1FC] p-4 text-[15px] font-medium leading-relaxed text-slate-700 sm:text-base"
-              >
-                <strong className="text-slate-950">{mod.title}:</strong> {mod.detail}
-              </motion.p>
-            </AnimatePresence>
-          </div>
-
-          {/* 3D poster */}
-          <div
-            ref={stageRef}
-            onMouseMove={onMouseMove}
-            className="relative order-1 mx-auto w-full max-w-[520px] lg:order-2"
-            style={{ perspective: 1200 }}
-          >
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-8 bottom-0 h-10 rounded-[50%] bg-[#34348A]/20 blur-2xl"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -right-2 top-8 h-[86%] w-[88%] rotate-[5deg] rounded-[28px] bg-[#DCDCFA]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -left-2 top-5 h-[88%] w-[90%] -rotate-[4deg] rounded-[28px] border border-[#C9C9F2] bg-white"
-            />
-
-            <motion.div
-              style={reduce ? undefined : { rotateX, rotateY, transformStyle: 'preserve-3d' }}
-              className="relative overflow-hidden rounded-[28px] border border-[#C9C9F2] bg-white shadow-[0_34px_70px_-28px_rgba(52,52,138,0.55)]"
-            >
-              <div className="p-5 text-white sm:p-6" style={{ backgroundColor: INDIGO }}>
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/75">
-                      Demo preview · {biz.label}
-                    </p>
-                    <p className="mt-1 text-2xl font-black leading-none tracking-tight text-white sm:text-3xl">
-                      {biz.name}
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-white/85">
-                      Hello, {biz.user}
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-white px-3 py-1.5 text-xs font-extrabold" style={{ color: DEEP }}>
-                    {mod.title}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`${biz.id}-${mod.id}`}
-                    initial={reduce ? false : { opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduce ? undefined : { opacity: 0, y: -10 }}
-                    transition={{ duration: 0.35, ease: EASING }}
-                  >
-                    {mod.id === 'status' ? (
-                      <div className="mb-5 flex items-center" aria-hidden="true">
-                        {biz.stages.map((stage, i) => (
-                          <div key={stage} className="flex flex-1 items-center last:flex-none">
-                            <span
-                              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white"
-                              style={{ backgroundColor: INDIGO }}
-                            >
-                              <Check size={17} />
-                            </span>
-                            {i < biz.stages.length - 1 && (
-                              <motion.span
-                                initial={reduce ? false : { scaleX: 0 }}
-                                animate={{ scaleX: 1 }}
-                                transition={{ duration: 0.55, delay: 0.15 + i * 0.18, ease: EASING }}
-                                className="mx-2 h-1.5 flex-1 origin-left rounded-full bg-[#C9C9F2]"
-                              />
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    ) : mod.id === 'login' ? (
-                      <div className="mb-5 flex items-center gap-2" aria-hidden="true">
-                        {['9', '8', '2', '4'].map((digit, i) => (
-                          <motion.span
-                            key={i}
-                            initial={reduce ? false : { opacity: 0, y: 10, scale: 0.85 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            transition={{ duration: 0.3, delay: i * 0.14, ease: EASING }}
-                            className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEEEFC] text-xl font-black"
-                            style={{ color: DEEP }}
-                          >
-                            {digit}
-                          </motion.span>
-                        ))}
-                        <span className="ml-2 text-sm font-bold text-slate-500">OTP verified</span>
-                      </div>
-                    ) : mod.id === 'documents' ? (
-                      <div className="mb-5 flex items-center gap-3 rounded-2xl bg-[#F1F1FC] p-4" aria-hidden="true">
-                        <span className="flex h-12 w-10 items-center justify-center rounded-lg bg-white shadow-sm" style={{ color: INDIGO }}>
-                          <FileText size={22} />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate font-extrabold text-slate-950">{biz.doc}</span>
-                          <span className="block text-xs font-medium text-slate-500">Ready inside the login</span>
-                        </span>
-                        <Download size={20} style={{ color: INDIGO }} />
-                      </div>
-                    ) : null}
-
-                    <div className="space-y-2.5">
-                      {rows.map((row, i) => (
-                        <motion.div
-                          key={row.label}
-                          initial={reduce ? false : { opacity: 0, x: 18 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.35, delay: 0.08 + i * 0.12, ease: EASING }}
-                          className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-[#FAFAFF] p-3.5"
-                        >
-                          <span
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white"
-                            style={{ backgroundColor: INDIGO }}
-                          >
-                            <Check size={16} />
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block text-sm font-extrabold leading-snug text-slate-950 sm:text-[15px]">
-                              {row.label}
-                            </span>
-                            <span className="block text-xs leading-snug text-slate-500 sm:text-[13px]">
-                              {row.sub}
-                            </span>
-                          </span>
-                          <span className="shrink-0 rounded-full bg-[#EEEEFC] px-2.5 py-1 text-[11px] font-extrabold" style={{ color: DEEP }}>
-                            {row.tag}
-                          </span>
-                        </motion.div>
-                      ))}
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-white" style={{ backgroundColor: DEEP }}>
-                      <span className="text-sm font-bold leading-snug">
-                        Customer sees it. You control it.
-                      </span>
-                      <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold">
-                        time per project
-                      </span>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </motion.div>
-
-            <motion.div
-              aria-hidden="true"
-              animate={reduce ? undefined : { y: [0, 7, 0] }}
-              transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -right-2 bottom-20 hidden rounded-2xl bg-white px-3.5 py-2.5 text-xs font-extrabold shadow-[0_18px_36px_-18px_rgba(52,52,138,0.6)] sm:block"
-              style={{ color: DEEP }}
-            >
-              100% code yours
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Time + trust */}
-        <div className="mt-12 rounded-[28px] bg-[#F1F1FC] p-5 sm:p-7">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h3 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-                Built around your customers. Time decided after we see your project.
-              </h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">
-                We first understand your booking and status steps, then build
-                only what your business needs.
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-1.5" aria-label="Project steps">
-              {[1, 2, 3, 4, 5, 6].map((week) => (
-                <span
-                  key={week}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-black text-white"
-                  style={{ backgroundColor: week <= 4 ? INDIGO : '#B9B9EF' }}
-                >
-                  {week}
-                </span>
-              ))}
-              <span className="ml-1 text-xs font-bold text-slate-500">steps</span>
-            </div>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {TRUST.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="rounded-2xl bg-white p-4 shadow-[0_12px_28px_-22px_rgba(52,52,138,0.55)]">
-                  <Icon size={21} style={{ color: INDIGO }} aria-hidden="true" />
-                  <p className="mt-2.5 font-extrabold leading-snug text-slate-950">{item.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{item.line}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        {BUSINESSES.map((b) => (
+          <p key={b.id}>
+            {b.label}: {b.name} — {b.booking}; {b.stages.join(', ')}; {b.doc}; {b.payment}; {b.reminder}{' '}
+            {b.owner}. {b.staff}
+          </p>
+        ))}
+        <ul>
+          {MODULES.map((m) => (
+            <li key={m.id}>
+              {m.title}: {m.short}. {m.detail}
+            </li>
+          ))}
+        </ul>
+        <h3>Built around your customers. Time decided after we see your project.</h3>
+        <p>We first understand your booking and status steps, then build only what your business needs.</p>
+        <ul>
+          {TRUST.map((t) => (
+            <li key={t.title}>
+              {t.title}: {t.line}
+            </li>
+          ))}
+        </ul>
       </div>
+
+      {reduce ? (
+        <>
+          <div className="relative overflow-hidden px-5 py-16 sm:px-6 sm:py-20">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-3 top-8 select-none text-[92px] font-black leading-none tracking-tight text-[#5B5BD6]/[0.06] sm:text-[150px]"
+            >
+              FOR YOU
+            </div>
+            <div className="relative z-10 mx-auto max-w-6xl">
+              {header}
+              <div className="mt-8 grid grid-cols-1 items-start gap-9 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+                <div>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                    {MODULES.map((m) => (
+                      <div key={m.id} className="rounded-2xl border border-slate-200 bg-white p-3.5">
+                        <p className="flex items-center gap-2 font-extrabold text-slate-950">
+                          <m.icon size={18} style={{ color: INDIGO }} aria-hidden="true" /> {m.title}
+                        </p>
+                        <p className="mt-1 text-sm leading-relaxed text-slate-600">{m.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div>{portal(false)}</div>
+              </div>
+            </div>
+          </div>
+          {trust}
+        </>
+      ) : (
+        <>
+          <div ref={trackRef} className="relative h-[560dvh] lg:h-[620dvh]">
+            <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
+              <motion.div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-3 top-8 select-none text-[84px] font-black leading-none tracking-tight text-[#5B5BD6]/[0.06] sm:text-[150px]"
+                style={{ x: ghostX }}
+              >
+                FOR YOU
+              </motion.div>
+              <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-[84px] pt-[76px] sm:px-6 sm:pb-[72px] lg:pt-[88px]">
+                <div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+                  <div className="min-w-0">
+                    {header}
+                    {moduleList}
+                  </div>
+                  <div className="min-w-0">
+                    {portal(true)}
+                    {detail}
+                  </div>
+                </div>
+                <div className="relative z-10 mt-3 flex items-center gap-1.5 sm:gap-2" aria-hidden="true">
+                  {MODULES.map((m, i) => (
+                    <RailSegment key={m.id} progress={progress} index={i} active={i === active} />
+                  ))}
+                </div>
+                <p className="relative z-10 mt-1.5 hidden text-center text-[13px] font-semibold text-slate-500 2xl:block" aria-hidden="true">
+                  {mod.title} · {active + 1} of {N} — scroll to add each part
+                </p>
+              </div>
+            </div>
+          </div>
+          {trust}
+        </>
+      )}
     </section>
   );
 }

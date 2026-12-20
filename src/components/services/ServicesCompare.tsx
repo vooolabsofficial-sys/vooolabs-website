@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
   motion,
@@ -12,7 +12,6 @@ import {
 } from 'framer-motion';
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowRight,
   Bell,
   CalendarCheck,
@@ -127,8 +126,7 @@ const LAST = SERVICES.length - 1;
 function Float({
   children,
   className,
-  delay = 0,
-  reduce,
+  reduce: _reduce,
 }: {
   children: ReactNode;
   className?: string;
@@ -136,13 +134,9 @@ function Float({
   reduce: boolean;
 }) {
   return (
-    <motion.div
-      className={className}
-      animate={reduce ? undefined : { y: [0, -5, 0] }}
-      transition={{ duration: 3.2, delay, repeat: Infinity, ease: 'easeInOut' }}
-    >
+    <div className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -753,21 +747,21 @@ function SlideText({
       >
         {service.time}
       </p>
-      <h3 className="mt-4 text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">
+      <h3 className="mt-3 text-2xl font-bold leading-tight text-slate-950 sm:mt-4 sm:text-4xl">
         {service.name}
       </h3>
-      <p className="mt-3 text-lg leading-relaxed text-slate-700">
+      <p className="mt-2 text-base leading-relaxed text-slate-700 sm:mt-3 sm:text-lg">
         {service.description}
       </p>
 
-      <p className="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">
+      <p className="mt-4 text-sm font-bold uppercase tracking-wide text-slate-500 sm:mt-6">
         What you get
       </p>
-      <ul className="mt-3 space-y-2.5">
+      <ul className="mt-2 space-y-1.5 sm:mt-3 sm:space-y-2.5">
         {service.gets.map((item) => (
           <li
             key={item}
-            className="flex items-start gap-2.5 text-base font-medium leading-relaxed text-slate-800"
+            className="flex items-start gap-2.5 text-[15px] font-medium leading-snug text-slate-800 sm:text-base sm:leading-relaxed"
           >
             <Check
               aria-hidden="true"
@@ -781,11 +775,11 @@ function SlideText({
         ))}
       </ul>
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-8 sm:gap-y-3">
         <Link
           to={service.href}
           tabIndex={active ? 0 : -1}
-          className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-slate-950 px-6 text-base font-bold text-white shadow-lg transition hover:shadow-xl"
+          className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-slate-950 px-5 text-base font-bold text-white shadow-lg sm:min-h-[52px] sm:px-6"
         >
           See this service
           <ArrowRight aria-hidden="true" size={18} />
@@ -795,7 +789,7 @@ function SlideText({
           target="_blank"
           rel="noreferrer"
           tabIndex={active ? 0 : -1}
-          className="inline-flex min-h-[52px] items-center text-base font-bold text-slate-950 underline decoration-slate-400 underline-offset-4"
+          className="inline-flex min-h-[48px] items-center text-base font-bold text-slate-950 underline decoration-slate-400 underline-offset-4 sm:min-h-[52px]"
         >
           Ask price &amp; time
         </a>
@@ -804,78 +798,34 @@ function SlideText({
   );
 }
 
-function Header({
-  index,
-  hint,
-  onPrev,
-  onNext,
-}: {
-  index: number;
-  hint: string;
-  onPrev: () => void;
-  onNext: () => void;
-}) {
+function Header({ index, hint }: { index: number; hint: string }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-5">
+    <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-5">
       <div className="max-w-2xl">
-        <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+        <h2 className="text-2xl font-bold leading-tight tracking-tight text-slate-950 sm:text-3xl">
           Which service do you need?
         </h2>
-        <p className="mt-2 text-lg leading-relaxed text-slate-600">{hint}</p>
+        <p className="mt-1 text-base leading-relaxed text-slate-600">{hint}</p>
       </div>
-      <div className="flex items-center gap-4">
-        <p className="text-base font-bold tabular-nums text-slate-500" aria-hidden="true">
-          0{index + 1} <span className="text-slate-300">/ 0{SERVICES.length}</span>
-        </p>
-        <div className="flex gap-2.5">
-          <button
-            type="button"
-            onClick={onPrev}
-            aria-label="Previous service"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:shadow-md"
-          >
-            <ArrowLeft size={20} />
-          </button>
-          <button
-            type="button"
-            onClick={onNext}
-            aria-label="Next service"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-950 text-white shadow-sm transition hover:shadow-md"
-          >
-            <ArrowRight size={20} />
-          </button>
-        </div>
-      </div>
+      <p className="text-base font-bold tabular-nums text-slate-500" aria-hidden="true">
+        0{index + 1} <span className="text-slate-300">/ 0{SERVICES.length}</span>
+      </p>
     </div>
   );
 }
 
-function Dots({
-  index,
-  onGo,
-}: {
-  index: number;
-  onGo: (i: number) => void;
-}) {
+function Dots({ index }: { index: number }) {
   return (
-    <div className="flex items-center justify-center gap-2.5">
+    <div className="flex items-center justify-center gap-2.5" aria-hidden="true">
       {SERVICES.map((service, i) => (
-        <button
+        <span
           key={service.id}
-          type="button"
-          onClick={() => onGo(i)}
-          aria-label={`Show ${service.name}`}
-          aria-current={i === index}
-          className="flex h-8 items-center"
-        >
-          <span
-            className="block h-2.5 rounded-full transition-all duration-500"
-            style={{
-              width: i === index ? 34 : 10,
-              backgroundColor: i === index ? service.color : '#CBD5E1',
-            }}
-          />
-        </button>
+          className="block h-2.5 rounded-full transition-all duration-500"
+          style={{
+            width: i === index ? 34 : 10,
+            backgroundColor: i === index ? service.color : '#CBD5E1',
+          }}
+        />
       ))}
     </div>
   );
@@ -952,13 +902,11 @@ function ScrollSlide({
   service,
   i,
   active,
-  onTap,
 }: {
   progress: MotionValue<number>;
   service: Service;
   i: number;
   active: boolean;
-  onTap: () => void;
 }) {
   // Distance from centre in slide units: 0 = centred, 1 = one slide away.
   const scale = useTransform(progress, (v) =>
@@ -981,23 +929,22 @@ function ScrollSlide({
       id={service.id}
       data-slide
       aria-hidden={!active}
-      onClick={() => {
-        if (!active) onTap();
-      }}
-      className="w-[min(980px,78vw)] shrink-0 rounded-[2rem] bg-white/80 p-8 shadow-[0_36px_70px_-32px_rgba(15,23,42,0.35)] ring-1 ring-white backdrop-blur-sm"
+      className="w-[88vw] shrink-0 rounded-[1.6rem] bg-white/90 p-5 shadow-[0_36px_70px_-32px_rgba(15,23,42,0.35)] ring-1 ring-white sm:w-[min(980px,78vw)] sm:rounded-[2rem] sm:p-6"
       style={{ scale, opacity }}
     >
-      <div className="grid items-center gap-8 md:grid-cols-2">
+      <div className="grid items-center gap-4 md:grid-cols-2 md:gap-8">
         <motion.div style={{ x: textX }}>
           <SlideText service={service} active={active} />
         </motion.div>
         <motion.div
-          className="relative py-2"
+          className="relative hidden py-2 min-[420px]:block sm:-my-8 lg:-my-14"
           aria-hidden="true"
           style={{ x: sceneX, y: sceneY, perspective: 1200 }}
         >
           <motion.div style={{ rotateY: posterRotateY, transformStyle: 'preserve-3d' }}>
-            <ServicePoster service={service} i={i} active={active} reduce={false} tilt />
+            <div className="origin-center scale-[0.72] sm:scale-[0.8] lg:scale-[0.68]">
+              <ServicePoster service={service} i={i} active={active} reduce={false} tilt={false} />
+            </div>
           </motion.div>
         </motion.div>
       </div>
@@ -1020,8 +967,8 @@ function ScrollCarousel() {
   // then gives the mouse wheel its weighted, gliding feel.
   const dwell = useTransform(
     scrollYProgress,
-    [0, 0.16, 0.34, 0.5, 0.67, 0.83, 1],
-    [0, 0.015, 1 / 3, 0.35, 2 / 3, 0.685, 1],
+    [0, 0.06, 0.18, 0.32, 0.44, 0.57, 0.69, 0.82, 0.94, 1],
+    [0, 0, 0.015, 1 / 3, 0.35, 2 / 3, 0.685, 1, 1, 1],
   );
   const progress = useSpring(dwell, {
     stiffness: 90,
@@ -1062,25 +1009,14 @@ function ScrollCarousel() {
     SERVICES.map((s) => s.color),
   );
 
-  const go = useCallback((i: number) => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const clamped = Math.min(LAST, Math.max(0, i));
-    const top = section.getBoundingClientRect().top + window.scrollY;
-    const scrollable = section.offsetHeight - window.innerHeight;
-    window.scrollTo({
-      top: top + (scrollable * clamped) / LAST,
-      behavior: 'smooth',
-    });
-  }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative h-[320vh] text-left"
+      className="relative h-[340dvh] text-left lg:h-[360dvh]"
       aria-label="Compare our four services"
     >
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden bg-white">
+      <div className="sticky top-0 flex h-[100dvh] flex-col justify-center overflow-hidden bg-white pb-20 pt-[5.5rem] lg:pb-16 lg:pt-24">
         {SERVICES.map((service, i) => (
           <TintLayer key={service.id} progress={progress} i={i} tint={service.tint} />
         ))}
@@ -1098,12 +1034,10 @@ function ScrollCarousel() {
           <Header
             index={index}
             hint="Keep scrolling — each service slides in, one by one."
-            onPrev={() => go(index - 1)}
-            onNext={() => go(index + 1)}
           />
         </div>
 
-        <div ref={viewportRef} className="relative z-10 mt-4">
+        <div ref={viewportRef} className="relative z-10 mt-3 sm:mt-4">
           <motion.div className="flex" style={{ gap: GAP, x: trackX }}>
             {SERVICES.map((service, i) => (
               <ScrollSlide
@@ -1112,13 +1046,12 @@ function ScrollCarousel() {
                 service={service}
                 i={i}
                 active={i === index}
-                onTap={() => go(i)}
               />
             ))}
           </motion.div>
         </div>
 
-        <div className="relative z-10 mx-auto mt-4 w-full max-w-6xl px-5 pb-14 sm:px-6">
+        <div className="relative z-10 mx-auto mt-3 w-full max-w-6xl px-5 sm:mt-4 sm:px-6">
           <div
             className="mx-auto h-1.5 max-w-md overflow-hidden rounded-full bg-slate-900/10"
             aria-hidden="true"
@@ -1129,159 +1062,17 @@ function ScrollCarousel() {
             />
           </div>
           <div className="mt-3">
-            <Dots index={index} onGo={go} />
+            <Dots index={index} />
           </div>
-          <div className="mt-3 flex items-center justify-center gap-6">
+          <div className="mt-2 hidden items-center justify-center gap-6 min-[1440px]:flex">
             <FooterNote />
           </div>
           {index < LAST && (
             <p className="mt-3 flex items-center justify-center gap-1.5 text-sm font-bold text-slate-500">
               Scroll
-              <motion.span
-                animate={{ y: [0, 5, 0] }}
-                transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <ArrowDown size={15} />
-              </motion.span>
+              <ArrowDown size={15} aria-hidden="true" />
             </p>
           )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Mobile / tablet: swipe carousel ---------------- */
-
-function SwipeCarousel() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [slideWidth, setSlideWidth] = useState(0);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const dragStart = useRef<number | null>(null);
-
-  const go = useCallback((next: number) => {
-    setIndex(((next % SERVICES.length) + SERVICES.length) % SERVICES.length);
-  }, []);
-
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    const measure = () => {
-      const slide = viewport.querySelector<HTMLElement>('[data-slide]');
-      if (slide) setSlideWidth(slide.offsetWidth);
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(viewport);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => go(index + 1), 6000);
-    return () => clearInterval(timer);
-  }, [index, paused, go]);
-
-  const viewportWidth = viewportRef.current?.offsetWidth ?? 0;
-  const offset =
-    slideWidth > 0
-      ? (viewportWidth - slideWidth) / 2 - index * (slideWidth + GAP)
-      : 0;
-
-  return (
-    <section
-      className="overflow-hidden bg-white py-16 text-left"
-      aria-label="Compare our four services"
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <Header
-          index={index}
-          hint="Swipe through the four services. See what each one does, how long it takes, and what you get."
-          onPrev={() => go(index - 1)}
-          onNext={() => go(index + 1)}
-        />
-      </div>
-
-      <div
-        ref={viewportRef}
-        className="mt-10 cursor-grab touch-pan-y select-none active:cursor-grabbing"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
-        onPointerDown={(e) => {
-          dragStart.current = e.clientX;
-          setPaused(true);
-        }}
-        onPointerUp={(e) => {
-          if (dragStart.current !== null) {
-            const dx = e.clientX - dragStart.current;
-            if (dx < -45) go(index + 1);
-            else if (dx > 45) go(index - 1);
-          }
-          dragStart.current = null;
-          setPaused(false);
-        }}
-        onPointerCancel={() => {
-          dragStart.current = null;
-          setPaused(false);
-        }}
-      >
-        <motion.div
-          className="flex"
-          style={{ gap: GAP }}
-          animate={{ x: offset }}
-          transition={{ type: 'spring', stiffness: 210, damping: 30 }}
-        >
-          {SERVICES.map((service, i) => {
-            const active = i === index;
-            return (
-              <motion.article
-                key={service.id}
-                id={service.id}
-                data-slide
-                aria-hidden={!active}
-                animate={{
-                  scale: active ? 1 : 0.94,
-                  opacity: active ? 1 : 0.45,
-                }}
-                transition={{ duration: 0.5, ease: 'easeOut' }}
-                onClick={() => {
-                  if (!active) go(i);
-                }}
-                className="w-[88%] shrink-0 rounded-[2rem] p-6 sm:p-10"
-                style={{
-                  backgroundColor: service.tint,
-                  boxShadow: active
-                    ? '0 36px 70px -32px rgba(15,23,42,0.35)'
-                    : '0 18px 40px -28px rgba(15,23,42,0.3)',
-                }}
-              >
-                <div className="grid items-center gap-8">
-                  <SlideText service={service} active={active} />
-                  <div className="relative py-2" aria-hidden="true">
-                    <ServicePoster
-                      service={service}
-                      i={i}
-                      active={active}
-                      reduce={false}
-                      tilt={false}
-                    />
-                  </div>
-                </div>
-              </motion.article>
-            );
-          })}
-        </motion.div>
-      </div>
-
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="mt-8">
-          <Dots index={index} onGo={go} />
-        </div>
-        <div className="mt-6">
-          <FooterNote />
         </div>
       </div>
     </section>
@@ -1333,16 +1124,6 @@ function SimpleList() {
 
 export default function ServicesCompare() {
   const reduceMotion = useReducedMotion() ?? false;
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)');
-    const update = () => setIsDesktop(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
-
   if (reduceMotion) return <SimpleList />;
-  return isDesktop ? <ScrollCarousel /> : <SwipeCarousel />;
+  return <ScrollCarousel />;
 }

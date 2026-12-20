@@ -1,13 +1,11 @@
 import { useRef, useState } from 'react';
 import {
-  AnimatePresence,
   motion,
-  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
+  type MotionValue,
 } from 'framer-motion';
 import {
   BellRing,
@@ -27,7 +25,6 @@ import {
 } from 'lucide-react';
 
 const PURPLE = '#7C3AED';
-const EASING = [0.22, 1, 0.36, 1] as const;
 
 const PHASES = [
   {
@@ -40,8 +37,6 @@ const PHASES = [
     screenTitle: 'Good morning, Patil Traders',
     screenSub: "Today's follow-up list",
     bg: '#F6F2FE',
-    sunAngle: -52,
-    clockAngle: 270,
     rows: [
       { icon: BellRing, label: 'Shree Constructions', sub: 'Call for cement price', tag: 'Call first' },
       { icon: BellRing, label: 'Metro Distributors', sub: 'Payment follow-up', tag: 'Today' },
@@ -61,8 +56,6 @@ const PHASES = [
     screenTitle: 'Orders moving',
     screenSub: 'Order + godown stock, together',
     bg: '#F1EAFC',
-    sunAngle: 0,
-    clockAngle: 30,
     rows: [
       { icon: PackageCheck, label: '100 bags cement', sub: 'Order confirmed · Shree Constructions', tag: 'Done' },
       { icon: Boxes, label: 'Godown stock updated', sub: 'Stock reduced automatically', tag: 'Live' },
@@ -82,8 +75,6 @@ const PHASES = [
     screenTitle: 'Day closing',
     screenSub: 'GST bills + payments',
     bg: '#FFF3E6',
-    sunAngle: 52,
-    clockAngle: 180,
     rows: [
       { icon: ReceiptText, label: 'GST bills ready', sub: 'Sent and saved with the order', tag: 'Done' },
       { icon: IndianRupee, label: 'Payments tracked', sub: 'Paid and pending — clearly separate', tag: 'Clear' },
@@ -103,8 +94,6 @@ const PHASES = [
     screenTitle: 'Tomorrow, prepared',
     screenSub: 'Nothing left only in someone’s head',
     bg: '#ECEBFB',
-    sunAngle: 78,
-    clockAngle: 270,
     rows: [
       { icon: BellRing, label: 'Tomorrow’s follow-ups', sub: 'Pending calls carried forward', tag: 'Set' },
       { icon: Boxes, label: 'Low-stock alert', sub: 'Reorder before stock finishes', tag: 'Alert' },
@@ -116,314 +105,347 @@ const PHASES = [
   },
 ] as const;
 
-export default function SoftwareDay() {
-  const reduce = useReducedMotion() ?? false;
-  const [active, setActive] = useState(0);
-  const [manual, setManual] = useState(false);
-  const phase = PHASES[active];
+const N = PHASES.length;
 
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 0.85', 'end 0.45'],
-  });
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    if (reduce || manual) return;
-    const idx = Math.min(PHASES.length - 1, Math.max(0, Math.floor(v * PHASES.length)));
-    setActive((a) => (a === idx ? a : idx));
-  });
+/* ───────────────────────── scroll helpers (Home Slide3 pattern) ───────────────────────── */
 
-  const stageRef = useRef<HTMLDivElement>(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [4, 12]), { stiffness: 120, damping: 16 });
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [6, 1]), { stiffness: 120, damping: 16 });
-  const onMouseMove = (e: React.MouseEvent) => {
-    if (reduce || !stageRef.current) return;
-    const r = stageRef.current.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
+function useLocal(progress: MotionValue<number>, index: number) {
+  const raw = useTransform(progress, [index / N, (index + 1) / N], [0, 1]);
+  return useTransform(raw, [0, 0.18, 0.82, 1], [0, 0.05, 0.95, 1]);
+}
 
-  const pick = (i: number) => {
-    setActive(i);
-    setManual(true);
-  };
+function SceneLayer({
+  progress,
+  index,
+  children,
+}: {
+  progress: MotionValue<number>;
+  index: number;
+  children: React.ReactNode;
+}) {
+  const start = index / N;
+  const end = (index + 1) / N;
+  const fade = 0.16 / N;
+  const inAt = index === 0 ? [0, 0.02] : [start - fade, start + fade * 0.6];
+  const outAt = index === N - 1 ? [0.98, 1] : [end - fade * 0.6, end + fade];
+  const opacity = useTransform(
+    progress,
+    [...inAt, ...outAt],
+    index === 0 ? [1, 1, 1, 0] : index === N - 1 ? [0, 1, 1, 1] : [0, 1, 1, 0],
+  );
+  const y = useTransform(progress, [...inAt, ...outAt], index === 0 ? [0, 0, 0, -56] : [56, 0, 0, -56]);
+  const scale = useTransform(progress, [...inAt, ...outAt], index === 0 ? [1, 1, 1, 0.95] : [0.95, 1, 1, 0.95]);
+  const rotateY = useTransform(progress, [...inAt, ...outAt], index === 0 ? [0, 0, 0, -6] : [6, 0, 0, -6]);
+  const visibility = useTransform(opacity, (v) => (v <= 0.01 ? 'hidden' : 'visible'));
+  const local = useLocal(progress, index);
+  const driftY = useTransform(local, [0, 1], [8, -6]);
 
   return (
-    <motion.section
-      ref={sectionRef}
-      id="software-day"
-      className="relative scroll-mt-20 overflow-hidden py-16 text-left sm:py-20"
-      aria-label="How your working day changes with business software"
-      animate={{ backgroundColor: phase.bg }}
-      transition={{ duration: reduce ? 0 : 0.8, ease: EASING }}
-      onMouseLeave={() => {
-        mx.set(0);
-        my.set(0);
-      }}
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0"
+      style={{ opacity, y, scale, rotateY, visibility, transformPerspective: 1100, zIndex: index }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-4 top-8 select-none text-[110px] font-black leading-none tracking-tight text-[#7C3AED]/[0.06] sm:text-[170px]"
-      >
-        ONE DAY
-      </div>
+      <motion.div className="h-full" style={{ y: driftY }}>
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
-        <span className="block text-xs font-extrabold uppercase tracking-widest" style={{ color: PURPLE }}>
-          Your day, with the system
-        </span>
-        <h2 className="mt-2.5 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">
-          Morning: today’s follow-ups. <span style={{ color: PURPLE }}>Evening: orders done.</span>
-        </h2>
-        <p className="mt-3 max-w-2xl text-base font-medium leading-relaxed text-slate-600 sm:text-lg">
-          Scroll, or tap a time. Watch one working day change — the screen changes with the clock.
-        </p>
+/** Aakashacha rang: pratyek velesathi ek thar, opacity var halu badalto. */
+function SkyLayer({ progress, index, color }: { progress: MotionValue<number>; index: number; color: string }) {
+  const start = index / N;
+  const end = (index + 1) / N;
+  const opacity = useTransform(
+    progress,
+    index === 0 ? [0, end - 0.04, end + 0.04] : index === N - 1 ? [start - 0.04, start + 0.04, 1] : [start - 0.04, start + 0.04, end - 0.04, end + 0.04],
+    index === 0 ? [1, 1, 0] : index === N - 1 ? [0, 1, 1] : [0, 1, 1, 0],
+  );
+  return <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundColor: color, opacity }} />;
+}
 
-        {/* sun arc + time tabs */}
-        <div className="relative mt-10">
-          <svg viewBox="0 0 1000 90" className="mx-auto hidden w-full max-w-3xl sm:block" aria-hidden="true">
-            <path d="M40 82 Q500 -70 960 82" fill="none" stroke="#DDD0F7" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" />
-          </svg>
-          <motion.div
-            aria-hidden="true"
-            className="absolute left-1/2 top-0 hidden h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full text-white shadow-lg sm:flex"
-            style={{ backgroundColor: active === 3 ? '#312E81' : '#F97316' }}
-            animate={
-              reduce
-                ? undefined
-                : {
-                    x: `calc(-50% + ${phase.sunAngle * 6.2}px)`,
-                    y: active === 1 ? -14 : active === 3 ? 26 : 8,
-                    rotate: phase.sunAngle / 2,
-                  }
-            }
-            transition={{ duration: 0.8, ease: EASING }}
-          >
-            {active === 3 ? <MoonStar size={22} /> : <Sun size={22} />}
-          </motion.div>
+function RailSegment({ progress, index, active }: { progress: MotionValue<number>; index: number; active: boolean }) {
+  const fill = useTransform(progress, [index / N, (index + 1) / N], [0, 1]);
+  return (
+    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10" aria-hidden="true">
+      <motion.span
+        className="block h-full origin-left rounded-full"
+        style={{ scaleX: fill, backgroundColor: active ? PURPLE : '#C4B5FD' }}
+      />
+    </span>
+  );
+}
 
-          <div className="relative z-10 flex flex-wrap justify-center gap-2.5 pt-2 sm:pt-10" role="tablist" aria-label="Times of day">
-            {PHASES.map((p, i) => {
-              const Icon = p.icon;
-              const isActive = i === active;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => pick(i)}
-                  className={`flex min-h-[56px] items-center gap-2.5 rounded-2xl border-2 px-4 text-left transition-all ${
-                    isActive ? 'border-transparent text-white shadow-xl' : 'border-slate-200 bg-white text-slate-800 hover:border-[#C4B5FD]'
-                  }`}
-                  style={isActive ? { backgroundColor: PURPLE, boxShadow: '0 18px 34px -16px rgba(124,58,237,.7)' } : undefined}
-                >
-                  <Icon size={19} style={isActive ? undefined : { color: PURPLE }} />
-                  <span>
-                    <span className="block text-[15px] font-extrabold leading-tight">{p.label}</span>
-                    <span className={`block text-[12px] font-bold ${isActive ? 'text-white/85' : 'text-slate-500'}`}>{p.time}</span>
-                  </span>
-                </button>
-              );
-            })}
+/* ───────────────────────── phase scene ───────────────────────── */
+
+function PhaseScene({ phase }: { phase: (typeof PHASES)[number] }) {
+  return (
+    <div className="grid h-full grid-cols-1 items-center gap-3 sm:gap-5 lg:grid-cols-2 lg:gap-10">
+      {/* left: vel + arth */}
+      <div className="min-w-0">
+        <div className="flex items-center gap-4 sm:gap-5">
+          <div>
+            <p className="text-3xl font-black leading-none tracking-tight text-slate-950 sm:text-4xl" style={{ color: '#020617' }}>
+              {phase.time}
+            </p>
+            <p className="mt-1 text-xs font-extrabold uppercase tracking-widest sm:text-sm" style={{ color: PURPLE }}>
+              {phase.label}
+            </p>
           </div>
+          <span
+            className="flex h-11 w-11 items-center justify-center rounded-2xl text-white shadow-lg sm:h-14 sm:w-14"
+            style={{ backgroundColor: phase.id === 'night' ? '#312E81' : phase.id === 'evening' ? '#F97316' : PURPLE }}
+          >
+            <phase.icon size={24} />
+          </span>
         </div>
-
-        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          {/* left copy + clock */}
-          <div className="min-w-0">
-            <div className="flex items-center gap-5">
-              <div className="relative h-28 w-28 shrink-0 rounded-full border-4 border-white bg-white shadow-[0_24px_45px_-22px_rgba(76,29,149,.55)] ring-1 ring-slate-200" aria-hidden="true">
-                {[0, 90, 180, 270].map((deg) => (
-                  <span
-                    key={deg}
-                    className="absolute left-1/2 top-1/2 h-2 w-1 rounded bg-slate-300"
-                    style={{ transform: `translate(-50%,-50%) rotate(${deg}deg) translateY(-44px)` }}
-                  />
-                ))}
-                <motion.span
-                  className="absolute left-1/2 top-1/2 h-9 w-[5px] origin-bottom rounded-full"
-                  style={{ backgroundColor: PURPLE, x: '-50%', y: '-100%' }}
-                  animate={{ rotate: phase.clockAngle }}
-                  transition={{ duration: reduce ? 0 : 0.9, ease: EASING }}
-                />
-                <span className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-900" />
-              </div>
-              <div>
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={phase.id + '-time'}
-                    initial={reduce ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduce ? undefined : { opacity: 0, y: -8 }}
-                    transition={{ duration: 0.3, ease: EASING }}
-                    className="text-4xl font-black tracking-tight text-slate-950"
-                  >
-                    {phase.time}
-                  </motion.p>
-                </AnimatePresence>
-                <p className="text-sm font-extrabold uppercase tracking-widest" style={{ color: PURPLE }}>
-                  {phase.label}
-                </p>
-              </div>
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={phase.id}
-                initial={reduce ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? undefined : { opacity: 0, y: -10 }}
-                transition={{ duration: 0.4, ease: EASING }}
-              >
-                <h3 className="mt-6 text-2xl font-extrabold leading-snug text-slate-950 sm:text-3xl">{phase.title}</h3>
-                <p className="mt-3 max-w-lg text-base font-medium leading-relaxed text-slate-600 sm:text-lg">{phase.line}</p>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Excel vs system */}
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-white/70 p-4">
-                <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-slate-500">
-                  <FileSpreadsheet size={14} className="text-emerald-600" /> Excel way
-                </p>
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={phase.id + '-excel'}
-                    initial={reduce ? false : { opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={reduce ? undefined : { opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="mt-2 flex items-start gap-2 text-[15px] font-semibold leading-relaxed text-slate-600"
-                  >
-                    <X size={16} className="mt-0.5 shrink-0 text-red-500" strokeWidth={3} /> {phase.excel}
-                  </motion.p>
-                </AnimatePresence>
-              </div>
-              <div className="rounded-2xl border-2 bg-white p-4 shadow-lg" style={{ borderColor: PURPLE }}>
-                <p className="text-xs font-extrabold uppercase tracking-widest" style={{ color: PURPLE }}>
-                  Your system
-                </p>
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={phase.id + '-system'}
-                    initial={reduce ? false : { opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={reduce ? undefined : { opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="mt-2 flex items-start gap-2 text-[15px] font-bold leading-relaxed text-slate-900"
-                  >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white" style={{ backgroundColor: PURPLE }}>
-                      <Check size={12} strokeWidth={3.5} />
-                    </span>
-                    {phase.system}
-                  </motion.p>
-                </AnimatePresence>
-              </div>
-            </div>
+        <h3 className="mt-2.5 text-xl font-extrabold leading-snug text-slate-950 sm:mt-4 sm:text-[1.65rem]">{phase.title}</h3>
+        <p className="mt-1.5 max-w-lg text-sm font-medium leading-snug text-slate-600 sm:mt-3 sm:text-lg sm:leading-relaxed">
+          {phase.line}
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-3">
+          <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-white/70 p-3 sm:p-4">
+            <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-500 sm:text-xs">
+              <FileSpreadsheet size={14} className="text-emerald-600" /> Excel way
+            </p>
+            <p className="mt-1.5 flex items-start gap-1.5 text-[12px] font-semibold leading-snug text-slate-600 sm:mt-2 sm:text-[15px] sm:leading-relaxed">
+              <X size={15} className="mt-0.5 shrink-0 text-red-500" strokeWidth={3} /> {phase.excel}
+            </p>
           </div>
-
-          {/* right 3D screen poster */}
-          <div
-            ref={stageRef}
-            onMouseMove={onMouseMove}
-            className="relative mx-auto w-full min-w-0 max-w-[520px]"
-            style={{ perspective: 1200 }}
-          >
-            <span className="absolute -top-3 right-2 z-20 rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-              Demo preview
-            </span>
-            <motion.div style={{ rotateY, rotateX, transformStyle: 'preserve-3d' }} className="relative">
-              <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rotate-2 rounded-3xl" style={{ backgroundColor: PURPLE, opacity: 0.22 }} />
-              <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_36px_70px_-28px_rgba(76,29,149,0.45)]">
-                <div className="flex items-center justify-between px-5 py-4 text-white" style={{ backgroundColor: PURPLE }}>
-                  <div className="min-w-0">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={phase.id + '-head'}
-                        initial={reduce ? false : { opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={reduce ? undefined : { opacity: 0, y: -8 }}
-                        transition={{ duration: 0.3, ease: EASING }}
-                      >
-                        <p className="truncate text-lg font-extrabold leading-tight text-white">{phase.screenTitle}</p>
-                        <p className="text-[13px] font-semibold text-white/80">{phase.screenSub}</p>
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                  <span className="ml-3 shrink-0 rounded-full bg-white/20 px-3 py-1.5 text-[13px] font-extrabold">{phase.time}</span>
-                </div>
-
-                <div className="space-y-2.5 px-4 py-4">
-                  <AnimatePresence mode="wait">
-                    <motion.div key={phase.id + '-rows'} className="space-y-2.5">
-                      {phase.rows.map((row, i) => {
-                        const Icon = row.icon;
-                        return (
-                          <motion.div
-                            key={row.label}
-                            initial={reduce ? false : { opacity: 0, x: 34, rotate: 1.5 }}
-                            animate={{ opacity: 1, x: 0, rotate: 0 }}
-                            exit={reduce ? undefined : { opacity: 0, x: -24 }}
-                            transition={{ duration: 0.45, delay: reduce ? 0 : i * 0.14, ease: EASING }}
-                            className="flex items-center gap-3 rounded-2xl border-2 border-slate-100 bg-[#FAF8FF] px-3.5 py-3"
-                          >
-                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white" style={{ backgroundColor: PURPLE }}>
-                              <Icon size={19} />
-                            </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="block truncate text-[15px] font-extrabold text-slate-950">{row.label}</span>
-                              <span className="block truncate text-[13px] font-medium text-slate-500">{row.sub}</span>
-                            </span>
-                            <motion.span
-                              initial={reduce ? false : { scale: 0 }}
-                              animate={{ scale: 1 }}
-                              transition={{ type: 'spring', stiffness: 320, damping: 15, delay: reduce ? 0 : 0.25 + i * 0.14 }}
-                              className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-extrabold text-white"
-                              style={{ backgroundColor: PURPLE }}
-                            >
-                              {row.tag}
-                            </motion.span>
-                          </motion.div>
-                        );
-                      })}
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                <div className="border-t border-slate-100 px-5 py-3.5">
-                  <AnimatePresence mode="wait">
-                    <motion.p
-                      key={phase.id + '-foot'}
-                      initial={reduce ? false : { opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reduce ? undefined : { opacity: 0, y: -6 }}
-                      transition={{ duration: 0.3, ease: EASING }}
-                      className="flex items-center gap-2 text-sm font-extrabold text-slate-800"
-                    >
-                      <Check size={16} strokeWidth={3} style={{ color: PURPLE }} /> {phase.footer}
-                    </motion.p>
-                  </AnimatePresence>
-                </div>
-              </div>
-            </motion.div>
-
-            <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-slate-900/10" aria-hidden="true">
-              <motion.div
-                className="h-full rounded-full"
-                style={{ backgroundColor: PURPLE }}
-                animate={{ width: `${((active + 1) / PHASES.length) * 100}%` }}
-                transition={{ duration: reduce ? 0 : 0.6, ease: EASING }}
-              />
-            </div>
-            <p className="mt-2.5 text-center text-sm font-semibold text-slate-500">
-              {phase.label} · {active + 1} of {PHASES.length} — scroll or tap the next time
+          <div className="rounded-2xl border-2 bg-white p-3 shadow-lg sm:p-4" style={{ borderColor: PURPLE }}>
+            <p className="text-[10px] font-extrabold uppercase tracking-widest sm:text-xs" style={{ color: PURPLE }}>
+              Your system
+            </p>
+            <p className="mt-1.5 flex items-start gap-1.5 text-[12px] font-bold leading-snug text-slate-900 sm:mt-2 sm:text-[15px] sm:leading-relaxed">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white" style={{ backgroundColor: PURPLE }}>
+                <Check size={12} strokeWidth={3.5} />
+              </span>
+              {phase.system}
             </p>
           </div>
         </div>
       </div>
-    </motion.section>
+
+      {/* right: screen poster */}
+      <div className="relative mx-auto w-full min-w-0 max-w-[520px]">
+        <span className="absolute -top-3 right-2 z-20 rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+          Demo preview
+        </span>
+        <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rotate-2 rounded-3xl" style={{ backgroundColor: PURPLE, opacity: 0.22 }} />
+        <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_36px_70px_-28px_rgba(76,29,149,0.45)]">
+          <div className="flex items-center justify-between px-4 py-2.5 sm:px-5 sm:py-3" style={{ backgroundColor: PURPLE }}>
+            <div className="min-w-0">
+              <p className="truncate text-base font-extrabold leading-tight sm:text-lg" style={{ color: '#FFFFFF' }}>
+                {phase.screenTitle}
+              </p>
+              <p className="truncate text-[12px] font-semibold sm:text-[13px]" style={{ color: 'rgba(255,255,255,0.85)' }}>
+                {phase.screenSub}
+              </p>
+            </div>
+            <span className="ml-3 shrink-0 rounded-full bg-white/20 px-3 py-1.5 text-[12px] font-extrabold text-white sm:text-[13px]">
+              {phase.time}
+            </span>
+          </div>
+          <div className="space-y-2 px-3.5 py-2.5 sm:space-y-2.5 sm:px-4 sm:py-3.5">
+            {phase.rows.map((row) => {
+              const Icon = row.icon;
+              return (
+                <div key={row.label} className="flex items-center gap-3 rounded-2xl border-2 border-slate-100 bg-[#FAF8FF] px-3 py-1.5 sm:px-3.5 sm:py-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white sm:h-10 sm:w-10" style={{ backgroundColor: PURPLE }}>
+                    <Icon size={18} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[14px] font-extrabold leading-tight text-slate-950 sm:text-[15px]">{row.label}</span>
+                    <span className="block truncate text-[11px] font-medium leading-tight text-slate-500 sm:text-[13px]">{row.sub}</span>
+                  </span>
+                  <span className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-extrabold text-white" style={{ backgroundColor: PURPLE }}>
+                    {row.tag}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <div className="border-t border-slate-100 px-4 py-2 sm:px-5 sm:py-2.5">
+            <p className="flex items-center gap-2 text-[13px] font-extrabold leading-tight text-slate-800 sm:text-sm">
+              <Check size={16} strokeWidth={3} style={{ color: PURPLE }} /> {phase.footer}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ───────────────────────── section ───────────────────────── */
+
+export default function SoftwareDay() {
+  const reduce = useReducedMotion() ?? false;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
+  const progress = useTransform(scrollYProgress, [0, 0.05, 0.95, 1], [0, 0, 1, 1]);
+  const [active, setActive] = useState(0);
+
+  useMotionValueEvent(progress, 'change', (v) => {
+    const i = Math.min(N - 1, Math.max(0, Math.floor(v * N)));
+    setActive((prev) => (prev === i ? prev : i));
+  });
+
+  // Surya arc var firto — fakt scroll var, mage scroll kela ki mage yeto.
+  const sunX = useTransform(progress, [0, 1], ['-36vw', '36vw']);
+  const sunY = useTransform(progress, [0, 0.33, 0.66, 1], [14, -18, 8, 30]);
+  const sunRotate = useTransform(progress, [0, 1], [-30, 40]);
+  const sunOpacity = useTransform(progress, [0.72, 0.84], [1, 0]);
+  const moonOpacity = useTransform(progress, [0.72, 0.84], [0, 1]);
+  const clockRotate = useTransform(progress, [0, 0.33, 0.66, 1], [270, 390, 540, 630]);
+  const ghostX = useTransform(progress, [0, 1], ['2%', '-12%']);
+
+  const header = (
+    <div className="relative z-10">
+      <span className="block text-xs font-extrabold uppercase tracking-widest" style={{ color: PURPLE }}>
+        Your day, with the system
+      </span>
+      <h2 className="mt-2 max-w-3xl text-[1.4rem] font-extrabold leading-tight tracking-tight text-slate-950 sm:mt-2 sm:text-[2rem]">
+        Morning: today’s follow-ups. <span style={{ color: PURPLE }}>Evening: orders done.</span>
+      </h2>
+      <p className="mt-1.5 hidden max-w-3xl text-base font-medium leading-relaxed text-slate-600 sm:block">
+        Just keep scrolling. Watch one working day change — the screen changes with the clock.
+      </p>
+    </div>
+  );
+
+  return (
+    <section
+      id="software-day"
+      className="relative scroll-mt-20 text-left"
+      aria-label="How your working day changes with business software"
+    >
+      <div className="sr-only">
+        <p>Just keep scrolling. Watch one working day change — the screen changes with the clock.</p>
+        {PHASES.map((p) => (
+          <div key={p.id}>
+            <h3>
+              {p.label}<span className="hidden sm:inline"> {p.time}</span>: {p.title}
+            </h3>
+            <p>{p.line}</p>
+            <p>{p.excel}</p>
+            <p>{p.system}</p>
+            <ul>
+              {p.rows.map((r) => (
+                <li key={r.label}>
+                  {r.label} — {r.sub} ({r.tag})
+                </li>
+              ))}
+            </ul>
+            <p>{p.footer}</p>
+          </div>
+        ))}
+      </div>
+
+      {reduce ? (
+        <div className="relative overflow-hidden px-5 py-16 sm:px-6 sm:py-20" style={{ backgroundColor: PHASES[0].bg }}>
+          <div className="relative z-10 mx-auto max-w-6xl">
+            {header}
+            <div className="mt-10 space-y-14">
+              {PHASES.map((p) => (
+                <div key={p.id} className="rounded-[28px] p-5 ring-1 ring-purple-100 sm:p-7" style={{ backgroundColor: p.bg }}>
+                  <PhaseScene phase={p} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div ref={trackRef} className="relative h-[300dvh] lg:h-[340dvh]">
+          <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
+            {PHASES.map((p, i) => (
+              <SkyLayer key={p.id} progress={progress} index={i} color={p.bg} />
+            ))}
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-4 top-10 select-none whitespace-nowrap text-[100px] font-black leading-none tracking-tight text-[#7C3AED]/[0.06] sm:text-[170px]"
+              style={{ x: ghostX }}
+            >
+              ONE DAY
+            </motion.div>
+
+            <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pb-[84px] pt-[82px] sm:px-6 sm:pb-14 lg:pt-[92px]">
+              {header}
+
+              {/* surya arc */}
+              <div className="relative mt-2 h-[44px] sm:mt-3 sm:h-[58px]" aria-hidden="true">
+                <svg viewBox="0 0 1000 90" className="mx-auto h-full w-full max-w-3xl" preserveAspectRatio="none">
+                  <path d="M40 82 Q500 -70 960 82" fill="none" stroke="#DDD0F7" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" />
+                </svg>
+                <motion.div
+                  className="absolute left-1/2 top-1/2 flex h-11 w-11 items-center justify-center rounded-full shadow-lg sm:h-12 sm:w-12"
+                  style={{ x: sunX, y: sunY, rotate: sunRotate, translateX: '-50%', translateY: '-50%' }}
+                >
+                  <motion.span
+                    className="absolute inset-0 flex items-center justify-center rounded-full text-white"
+                    style={{ backgroundColor: '#F97316', opacity: sunOpacity, boxShadow: '0 14px 30px -10px rgba(249,115,22,0.8)' }}
+                  >
+                    <Sun size={22} />
+                  </motion.span>
+                  <motion.span
+                    className="absolute inset-0 flex items-center justify-center rounded-full text-white"
+                    style={{ backgroundColor: '#312E81', opacity: moonOpacity, boxShadow: '0 14px 30px -10px rgba(49,46,129,0.8)' }}
+                  >
+                    <MoonStar size={22} />
+                  </motion.span>
+                </motion.div>
+                {/* ghadyal: vel scroll var firte */}
+                <div className="absolute right-0 top-0 hidden h-12 w-12 -translate-y-1/4 rounded-full border-4 border-white bg-white shadow-[0_24px_45px_-22px_rgba(76,29,149,.55)] ring-1 ring-slate-200 lg:block">
+                  {[0, 90, 180, 270].map((deg) => (
+                    <span
+                      key={deg}
+                      className="absolute left-1/2 top-1/2 h-2 w-1 rounded bg-slate-300"
+                      style={{ transform: `translate(-50%,-50%) rotate(${deg}deg) translateY(-18px)` }}
+                    />
+                  ))}
+                  <motion.span
+                    className="absolute left-1/2 top-1/2 h-4 w-[5px] origin-bottom rounded-full"
+                    style={{ backgroundColor: PURPLE, x: '-50%', y: '-100%', rotate: clockRotate }}
+                  />
+                  <span className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-900" />
+                </div>
+                {/* velanche chinh — fakt dakhavayla, button nahi */}
+                <div className="absolute inset-x-0 bottom-0 flex justify-between">
+                  {PHASES.map((p, i) => (
+                    <span
+                      key={p.id}
+                      className={`whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider sm:text-xs transition-colors duration-300 sm:text-xs ${
+                        i === active ? '' : 'text-slate-400'
+                      }`}
+                      style={i === active ? { color: PURPLE } : undefined}
+                    >
+                      {p.label}<span className="hidden sm:inline"> {p.time}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* scene thar */}
+              <div className="relative mt-2 min-h-0 flex-1 sm:mt-4">
+                {PHASES.map((p, i) => (
+                  <SceneLayer key={p.id} progress={progress} index={i}>
+                    <PhaseScene phase={p} />
+                  </SceneLayer>
+                ))}
+              </div>
+
+              <div className="relative z-10 mt-3 flex items-center gap-2" aria-hidden="true">
+                {PHASES.map((p, i) => (
+                  <RailSegment key={p.id} progress={progress} index={i} active={i === active} />
+                ))}
+              </div>
+              <p className="relative z-10 mt-2 hidden text-center text-sm font-semibold text-slate-500 sm:block" aria-hidden="true">
+                {PHASES[active].label} · {active + 1} of {N} — scroll to move through the day
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }

@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   Bot,
@@ -191,22 +191,32 @@ function WayVisual({ way, still }: { way: Way; still: boolean }) {
 export default function SeoCta() {
   const reduce = useReducedMotion() ?? false;
   const [active, setActive] = useState(0);
+  /* scroll depth: poster samor yeto, ghost shabda mage sarakto — fakt transform */
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  const posterRotateY = useTransform(scrollYProgress, [0, 0.45, 1], [-13, -4, -1]);
+  const posterRotateX = useTransform(scrollYProgress, [0, 0.45, 1], [6, 2, 0]);
+  const posterY = useTransform(scrollYProgress, [0, 0.45, 1], [56, 0, -14]);
+  const layerX = useTransform(scrollYProgress, [0, 1], [26, 6]);
+  const layerY = useTransform(scrollYProgress, [0, 1], [34, 10]);
+  const ghostX = useTransform(scrollYProgress, [0, 1], ['4%', '-8%']);
   const way = WAYS[active];
   const whatsappUrl = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(way.message)}`;
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="seo-cta"
-      className="relative overflow-hidden border-t border-slate-100 py-16 text-left transition-colors duration-700 sm:py-20"
+      className="relative overflow-hidden border-t border-slate-100 pb-28 pt-16 text-left transition-colors duration-700 sm:pb-32 sm:pt-20"
       style={{ background: `linear-gradient(180deg, ${way.tint}, #ffffff)` }}
     >
-      <div
+      <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-8 left-0 select-none whitespace-nowrap text-[6rem] font-black leading-none tracking-tight transition-colors duration-700 sm:text-[9rem]"
-        style={{ color: `${way.color}12` }}
+        style={{ color: `${way.color}12`, x: reduce ? 0 : ghostX }}
       >
         {way.word}
-      </div>
+      </motion.div>
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2">
         <div>
@@ -239,7 +249,7 @@ export default function SeoCta() {
                   type="button"
                   onClick={() => setActive(i)}
                   aria-pressed={selected}
-                  animate={reduce ? undefined : { y: selected ? -4 : 0, rotate: selected ? -1 : 0 }}
+                  animate={reduce ? undefined : { y: selected ? -6 : 0, rotate: selected ? -1 : 0, scale: selected ? 1.02 : 1 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                   className="rounded-2xl bg-white p-4 text-left ring-1 transition-shadow"
                   style={{
@@ -301,16 +311,23 @@ export default function SeoCta() {
 
         {/* 3D poster */}
         <div className="relative mx-auto w-full max-w-md" style={{ perspective: 1200 }}>
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-0 rounded-[2rem] transition-colors duration-700"
+            style={{ backgroundColor: way.soft, x: reduce ? 16 : layerX, y: reduce ? 20 : layerY, rotate: 1.5 }}
+          />
           <div
             aria-hidden="true"
-            className="absolute inset-0 translate-x-4 translate-y-5 rounded-[2rem] transition-colors duration-700"
-            style={{ backgroundColor: way.soft }}
+            className="absolute inset-0 -translate-x-3 translate-y-3 -rotate-1 rounded-[2rem] bg-white ring-1 ring-slate-200/70"
           />
           <motion.div
-            animate={reduce ? undefined : { rotateY: -4, rotateX: 2 }}
-            transition={{ type: 'spring', stiffness: 120, damping: 18 }}
             className="relative rounded-[2rem] bg-white p-5 shadow-[0_36px_60px_-28px_rgba(15,23,42,0.45)] ring-1 ring-slate-200/80 sm:p-6"
-            style={{ transformStyle: 'preserve-3d' }}
+            style={{
+              transformStyle: 'preserve-3d',
+              rotateY: reduce ? 0 : posterRotateY,
+              rotateX: reduce ? 0 : posterRotateX,
+              y: reduce ? 0 : posterY,
+            }}
           >
             <div className="mb-4 flex items-center justify-between">
               <span

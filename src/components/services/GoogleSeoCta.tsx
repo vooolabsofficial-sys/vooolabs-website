@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, BadgeCheck, Mail, MessageCircle, Phone, Search, Star } from 'lucide-react';
 import { COMPANY } from '../../content/company';
 
@@ -17,22 +17,33 @@ export default function GoogleSeoCta() {
   const p = PROBLEMS[active];
   const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(p.msg)}`;
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  const ghostX = useTransform(scrollYProgress, [0, 1], ['3%', '-12%']);
+  const cardY = useTransform(scrollYProgress, [0, 0.45, 1], [44, 0, -18]);
+
   const mx = useMotionValue(0); const my = useMotionValue(0);
   const tiltX = useSpring(useTransform(my, [-0.5, 0.5], [6, -3]), { stiffness: 120, damping: 18 });
   const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], [-11, -4]), { stiffness: 120, damping: 18 });
 
   return (
-    <section aria-labelledby="gseo-cta" className="relative overflow-hidden border-t border-orange-100 bg-[#FFF6ED] py-16 sm:py-20">
+    <section ref={sectionRef} aria-labelledby="gseo-cta" className="relative overflow-hidden border-t border-orange-100 bg-[#FFF6ED] py-16 sm:py-20">
       <AnimatePresence mode="wait">
         <motion.p key={p.word} aria-hidden="true"
+          style={reduce ? undefined : { x: ghostX }}
           initial={reduce ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -30 }} transition={{ duration: 0.45 }}
           className="pointer-events-none absolute -top-4 right-0 select-none text-[17vw] font-black leading-none tracking-tighter text-orange-500/[0.08] lg:text-[200px]">
           {p.word}
         </motion.p>
       </AnimatePresence>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
-        <div>
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-2">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
           <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C]">Start here</p>
           <h2 id="gseo-cta" className="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">
             Pick your problem. We will do the climb.
@@ -57,9 +68,9 @@ export default function GoogleSeoCta() {
             <Link to="/seo-ai/ai-search" className="inline-flex items-center gap-1.5 hover:text-[#EA580C]">Next: AI Search <ArrowRight size={16} /></Link>
           </p>
           <p className="mt-3 text-sm font-semibold text-slate-500">This page sends nothing. WhatsApp opens and you press send.</p>
-        </div>
+        </motion.div>
 
-        <div style={{ perspective: 1200 }}
+        <motion.div style={reduce ? { perspective: 1200 } : { perspective: 1200, y: cardY }}
           onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }}
           onMouseLeave={() => { mx.set(0); my.set(0); }}>
           <div className="relative mx-auto max-w-[480px]">
@@ -100,7 +111,7 @@ export default function GoogleSeoCta() {
               <p className="mt-3 text-right text-[11px] font-semibold uppercase tracking-wider text-slate-400">Demo preview</p>
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

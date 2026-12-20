@@ -73,6 +73,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
   // Subtle GSAP entrance choreography: calm, executive and editorial
   useEffect(() => {
     if (!containerRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -96,7 +97,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
   )}`;
 
   return (
-    <div className="page-wrap bg-white min-h-screen text-slate-900 relative overflow-hidden">
+    <div className="page-wrap bg-white min-h-screen text-slate-900 relative overflow-x-clip">
       {/* 2PX STUDIO BRAND PROGRESS GRADIENT LINE */}
       <div
         className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-blue-600 via-purple-600 to-orange-500 origin-left z-20"
@@ -105,13 +106,14 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
 
       {/* SUBTLE AMBIENT STUDIO GLOW */}
       <div
-        className="absolute top-0 left-1/3 w-[650px] h-[650px] rounded-full bg-blue-500/[0.03] blur-[150px] pointer-events-none z-0"
+        className="absolute top-0 inset-x-0 h-[650px] pointer-events-none z-0"
+        style={{ background: 'radial-gradient(560px circle at 50% 0%, rgba(66,133,244,0.07), transparent 70%)' }}
         aria-hidden="true"
       />
 
       <div
         ref={containerRef}
-        className="relative z-10 max-w-4xl mx-auto px-6 pt-32 sm:pt-40 pb-24 text-left"
+        className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 pt-32 sm:pt-40 pb-24 text-left"
       >
         {/* BACK TO HOME LINK */}
         <div className="editorial-reveal mb-8">
@@ -129,7 +131,7 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
         <div className="editorial-reveal mb-12">
           <nav
             aria-label="Legal & Trust Policies"
-            className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#F8F9FC] border border-slate-200/90 overflow-x-auto no-scrollbar shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
+            className="flex flex-wrap items-stretch gap-1.5 p-1.5 rounded-2xl bg-[#F8F9FC] border border-slate-200/90 shadow-[0_18px_35px_-25px_rgba(10,15,30,0.45)]"
           >
             {POLICY_TABS.map((tab) => {
               const isActive = tab.key === currentKey;
@@ -138,10 +140,10 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                   key={tab.key}
                   to={tab.path}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-3.5 sm:px-4 py-2 sm:py-2.5 min-h-[40px] inline-flex items-center rounded-xl font-sans text-xs sm:text-sm font-medium tracking-tight whitespace-nowrap transition-all duration-200 flex-shrink-0 ${
+                  className={`px-3 sm:px-4 py-2 sm:py-2.5 min-h-[44px] inline-flex items-center justify-center text-center rounded-xl font-sans text-xs sm:text-sm font-medium tracking-tight transition-[transform,box-shadow,background-color,color] duration-200 basis-[calc(50%-3px)] sm:basis-auto sm:flex-1 ${
                     isActive
-                      ? 'bg-slate-950 text-white font-semibold shadow-sm'
-                      : 'text-slate-600 hover:text-slate-950 hover:bg-white/80'
+                      ? 'bg-slate-950 text-white font-semibold shadow-[0_14px_28px_-14px_rgba(10,15,30,0.7)] -translate-y-0.5'
+                      : 'text-slate-600 hover:text-slate-950 hover:bg-white hover:shadow-sm'
                   }`}
                 >
                   {tab.shortLabel}
@@ -152,15 +154,16 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
         </div>
 
         {/* Company facts — same on every legal page */}
-        <div className="editorial-reveal mb-12 grid gap-3 rounded-3xl border border-slate-200 bg-[#F8F9FC] p-5 sm:grid-cols-2 sm:p-6">
+        <div className="editorial-reveal mb-12 grid gap-3 rounded-3xl border border-slate-200 bg-[#F8F9FC] p-5 shadow-[0_28px_50px_-35px_rgba(10,15,30,0.5)] sm:grid-cols-2 sm:p-6">
           {[
             ['Company', 'VOOO LABS — online company, serving Maharashtra. No fixed office address.'],
             ['Registration', 'Udyam Registered MSME. Non-GST.'],
             ['Billing', 'Every payment is billed properly through our own billing software.'],
             ['Project time', 'Decided after we see your project and shared clearly before work starts. No fixed-day guarantee for every project.'],
-          ].map(([k, v]) => (
-            <div key={k} className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80">
-              <p className="text-xs font-black uppercase tracking-widest text-[#5B5BD6]">{k}</p>
+          ].map(([k, v], i) => (
+            <div key={k} className="rounded-2xl border-t-4 bg-white p-4 shadow-[0_16px_30px_-22px_rgba(10,15,30,0.5)] ring-1 ring-slate-200/80 transition-transform duration-300 hover:-translate-y-0.5"
+              style={{ borderTopColor: ['#4285F4', '#5B5BD6', '#7C3AED', '#F97316'][i] }}>
+              <p className="text-xs font-black uppercase tracking-widest" style={{ color: ['#4285F4', '#5B5BD6', '#7C3AED', '#F97316'][i] }}>{k}</p>
               <p className="mt-1 text-sm font-semibold leading-relaxed text-slate-700">{v}</p>
             </div>
           ))}

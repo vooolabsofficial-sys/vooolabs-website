@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, Bot, Check, Mail, MessageCircle } from 'lucide-react';
 import { COMPANY } from '../../content/company';
 
@@ -17,18 +17,28 @@ export default function AiSearchCta() {
   const p = PROBLEMS[active];
   const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(p.msg)}`;
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  const ghostX = useTransform(scrollYProgress, [0, 1], ['3%', '-12%']);
+  const cardY = useTransform(scrollYProgress, [0, 0.45, 1], [44, 0, -18]);
+
   const mx = useMotionValue(0); const my = useMotionValue(0);
   const tiltX = useSpring(useTransform(my, [-0.5, 0.5], [5, -3]), { stiffness: 120, damping: 18 });
   const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, -4]), { stiffness: 120, damping: 18 });
 
   return (
-    <section aria-labelledby="aisearch-cta" className="relative overflow-hidden border-t border-slate-100 py-16 sm:py-20 transition-colors duration-700" style={{ background: p.soft }}>
+    <section ref={sectionRef} aria-labelledby="aisearch-cta" className="relative overflow-hidden border-t border-slate-100 py-16 sm:py-20 transition-colors duration-700" style={{ background: p.soft }}>
       <AnimatePresence mode="wait">
-        <motion.p key={p.word} aria-hidden="true" initial={reduce ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -28 }} transition={{ duration: 0.42 }}
-          className="pointer-events-none absolute -top-4 right-0 select-none text-[16vw] font-black leading-none tracking-tighter lg:text-[190px]" style={{ color: `${p.color}16` }}>{p.word}</motion.p>
+        <motion.p key={p.word} aria-hidden="true" style={reduce ? { color: `${p.color}16` } : { x: ghostX, color: `${p.color}16` }} initial={reduce ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -28 }} transition={{ duration: 0.42 }}
+          className="pointer-events-none absolute -top-4 right-0 select-none text-[16vw] font-black leading-none tracking-tighter lg:text-[190px]">{p.word}</motion.p>
       </AnimatePresence>
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-2">
-        <div>
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-2">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
           <p className="text-sm font-black uppercase tracking-widest" style={{ color: p.color }}>Start here</p>
           <h2 id="aisearch-cta" className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">Pick your problem. We will teach AI your name.</h2>
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
@@ -46,9 +56,9 @@ export default function AiSearchCta() {
             <span className="flex items-center gap-1.5"><Check size={17} style={{ color: p.color }} strokeWidth={3.2} /> Monthly honest report</span>
             <span className="flex items-center gap-1.5"><Check size={17} style={{ color: p.color }} strokeWidth={3.2} /> Accounts in your name</span>
           </p>
-        </div>
+        </motion.div>
 
-        <div style={{ perspective: 1100 }} onMouseMove={(e) => { if (reduce) return; const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }} onMouseLeave={() => { mx.set(0); my.set(0); }}>
+        <motion.div style={reduce ? { perspective: 1100 } : { perspective: 1100, y: cardY }} onMouseMove={(e) => { if (reduce) return; const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }} onMouseLeave={() => { mx.set(0); my.set(0); }}>
           <motion.div style={reduce ? undefined : { rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }} className="relative">
             <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] transition-colors duration-700" style={{ background: p.color }} />
             <div className="relative rounded-[2rem] bg-white p-6 shadow-2xl ring-1 ring-slate-100 sm:p-8">
@@ -78,7 +88,7 @@ export default function AiSearchCta() {
               </p>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

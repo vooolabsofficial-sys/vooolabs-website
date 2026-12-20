@@ -1,23 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  animate,
+  AnimatePresence,
   motion,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
-  useSpring,
+  useScroll,
   useTransform,
   type MotionValue,
 } from 'framer-motion';
 import {
+  ArrowDown,
   ArrowLeft,
-  ArrowRight,
   BadgeCheck,
   CalendarClock,
   FileBarChart2,
   Gauge,
-  Hand,
   MapPin,
   MessageCircle,
   Navigation,
@@ -31,40 +30,53 @@ import {
 } from 'lucide-react';
 import { COMPANY } from '../../content/company';
 
-const ORANGE = '#F97316';
+/**
+ * Google SEO hero — scroll hech climb slider.
+ * Drag/tab/auto nahi: scroll kela ki business Page 3 varun var chadhto,
+ * pratyek page la hold plateau, mag Page 1 var call card yeto.
+ * Fakt transform/opacity; active state fakt scene badalla tar.
+ */
 
-/* ── Business examples: query + result change together ───────────── */
-const BUSINESSES = [
+const ORANGE = '#F97316';
+const EASING = [0.22, 1, 0.36, 1] as const;
+
+const STAGES = [
   {
-    id: 'shop',
-    label: 'Shop / Showroom',
+    id: 'page3',
+    label: 'Page 3',
+    sub: 'Nobody sees you',
+    line: 'Page 3 — nobody sees you.',
+    desc: 'Your business is on Google, but so far down that customers never reach it. They call whoever comes first.',
     query: 'best electronics shop near me',
     name: 'Your Electronics Shop',
     snippet: 'TVs, fridges, washing machines — prices, offers and directions in one tap.',
     rivals: ['Another electronics shop', 'City home appliances', 'Old listing, no photos'],
+    speed: 'Slow page, left behind',
   },
   {
-    id: 'clinic',
-    label: 'Clinic / Doctor',
+    id: 'page2',
+    label: 'Page 2',
+    sub: 'Climbing up',
+    line: 'Page 2 — climbing up.',
+    desc: 'We make your pages fast and clear, service by service. Google starts trusting you and pushes you up.',
     query: 'best dentist near me',
     name: 'Your Dental Clinic',
     snippet: 'Treatments, timings and appointment booking — clear before the first call.',
     rivals: ['Another dental clinic', 'City smile centre', 'Old listing, no timings'],
+    speed: 'Getting faster…',
   },
   {
-    id: 'classes',
-    label: 'Classes / Institute',
+    id: 'page1',
+    label: 'Page 1 · #1',
+    sub: 'Seen first',
+    line: 'Page 1 — seen first, called first.',
+    desc: 'Now you are the first name customers see. The call, the WhatsApp and the visit come to you.',
     query: '12th science classes near me',
     name: 'Your Science Classes',
     snippet: 'Batches, fees and results — parents see everything before they visit.',
     rivals: ['Another coaching class', 'City science academy', 'Old listing, no fees'],
+    speed: 'Fast on every phone',
   },
-] as const;
-
-const STEPS = [
-  { label: 'Page 3', sub: 'Nobody sees you', target: 0 },
-  { label: 'Page 2', sub: 'Climbing up', target: 0.5 },
-  { label: 'Page 1 · #1', sub: 'Seen first', target: 1 },
 ] as const;
 
 const JOURNEY = [
@@ -74,35 +86,42 @@ const JOURNEY = [
   { icon: Store, label: 'New customer at your door' },
 ] as const;
 
-/* Competitor card: fades and sinks as your card passes it */
+const FACTS = [
+  { icon: CalendarClock, text: 'Takes weeks, not days' },
+  { icon: ShieldCheck, text: 'No fake #1 guarantee' },
+  { icon: FileBarChart2, text: 'Monthly honest report' },
+] as const;
+
+/* Competitor card: tumcha card var gela ki mage padto */
 function RivalCard({
-  progress,
+  climb,
   top,
   passAt,
   name,
 }: {
-  progress: MotionValue<number>;
+  climb: MotionValue<number>;
   top: number;
   passAt: number;
   name: string;
 }) {
-  const opacity = useTransform(progress, [passAt, passAt + 0.18], [1, 0.35]);
-  const y = useTransform(progress, [passAt, passAt + 0.18], [0, 14]);
-  const scale = useTransform(progress, [passAt, passAt + 0.18], [1, 0.97]);
+  const opacity = useTransform(climb, [passAt, passAt + 0.16], [1, 0.32]);
+  const y = useTransform(climb, [passAt, passAt + 0.16], [0, 12]);
+  const scale = useTransform(climb, [passAt, passAt + 0.16], [1, 0.97]);
   return (
     <motion.div
       style={{ top, opacity, y, scale }}
-      className="absolute left-0 right-0 rounded-2xl border border-slate-200 bg-white px-4 py-3"
+      className="absolute left-0 right-0 rounded-2xl border border-slate-200 bg-white px-4 py-2.5"
+      aria-hidden="true"
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="truncate text-[15px] font-semibold text-slate-500">{name}</p>
-        <span className="flex shrink-0 gap-0.5" aria-hidden="true">
+        <p className="truncate text-[14px] font-semibold text-slate-500 sm:text-[15px]">{name}</p>
+        <span className="flex shrink-0 gap-0.5">
           {[0, 1, 2, 3, 4].map((i) => (
             <Star key={i} size={12} className="fill-slate-200 text-slate-200" />
           ))}
         </span>
       </div>
-      <div className="mt-2 space-y-1.5" aria-hidden="true">
+      <div className="mt-1.5 space-y-1.5">
         <div className="h-2 w-4/5 rounded-full bg-slate-100" />
         <div className="h-2 w-3/5 rounded-full bg-slate-100" />
       </div>
@@ -110,437 +129,419 @@ function RivalCard({
   );
 }
 
-export default function GoogleSeoHero() {
-  const reduce = useReducedMotion();
-  const [biz, setBiz] = useState<(typeof BUSINESSES)[number]>(BUSINESSES[0]);
-  const [stage, setStage] = useState(0); // 0 Page 3 · 1 Page 2 · 2 Page 1
-  const [slider, setSlider] = useState(0);
-  const interacted = useRef(false);
-  const hovering = useRef(false);
-  const controls = useRef<ReturnType<typeof animate> | null>(null);
+/* Google results screen — scroll var tumcha card var chadhto */
+function ClimbScreen({
+  climb,
+  stage,
+  active,
+}: {
+  climb: MotionValue<number>;
+  stage: (typeof STAGES)[number];
+  active: number;
+}) {
+  const cardY = useTransform(climb, [0, 1], [132, 0]);
+  const cardScale = useTransform(climb, [0, 1], [0.97, 1.015]);
+  const badgeScale = useTransform(climb, [0.82, 0.94, 1], [0, 1.25, 1]);
+  const actionsOpacity = useTransform(climb, [0.74, 0.92], [0.3, 1]);
+  const speedScale = useTransform(climb, [0, 1], [0.16, 0.97]);
+  const toastOpacity = useTransform(climb, [0.84, 0.97], [0, 1]);
+  const toastY = useTransform(climb, [0.84, 0.97], [22, 0]);
+  const glowOpacity = useTransform(climb, [0, 1], [0.35, 0.9]);
 
-  const raw = useMotionValue(0);
-  const progress = useSpring(raw, { stiffness: 55, damping: 16, mass: 0.9 });
+  return (
+    <div className="relative mx-auto w-full max-w-[540px]">
+      {/* depth thar mage */}
+      <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-5 rotate-2 rounded-[28px] bg-indigo-500/20" />
+      <div aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-2.5 rotate-1 rounded-[28px] bg-orange-400/35" />
+      <motion.div
+        aria-hidden="true"
+        style={{ opacity: glowOpacity }}
+        className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-orange-300/50 blur-[70px]"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute -top-4 left-6 z-20 hidden items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[13px] font-extrabold text-slate-800 shadow-xl ring-1 ring-orange-100 lg:inline-flex"
+      >
+        <MapPin size={14} className="text-[#EA580C]" /> Near you
+      </span>
 
-  /* Your card climbs the results list */
-  const cardY = useTransform(progress, [0, 1], [192, 0]);
-  const cardScale = useTransform(progress, [0, 1], [0.96, 1.02]);
-  const cardShadow = useTransform(
-    progress,
-    [0, 1],
-    ['0 6px 18px rgba(249,115,22,0.10)', '0 24px 48px rgba(249,115,22,0.35)'],
+      <div
+        className="relative rounded-[28px] bg-white p-3.5 shadow-2xl sm:p-5 shadow-orange-900/15 ring-1 ring-orange-100 sm:p-5"
+        role="img"
+        aria-label={`Demo preview: ${stage.name} on ${stage.label} of Google for “${stage.query}”`}
+      >
+        <div className="flex items-center gap-3" aria-hidden="true">
+          <span className="flex gap-1.5">
+            <i className="h-2.5 w-2.5 rounded-full bg-slate-200" />
+            <i className="h-2.5 w-2.5 rounded-full bg-slate-200" />
+            <i className="h-2.5 w-2.5 rounded-full bg-orange-300" />
+          </span>
+          <span className="truncate rounded-full bg-slate-100 px-3.5 py-1 text-xs font-semibold text-slate-500">
+            google.com/search
+          </span>
+          <span
+            className={`ml-auto shrink-0 rounded-full px-3 py-1 text-xs font-extrabold transition-colors duration-500 ${
+              active === 2 ? 'bg-[#F97316] text-white' : 'bg-slate-100 text-slate-500'
+            }`}
+          >
+            {stage.label}
+          </span>
+        </div>
+
+        <div className="mt-3 flex items-center gap-2.5 rounded-full border-2 border-orange-200 bg-orange-50/60 px-4 py-2.5" aria-hidden="true">
+          <Search size={18} className="shrink-0 text-[#EA580C]" />
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={stage.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25, ease: EASING }}
+              className="truncate text-[15px] font-semibold text-slate-800 sm:text-base"
+            >
+              {stage.query}
+            </motion.span>
+          </AnimatePresence>
+          <span className="ml-0.5 h-5 w-[2px] shrink-0 bg-[#F97316]" />
+        </div>
+
+        {/* results ladder */}
+        <div className="relative mt-3 h-[232px] sm:h-[264px]" aria-hidden="true">
+          {stage.rivals.map((name, i) => (
+            <RivalCard key={`${stage.id}-${name}`} climb={climb} top={i * 56} passAt={[0.64, 0.4, 0.16][i]} name={name} />
+          ))}
+
+          <motion.div
+            style={{ y: cardY, scale: cardScale }}
+            className="absolute left-0 right-0 top-0 z-10 rounded-2xl border-2 border-[#F97316] bg-white px-4 py-3 shadow-[0_22px_44px_-18px_rgba(249,115,22,0.55)]"
+          >
+            <motion.span
+              style={{ scale: badgeScale }}
+              className="absolute -right-2 -top-3 flex items-center gap-1 rounded-full bg-[#F97316] px-2.5 py-1 text-xs font-black text-white shadow-lg shadow-orange-500/40"
+            >
+              <BadgeCheck size={13} /> #1
+            </motion.span>
+            <div className="flex items-center justify-between gap-3">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={stage.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25, ease: EASING }}
+                  className="truncate text-base font-extrabold text-slate-950 sm:text-lg"
+                >
+                  {stage.name}
+                </motion.p>
+              </AnimatePresence>
+              <span className="flex shrink-0 gap-0.5">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} size={13} className="fill-[#F97316] text-[#F97316]" />
+                ))}
+              </span>
+            </div>
+            <p className="mt-1 line-clamp-1 text-sm leading-snug sm:line-clamp-2 text-slate-600">{stage.snippet}</p>
+            <motion.div style={{ opacity: actionsOpacity }} className="mt-2.5 flex gap-2">
+              <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#F97316] py-2 text-sm font-extrabold text-white">
+                <Phone size={14} /> Call
+              </span>
+              <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0A0F1E] py-2 text-sm font-extrabold text-white">
+                <MessageCircle size={14} /> WhatsApp
+              </span>
+              <span className="hidden flex-1 items-center justify-center gap-1.5 rounded-full bg-orange-50 py-2 text-sm font-extrabold text-[#EA580C] ring-1 ring-orange-200 sm:inline-flex">
+                <Navigation size={14} /> Directions
+              </span>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            style={{ opacity: toastOpacity, y: toastY }}
+            className="absolute bottom-0 left-0 right-0 z-10 flex items-center gap-3 rounded-2xl bg-[#0A0F1E] px-4 py-3 text-white shadow-xl"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F97316]">
+              <MessageCircle size={19} />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-[15px] font-extrabold">New enquiry on WhatsApp</span>
+              <span className="block truncate text-sm text-slate-300">“Price and timing please” — from a Google search</span>
+            </span>
+            <span className="ml-auto hidden shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-orange-300 sm:block">
+              Just now
+            </span>
+          </motion.div>
+        </div>
+
+        <div className="mt-3 flex items-center gap-3" aria-hidden="true">
+          <Gauge size={18} className="shrink-0 text-[#EA580C]" />
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+            <motion.div
+              style={{ scaleX: speedScale, backgroundColor: ORANGE }}
+              className="h-full origin-left rounded-full"
+            />
+          </div>
+          <span className="shrink-0 text-[13px] font-bold text-slate-600 sm:text-sm">{stage.speed}</span>
+        </div>
+        <p className="mt-1.5 hidden text-right text-[11px] sm:block font-semibold uppercase tracking-wider text-slate-400">
+          Demo preview
+        </p>
+      </div>
+    </div>
   );
-  const badgeScale = useTransform(progress, [0.78, 0.92, 1], [0, 1.25, 1]);
-  const actionsOpacity = useTransform(progress, [0.72, 0.9], [0.25, 1]);
-  const speedWidth = useTransform(progress, [0, 1], ['18%', '96%']);
-  const speedColor = useTransform(progress, [0, 0.6, 1], ['#CBD5E1', '#FDBA74', ORANGE]);
-  const journeyFill = useTransform(progress, [0, 1], ['0%', '100%']);
-  const toastOpacity = useTransform(progress, [0.8, 0.95], [0, 1]);
-  const toastY = useTransform(progress, [0.8, 0.95], [24, 0]);
-  const glowOpacity = useTransform(progress, [0, 1], [0.25, 0.8]);
+}
 
-  /* Mouse parallax tilt on the 3D stage */
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const tiltX = useSpring(useTransform(my, [-0.5, 0.5], [7, -3]), { stiffness: 120, damping: 18 });
-  const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], [-13, -4]), { stiffness: 120, damping: 18 });
+function RailSegment({
+  progress,
+  index,
+  active,
+}: {
+  progress: MotionValue<number>;
+  index: number;
+  active: boolean;
+}) {
+  const fill = useTransform(progress, [index / 3, (index + 1) / 3], [0, 1]);
+  return (
+    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10" aria-hidden="true">
+      <motion.span
+        className="block h-full origin-left rounded-full transition-colors duration-500"
+        style={{ scaleX: fill, backgroundColor: active ? ORANGE : '#FDBA74' }}
+      />
+    </span>
+  );
+}
 
+export default function GoogleSeoHero() {
+  const reduce = useReducedMotion() ?? false;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
+  // Entry + exit hold: pahila scene purna dislyavarach climb suru.
+  const progress = useTransform(scrollYProgress, [0, 0.04, 0.96, 1], [0, 0, 1, 1]);
+  // Climb la pratyek page var hold plateau: Page 3 thambto, chadhto,
+  // Page 2 thambto, chadhto, Page 1 thambto.
+  const climb = useTransform(progress, [0, 0.24, 0.42, 0.58, 0.76, 1], [0, 0, 0.5, 0.5, 1, 1]);
+  const staticClimb = useMotionValue(1);
+  const ghostX = useTransform(progress, [0, 1], ['2%', '-10%']);
+
+  const [active, setActive] = useState(0);
   useMotionValueEvent(progress, 'change', (v) => {
-    setSlider(Math.round(v * 100));
-    setStage(v < 0.28 ? 0 : v < 0.78 ? 1 : 2);
+    const i = Math.min(2, Math.max(0, Math.floor(v * 3)));
+    setActive((prev) => (prev === i ? prev : i));
   });
-
-  const goTo = (target: number, slow = false) => {
-    controls.current?.stop();
-    controls.current = animate(raw, target, {
-      duration: slow ? 2.6 : 1.6,
-      ease: [0.22, 1, 0.36, 1],
-    });
-  };
-
-  /* Auto climb loop until the visitor takes over */
-  useEffect(() => {
-    if (reduce) {
-      raw.set(1);
-      return;
-    }
-    const first = setTimeout(() => {
-      if (!interacted.current) goTo(1, true);
-    }, 700);
-    const loop = setInterval(() => {
-      if (interacted.current || hovering.current) return;
-      goTo(raw.get() > 0.5 ? 0 : 1, true);
-    }, 5600);
-    return () => {
-      clearTimeout(first);
-      clearInterval(loop);
-      controls.current?.stop();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce]);
-
-  const takeOver = () => {
-    interacted.current = true;
-    controls.current?.stop();
-  };
+  const stage = STAGES[active];
 
   const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
     'Hello VOOO LABS, I want my business to show up first on Google. Please share price and time.',
   )}`;
 
-  return (
-    <section
-      className="relative overflow-hidden bg-[#FFF6ED] pt-28 pb-14 sm:pt-32"
-      aria-label="Google SEO — from Page 3 to the first call"
-    >
-      {/* dotted grid + orbs + giant word */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-[0.5]"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(249,115,22,0.16) 1.2px, transparent 1.2px)',
-          backgroundSize: '26px 26px',
-        }}
-      />
-      <motion.div
-        aria-hidden="true"
-        style={{ opacity: glowOpacity }}
-        className="absolute -right-32 top-10 h-[460px] w-[460px] rounded-full bg-orange-300/40 blur-[120px]"
-      />
-      <div aria-hidden="true" className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-indigo-200/50 blur-[100px]" />
-      <p
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-4 right-0 select-none text-[19vw] font-black leading-none tracking-tighter text-orange-500/[0.07] lg:text-[220px]"
-      >
-        PAGE 1
-      </p>
-
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+  const copy = (
+    <>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
         <Link
           to="/seo-ai"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-slate-950"
         >
           <ArrowLeft size={15} /> Back to SEO, GEO &amp; AI Hub
         </Link>
-
-        <div className="mt-8 grid items-center gap-12 lg:grid-cols-2 lg:gap-8">
-          {/* ── Left: words ─────────────────────────────────────── */}
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#EA580C] shadow-sm ring-1 ring-orange-200">
-              <Search size={14} /> Google SEO · Search
-            </span>
-            <h1 className="mt-5 text-[42px] font-black leading-[1.04] tracking-tight text-slate-950 sm:text-6xl">
-              From Page 3 to the{' '}
-              <span className="relative inline-block text-[#EA580C]">
-                first call.
-                <svg aria-hidden="true" viewBox="0 0 220 12" className="absolute -bottom-2 left-0 w-full">
-                  <path d="M3 9 C 60 2, 160 2, 217 8" fill="none" stroke={ORANGE} strokeWidth="5" strokeLinecap="round" opacity="0.45" />
-                </svg>
-              </span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
-              Customers search on Google and call the first business they see. We make your
-              website fast and clear, so Google puts <strong className="text-slate-900">you</strong> on
-              top — above competitors.
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-[#EA580C] shadow-sm ring-1 ring-orange-200">
+          <Search size={12} /> Google SEO
+        </span>
+      </div>
+      <h1 className="mt-3 text-[27px] font-black leading-[1.05] tracking-tight text-slate-950 sm:text-5xl lg:text-[48px]">
+        From Page 3 to the{' '}
+        <span className="relative inline-block text-[#EA580C]">
+          first call.
+          <svg aria-hidden="true" viewBox="0 0 220 12" className="absolute -bottom-1.5 left-0 w-full">
+            <path d="M3 9 C 60 2, 160 2, 217 8" fill="none" stroke={ORANGE} strokeWidth="5" strokeLinecap="round" opacity="0.45" />
+          </svg>
+        </span>
+      </h1>
+      <div className="mt-3 min-h-[62px] sm:mt-3 sm:min-h-[96px]">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={stage.id}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
+            transition={{ duration: 0.35, ease: EASING }}
+          >
+            <p className="text-lg font-extrabold tracking-tight text-[#EA580C] sm:text-[26px]">{stage.line}</p>
+            <p className="mt-1 max-w-xl text-[14px] leading-snug text-slate-600 sm:text-base sm:leading-relaxed">
+              {stage.desc}
             </p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </>
+  );
 
-            {/* business selector */}
-            <div className="mt-7 flex flex-wrap gap-2" role="group" aria-label="Choose your business type">
-              {BUSINESSES.map((b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  onClick={() => setBiz(b)}
-                  aria-pressed={biz.id === b.id}
-                  className={`min-h-[44px] rounded-full px-5 text-[15px] font-bold transition-all ${
-                    biz.id === b.id
-                      ? 'bg-[#0A0F1E] text-white shadow-lg'
-                      : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:ring-orange-300'
-                  }`}
-                >
-                  {b.label}
-                </button>
-              ))}
-            </div>
-
-            {/* honest chips */}
-            <ul className="mt-7 flex flex-wrap gap-2.5 text-sm font-bold text-slate-700">
-              <li className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 ring-1 ring-orange-100">
-                <CalendarClock size={15} className="text-[#EA580C]" /> Takes weeks, not days
-              </li>
-              <li className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 ring-1 ring-orange-100">
-                <ShieldCheck size={15} className="text-[#EA580C]" /> No fake #1 guarantee
-              </li>
-              <li className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 ring-1 ring-orange-100">
-                <FileBarChart2 size={15} className="text-[#EA580C]" /> Monthly honest report
-              </li>
-            </ul>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#F97316] px-7 text-base font-extrabold text-white shadow-xl shadow-orange-500/30 transition-transform hover:-translate-y-0.5"
-              >
-                <MessageCircle size={19} /> Ask price &amp; time on WhatsApp
-              </a>
-              <a
-                href="#gseo-benefit"
-                className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 text-base font-extrabold text-slate-900 ring-1 ring-slate-200 transition-transform hover:-translate-y-0.5"
-              >
-                See the benefit <ArrowRight size={17} />
-              </a>
-            </div>
-          </div>
-
-          {/* ── Right: the climb stage ──────────────────────────── */}
+  /* Stage indicators — fakt dakhavtat, click nahi; scroll pudhe neto */
+  const indicators = (
+    <div className="mt-2 grid grid-cols-3 gap-2 sm:mt-3" aria-hidden="true">
+      {STAGES.map((s, i) => {
+        const on = reduce || active === i;
+        return (
           <div
-            onMouseEnter={() => (hovering.current = true)}
-            onMouseLeave={() => {
-              hovering.current = false;
-              mx.set(0);
-              my.set(0);
-            }}
-            onMouseMove={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              mx.set((e.clientX - r.left) / r.width - 0.5);
-              my.set((e.clientY - r.top) / r.height - 0.5);
+            key={s.id}
+            className="rounded-2xl border-2 bg-white/85 px-3 py-2 transition-all duration-500 sm:py-2.5"
+            style={{
+              borderColor: on ? ORANGE : '#F1E3D3',
+              boxShadow: on ? '0 16px 32px -18px rgba(249,115,22,0.8)' : 'none',
+              transform: on && !reduce ? 'translateY(-3px)' : 'none',
+              opacity: on ? 1 : 0.65,
             }}
           >
-            <div className="relative mx-auto max-w-[520px]" style={{ perspective: 1200 }}>
-              {/* stacked layers behind */}
-              <div aria-hidden="true" className="absolute inset-0 translate-x-5 translate-y-6 rotate-2 rounded-[28px] bg-indigo-500/25" />
-              <div aria-hidden="true" className="absolute inset-0 translate-x-2.5 translate-y-3 rotate-1 rounded-[28px] bg-orange-400/35" />
+            <span className="block text-[14px] font-black leading-tight text-slate-950 sm:text-base">{s.label}</span>
+            <span className="mt-0.5 hidden text-[12px] font-bold leading-tight text-slate-500 sm:block">{s.sub}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
 
-              <motion.div
-                style={reduce ? undefined : { rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }}
-                className="relative rounded-[28px] bg-white p-5 shadow-2xl shadow-orange-900/15 ring-1 ring-orange-100 sm:p-6"
-              >
-                {/* browser bar */}
-                <div className="flex items-center gap-3">
-                  <span className="flex gap-1.5" aria-hidden="true">
-                    <i className="h-2.5 w-2.5 rounded-full bg-slate-200" />
-                    <i className="h-2.5 w-2.5 rounded-full bg-slate-200" />
-                    <i className="h-2.5 w-2.5 rounded-full bg-orange-300" />
-                  </span>
-                  <span className="truncate rounded-full bg-slate-100 px-3.5 py-1 text-xs font-semibold text-slate-500">
-                    google.com/search
-                  </span>
-                  <span
-                    className={`ml-auto shrink-0 rounded-full px-3 py-1 text-xs font-extrabold transition-colors duration-500 ${
-                      stage === 2 ? 'bg-[#F97316] text-white' : 'bg-slate-100 text-slate-500'
-                    }`}
-                  >
-                    {stage === 0 ? 'Page 3' : stage === 1 ? 'Page 2' : 'Page 1 · #1'}
-                  </span>
-                </div>
+  const actions = (
+    <div className="mt-2.5 flex flex-nowrap items-center gap-2.5 sm:mt-4 sm:gap-3">
+      <a
+        href={whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#F97316] px-5 text-[15px] whitespace-nowrap font-extrabold text-white shadow-xl shadow-orange-500/30 transition-transform hover:-translate-y-0.5 sm:min-h-[48px] sm:text-[15px]"
+      >
+        <MessageCircle size={19} /> Ask price &amp; time on WhatsApp
+      </a>
+      <a
+        href="#gseo-included"
+        className="hidden min-h-[48px] items-center gap-2 rounded-full bg-white px-5 text-[15px] whitespace-nowrap font-extrabold text-slate-900 ring-1 ring-orange-200 transition-transform hover:-translate-y-0.5 sm:inline-flex"
+      >
+        See what is included <ArrowDown size={16} />
+      </a>
+    </div>
+  );
 
-                {/* search bar */}
-                <div className="mt-4 flex items-center gap-2.5 rounded-full border-2 border-orange-200 bg-orange-50/60 px-4 py-3">
-                  <Search size={18} className="shrink-0 text-[#EA580C]" />
-                  <span key={biz.id} className="truncate text-[15px] font-semibold text-slate-800 sm:text-base">
-                    {biz.query}
-                  </span>
-                  <span aria-hidden="true" className="ml-0.5 h-5 w-[2px] shrink-0 animate-pulse bg-[#F97316]" />
-                </div>
+  const facts = (
+    <ul className="mt-3.5 hidden flex-nowrap gap-2 text-[13px] font-bold text-slate-700 lg:flex">
+      {FACTS.map((f) => (
+        <li key={f.text} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 ring-1 whitespace-nowrap ring-orange-100">
+          <f.icon size={15} className="text-[#EA580C]" /> {f.text}
+        </li>
+      ))}
+    </ul>
+  );
 
-                {/* results ladder */}
-                <div className="relative mt-4 h-[340px]" aria-label="Demo: your business climbing Google results">
-                  {biz.rivals.map((name, i) => (
-                    <RivalCard
-                      key={`${biz.id}-${name}`}
-                      progress={progress}
-                      top={i * 76}
-                      passAt={[0.62, 0.38, 0.14][i]}
-                      name={name}
-                    />
-                  ))}
+  return (
+    <section className="relative bg-[#FFF6ED] text-left" aria-label="Google SEO — from Page 3 to the first call">
+      {/* sagli mahiti screen-reader / crawler sathi */}
+      <div className="sr-only">
+        <p>
+          Customers search on Google and call the first business they see. We make your website fast
+          and clear, so Google puts you on top — above competitors.
+        </p>
+        {STAGES.map((s) => (
+          <p key={s.id}>
+            {s.line} {s.desc} Example search: {s.query}. Example business: {s.name}. {s.snippet}
+          </p>
+        ))}
+        <ul>
+          {FACTS.map((f) => (
+            <li key={f.text}>{f.text}</li>
+          ))}
+          {JOURNEY.map((j) => (
+            <li key={j.label}>{j.label}</li>
+          ))}
+        </ul>
+        <p>Demo preview. No fake #1 guarantee — Google decides. SEO takes weeks, not days.</p>
+      </div>
 
-                  {/* YOUR card */}
-                  <motion.div
-                    style={{ y: cardY, scale: cardScale, boxShadow: cardShadow }}
-                    className="absolute left-0 right-0 top-0 z-10 rounded-2xl border-2 border-[#F97316] bg-white px-4 py-3.5"
-                  >
-                    <motion.span
-                      style={{ scale: badgeScale }}
-                      className="absolute -right-2 -top-3 flex items-center gap-1 rounded-full bg-[#F97316] px-2.5 py-1 text-xs font-black text-white shadow-lg shadow-orange-500/40"
-                    >
-                      <BadgeCheck size={13} /> #1
-                    </motion.span>
-                    <div className="flex items-center justify-between gap-3">
-                      <p key={biz.id} className="truncate text-base font-extrabold text-slate-950 sm:text-lg">
-                        {biz.name}
-                      </p>
-                      <span className="flex shrink-0 gap-0.5" aria-hidden="true">
-                        {[0, 1, 2, 3, 4].map((i) => (
-                          <Star key={i} size={13} className="fill-[#F97316] text-[#F97316]" />
-                        ))}
-                      </span>
-                    </div>
-                    <p className="mt-1 line-clamp-2 text-sm leading-snug text-slate-600">{biz.snippet}</p>
-                    <motion.div style={{ opacity: actionsOpacity }} className="mt-3 flex gap-2">
-                      <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#F97316] py-2 text-sm font-extrabold text-white">
-                        <Phone size={14} /> Call
-                      </span>
-                      <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0A0F1E] py-2 text-sm font-extrabold text-white">
-                        <MessageCircle size={14} /> WhatsApp
-                      </span>
-                      <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-orange-50 py-2 text-sm font-extrabold text-[#EA580C] ring-1 ring-orange-200">
-                        <Navigation size={14} /> Directions
-                      </span>
-                    </motion.div>
-                  </motion.div>
-                  {/* enquiry toast fills the stage once you reach #1 */}
-                  <motion.div
-                    style={{ opacity: toastOpacity, y: toastY }}
-                    className="absolute bottom-0 left-0 right-0 flex items-center gap-3 rounded-2xl bg-[#0A0F1E] px-4 py-3 text-white shadow-xl"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F97316]">
-                      <MessageCircle size={19} />
+      {reduce ? (
+        <div className="relative overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pt-32">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
+            <div>
+              {copy}
+              {indicators}
+              {facts}
+              {actions}
+              <ol className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                {JOURNEY.map((j) => (
+                  <li key={j.label} className="flex flex-col items-start gap-2">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F97316] text-white shadow-md shadow-orange-500/30">
+                      <j.icon size={20} />
                     </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-[15px] font-extrabold">New enquiry on WhatsApp</span>
-                      <span className="block truncate text-sm text-slate-300">"Price and timing please" — from a Google search</span>
-                    </span>
-                    <span className="ml-auto shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-orange-300">Just now</span>
-                  </motion.div>
-                </div>
-
-                {/* speed */}
-                <div className="mt-2 flex items-center gap-3">
-                  <Gauge size={18} className="shrink-0 text-[#EA580C]" />
-                  <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-100">
-                    <motion.div style={{ width: speedWidth, backgroundColor: speedColor }} className="h-full rounded-full" />
-                  </div>
-                  <span className="shrink-0 text-sm font-bold text-slate-600">
-                    {stage === 2 ? 'Fast on every phone' : stage === 1 ? 'Getting faster…' : 'Slow page, left behind'}
-                  </span>
-                </div>
-                <p className="mt-3 text-right text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  Demo preview
-                </p>
-              </motion.div>
-
-              {/* floating chips */}
-              <motion.span
-                aria-hidden="true"
-                animate={reduce ? undefined : { y: [0, -8, 0] }}
-                transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-5 left-8 hidden items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-extrabold text-slate-800 shadow-xl ring-1 ring-orange-100 sm:inline-flex"
-              >
-                <MapPin size={15} className="text-[#EA580C]" /> Near you
-              </motion.span>
-              <motion.span
-                aria-hidden="true"
-                animate={reduce ? undefined : { y: [0, 8, 0] }}
-                transition={{ duration: 3.9, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -right-7 top-[44%] hidden items-center gap-1.5 rounded-full bg-[#0A0F1E] px-3.5 py-2 text-sm font-extrabold text-white shadow-xl sm:inline-flex"
-              >
-                <PhoneCall size={15} className="text-orange-400" /> First call is yours
-              </motion.span>
+                    <span className="text-[14px] font-bold leading-snug text-slate-800">{j.label}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
+            <ClimbScreen climb={staticClimb} stage={STAGES[2]} active={2} />
+          </div>
+        </div>
+      ) : (
+        <div ref={trackRef} className="relative h-[330dvh] lg:h-[350dvh]">
+          <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-50"
+              style={{
+                backgroundImage: 'radial-gradient(rgba(249,115,22,0.16) 1.2px, transparent 1.2px)',
+                backgroundSize: '26px 26px',
+              }}
+            />
+            <motion.p
+              aria-hidden="true"
+              style={{ x: ghostX }}
+              className="pointer-events-none absolute -top-2 right-0 select-none whitespace-nowrap text-[24vw] font-black leading-none tracking-tighter text-orange-500/[0.07] lg:text-[190px]"
+            >
+              PAGE 1
+            </motion.p>
+            <div aria-hidden="true" className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-indigo-200/50 blur-[100px]" />
 
-            {/* climb controls */}
-            <div className="mx-auto mt-7 max-w-[520px]">
-              <div className="flex items-center gap-3">
-                <Hand size={18} className="shrink-0 text-[#EA580C]" aria-hidden="true" />
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={slider}
-                  aria-label="Drag the climb from Page 3 to Page 1"
-                  onChange={(e) => {
-                    takeOver();
-                    raw.set(Number(e.target.value) / 100);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-                    e.preventDefault();
-                    takeOver();
-                    const next = Math.min(1, Math.max(0, raw.get() + (e.key === 'ArrowRight' ? 0.08 : -0.08)));
-                    raw.set(next);
-                  }}
-                  className="h-2.5 w-full cursor-grab appearance-none rounded-full bg-orange-200 accent-[#F97316] active:cursor-grabbing [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[#F97316] [&::-webkit-slider-thumb]:shadow-lg"
-                />
+            <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-[88px] pt-[86px] sm:px-6 sm:pb-24 lg:pt-[92px]">
+              <div className="grid items-center gap-3 lg:grid-cols-2 lg:gap-10">
+                <div className="min-w-0">
+                  {copy}
+                  <div className="hidden lg:block">
+                    {indicators}
+                    {facts}
+                    {actions}
+                  </div>
+                </div>
+                <ClimbScreen climb={climb} stage={stage} active={active} />
+                <div className="min-w-0 lg:hidden">
+                  {indicators}
+                  {actions}
+                </div>
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-2">
-                {STEPS.map((s, i) => (
-                  <button
-                    key={s.label}
-                    type="button"
-                    onClick={() => {
-                      interacted.current = true;
-                      goTo(s.target);
-                    }}
-                    aria-pressed={stage === i}
-                    className={`min-h-[48px] rounded-2xl px-2 py-2 text-center transition-all ${
-                      stage === i
-                        ? 'bg-[#F97316] text-white shadow-lg shadow-orange-500/30'
-                        : 'bg-white text-slate-600 ring-1 ring-orange-100 hover:ring-orange-300'
-                    }`}
-                  >
-                    <span className="block text-sm font-extrabold leading-tight">{s.label}</span>
-                    <span className={`block text-[11px] font-semibold ${stage === i ? 'text-orange-100' : 'text-slate-400'}`}>
-                      {s.sub}
-                    </span>
-                  </button>
+
+              {/* benefit journey — scroll barobar ek-ek prakat */}
+              <ol className="mt-4 hidden grid-cols-4 gap-4 lg:grid" aria-hidden="true">
+                {JOURNEY.map((j, i) => {
+                  const lit = active >= [0, 2, 2, 2][i] && (i === 0 || active === 2);
+                  return (
+                    <li key={j.label} className="flex items-center gap-3">
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl transition-all duration-500 ${
+                          lit ? 'scale-110 bg-[#F97316] text-white shadow-lg shadow-orange-500/40' : 'bg-white text-[#EA580C] ring-1 ring-orange-100'
+                        }`}
+                      >
+                        <j.icon size={20} />
+                      </span>
+                      <span className={`text-[14px] font-bold leading-snug transition-colors duration-500 ${lit ? 'text-slate-950' : 'text-slate-500'}`}>
+                        {j.label}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              <div className="mt-4 flex items-center gap-2" aria-hidden="true">
+                {STAGES.map((s, i) => (
+                  <RailSegment key={s.id} progress={progress} index={i} active={i === active} />
                 ))}
               </div>
-              <p className="mt-2.5 text-center text-xs font-semibold text-slate-400">
-                Drag the climb — watch competitors fall behind
+              <p className="mt-2 text-center text-[12px] font-semibold text-slate-500" aria-hidden="true">
+                Keep scrolling — watch your business climb to Page 1
               </p>
             </div>
           </div>
         </div>
-
-        {/* ── Benefit strip ─────────────────────────────────────── */}
-        <div id="gseo-benefit" className="mt-14 scroll-mt-28 rounded-[28px] bg-white p-6 shadow-xl shadow-orange-900/5 ring-1 ring-orange-100 sm:p-8">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C]">
-                What happens next · The benefit
-              </p>
-              <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-                More calls. More people at your door.
-              </h2>
-            </div>
-            <p className="max-w-sm text-[15px] leading-relaxed text-slate-600">
-              Seen first means chosen first — the call, the WhatsApp and the visit come to you,
-              not to the competitor below.
-            </p>
-          </div>
-
-          <div className="relative mt-8">
-            <div aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-1 rounded-full bg-orange-100 sm:block" />
-            <motion.div
-              aria-hidden="true"
-              style={{ width: journeyFill }}
-              className="absolute left-0 top-6 hidden h-1 rounded-full bg-[#F97316] sm:block"
-            />
-            <ol className="relative grid grid-cols-2 gap-5 sm:grid-cols-4">
-              {JOURNEY.map((j, i) => {
-                const lit = slider >= [0, 45, 75, 95][i];
-                return (
-                  <li key={j.label} className="flex flex-col items-start gap-2.5">
-                    <span
-                      className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-md transition-all duration-500 ${
-                        lit ? 'scale-110 bg-[#F97316] text-white shadow-orange-500/40' : 'bg-orange-50 text-[#EA580C] ring-1 ring-orange-100'
-                      }`}
-                    >
-                      <j.icon size={21} />
-                    </span>
-                    <span className={`text-[15px] font-bold leading-snug ${lit ? 'text-slate-950' : 'text-slate-500'}`}>
-                      {j.label}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </div>
-      </div>
+      )}
     </section>
   );
 }

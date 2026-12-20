@@ -10,6 +10,7 @@ export default function NotFoundPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -29,7 +30,7 @@ export default function NotFoundPage() {
   }, []);
 
   return (
-    <div className="page-wrap bg-white min-h-[85vh] text-slate-900 relative overflow-hidden flex flex-col justify-between">
+    <div className="page-wrap bg-white min-h-[85vh] text-slate-900 relative overflow-x-clip flex flex-col justify-between">
       
       {/* 2PX STUDIO ACCENT PROGRESS LINE */}
       <div 
@@ -48,15 +49,27 @@ export default function NotFoundPage() {
       />
 
       {/* AMBIENT STUDIO GLOW */}
-      <div 
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] rounded-full bg-blue-500/[0.04] blur-[140px] pointer-events-none z-0" 
-        aria-hidden="true" 
+      <div
+        className="absolute inset-x-0 top-0 h-[520px] pointer-events-none z-0"
+        style={{ background: 'radial-gradient(560px circle at 50% 12%, rgba(66,133,244,0.08), transparent 70%)' }}
+        aria-hidden="true"
       />
 
-      <div 
+      <div
         ref={containerRef}
-        className="relative z-10 max-w-4xl mx-auto px-6 pt-36 pb-28 text-left w-full my-auto"
+        className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 pt-32 sm:pt-36 pb-20 sm:pb-28 text-left w-full my-auto"
       >
+        {/* MOTHA VOOO LABS GHOST */}
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-16 -translate-x-1/2 select-none whitespace-nowrap text-[15vw] font-black leading-none tracking-tighter text-slate-900/[0.05] sm:top-10">
+          VOOO LABS
+        </div>
+
+        {/* DEPTH CARD */}
+        <div className="relative">
+          <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rotate-[1.6deg] rounded-[2rem] bg-[#4285F4]/15" />
+          <div aria-hidden="true" className="absolute inset-0 -translate-x-3 translate-y-2 -rotate-[1.2deg] rounded-[2rem] bg-[#F97316]/10 ring-1 ring-slate-200/70" />
+          <div className="relative rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_40px_75px_-35px_rgba(10,15,30,0.45)] sm:p-10">
+
         {/* EYEBROW & TELEMETRY */}
         <div className="notfound-reveal flex items-center gap-2 mb-4">
           <span className="w-2 h-2 rounded-full bg-[#4285F4] animate-pulse" />
@@ -119,7 +132,7 @@ export default function NotFoundPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Link
               to="/services"
-              className="group p-4 rounded-xl border border-slate-200/80 bg-[#F8F9FC] hover:bg-white hover:border-slate-300 transition-all flex flex-col justify-between"
+              className="group p-4 rounded-xl border border-slate-200/80 bg-[#F8F9FC] shadow-[0_14px_28px_-20px_rgba(10,15,30,0.5)] hover:bg-white hover:border-slate-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-22px_rgba(10,15,30,0.55)] transition-[transform,box-shadow,background-color,border-color] duration-300 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="font-mono text-[11px] text-blue-600 font-semibold">01 · SERVICES</span>
@@ -133,7 +146,7 @@ export default function NotFoundPage() {
 
             <Link
               to="/seo-ai"
-              className="group p-4 rounded-xl border border-slate-200/80 bg-[#F8F9FC] hover:bg-white hover:border-slate-300 transition-all flex flex-col justify-between"
+              className="group p-4 rounded-xl border border-slate-200/80 bg-[#F8F9FC] shadow-[0_14px_28px_-20px_rgba(10,15,30,0.5)] hover:bg-white hover:border-slate-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-22px_rgba(10,15,30,0.55)] transition-[transform,box-shadow,background-color,border-color] duration-300 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="font-mono text-[11px] text-purple-600 font-semibold">02 · GOOGLE & AI</span>
@@ -147,7 +160,7 @@ export default function NotFoundPage() {
 
             <Link
               to="/about"
-              className="group p-4 rounded-xl border border-slate-200/80 bg-[#F8F9FC] hover:bg-white hover:border-slate-300 transition-all flex flex-col justify-between"
+              className="group p-4 rounded-xl border border-slate-200/80 bg-[#F8F9FC] shadow-[0_14px_28px_-20px_rgba(10,15,30,0.5)] hover:bg-white hover:border-slate-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-22px_rgba(10,15,30,0.55)] transition-[transform,box-shadow,background-color,border-color] duration-300 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="font-mono text-[11px] text-orange-600 font-semibold">03 · COMPANY</span>
@@ -170,6 +183,8 @@ export default function NotFoundPage() {
           <span>Email: {COMPANY.email}</span>
         </div>
 
+          </div>
+        </div>
       </div>
 
     </div>

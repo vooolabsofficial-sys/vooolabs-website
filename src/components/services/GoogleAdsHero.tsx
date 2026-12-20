@@ -1,575 +1,389 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  animate,
+  AnimatePresence,
   motion,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
-  useSpring,
+  useScroll,
   useTransform,
+  type MotionValue,
 } from 'framer-motion';
 import {
   ArrowLeft,
-  ArrowRight,
-  BadgeCheck,
-  CalendarClock,
-  Hand,
+  Check,
+  Megaphone,
   MessageCircle,
-  MousePointerClick,
   Pause,
-  PhoneCall,
+  Phone,
   Play,
   Search,
   ShieldCheck,
-  Sparkles,
-  Wallet,
   Zap,
 } from 'lucide-react';
 import { COMPANY } from '../../content/company';
 
-const NAVY = '#0A0F1E';
+/**
+ * Google Ads hero — scroll journey.
+ * No budget drag slider, no business tabs, no auto-advance: page scroll runs
+ * budget example → ad shows → fast page → WhatsApp. Each scene holds fully
+ * readable before the next. Pause is a real demo action and stays a button.
+ * Budget figures are examples only — no call guarantee, ever.
+ * Transform/opacity only; state changes only when the scene changes.
+ */
+
 const ORANGE = '#F97316';
+const DEEP = '#C2410C';
+const NAVY = '#0A0F1E';
+const EASING = [0.22, 1, 0.36, 1] as const;
+const N = 4;
 
-/* ── Business examples: search, ad, page and enquiry change together ── */
-const BUSINESSES = [
+const SCENES = [
   {
-    id: 'shop',
-    label: 'Shop / Showroom',
-    query: 'best electronics shop near me',
-    adTitle: 'Your Electronics Shop — TVs, Fridges, ACs',
-    adLine: 'Clear prices. Home delivery. Call or WhatsApp now.',
-    pageTitle: 'TVs & Fridges',
-    pageLine: 'Prices, offers and delivery — on one fast page.',
-    enquiry: 'Hi, I want a price for a 43-inch TV.',
+    id: 'budget',
+    title: '1 · You set the daily limit',
+    desc: 'Example only: many businesses test with ₹500 a day. Your limit, your account — pause anytime and spend stops fully.',
   },
   {
-    id: 'clinic',
-    label: 'Clinic / Doctor',
-    query: 'dentist near me appointment',
-    adTitle: 'Your Dental Clinic — Book an Appointment',
-    adLine: 'Experienced doctor. Clear charges. Same-day slots.',
-    pageTitle: 'Book a Visit',
-    pageLine: 'Treatments, timings and fees — no confusion.',
-    enquiry: 'Hi, I want an appointment tomorrow.',
+    id: 'ad',
+    title: '2 · Your ad can show from day one',
+    desc: 'When a ready customer searches for your work, your ad appears with a Call button right inside it.',
   },
   {
-    id: 'classes',
-    label: 'Classes / Institute',
-    query: 'maths classes near me admission',
-    adTitle: 'Your Classes — Admissions Open',
-    adLine: 'Small batches. Free demo class. Talk to us today.',
-    pageTitle: 'Admissions Open',
-    pageLine: 'Batches, fees and demo class — in one tap.',
-    enquiry: 'Hi, I want details of the demo class.',
+    id: 'page',
+    title: '3 · A fast page, not a slow website',
+    desc: 'The ad opens a fast page made for that one service. WhatsApp and Call stay one tap away.',
+  },
+  {
+    id: 'whatsapp',
+    title: '4 · The enquiry lands on WhatsApp',
+    desc: 'Every call and message from the ad is counted, so you know what your money brought. No fake numbers.',
   },
 ] as const;
 
-/* Budget is set by the owner — these are examples, never a promise */
-const BUDGETS = [
-  { amount: 300, label: 'Small test', note: 'Start small, learn what works.', reach: 0.35 },
-  { amount: 500, label: 'Steady', note: 'A steady flow of ready customers.', reach: 0.65 },
-  { amount: 1000, label: 'Push harder', note: 'More reach when you want more calls.', reach: 1 },
-] as const;
+function RailSegment({ progress, index, active }: { progress: MotionValue<number>; index: number; active: boolean }) {
+  const fill = useTransform(progress, [index / N, (index + 1) / N], [0, 1]);
+  return (
+    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10" aria-hidden="true">
+      <motion.span
+        className="block h-full origin-left rounded-full transition-colors duration-500"
+        style={{ scaleX: fill, backgroundColor: active ? ORANGE : '#FED7AA' }}
+      />
+    </span>
+  );
+}
 
-const STEPS = [
-  { label: 'Ad shows first', target: 0 },
-  { label: 'Fast page opens', target: 0.55 },
-  { label: 'Customer messages', target: 1 },
-] as const;
-
-const JOURNEY = [
-  { icon: Search, label: 'Customer searches on Google' },
-  { icon: Sparkles, label: 'Your ad shows on top' },
-  { icon: Zap, label: 'Fast page opens in one tap' },
-  { icon: PhoneCall, label: 'Call or WhatsApp comes to you' },
-] as const;
-
-export default function GoogleAdsHero() {
-  const reduce = useReducedMotion();
-  const [biz, setBiz] = useState<(typeof BUSINESSES)[number]>(BUSINESSES[0]);
-  const [budget, setBudget] = useState<(typeof BUDGETS)[number]>(BUDGETS[1]);
-  const [paused, setPaused] = useState(false);
-  const [stage, setStage] = useState(0);
-  const [slider, setSlider] = useState(0);
-  const interacted = useRef(false);
-  const hovering = useRef(false);
-  const pausedRef = useRef(false);
-  const controls = useRef<ReturnType<typeof animate> | null>(null);
-
-  const raw = useMotionValue(0);
-  const progress = useSpring(raw, { stiffness: 55, damping: 16, mass: 0.9 });
-
-  /* Ad card lifts, fast page slides over, WhatsApp enquiry pops */
-  const adY = useTransform(progress, [0, 0.4], [0, -14]);
-  const adScale = useTransform(progress, [0, 0.35, 0.55], [1, 1.03, 0.97]);
-  const pageX = useTransform(progress, [0.3, 0.62], ['108%', '0%']);
-  const pageRotate = useTransform(progress, [0.3, 0.62], [5, 0]);
-  const speedFill = useTransform(progress, [0.35, 0.7], ['8%', '100%']);
-  const toastOpacity = useTransform(progress, [0.78, 0.95], [0, 1]);
-  const toastY = useTransform(progress, [0.78, 0.95], [26, 0]);
-  const clickScale = useTransform(progress, [0.28, 0.4, 0.52], [0, 1.25, 1]);
-  const journeyFill = useTransform(progress, [0, 1], ['0%', '100%']);
-  const glowOpacity = useTransform(progress, [0, 1], [0.35, 0.9]);
-
-  /* Mouse parallax tilt on the 3D stage */
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const tiltX = useSpring(useTransform(my, [-0.5, 0.5], [8, -2]), { stiffness: 120, damping: 18 });
-  const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], [-14, -4]), { stiffness: 120, damping: 18 });
-
-  useMotionValueEvent(progress, 'change', (v) => {
-    setSlider(Math.round(v * 100));
-    setStage(v < 0.3 ? 0 : v < 0.8 ? 1 : 2);
-  });
-
-  const goTo = (target: number, slow = false) => {
-    controls.current?.stop();
-    controls.current = animate(raw, target, {
-      duration: slow ? 2.8 : 1.6,
-      ease: [0.22, 1, 0.36, 1],
-    });
-  };
-
-  /* Auto journey loop until the visitor takes over or pauses the ad */
-  useEffect(() => {
-    if (reduce) {
-      raw.set(1);
-      return;
-    }
-    const first = setTimeout(() => {
-      if (!interacted.current && !pausedRef.current) goTo(1, true);
-    }, 700);
-    const loop = setInterval(() => {
-      if (interacted.current || hovering.current || pausedRef.current) return;
-      goTo(raw.get() > 0.5 ? 0 : 1, true);
-    }, 6000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(loop);
-      controls.current?.stop();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce]);
-
-  const takeOver = () => {
-    interacted.current = true;
-    controls.current?.stop();
-  };
-
-  const togglePause = () => {
-    const next = !paused;
-    setPaused(next);
-    pausedRef.current = next;
-    if (next) {
-      controls.current?.stop();
-      interacted.current = true;
-    } else {
-      interacted.current = false;
-      goTo(1, true);
-    }
-  };
-
-  const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
-    'Hello VOOO LABS, I want Google Ads that bring ads showing from day one, with the budget in my control. Please share price and time.',
-  )}`;
+/* ── The stage: budget card, ad, fast page and WhatsApp stack on scroll ── */
+function AdsStage({ progress, paused, active }: { progress: MotionValue<number>; paused: boolean; active: number }) {
+  // Scene holds: budget bar fills in scene 1, ad rises in 2, page in 3, chat in 4.
+  const barScale = useTransform(progress, [0.04, 0.2], [0.08, 1]);
+  const budgetY = useTransform(progress, [0.26, 0.36], [0, -14]);
+  const budgetScale = useTransform(progress, [0.26, 0.36], [1, 0.96]);
+  const adY = useTransform(progress, [0.3, 0.42, 0.54, 0.62], [90, 0, 0, -16]);
+  const adOpacity = useTransform(progress, [0.3, 0.38], [0, 1]);
+  const adScale = useTransform(progress, [0.54, 0.62], [1, 0.96]);
+  const pageY = useTransform(progress, [0.56, 0.68, 0.8, 0.87], [110, 0, 0, -14]);
+  const pageOpacity = useTransform(progress, [0.56, 0.64], [0, 1]);
+  const chatY = useTransform(progress, [0.82, 0.92], [80, 0]);
+  const chatOpacity = useTransform(progress, [0.82, 0.9], [0, 1]);
 
   return (
-    <section
-      className="relative overflow-hidden bg-[#FFF6EE] pt-28 pb-14 sm:pt-32"
-      aria-label="Google Ads — ads showing from day one, budget in your hands"
+    <div
+      className="relative h-full overflow-hidden rounded-[28px] border border-orange-200 bg-gradient-to-br from-[#FFF1E6] via-[#FFF8F1] to-white shadow-[0_40px_70px_-32px_rgba(249,115,22,0.65)]"
+      role="img"
+      aria-label="Demo: an example daily budget of 500 rupees, your ad on Google, a fast landing page, and the enquiry arriving on WhatsApp."
     >
-      {/* dotted grid + orbs + giant word */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-[0.5]"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(249,115,22,0.18) 1.2px, transparent 1.2px)',
-          backgroundSize: '26px 26px',
-        }}
+        className="pointer-events-none absolute inset-0"
+        style={{ background: `radial-gradient(520px circle at 85% 10%, ${ORANGE}26, transparent 60%), radial-gradient(420px circle at 8% 95%, ${ORANGE}1A, transparent 60%)` }}
       />
+      <span className="absolute right-4 top-4 z-30 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-slate-500 sm:right-5 sm:top-5">
+        Demo · Example only
+      </span>
+
+      {/* budget example */}
       <motion.div
-        aria-hidden="true"
-        style={{ opacity: glowOpacity }}
-        className="absolute -right-32 top-10 h-[460px] w-[460px] rounded-full bg-orange-300/40 blur-[120px]"
-      />
-      <div aria-hidden="true" className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-indigo-200/50 blur-[100px]" />
-      <p
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-4 right-0 select-none text-[19vw] font-black leading-none tracking-tighter text-orange-500/[0.08] lg:text-[220px]"
+        style={{ y: budgetY, scale: budgetScale }}
+        className={`absolute inset-x-4 top-4 rounded-3xl bg-white p-4 shadow-[0_26px_48px_-24px_rgba(10,15,30,0.45)] ring-2 transition-shadow duration-500 sm:inset-x-6 sm:top-6 sm:p-5 ${
+          active === 0 ? 'ring-[#F97316]' : 'ring-transparent'
+        }`}
       >
-        DAY ONE
-      </p>
-
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <Link
-          to="/seo-ai"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-slate-950"
-        >
-          <ArrowLeft size={15} /> Back to SEO, GEO &amp; AI
-        </Link>
-
-        <div className="mt-8 grid items-center gap-12 lg:grid-cols-2">
-          {/* ── Left: words + budget control ─────────────────────── */}
+        <div className="flex items-end justify-between gap-3">
           <div>
-            <span
-              className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-bold text-white shadow-lg"
-              style={{ background: NAVY, boxShadow: '0 10px 24px rgba(10,15,30,0.35)' }}
-            >
-              <Sparkles size={15} style={{ color: ORANGE }} /> Google Ads
-            </span>
-            <h1 className="mt-5 text-[42px] font-black leading-[1.04] tracking-tight text-slate-950 sm:text-6xl">
-              Ads can show from day one.{' '}
-              <span style={{ color: ORANGE }}>Budget in your hands.</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
-              Your ad shows on top of Google, opens a fast page made for that
-              search, and the customer calls or messages you on WhatsApp.
-              You set the daily budget — and you can pause any time.
+            <p className="text-[11px] font-black uppercase tracking-widest" style={{ color: DEEP }}>
+              Daily limit · Example
             </p>
-
-            {/* Budget slider: the owner decides the spend */}
-            <div className="mt-7 max-w-xl rounded-3xl bg-white p-5 shadow-xl ring-1 ring-orange-100">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-sm font-black uppercase tracking-wide text-slate-500">
-                  <Wallet size={16} style={{ color: ORANGE }} /> Your daily budget
-                </span>
-                <span className="text-2xl font-black tracking-tight text-slate-950" aria-live="polite">
-                  ₹{budget.amount}
-                  <span className="text-sm font-bold text-slate-500"> / day</span>
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={2}
-                step={1}
-                value={BUDGETS.indexOf(budget)}
-                aria-label="Choose an example daily ad budget"
-                onChange={(e) => setBudget(BUDGETS[Number(e.target.value)])}
-                className="mt-3 w-full accent-[#F97316]"
-              />
-              <div className="mt-1 flex justify-between text-[13px] font-bold text-slate-500">
-                {BUDGETS.map((b) => (
-                  <span key={b.amount} className={b.amount === budget.amount ? 'text-slate-950' : undefined}>
-                    ₹{b.amount} · {b.label}
-                  </span>
-                ))}
-              </div>
-              <div aria-hidden="true" className="mt-3.5 h-2.5 overflow-hidden rounded-full bg-orange-100">
-                <motion.div
-                  animate={{ width: `${budget.reach * 100}%` }}
-                  transition={{ type: 'spring', stiffness: 90, damping: 20 }}
-                  className="h-full rounded-full"
-                  style={{ background: `linear-gradient(90deg, ${NAVY}, ${ORANGE})` }}
-                />
-              </div>
-              <p className="mt-2.5 text-[15px] font-medium text-slate-600" aria-live="polite">
-                <strong className="text-slate-900">{budget.label}.</strong> {budget.note}{' '}
-                <span className="text-slate-500">Example only — you decide the amount.</span>
-              </p>
-              <button
-                type="button"
-                onClick={togglePause}
-                aria-pressed={paused}
-                className={`mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 ${
-                  paused ? 'bg-emerald-600' : ''
-                }`}
-                style={paused ? undefined : { background: NAVY, boxShadow: '0 12px 24px rgba(10,15,30,0.35)' }}
-              >
-                {paused ? <Play size={16} /> : <Pause size={16} />}
-                {paused ? 'Start the ad again' : 'Pause the ad'}
-              </button>
-              <span className="ml-3 text-sm font-semibold text-slate-500" aria-live="polite">
-                {paused ? 'Paused — spend stops fully.' : 'Running — pause any time.'}
-              </span>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              {BUSINESSES.map((b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  onClick={() => setBiz(b)}
-                  aria-pressed={biz.id === b.id}
-                  className={`rounded-full px-4 py-2 text-sm font-bold transition-all ${
-                    biz.id === b.id
-                      ? 'bg-slate-950 text-white shadow-lg'
-                      : 'bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 hover:text-slate-950'
-                  }`}
-                >
-                  {b.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-base font-bold text-white shadow-xl transition-transform hover:-translate-y-0.5"
-                style={{ background: ORANGE, boxShadow: '0 16px 32px rgba(249,115,22,0.4)' }}
-              >
-                Ask price &amp; time on WhatsApp <ArrowRight size={18} />
-              </a>
-              <a
-                href="#ads-benefit"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-base font-bold text-slate-900 shadow-lg ring-1 ring-slate-200 transition-transform hover:-translate-y-0.5"
-              >
-                See the benefit
-              </a>
-            </div>
-
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold text-slate-700">
-              <li className="inline-flex items-center gap-1.5">
-                <CalendarClock size={17} style={{ color: ORANGE }} /> Can show from day one
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <ShieldCheck size={17} style={{ color: ORANGE }} /> Honest spend, no fake promise
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <BadgeCheck size={17} style={{ color: ORANGE }} /> Ad account in your name
-              </li>
-            </ul>
+            <p className="mt-1 text-3xl font-black leading-none text-slate-950 sm:text-4xl">
+              ₹500<span className="text-base font-bold text-slate-500"> / day</span>
+            </p>
           </div>
-
-          {/* ── Right: ad → fast page → WhatsApp stage ───────────── */}
-          <div
-            onMouseEnter={() => {
-              hovering.current = true;
-            }}
-            onMouseLeave={() => {
-              hovering.current = false;
-              mx.set(0);
-              my.set(0);
-            }}
-            onMouseMove={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              mx.set((e.clientX - r.left) / r.width - 0.5);
-              my.set((e.clientY - r.top) / r.height - 0.5);
-            }}
-            style={{ perspective: 1200 }}
+          <span
+            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-black text-white transition-colors duration-300"
+            style={{ background: paused ? NAVY : '#16A34A' }}
           >
-            <motion.div
-              style={{ rotateX: reduce ? 0 : tiltX, rotateY: reduce ? 0 : tiltY, transformStyle: 'preserve-3d' }}
-              className="relative mx-auto max-w-[560px]"
-            >
-              <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-5 rounded-[28px] bg-orange-500/25" />
-              <div aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-2.5 rounded-[28px] bg-indigo-500/20" />
+            {paused ? <Pause size={13} /> : <Play size={13} />}
+            {paused ? 'Paused' : 'Running'}
+          </span>
+        </div>
+        <div className="mt-3 h-3 overflow-hidden rounded-full bg-orange-100" aria-hidden="true">
+          <motion.div
+            className="h-full origin-left rounded-full"
+            style={{ scaleX: barScale, background: `linear-gradient(90deg, ${ORANGE}, #FB923C)` }}
+          />
+        </div>
+        <p className="mt-2 flex items-center gap-1.5 text-[13px] font-bold text-slate-500">
+          <ShieldCheck size={14} style={{ color: ORANGE }} />
+          {paused ? 'Spend stopped fully. Resume when you are ready.' : 'You set the limit. Pause anytime — spend stops fully.'}
+        </p>
+      </motion.div>
 
-              <div className="relative overflow-hidden rounded-[28px] bg-white pb-5 shadow-2xl ring-1 ring-orange-100">
-                {/* search bar */}
-                <div className="relative z-20 mx-4 mt-4 flex items-center gap-2.5 rounded-full bg-white px-4 py-3 shadow-lg ring-1 ring-slate-100">
-                  <Search size={18} className="shrink-0" style={{ color: ORANGE }} />
-                  <span className="truncate text-[15px] font-semibold text-slate-800">{biz.query}</span>
-                  <span className="ml-auto shrink-0 rounded-full bg-orange-50 px-2.5 py-1 text-[11px] font-black uppercase tracking-wide" style={{ color: ORANGE }}>
-                    Demo preview
-                  </span>
-                </div>
+      {/* the ad */}
+      <motion.div
+        style={{ y: adY, opacity: adOpacity, scale: adScale }}
+        className="absolute inset-x-4 top-[38%] rounded-3xl bg-white p-4 shadow-[0_30px_55px_-24px_rgba(10,15,30,0.5)] ring-1 ring-orange-100 sm:left-6 sm:right-32 sm:top-[35%] sm:p-5"
+      >
+        <p className="flex items-center gap-2 text-[12px] font-bold text-slate-500">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full text-white" style={{ background: ORANGE }}>
+            <Megaphone size={13} />
+          </span>
+          Sponsored · Your Business
+          <Search size={14} className="ml-auto text-slate-300" />
+        </p>
+        <p className="mt-2 text-lg font-black leading-snug text-slate-950 sm:text-xl">
+          Your Service — Call for Price &amp; Time
+        </p>
+        <p className="mt-1 hidden text-sm font-semibold text-slate-500 sm:block">
+          Clear work, clear charges. Ads can show from day one.
+        </p>
+        <div className="mt-3 flex gap-2 text-sm font-black">
+          <span className="flex items-center gap-1.5 rounded-full px-4 py-2 text-white" style={{ background: ORANGE }}>
+            <Phone size={14} /> Call now
+          </span>
+          <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-4 py-2 text-slate-800">
+            <Zap size={14} style={{ color: ORANGE }} /> Fast page
+          </span>
+        </div>
+      </motion.div>
 
-                <div className="relative mx-4 mt-4 h-[330px] sm:h-[350px]">
-                  {/* competitor results behind */}
-                  <div aria-hidden="true" className="absolute inset-x-0 top-[196px] space-y-2.5 opacity-45">
-                    {[0, 1].map((i) => (
-                      <div key={i} className="rounded-2xl bg-slate-50 p-3.5 ring-1 ring-slate-100">
-                        <div className="h-2.5 w-2/5 rounded-full bg-slate-300" />
-                        <div className="mt-2 h-2.5 w-4/5 rounded-full bg-slate-200" />
-                        <div className="mt-2 h-2.5 w-3/5 rounded-full bg-slate-200" />
-                      </div>
-                    ))}
-                  </div>
+      {/* fast landing page */}
+      <motion.div
+        style={{ y: pageY, opacity: pageOpacity }}
+        className="absolute inset-x-4 bottom-4 rounded-3xl bg-white p-4 shadow-[0_30px_55px_-24px_rgba(10,15,30,0.5)] ring-1 ring-orange-100 sm:bottom-6 sm:left-6 sm:right-28 sm:p-5"
+      >
+        <p className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest" style={{ color: DEEP }}>
+          <Zap size={14} /> Fast page · One service
+        </p>
+        <div className="mt-2.5 space-y-2" aria-hidden="true">
+          <div className="h-3 w-3/4 rounded-full bg-slate-900/85" />
+          <div className="h-2.5 w-1/2 rounded-full bg-slate-200" />
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2 text-sm font-black">
+          <span className="flex items-center justify-center gap-1.5 rounded-full bg-[#16A34A] py-2.5 text-white">
+            <MessageCircle size={15} /> WhatsApp
+          </span>
+          <span className="flex items-center justify-center gap-1.5 rounded-full bg-slate-100 py-2.5 text-slate-800">
+            <Phone size={15} /> Call
+          </span>
+        </div>
+      </motion.div>
 
-                  {/* your ad, on top */}
-                  <motion.div
-                    style={{ y: adY, scale: adScale }}
-                    className={`absolute inset-x-0 top-0 z-10 rounded-3xl p-5 text-white shadow-2xl transition-[filter] duration-500 ${
-                      paused ? 'grayscale' : ''
-                    }`}
-                    aria-label="Demo Google ad for your business"
-                  >
-                    <div
-                      className="absolute inset-0 rounded-3xl"
-                      style={{ background: `linear-gradient(135deg, ${NAVY} 55%, #3B2A5E)` }}
-                      aria-hidden="true"
-                    />
-                    <div className="relative">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="rounded-md px-2 py-0.5 text-[11px] font-black uppercase tracking-widest text-white"
-                          style={{ background: ORANGE }}
-                        >
-                          Sponsored
-                        </span>
-                        <span className="text-[13px] font-semibold text-slate-300">yourbusiness.in</span>
-                        <span
-                          className="ml-auto inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-black uppercase tracking-wide text-white"
-                          style={{ background: paused ? '#64748B' : '#059669' }}
-                          aria-live="polite"
-                        >
-                          {paused ? <Pause size={11} /> : <Play size={11} />}
-                          {paused ? 'Paused' : 'Live'}
-                        </span>
-                      </div>
-                      <p className="mt-3 text-xl font-black leading-snug sm:text-[22px]">{biz.adTitle}</p>
-                      <p className="mt-1.5 text-[15px] font-medium leading-relaxed text-slate-300">{biz.adLine}</p>
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-white" style={{ background: ORANGE }}>
-                          <PhoneCall size={15} /> Call now
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white">
-                          <MessageCircle size={15} /> WhatsApp
-                        </span>
-                      </div>
-                    </div>
-                    {/* click pulse */}
-                    <motion.span
-                      aria-hidden="true"
-                      style={{ scale: clickScale }}
-                      className="absolute -bottom-4 right-8 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-xl ring-1 ring-orange-100"
-                    >
-                      <MousePointerClick size={20} style={{ color: ORANGE }} />
-                    </motion.span>
-                  </motion.div>
+      {/* WhatsApp enquiry */}
+      <motion.div
+        style={{ y: chatY, opacity: chatOpacity }}
+        className="absolute bottom-[29%] right-3 z-20 w-[80%] max-w-[330px] rounded-3xl rounded-br-md bg-[#E7F6EC] p-4 shadow-[0_30px_55px_-22px_rgba(22,163,74,0.65)] ring-1 ring-green-200 sm:bottom-[33%] sm:right-6 sm:w-[64%]"
+      >
+        <p className="text-[11px] font-black uppercase tracking-widest text-green-700">New enquiry · From your ad</p>
+        <p className="mt-1.5 font-bold leading-snug text-slate-800">
+          “Hello, I saw your ad. Please share price and time.”
+        </p>
+        <p className="mt-2 flex items-center gap-1.5 text-[12px] font-black text-green-700">
+          <Check size={14} strokeWidth={3.4} /> Counted in your report
+        </p>
+      </motion.div>
 
-                  {/* fast landing page slides over */}
-                  <motion.div
-                    style={{ x: pageX, rotate: pageRotate }}
-                    className="absolute inset-x-3 top-[92px] z-20 rounded-3xl bg-white p-5 shadow-2xl ring-1 ring-orange-100 sm:inset-x-8"
-                    aria-label="Demo fast landing page"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="truncate text-lg font-black text-slate-950">{biz.pageTitle}</p>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1 text-[11px] font-black uppercase tracking-wide" style={{ color: ORANGE }}>
-                        <Zap size={12} /> Fast page
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[15px] font-medium leading-relaxed text-slate-600">{biz.pageLine}</p>
-                    <div aria-hidden="true" className="mt-3.5 h-2 overflow-hidden rounded-full bg-orange-100">
-                      <motion.div style={{ width: speedFill, background: ORANGE }} className="h-full rounded-full" />
-                    </div>
-                    <p className="mt-1.5 text-[13px] font-bold text-slate-500">Opens fast on every phone — no waiting, no confusion.</p>
-                    <div className="mt-3.5 grid grid-cols-2 gap-2">
-                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full py-2.5 text-sm font-bold text-white" style={{ background: NAVY }}>
-                        <PhoneCall size={15} /> Call
-                      </span>
-                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-600 py-2.5 text-sm font-bold text-white">
-                        <MessageCircle size={15} /> WhatsApp
-                      </span>
-                    </div>
-                  </motion.div>
+      {/* paused overlay */}
+      <AnimatePresence>
+        {paused && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center bg-white/55"
+            aria-hidden="true"
+          >
+            <span className="flex items-center gap-2 rounded-full bg-[#0A0F1E] px-5 py-3 text-base font-black text-white shadow-2xl">
+              <Pause size={18} /> Paused — spend stopped
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
-                  {/* WhatsApp enquiry toast */}
-                  <motion.div
-                    style={{ opacity: toastOpacity, y: toastY }}
-                    className="absolute bottom-0 left-0 z-30 flex max-w-[calc(100%-1rem)] items-center gap-2.5 rounded-2xl bg-slate-950 px-4 py-3 text-white shadow-2xl"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500">
-                      <MessageCircle size={17} />
-                    </span>
-                    <span className="text-sm font-bold leading-tight">
-                      New WhatsApp enquiry
-                      <span className="block truncate text-xs font-medium text-slate-300">“{biz.enquiry}”</span>
-                    </span>
-                  </motion.div>
-                </div>
-              </div>
-            </motion.div>
+export default function GoogleAdsHero() {
+  const reduce = useReducedMotion() ?? false;
+  const [paused, setPaused] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
+  // Entry + exit hold: first scene fully seen before the journey moves.
+  const progress = useTransform(scrollYProgress, [0, 0.04, 0.96, 1], [0, 0, 1, 1]);
+  const [active, setActive] = useState(0);
+  useMotionValueEvent(progress, 'change', (v) => {
+    const i = Math.min(N - 1, Math.max(0, Math.floor(v * N)));
+    setActive((prev) => (prev === i ? prev : i));
+  });
+  const ghostX = useTransform(progress, [0, 1], ['3%', '-12%']);
+  const staticProgress = useMotionValue(1);
 
-            {/* drag control */}
-            <div className="mx-auto mt-7 max-w-[560px] rounded-3xl bg-white/80 p-4 shadow-lg ring-1 ring-orange-100 backdrop-blur">
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 text-sm font-black text-slate-800">
-                  <Hand size={16} style={{ color: ORANGE }} /> Drag the journey
-                </span>
-                <span className="text-sm font-bold" style={{ color: ORANGE }} aria-live="polite">
-                  {paused ? 'Ad paused — spend stopped' : STEPS[stage].label}
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={slider}
-                aria-label="Drag to see the ad journey from search to WhatsApp enquiry"
-                onPointerDown={takeOver}
-                onChange={(e) => {
-                  takeOver();
-                  raw.set(Number(e.target.value) / 100);
-                }}
-                className="mt-3 w-full accent-[#F97316]"
-              />
-              <div className="mt-2 grid grid-cols-3 gap-2">
-                {STEPS.map((s, i) => (
-                  <button
-                    key={s.label}
-                    type="button"
-                    onClick={() => {
-                      takeOver();
-                      goTo(s.target);
-                    }}
-                    aria-pressed={stage === i}
-                    className={`rounded-full px-2 py-2 text-[13px] font-bold transition-all ${
-                      stage === i ? 'text-white shadow-md' : 'bg-orange-50 text-slate-600 hover:text-slate-950'
-                    }`}
-                    style={stage === i ? { background: ORANGE } : undefined}
-                  >
-                    {s.label}
-                  </button>
+  const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
+    'Hello VOOO LABS, I want Google Ads for my business. Please share price and time.',
+  )}`;
+
+  const pauseButton = (
+    <button
+      type="button"
+      onClick={() => setPaused((p) => !p)}
+      aria-pressed={paused}
+      className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 text-[15px] font-black shadow-lg transition-all duration-300 sm:min-h-[52px] ${
+        paused ? 'text-white' : 'bg-white text-slate-900 ring-2 ring-orange-300 hover:ring-orange-400'
+      }`}
+      style={paused ? { background: ORANGE } : undefined}
+    >
+      {paused ? <Play size={17} /> : <Pause size={17} />}
+      {paused ? 'Resume demo ad' : 'Pause demo ad'}
+    </button>
+  );
+
+  const copy = (
+    <>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+        <Link to="/seo-ai" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-slate-950">
+          <ArrowLeft size={15} /> <span>All 4 ways</span>
+        </Link>
+        <span className="font-mono text-[11px] font-bold uppercase tracking-widest sm:text-xs" style={{ color: DEEP }}>
+          Google Ads · Ads can show from day one
+        </span>
+      </div>
+      <h1 className="mt-2 text-[1.65rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-slate-950 sm:mt-3 sm:text-5xl lg:text-[52px]">
+        Your ad.
+        <span className="block">Seen from day one.</span>
+      </h1>
+    </>
+  );
+
+  const sceneText = (
+    <div className="min-h-[76px] sm:min-h-[96px]">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={SCENES[active].id}
+          initial={reduce ? false : { y: 16, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={reduce ? { opacity: 0 } : { y: -10, opacity: 0 }}
+          transition={{ duration: 0.35, ease: EASING }}
+        >
+          <p className="text-lg font-extrabold tracking-tight sm:text-[26px]" style={{ color: DEEP }}>
+            {SCENES[active].title}
+          </p>
+          <p className="mt-1 max-w-xl text-[14px] leading-snug text-slate-600 sm:text-base sm:leading-relaxed">
+            {SCENES[active].desc}
+          </p>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+
+  const actions = (
+    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <a
+        href={whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0A0F1E] px-5 text-[15px] font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 sm:min-h-[52px] sm:px-6 sm:text-base"
+      >
+        <MessageCircle size={18} /> Ask price &amp; time on WhatsApp
+      </a>
+      {pauseButton}
+    </div>
+  );
+
+  const srText = (
+    <div className="sr-only">
+      <p>
+        Google Ads setup and management by VOOO LABS. {SCENES.map((s) => `${s.title}. ${s.desc}`).join(' ')} The ₹500
+        per day figure is an example only, not a promise. Calls are never guaranteed — spend and enquiries are
+        reported honestly. Demo preview — your business details will show here.
+      </p>
+    </div>
+  );
+
+  if (reduce) {
+    return (
+      <section className="relative overflow-hidden bg-[#FFF8F1]" aria-label="Google Ads overview">
+        {srText}
+        <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-6 sm:pt-32">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
+            <div>
+              {copy}
+              <ol className="mt-5 space-y-3">
+                {SCENES.map((s) => (
+                  <li key={s.id}>
+                    <p className="text-lg font-extrabold" style={{ color: DEEP }}>{s.title}</p>
+                    <p className="text-slate-600">{s.desc}</p>
+                  </li>
                 ))}
-              </div>
+              </ol>
+              <div className="mt-5">{actions}</div>
+            </div>
+            <div className="h-[460px]">
+              <AdsStage progress={staticProgress} paused={paused} active={3} />
             </div>
           </div>
         </div>
+      </section>
+    );
+  }
 
-        {/* ── Benefit journey ───────────────────────────────────── */}
-        <div id="ads-benefit" className="mt-14 scroll-mt-28 rounded-[28px] bg-white p-6 shadow-xl ring-1 ring-orange-100 sm:p-8">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-sm font-black uppercase tracking-widest" style={{ color: ORANGE }}>
-                What happens next · The benefit
-              </p>
-              <h2 className="mt-1.5 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-                Ready customers, from the first day.
-              </h2>
+  return (
+    <section className="relative bg-[#FFF8F1]" aria-label="Google Ads overview">
+      {srText}
+      <div ref={trackRef} className="relative h-[340dvh] lg:h-[360dvh]">
+        <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
+          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-14 select-none overflow-hidden sm:top-16" style={{ x: ghostX }}>
+            <div className="whitespace-nowrap text-center text-[84px] font-black leading-none tracking-tight sm:text-[160px]" style={{ color: `${ORANGE}16` }}>
+              DAY ONE
             </div>
-            <p className="max-w-md text-[15px] font-medium leading-relaxed text-slate-600">
-              SEO takes weeks. Ads show today — you set ₹{budget.amount}/day,
-              watch the calls, and pause the moment you want. Spend stays honest,
-              with no fake guarantee.
-            </p>
-          </div>
-
-          <div className="relative mt-8">
-            <div aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-1.5 rounded-full bg-orange-100 sm:block" />
-            <motion.div
-              aria-hidden="true"
-              style={{ width: journeyFill, background: ORANGE }}
-              className="absolute left-0 top-6 hidden h-1.5 rounded-full sm:block"
-            />
-            <ol className="relative grid grid-cols-2 gap-5 sm:grid-cols-4">
-              {JOURNEY.map((step, i) => {
-                const Icon = step.icon;
-                const lit = !paused && stage >= i - 1 && slider >= i * 30;
-                return (
-                  <li key={step.label} className="flex flex-col items-start gap-2.5">
-                    <span
-                      className="flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg transition-all duration-500"
-                      style={{
-                        background: lit ? ORANGE : '#FED7AA',
-                        transform: lit && i === 3 ? 'scale(1.12)' : 'scale(1)',
-                        boxShadow: lit ? '0 12px 24px rgba(249,115,22,0.4)' : 'none',
-                      }}
-                    >
-                      <Icon size={21} />
-                    </span>
-                    <span className={`text-[15px] font-bold leading-snug ${lit ? 'text-slate-950' : 'text-slate-400'}`}>
-                      {step.label}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
+          </motion.div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{ background: `radial-gradient(760px circle at 85% 18%, ${ORANGE}1F, transparent 62%), radial-gradient(560px circle at 8% 88%, ${ORANGE}14, transparent 60%)` }}
+          />
+          <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-16 pt-[72px] sm:px-6 lg:pb-14 lg:pt-[96px]">
+            <div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-2 lg:gap-10">
+              <div className="min-w-0">
+                {copy}
+                <div className="mt-2 sm:mt-3">{sceneText}</div>
+                <div className="hidden lg:block">
+                  {actions}
+                  <p className="mt-3 text-[13px] font-semibold text-slate-500">
+                    Example only — no call guarantee. Keep scrolling: ad → fast page → WhatsApp.
+                  </p>
+                </div>
+              </div>
+              <div className="relative mx-auto h-[330px] w-full max-w-[560px] sm:h-[400px] lg:h-[480px]">
+                <AdsStage progress={progress} paused={paused} active={active} />
+              </div>
+              <div className="min-w-0 lg:hidden">{actions}</div>
+            </div>
+            <div className="mt-4 flex items-center gap-2" aria-hidden="true">
+              {SCENES.map((s, i) => (
+                <RailSegment key={s.id} progress={progress} index={i} active={i === active} />
+              ))}
+            </div>
           </div>
         </div>
       </div>

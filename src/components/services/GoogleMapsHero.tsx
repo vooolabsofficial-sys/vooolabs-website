@@ -1,21 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  animate,
+  AnimatePresence,
   motion,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
-  useSpring,
+  useScroll,
   useTransform,
+  type MotionValue,
 } from 'framer-motion';
 import {
   ArrowLeft,
-  ArrowRight,
-  BadgeCheck,
-  CalendarClock,
   EyeOff,
-  Hand,
   MapPin,
   MessageCircle,
   Navigation,
@@ -28,567 +25,405 @@ import {
 } from 'lucide-react';
 import { COMPANY } from '../../content/company';
 
-const INDIGO = '#5B5BD6';
+/**
+ * Google Maps hero — scroll route.
+ * No drag, no business tabs, no auto-advance: page scroll runs the journey
+ * search → route draws → pin lands → call card. Each scene holds fully
+ * readable before the next. Shop / service-area is a real choice and stays.
+ * Transform/opacity only; state changes only when the scene changes.
+ */
 
-/* ── Business examples: search + profile change together ─────────── */
-const BUSINESSES = [
+const INDIGO = '#5B5BD6';
+const DEEP = '#4444B8';
+const EASING = [0.22, 1, 0.36, 1] as const;
+const N = 4;
+
+const SCENES = [
   {
-    id: 'shop',
-    label: 'Shop / Showroom',
+    id: 'search',
+    title: '1 · Customer searches “near me”',
+    desc: 'A nearby customer opens Google Maps and searches for exactly what you do.',
+  },
+  {
+    id: 'route',
+    title: '2 · The route leads to you',
+    desc: 'Your complete profile is on the map — correct name, phone, timings and photos.',
+  },
+  {
+    id: 'pin',
+    title: '3 · Your pin is found',
+    desc: 'Shop or no shop, customers see where you serve. No shop? Your home address stays hidden.',
+  },
+  {
+    id: 'call',
+    title: '4 · One tap to call you',
+    desc: 'Call, Directions and WhatsApp sit right on your profile. The customer reaches you, not a competitor.',
+  },
+] as const;
+
+const MODES = {
+  shop: {
+    label: 'I have a shop',
+    icon: Store,
     query: 'electronics shop near me',
     name: 'Your Electronics Shop',
     detail: 'TVs, fridges, washing machines',
-    review: 'Good price, home delivery on time.',
+    place: 'Near you · Open now',
+    pinLabel: 'Your shop',
   },
-  {
-    id: 'clinic',
-    label: 'Clinic / Doctor',
-    query: 'dentist near me',
-    name: 'Your Dental Clinic',
-    detail: 'Treatments, timings, appointments',
-    review: 'Clean clinic, doctor explained everything.',
-  },
-  {
-    id: 'service',
-    label: 'Service / Repair',
+  area: {
+    label: 'I go to customers',
+    icon: Navigation,
     query: 'AC repair near me',
     name: 'Your AC Service',
-    detail: 'Same-day visit, clear charges',
-    review: 'Came on time, work done properly.',
+    detail: 'Home visit, clear charges',
+    place: 'Serves your area · Address hidden',
+    pinLabel: 'Your service area',
   },
-] as const;
+} as const;
 
-const STEPS = [
-  { label: 'Searches “near me”', target: 0 },
-  { label: 'Route to you', target: 0.55 },
-  { label: 'Calls you', target: 1 },
-] as const;
+type ModeId = keyof typeof MODES;
 
-const JOURNEY = [
-  { icon: Search, label: 'Customer searches “near me”' },
-  { icon: MapPin, label: 'Your pin comes first' },
-  { icon: PhoneCall, label: 'Taps Call or Directions' },
-  { icon: Store, label: 'New customer reaches you' },
-] as const;
+function RailSegment({ progress, index, active }: { progress: MotionValue<number>; index: number; active: boolean }) {
+  const fill = useTransform(progress, [index / N, (index + 1) / N], [0, 1]);
+  return (
+    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10" aria-hidden="true">
+      <motion.span
+        className="block h-full origin-left rounded-full transition-colors duration-500"
+        style={{ scaleX: fill, backgroundColor: active ? INDIGO : '#C7C7EC' }}
+      />
+    </span>
+  );
+}
 
-export default function GoogleMapsHero() {
-  const reduce = useReducedMotion();
-  const [biz, setBiz] = useState<(typeof BUSINESSES)[number]>(BUSINESSES[0]);
-  const [serviceArea, setServiceArea] = useState(false);
-  const [stage, setStage] = useState(0);
-  const [slider, setSlider] = useState(0);
-  const interacted = useRef(false);
-  const hovering = useRef(false);
-  const controls = useRef<ReturnType<typeof animate> | null>(null);
-
-  const raw = useMotionValue(0);
-  const progress = useSpring(raw, { stiffness: 55, damping: 16, mass: 0.9 });
-
-  /* Route draws, customer dot travels, pin pops, profile rises */
-  const routeLength = useTransform(progress, [0.08, 0.75], [0, 1]);
-  const dotX = useTransform(progress, [0.08, 0.38, 0.75], ['13%', '42%', '84%']);
-  const dotY = useTransform(progress, [0.08, 0.38, 0.75], ['76%', '53%', '24%']);
-  const dotLabelOpacity = useTransform(progress, [0.45, 0.65], [1, 0]);
-  const pinScale = useTransform(progress, [0.62, 0.8, 0.92], [0, 1.3, 1]);
-  const pinY = useTransform(progress, [0.62, 0.92], [-34, 0]);
-  const ringScale = useTransform(progress, [0.75, 1], [0.4, 1.6]);
-  const ringOpacity = useTransform(progress, [0.75, 1], [0.55, 0]);
-  const cardY = useTransform(progress, [0.55, 0.9], [46, 0]);
-  const cardOpacity = useTransform(progress, [0.55, 0.85], [0.25, 1]);
-  const actionsOpacity = useTransform(progress, [0.78, 0.95], [0.3, 1]);
-  const toastOpacity = useTransform(progress, [0.85, 1], [0, 1]);
-  const toastY = useTransform(progress, [0.85, 1], [22, 0]);
-  const journeyFill = useTransform(progress, [0, 1], ['0%', '100%']);
-  const glowOpacity = useTransform(progress, [0, 1], [0.3, 0.85]);
-
-  /* Mouse parallax tilt on the 3D map stage */
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const tiltX = useSpring(useTransform(my, [-0.5, 0.5], [8, -2]), { stiffness: 120, damping: 18 });
-  const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], [-14, -4]), { stiffness: 120, damping: 18 });
-
-  useMotionValueEvent(progress, 'change', (v) => {
-    setSlider(Math.round(v * 100));
-    setStage(v < 0.3 ? 0 : v < 0.82 ? 1 : 2);
-  });
-
-  const goTo = (target: number, slow = false) => {
-    controls.current?.stop();
-    controls.current = animate(raw, target, {
-      duration: slow ? 2.8 : 1.6,
-      ease: [0.22, 1, 0.36, 1],
-    });
-  };
-
-  /* Auto journey loop until the visitor takes over */
-  useEffect(() => {
-    if (reduce) {
-      raw.set(1);
-      return;
-    }
-    const first = setTimeout(() => {
-      if (!interacted.current) goTo(1, true);
-    }, 700);
-    const loop = setInterval(() => {
-      if (interacted.current || hovering.current) return;
-      goTo(raw.get() > 0.5 ? 0 : 1, true);
-    }, 6000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(loop);
-      controls.current?.stop();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce]);
-
-  const takeOver = () => {
-    interacted.current = true;
-    controls.current?.stop();
-  };
-
-  const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
-    'Hello VOOO LABS, I want nearby customers to find my business on Google Maps. Please share price and time.',
-  )}`;
+/* ── The big map: route draws on scroll, pin lands, call card rises ── */
+function MapStage({ progress, mode, active }: { progress: MotionValue<number>; mode: ModeId; active: number }) {
+  const m = MODES[mode];
+  // Scene holds: search holds, route draws in scene 2, pin in scene 3, card in scene 4.
+  const routeLength = useTransform(progress, [0.3, 0.46], [0, 1]);
+  const dotX = useTransform(progress, [0.3, 0.38, 0.46], ['13%', '50%', '79%']);
+  const dotY = useTransform(progress, [0.3, 0.38, 0.46], ['79%', '50%', '24%']);
+  const dotOpacity = useTransform(progress, [0.26, 0.32, 0.52, 0.6], [0, 1, 1, 0]);
+  const pinScale = useTransform(progress, [0.56, 0.64, 0.72], [0, 1.3, 1]);
+  const pinOpacity = useTransform(progress, [0.56, 0.62], [0, 1]);
+  const ringScale = useTransform(progress, [0.66, 0.8], [0.4, 1.7]);
+  const ringOpacity = useTransform(progress, [0.66, 0.8], [0.55, 0]);
+  const cardY = useTransform(progress, [0.8, 0.9], [56, 0]);
+  const cardOpacity = useTransform(progress, [0.8, 0.88], [0, 1]);
+  const searchScale = useTransform(progress, [0, 0.08, 0.22, 0.3], [1, 1.04, 1.04, 1]);
 
   return (
-    <section
-      className="relative overflow-hidden bg-[#F0F0FD] pt-28 pb-14 sm:pt-32"
-      aria-label="Google Maps — nearby customers find you first"
+    <div
+      className="relative h-full overflow-hidden rounded-[28px] border border-indigo-200 bg-gradient-to-br from-[#ECECFA] via-[#F4F4FD] to-white shadow-[0_40px_70px_-32px_rgba(91,91,214,0.65)]"
+      role="img"
+      aria-label={`Demo map: a customer searches “${m.query}”, the route leads to ${m.name}, and they tap Call.`}
     >
-      {/* dotted grid + orbs + giant word */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-[0.5]"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(91,91,214,0.16) 1.2px, transparent 1.2px)',
-          backgroundSize: '26px 26px',
-        }}
-      />
+      {/* streets */}
+      <svg aria-hidden="true" className="absolute inset-0 h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="none">
+        <path d="M-10 70 H410 M-10 160 H410 M-10 250 H410" stroke="#FFFFFF" strokeWidth="16" />
+        <path d="M70 -10 V310 M190 -10 V310 M310 -10 V310" stroke="#FFFFFF" strokeWidth="14" />
+        <path d="M-10 115 C120 90 260 140 410 105" stroke="#DCDCF6" strokeWidth="7" fill="none" />
+        <circle cx="118" cy="96" r="26" fill="#D9F2E3" />
+        <circle cx="330" cy="215" r="34" fill="#D9F2E3" />
+        <circle cx="52" cy="205" r="18" fill="#FFE8D6" />
+        {/* grey competitor pins */}
+        <g fill="#B9BDD1">
+          <circle cx="150" cy="205" r="6" />
+          <circle cx="262" cy="88" r="6" />
+          <circle cx="96" cy="128" r="5" />
+        </g>
+        {/* the route */}
+        <path
+          d="M52 238 C120 200 130 150 200 150 S292 112 316 72"
+          stroke="#C7C7EC"
+          strokeWidth="7"
+          strokeLinecap="round"
+          fill="none"
+          strokeDasharray="2 12"
+        />
+        <motion.path
+          d="M52 238 C120 200 130 150 200 150 S292 112 316 72"
+          stroke={INDIGO}
+          strokeWidth="7"
+          strokeLinecap="round"
+          fill="none"
+          style={{ pathLength: routeLength }}
+        />
+      </svg>
+
+      {/* search bar */}
+      <motion.div
+        style={{ scale: searchScale }}
+        className={`absolute left-4 top-4 flex max-w-[66%] sm:max-w-[82%] items-center gap-2.5 rounded-full bg-white px-4 py-3 shadow-[0_18px_36px_-16px_rgba(91,91,214,0.7)] ring-2 transition-shadow duration-500 sm:left-5 sm:top-5 ${
+          active === 0 ? 'ring-[#5B5BD6]' : 'ring-transparent'
+        }`}
+      >
+        <Search size={18} className="shrink-0" style={{ color: INDIGO }} />
+        <span className="truncate text-[15px] font-bold text-slate-800 sm:text-base">{m.query}</span>
+        <span className="ml-1 hidden shrink-0 gap-1 sm:flex" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#4285F4]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#F97316]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#7C3AED]" />
+        </span>
+      </motion.div>
+
+      <span className="absolute right-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-slate-500 sm:right-5 sm:top-5">
+        Demo preview
+      </span>
+
+      {/* customer dot travelling the route */}
       <motion.div
         aria-hidden="true"
-        style={{ opacity: glowOpacity }}
-        className="absolute -right-32 top-10 h-[460px] w-[460px] rounded-full bg-indigo-300/40 blur-[120px]"
-      />
-      <div aria-hidden="true" className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-orange-200/50 blur-[100px]" />
-      <p
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-4 right-0 select-none text-[19vw] font-black leading-none tracking-tighter text-indigo-500/[0.07] lg:text-[220px]"
+        className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+        style={{ left: dotX, top: dotY, opacity: dotOpacity }}
       >
-        NEAR YOU
-      </p>
+        <span className="flex h-11 w-11 items-center justify-center rounded-full border-4 border-white bg-[#0A0F1E] text-white shadow-xl">
+          <Navigation size={18} />
+        </span>
+        <span className="mt-1 block whitespace-nowrap rounded-full bg-[#0A0F1E] px-2 py-0.5 text-center text-[11px] font-black text-white">
+          Customer
+        </span>
+      </motion.div>
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <Link
-          to="/seo-ai"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-slate-950"
-        >
-          <ArrowLeft size={15} /> Back to SEO, GEO &amp; AI
-        </Link>
-
-        <div className="mt-8 grid items-center gap-12 lg:grid-cols-2">
-          {/* ── Left: words ─────────────────────────────────────── */}
-          <div>
-            <span
-              className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-bold text-white shadow-lg"
-              style={{ background: INDIGO, boxShadow: '0 10px 24px rgba(91,91,214,0.35)' }}
-            >
-              <MapPin size={15} /> Google Maps
-            </span>
-            <h1 className="mt-5 text-[42px] font-black leading-[1.04] tracking-tight text-slate-950 sm:text-6xl">
-              Nearby customers{' '}
-              <span style={{ color: INDIGO }}>find you first.</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
-              When someone nearby searches on Google Maps, your pin, your reviews
-              and your call button should come first — not your competitor&apos;s.
-            </p>
-
-            {/* Shop or service-area: the address choice, made clear */}
-            <div className="mt-7">
-              <p className="text-sm font-bold uppercase tracking-wide text-slate-500">
-                How do customers reach you?
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-2.5" role="group" aria-label="Business type">
-                <button
-                  type="button"
-                  onClick={() => setServiceArea(false)}
-                  aria-pressed={!serviceArea}
-                  className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-2.5 text-[15px] font-bold transition-all ${
-                    !serviceArea
-                      ? 'border-transparent text-white shadow-lg'
-                      : 'border-slate-300 bg-white text-slate-700 hover:border-indigo-300'
-                  }`}
-                  style={!serviceArea ? { background: INDIGO, boxShadow: '0 10px 24px rgba(91,91,214,0.35)' } : undefined}
-                >
-                  <Store size={17} /> I have a shop
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setServiceArea(true)}
-                  aria-pressed={serviceArea}
-                  className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-2.5 text-[15px] font-bold transition-all ${
-                    serviceArea
-                      ? 'border-transparent text-white shadow-lg'
-                      : 'border-slate-300 bg-white text-slate-700 hover:border-indigo-300'
-                  }`}
-                  style={serviceArea ? { background: INDIGO, boxShadow: '0 10px 24px rgba(91,91,214,0.35)' } : undefined}
-                >
-                  <EyeOff size={17} /> I go to customers
-                </button>
-              </div>
-              <p className="mt-3 max-w-xl text-[15px] font-medium leading-relaxed text-slate-600" aria-live="polite">
-                {serviceArea ? (
-                  <>
-                    <strong className="text-slate-900">No shop? No problem.</strong> We set you up as a
-                    service-area business — customers see the areas you serve,{' '}
-                    <strong className="text-slate-900">your home address stays hidden.</strong>
-                  </>
-                ) : (
-                  <>
-                    <strong className="text-slate-900">Customers come to you.</strong> Your pin, timings,
-                    photos and directions show on Maps, so nearby people walk straight in.
-                  </>
-                )}
-              </p>
-            </div>
-
-            <div className="mt-7 flex flex-wrap gap-2.5">
-              {BUSINESSES.map((b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  onClick={() => setBiz(b)}
-                  aria-pressed={biz.id === b.id}
-                  className={`rounded-full px-4 py-2 text-sm font-bold transition-all ${
-                    biz.id === b.id
-                      ? 'bg-slate-950 text-white shadow-lg'
-                      : 'bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 hover:text-slate-950'
-                  }`}
-                >
-                  {b.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-base font-bold text-white shadow-xl transition-transform hover:-translate-y-0.5"
-                style={{ background: INDIGO, boxShadow: '0 16px 32px rgba(91,91,214,0.4)' }}
-              >
-                Ask price &amp; time on WhatsApp <ArrowRight size={18} />
-              </a>
-              <a
-                href="#maps-benefit"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-base font-bold text-slate-900 shadow-lg ring-1 ring-slate-200 transition-transform hover:-translate-y-0.5"
-              >
-                See the benefit
-              </a>
-            </div>
-
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold text-slate-700">
-              <li className="inline-flex items-center gap-1.5">
-                <CalendarClock size={17} style={{ color: INDIGO }} /> Setup in days, not months
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <ShieldCheck size={17} style={{ color: INDIGO }} /> Only genuine reviews
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <BadgeCheck size={17} style={{ color: INDIGO }} /> Profile stays in your name
-              </li>
-            </ul>
-          </div>
-
-          {/* ── Right: living map stage ─────────────────────────── */}
-          <div
-            onMouseEnter={() => {
-              hovering.current = true;
-            }}
-            onMouseLeave={() => {
-              hovering.current = false;
-              mx.set(0);
-              my.set(0);
-            }}
-            onMouseMove={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              mx.set((e.clientX - r.left) / r.width - 0.5);
-              my.set((e.clientY - r.top) / r.height - 0.5);
-            }}
-            style={{ perspective: 1200 }}
+      {/* your pin / service area */}
+      <div aria-hidden="true" className="absolute z-10" style={{ left: '79%', top: '24%' }}>
+        <motion.span
+          className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-4"
+          style={{ scale: ringScale, opacity: ringOpacity, borderColor: INDIGO }}
+        />
+        <motion.div className="-translate-x-1/2 -translate-y-full text-center" style={{ scale: pinScale, opacity: pinOpacity }}>
+          <span
+            className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-4 border-white text-white shadow-[0_20px_36px_-12px_rgba(91,91,214,0.9)]"
+            style={{ background: `radial-gradient(circle at 32% 28%, #8B8BE8, ${INDIGO} 62%, ${DEEP})` }}
           >
-            <motion.div
-              style={{ rotateX: reduce ? 0 : tiltX, rotateY: reduce ? 0 : tiltY, transformStyle: 'preserve-3d' }}
-              className="relative mx-auto max-w-[560px]"
-            >
-              {/* layered depth behind the map */}
-              <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-5 rounded-[28px] bg-indigo-500/25" />
-              <div aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-2.5 rounded-[28px] bg-orange-400/25" />
+            {mode === 'shop' ? <MapPin size={26} strokeWidth={2.6} /> : <Navigation size={24} strokeWidth={2.6} />}
+          </span>
+          <span
+            className="mt-1.5 inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-black text-white shadow-lg"
+            style={{ background: INDIGO }}
+          >
+            {m.pinLabel}
+          </span>
+        </motion.div>
+      </div>
 
-              <div className="relative overflow-hidden rounded-[28px] bg-[#E9EEF6] pb-4 shadow-2xl ring-1 ring-indigo-100">
-                <div className="relative h-[320px] sm:h-[350px]">
-                {/* search bar */}
-                <div className="absolute left-4 right-4 top-4 z-20 flex items-center gap-2.5 rounded-full bg-white px-4 py-3 shadow-lg">
-                  <Search size={18} className="shrink-0" style={{ color: INDIGO }} />
-                  <span className="truncate text-[15px] font-semibold text-slate-800">{biz.query}</span>
-                  <span className="ml-auto shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-black uppercase tracking-wide" style={{ color: INDIGO }}>
-                    Demo preview
-                  </span>
-                </div>
+      {/* profile / call card */}
+      <motion.div
+        style={{ y: cardY, opacity: cardOpacity }}
+        className="absolute inset-x-4 bottom-4 rounded-3xl bg-white p-4 shadow-[0_30px_55px_-24px_rgba(10,15,30,0.55)] ring-1 ring-indigo-100 sm:inset-x-5 sm:bottom-5 sm:p-5"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-lg font-black text-slate-950 sm:text-xl">{m.name}</p>
+            <p className="mt-0.5 flex items-center gap-1 text-[13px] font-bold text-slate-500">
+              {[0, 1, 2, 3, 4].map((s) => (
+                <Star key={s} size={14} className="fill-amber-400 text-amber-400" />
+              ))}
+              <span className="ml-1">Genuine reviews</span>
+            </p>
+            <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold text-slate-500">
+              {mode === 'area' ? <EyeOff size={14} style={{ color: INDIGO }} /> : <MapPin size={14} style={{ color: INDIGO }} />}
+              {m.place} · {m.detail}
+            </p>
+          </div>
+          <span
+            className="flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-black text-white"
+            style={{ background: INDIGO }}
+          >
+            <ShieldCheck size={12} /> Verified
+          </span>
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-2 text-center text-sm font-black">
+          <span className="flex items-center justify-center gap-1.5 rounded-full py-2.5 text-white" style={{ background: INDIGO }}>
+            <Phone size={15} /> Call
+          </span>
+          <span className="flex items-center justify-center gap-1.5 rounded-full bg-slate-100 py-2.5 text-slate-800">
+            <Navigation size={15} /> Directions
+          </span>
+          <span className="flex items-center justify-center gap-1.5 rounded-full bg-slate-100 py-2.5 text-slate-800">
+            <MessageCircle size={15} /> WhatsApp
+          </span>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
 
-                {/* the map itself */}
-                <svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 block h-full w-full" role="img" aria-label="Demo map showing the route from a nearby customer to your business">
-                  {/* blocks */}
-                  <rect x="0" y="0" width="400" height="330" fill="#E9EEF6" />
-                  <rect x="18" y="70" width="96" height="64" rx="10" fill="#DCE6D8" />
-                  <rect x="250" y="180" width="132" height="86" rx="12" fill="#DCE6D8" />
-                  <rect x="150" y="250" width="88" height="62" rx="10" fill="#E3E0F7" />
-                  <path d="M0 300 C90 270 130 320 220 300 C300 282 340 310 400 292 L400 330 L0 330 Z" fill="#C9DDF2" />
-                  {/* roads */}
-                  <g stroke="#FFFFFF" strokeLinecap="round" fill="none">
-                    <path d="M-10 150 H410" strokeWidth="20" />
-                    <path d="M-10 235 H410" strokeWidth="14" />
-                    <path d="M120 -10 V340" strokeWidth="16" />
-                    <path d="M235 -10 V340" strokeWidth="12" />
-                    <path d="M-10 60 C120 90 260 40 410 80" strokeWidth="12" />
-                    <path d="M330 -10 C310 110 350 220 325 340" strokeWidth="12" />
-                  </g>
-                  <g stroke="#CBD5E1" strokeWidth="2" strokeDasharray="8 8" fill="none">
-                    <path d="M-10 150 H410" />
-                    <path d="M120 -10 V340" />
-                  </g>
-                  {/* competitor pins, faded */}
-                  <g opacity="0.45" fill="#94A3B8">
-                    <circle cx="150" cy="118" r="7" />
-                    <circle cx="268" cy="215" r="7" />
-                    <circle cx="88" cy="205" r="7" />
-                  </g>
-                  {/* service-area circle (address hidden mode) */}
-                  {serviceArea && (
-                    <g>
-                      <circle cx="344" cy="80" r="62" fill="rgba(91,91,214,0.14)" stroke={INDIGO} strokeWidth="2" strokeDasharray="6 6" />
-                      <text x="318" y="132" textAnchor="middle" fontSize="12" fontWeight="800" fill={INDIGO}>
-                        Areas you serve
-                      </text>
-                    </g>
-                  )}
-                  {/* route */}
-                  <motion.path
-                    d="M52 252 C120 240 140 190 168 176 C230 150 285 115 344 80"
-                    fill="none"
-                    stroke={INDIGO}
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    strokeDasharray="1 12"
-                    style={{ pathLength: routeLength }}
-                  />
-                  <motion.path
-                    d="M52 252 C120 240 140 190 168 176 C230 150 285 115 344 80"
-                    fill="none"
-                    stroke="#F97316"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    style={{ pathLength: routeLength }}
-                  />
-                </svg>
+export default function GoogleMapsHero() {
+  const reduce = useReducedMotion() ?? false;
+  const [mode, setMode] = useState<ModeId>('shop');
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] });
+  // Entry + exit hold: first scene fully seen before the route moves.
+  const progress = useTransform(scrollYProgress, [0, 0.04, 0.96, 1], [0, 0, 1, 1]);
+  const [active, setActive] = useState(0);
+  useMotionValueEvent(progress, 'change', (v) => {
+    const i = Math.min(N - 1, Math.max(0, Math.floor(v * N)));
+    setActive((prev) => (prev === i ? prev : i));
+  });
+  const ghostX = useTransform(progress, [0, 1], ['3%', '-12%']);
+  const staticProgress = useMotionValue(1);
 
-                {/* customer dot */}
-                <motion.div
-                  aria-hidden="true"
-                  style={{ left: dotX, top: dotY }}
-                  className="absolute z-10 -ml-[11px] -mt-[11px]"
-                >
-                  <span className="block h-[22px] w-[22px] rounded-full border-4 border-white bg-orange-500 shadow-lg" />
-                  <motion.span
-                    style={{ opacity: dotLabelOpacity }}
-                    className="absolute left-4 top-3 whitespace-nowrap rounded-full bg-slate-950 px-3 py-1.5 text-xs font-bold text-white shadow-lg"
-                  >
-                    Nearby customer
-                  </motion.span>
-                </motion.div>
+  const whatsapp = `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(
+    'Hello VOOO LABS, I want my business found on Google Maps. Please share price and time.',
+  )}`;
 
-                {/* your pin */}
-                <motion.div
-                  aria-hidden="true"
-                  style={{ scale: pinScale, y: pinY }}
-                  className="absolute right-[52px] top-[52px] z-10"
-                >
-                  <span
-                    className="flex h-14 w-14 items-center justify-center rounded-full text-white shadow-2xl ring-4 ring-white"
-                    style={{ background: INDIGO, boxShadow: '0 18px 36px rgba(91,91,214,0.5)' }}
-                  >
-                    <MapPin size={28} />
-                  </span>
-                </motion.div>
-                <motion.span
-                  aria-hidden="true"
-                  style={{ scale: ringScale, opacity: ringOpacity }}
-                  className="absolute right-[52px] top-[52px] z-0 h-14 w-14 rounded-full border-4 border-indigo-400"
-                />
+  const modeChoice = (
+    <div className="flex flex-wrap gap-2" role="group" aria-label="Your business type">
+      {(Object.keys(MODES) as ModeId[]).map((id) => {
+        const Icon = MODES[id].icon;
+        const on = mode === id;
+        return (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setMode(id)}
+            aria-pressed={on}
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[15px] font-black transition-all duration-300 ${
+              on ? 'text-white shadow-lg' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:ring-indigo-300'
+            }`}
+            style={on ? { background: INDIGO } : undefined}
+          >
+            <Icon size={17} /> {MODES[id].label}
+          </button>
+        );
+      })}
+    </div>
+  );
 
-                {/* floating chips */}
-                <span className="absolute left-4 top-[76px] z-10 rounded-full bg-white px-3 py-1.5 text-xs font-black shadow-lg" style={{ color: INDIGO }}>
-                  Seen first
-                </span>
-                <span className="absolute right-4 top-[132px] z-10 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-black text-slate-800 shadow-lg">
-                  <Star size={13} className="fill-orange-400 text-orange-400" /> Genuine reviews
-                </span>
+  const copy = (
+    <>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+        <Link to="/seo-ai" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-slate-950">
+          <ArrowLeft size={15} /> <span>All 4 ways</span>
+        </Link>
+        <span className="font-mono text-[11px] font-bold uppercase tracking-widest sm:text-xs" style={{ color: DEEP }}>
+          Google Maps · Nearby customers
+        </span>
+      </div>
+      <h1 className="mt-2 text-[1.65rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-slate-950 sm:mt-3 sm:text-5xl lg:text-[52px]">
+        Nearby customers.
+        <span className="block">Straight to your door.</span>
+      </h1>
+    </>
+  );
 
-                {/* enquiry toast */}
-                <motion.div
-                  style={{ opacity: toastOpacity, y: toastY }}
-                  className="absolute bottom-[72px] left-4 z-20 flex max-w-[calc(100%-2rem)] items-center gap-2.5 rounded-2xl bg-slate-950 px-4 py-3 text-white shadow-2xl"
-                >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500">
-                    <PhoneCall size={17} />
-                  </span>
-                  <span className="text-sm font-bold leading-tight">
-                    New call from Maps
-                    <span className="block text-xs font-medium text-slate-300">Nearby customer found you first</span>
-                  </span>
-                </motion.div>
-                </div>
+  const sceneText = (
+    <div className="min-h-[76px] sm:min-h-[96px]">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={SCENES[active].id}
+          initial={reduce ? false : { y: 16, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={reduce ? { opacity: 0 } : { y: -10, opacity: 0 }}
+          transition={{ duration: 0.35, ease: EASING }}
+        >
+          <p className="text-lg font-extrabold tracking-tight sm:text-[26px]" style={{ color: DEEP }}>
+            {SCENES[active].title}
+          </p>
+          <p className="mt-1 max-w-xl text-[14px] leading-snug text-slate-600 sm:text-base sm:leading-relaxed">
+            {SCENES[active].desc}
+          </p>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
 
-                {/* profile card */}
-                <motion.div
-                  style={{ y: cardY, opacity: cardOpacity }}
-                  className="relative z-20 mx-4 -mt-14 rounded-3xl bg-white p-4 shadow-2xl sm:p-5"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-lg font-black text-slate-950">{biz.name}</p>
-                      <p className="truncate text-sm font-medium text-slate-500">{biz.detail}</p>
-                    </div>
-                    <span
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-black uppercase tracking-wide text-white"
-                      style={{ background: serviceArea ? '#F97316' : INDIGO }}
-                    >
-                      {serviceArea ? <EyeOff size={12} /> : <MapPin size={12} />}
-                      {serviceArea ? 'Address hidden' : 'Pin on Maps'}
-                    </span>
-                  </div>
-                  <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-slate-600">
-                    <span className="flex gap-0.5" aria-hidden="true">
-                      {[0, 1, 2, 3, 4].map((i) => (
-                        <Star key={i} size={14} className="fill-orange-400 text-orange-400" />
-                      ))}
-                    </span>
-                    <span className="truncate">“{biz.review}”</span>
-                  </p>
-                  <p className="mt-1.5 text-sm font-semibold" style={{ color: INDIGO }}>
-                    {serviceArea ? 'Serves Maharashtra · comes to you' : 'Open now · directions in one tap'}
-                  </p>
-                  <motion.div style={{ opacity: actionsOpacity }} className="mt-3.5 grid grid-cols-3 gap-2">
-                    <span className="inline-flex items-center justify-center gap-1.5 rounded-full py-2.5 text-sm font-bold text-white" style={{ background: INDIGO }}>
-                      <Phone size={15} /> Call
-                    </span>
-                    <span className="inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-950 py-2.5 text-sm font-bold text-white">
-                      <Navigation size={15} /> {serviceArea ? 'Book visit' : 'Directions'}
-                    </span>
-                    <span className="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-600 py-2.5 text-sm font-bold text-white">
-                      <MessageCircle size={15} /> WhatsApp
-                    </span>
-                  </motion.div>
-                </motion.div>
+  const actions = (
+    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <a
+        href={whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0A0F1E] px-5 text-[15px] font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 sm:min-h-[52px] sm:px-6 sm:text-base"
+      >
+        <MessageCircle size={18} /> Ask price &amp; time on WhatsApp
+      </a>
+      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-600">
+        <PhoneCall size={15} style={{ color: INDIGO }} /> Profile in your name
+      </span>
+    </div>
+  );
 
-              </div>
-            </motion.div>
+  const srText = (
+    <div className="sr-only">
+      <p>
+        Google Maps setup by VOOO LABS. {SCENES.map((s) => `${s.title}. ${s.desc}`).join(' ')} Choose “I have a shop” or
+        “I go to customers”: for service-area businesses the home address stays hidden and only the areas served are
+        shown. Demo preview — your business details will show here.
+      </p>
+    </div>
+  );
 
-            {/* drag control */}
-            <div className="mx-auto mt-7 max-w-[560px] rounded-3xl bg-white/80 p-4 shadow-lg ring-1 ring-indigo-100 backdrop-blur">
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 text-sm font-black text-slate-800">
-                  <Hand size={16} style={{ color: INDIGO }} /> Drag the journey
-                </span>
-                <span className="text-sm font-bold" style={{ color: INDIGO }} aria-live="polite">
-                  {STEPS[stage].label}
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={slider}
-                aria-label="Drag to see the customer journey on Google Maps"
-                onPointerDown={takeOver}
-                onChange={(e) => {
-                  takeOver();
-                  raw.set(Number(e.target.value) / 100);
-                }}
-                className="mt-3 w-full accent-[#5B5BD6]"
-              />
-              <div className="mt-2 grid grid-cols-3 gap-2">
-                {STEPS.map((s, i) => (
-                  <button
-                    key={s.label}
-                    type="button"
-                    onClick={() => {
-                      takeOver();
-                      goTo(s.target);
-                    }}
-                    aria-pressed={stage === i}
-                    className={`rounded-full px-2 py-2 text-[13px] font-bold transition-all ${
-                      stage === i ? 'text-white shadow-md' : 'bg-indigo-50 text-slate-600 hover:text-slate-950'
-                    }`}
-                    style={stage === i ? { background: INDIGO } : undefined}
-                  >
-                    {s.label}
-                  </button>
+  if (reduce) {
+    return (
+      <section className="relative overflow-hidden bg-[#F4F4FD]" aria-label="Google Maps overview">
+        {srText}
+        <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-6 sm:pt-32">
+          <div className="grid items-center gap-8 lg:grid-cols-2">
+            <div>
+              {copy}
+              <ol className="mt-5 space-y-3">
+                {SCENES.map((s) => (
+                  <li key={s.id}>
+                    <p className="text-lg font-extrabold" style={{ color: DEEP }}>{s.title}</p>
+                    <p className="text-slate-600">{s.desc}</p>
+                  </li>
                 ))}
-              </div>
+              </ol>
+              <div className="mt-5">{modeChoice}</div>
+              <div className="mt-5">{actions}</div>
+            </div>
+            <div className="h-[420px]">
+              <MapStage progress={staticProgress} mode={mode} active={3} />
             </div>
           </div>
         </div>
+      </section>
+    );
+  }
 
-        {/* ── Benefit journey ───────────────────────────────────── */}
-        <div id="maps-benefit" className="mt-14 scroll-mt-28 rounded-[28px] bg-white p-6 shadow-xl ring-1 ring-indigo-100 sm:p-8">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-sm font-black uppercase tracking-widest" style={{ color: INDIGO }}>
-                What happens next · The benefit
-              </p>
-              <h2 className="mt-1.5 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-                Nearby customers. Straight to you.
-              </h2>
+  return (
+    <section className="relative bg-[#F4F4FD]" aria-label="Google Maps overview">
+      {srText}
+      <div ref={trackRef} className="relative h-[340dvh] lg:h-[360dvh]">
+        <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
+          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-14 select-none overflow-hidden sm:top-16" style={{ x: ghostX }}>
+            <div className="whitespace-nowrap text-center text-[84px] font-black leading-none tracking-tight sm:text-[160px]" style={{ color: `${INDIGO}14` }}>
+              NEAR ME
             </div>
-            <p className="max-w-md text-[15px] font-medium leading-relaxed text-slate-600">
-              {serviceArea
-                ? 'You serve the area, customers see that clearly — and your home address never shows.'
-                : 'Your pin, reviews and call button do the talking before a competitor gets a chance.'}
-            </p>
-          </div>
-
-          <div className="relative mt-8">
-            <div aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-1.5 rounded-full bg-indigo-100 sm:block" />
-            <motion.div
-              aria-hidden="true"
-              style={{ width: journeyFill, background: INDIGO }}
-              className="absolute left-0 top-6 hidden h-1.5 rounded-full sm:block"
-            />
-            <ol className="relative grid grid-cols-2 gap-5 sm:grid-cols-4">
-              {JOURNEY.map((step, i) => {
-                const Icon = step.icon;
-                const lit = stage >= i - 1 && slider >= i * 30;
-                return (
-                  <li key={step.label} className="flex flex-col items-start gap-2.5">
-                    <span
-                      className="flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg transition-all duration-500"
-                      style={{
-                        background: lit ? INDIGO : '#C7C7F2',
-                        transform: lit && i === 3 ? 'scale(1.12)' : 'scale(1)',
-                        boxShadow: lit ? '0 12px 24px rgba(91,91,214,0.4)' : 'none',
-                      }}
-                    >
-                      <Icon size={21} />
-                    </span>
-                    <span className={`text-[15px] font-bold leading-snug ${lit ? 'text-slate-950' : 'text-slate-400'}`}>
-                      {step.label}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
+          </motion.div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{ background: `radial-gradient(760px circle at 85% 18%, ${INDIGO}1F, transparent 62%), radial-gradient(560px circle at 8% 88%, ${INDIGO}14, transparent 60%)` }}
+          />
+          <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-16 pt-[72px] sm:px-6 lg:pb-14 lg:pt-[96px]">
+            <div className="grid grid-cols-1 items-center gap-3 lg:grid-cols-2 lg:gap-10">
+              <div className="min-w-0">
+                {copy}
+                <div className="mt-2 sm:mt-3">{sceneText}</div>
+                <div className="hidden lg:block">
+                  {modeChoice}
+                  <div className="mt-5">{actions}</div>
+                  <p className="mt-3 text-[13px] font-semibold text-slate-500">
+                    Demo preview — keep scrolling, the route draws itself.
+                  </p>
+                </div>
+              </div>
+              <div className="relative mx-auto h-[300px] w-full max-w-[560px] sm:h-[380px] lg:h-[460px]">
+                <MapStage progress={progress} mode={mode} active={active} />
+              </div>
+              <div className="min-w-0 lg:hidden">
+                {modeChoice}
+                <div className="mt-3">{actions}</div>
+              </div>
+            </div>
+            <div className="mt-4 flex items-center gap-2" aria-hidden="true">
+              {SCENES.map((s, i) => (
+                <RailSegment key={s.id} progress={progress} index={i} active={i === active} />
+              ))}
+            </div>
           </div>
         </div>
       </div>

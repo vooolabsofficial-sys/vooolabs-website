@@ -59,7 +59,7 @@ export default function ContactFlow() {
   ];
 
   const inputCls =
-    'w-full min-h-[54px] rounded-2xl border-2 border-slate-200 bg-white px-4 text-base font-semibold text-slate-950 placeholder:font-medium placeholder:text-slate-400 outline-none transition-all focus:border-[var(--c)] focus:ring-4 focus:ring-[color:var(--c)]/10';
+    'w-full min-h-[54px] rounded-2xl border-2 border-slate-200 bg-white px-4 text-base font-semibold text-slate-950 placeholder:font-medium placeholder:text-slate-400 outline-none transition-[border-color,box-shadow] duration-200 focus:border-[var(--c)] focus:ring-4 focus:ring-[color:var(--c)]/10';
 
   return (
     <section className="relative mt-16" aria-label="Send your message in 2 minutes"
@@ -82,9 +82,9 @@ export default function ContactFlow() {
         {steps.map((s, i) => (
           <div key={s.label}>
             <div className="h-2 overflow-hidden rounded-full bg-slate-200">
-              <motion.div className="h-full rounded-full" style={{ background: problem.color }}
+              <motion.div className="h-full w-full origin-left rounded-full" style={{ background: problem.color }}
                 initial={false}
-                animate={{ width: s.done ? '100%' : i === 1 && (nameOk || phoneOk) ? '50%' : '12%' }}
+                animate={{ scaleX: s.done ? 1 : i === 1 && (nameOk || phoneOk) ? 0.5 : 0.12 }}
                 transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 20 }} />
             </div>
             <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-slate-700 sm:text-sm">
@@ -104,7 +104,7 @@ export default function ContactFlow() {
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
         {/* ── Form ── */}
         <form
-          className="rounded-[1.8rem] border border-slate-200 bg-[#F8F9FC] p-5 shadow-sm sm:p-7"
+          className="rounded-[1.8rem] border border-slate-200 bg-[#F8F9FC] p-5 shadow-[0_30px_55px_-35px_rgba(10,15,30,0.5)] sm:p-7"
           onSubmit={(e) => { e.preventDefault(); setOpened(true); window.open(waUrl, '_blank', 'noopener,noreferrer'); }}
         >
           <p className="flex items-center gap-2 text-base font-extrabold text-slate-950">
@@ -117,9 +117,13 @@ export default function ContactFlow() {
               const active = problem.id === p.id;
               return (
                 <motion.button key={p.id} type="button" whileTap={reduce ? undefined : { scale: 0.97 }}
+                  animate={reduce ? undefined : { scale: active ? 1.03 : 0.985, y: active ? -4 : 0 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                   onClick={() => setProblem(p)} aria-pressed={active}
-                  className={`flex min-h-[58px] items-center gap-2.5 rounded-2xl border-2 px-3.5 text-left text-[15px] font-bold transition-all ${active ? 'bg-white shadow-lg' : 'border-slate-200 bg-white/70 text-slate-600 hover:border-slate-300'}`}
-                  style={active ? { borderColor: p.color, color: '#0A0F1E' } : undefined}>
+                  className={`flex min-h-[58px] items-center gap-2.5 rounded-2xl border-2 px-3.5 text-left text-[15px] font-bold transition-[border-color,box-shadow,background-color] duration-300 ${active ? 'bg-white' : 'border-slate-200 bg-white/70 text-slate-600 hover:border-slate-300'}`}
+                  style={active
+                    ? { borderColor: p.color, color: '#0A0F1E', boxShadow: `0 22px 38px -18px ${p.color}99` }
+                    : { boxShadow: '0 6px 14px -10px rgba(10,15,30,0.35)' }}>
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: p.color }}>
                     <Icon size={16} />
                   </span>
@@ -196,11 +200,16 @@ export default function ContactFlow() {
         </form>
 
         {/* ── Live phone preview ── */}
-        <div className="[perspective:1200px] lg:sticky lg:top-28">
+        <div className="[perspective:1200px]">
+          <div className="relative mx-auto w-full max-w-[400px]">
+            {/* depth layers behind the phone */}
+            <div aria-hidden className="absolute inset-0 -translate-x-5 translate-y-5 -rotate-[3deg] rounded-[2.2rem] transition-colors duration-500"
+              style={{ background: `${problem.color}26` }} />
+            <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-3 rotate-[2.5deg] rounded-[2.2rem] bg-white ring-1 ring-slate-200" />
           <motion.div
             animate={reduce ? undefined : { rotateY: 6, rotateX: 2 }}
             transition={{ type: 'spring', stiffness: 55, damping: 16 }}
-            className="relative mx-auto w-full max-w-[400px] rounded-[2.2rem] border border-slate-200 bg-white p-3 shadow-[0_35px_70px_-25px_rgba(10,15,30,0.35)] [transform-style:preserve-3d]">
+            className="relative rounded-[2.2rem] border border-slate-200 bg-white p-3 shadow-[0_35px_70px_-25px_rgba(10,15,30,0.35)] [transform-style:preserve-3d]">
             <div className="rounded-[1.8rem] p-4 transition-colors duration-500"
               style={{ background: `linear-gradient(165deg, ${problem.color}16, #F4F6FB 55%)` }}>
               <div className="flex items-center gap-3 border-b border-slate-200/80 pb-3">
@@ -245,13 +254,14 @@ export default function ContactFlow() {
               </div>
 
               <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpened(true)}
-                className="flex min-h-[52px] items-center justify-center gap-2 rounded-full px-5 text-base font-extrabold text-white shadow-lg transition-all hover:-translate-y-0.5"
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-full px-5 text-base font-extrabold text-white shadow-lg transition-transform hover:-translate-y-0.5"
                 style={{ background: problem.color }}>
                 <MessageCircle size={18} /> Send this on WhatsApp
               </a>
             </div>
           </motion.div>
-          <p className="mt-4 text-center text-sm font-semibold text-slate-500">
+          </div>
+          <p className="mt-5 text-center text-sm font-semibold text-slate-500">
             Step 3 happens by itself — the message writes as you type.
           </p>
         </div>
@@ -260,7 +270,7 @@ export default function ContactFlow() {
       {/* ── Three direct ways ── */}
       <div className="mt-12 grid gap-3 sm:grid-cols-3">
         <a href={waUrl} target="_blank" rel="noopener noreferrer"
-          className="group flex min-h-[76px] items-center gap-3.5 rounded-3xl border-2 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+          className="group flex min-h-[76px] items-center gap-3.5 rounded-3xl border-2 bg-white p-4 shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-22px_rgba(10,15,30,0.5)]"
           style={{ borderColor: `${problem.color}55` }}>
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white" style={{ background: problem.color }}>
             <MessageCircle size={20} />
@@ -271,7 +281,7 @@ export default function ContactFlow() {
           </span>
         </a>
         <a href={callUrl}
-          className="group flex min-h-[76px] items-center gap-3.5 rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
+          className="group flex min-h-[76px] items-center gap-3.5 rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-22px_rgba(10,15,30,0.5)]">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#0A0F1E] text-white">
             <Phone size={20} />
           </span>
@@ -281,7 +291,7 @@ export default function ContactFlow() {
           </span>
         </a>
         <a href={mailUrl}
-          className="group flex min-h-[76px] items-center gap-3.5 rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
+          className="group flex min-h-[76px] items-center gap-3.5 rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-22px_rgba(10,15,30,0.5)]">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F97316] text-white">
             <Mail size={20} />
           </span>
