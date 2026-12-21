@@ -153,7 +153,7 @@ export default function FixedBottomBar() {
           </div>
 
           {/* DYNAMIC JETBRAINS MONO PAGE LABEL */}
-          <span className="font-mono text-[11px] sm:text-xs font-semibold text-slate-800 truncate max-w-[130px] sm:max-w-[220px]">
+          <span className="hidden min-[480px]:block font-mono text-[11px] sm:text-xs font-semibold text-slate-800 truncate max-w-[130px] sm:max-w-[220px]">
             {ctx.label}
           </span>
 

@@ -7,14 +7,14 @@ import Footer from './components/shared/Footer';
 import FixedBottomBar from './components/shared/FixedBottomBar';
 import TopRouteProgressBar from './components/shared/TopRouteProgressBar';
 import RouteSeo from './components/shared/RouteSeo';
-import StudioAiModal from './components/shared/StudioAiModal';
+const StudioAiModal = React.lazy(() => import('./components/shared/StudioAiModal'));
 import NetworkStatusGuard from './components/shared/NetworkStatusGuard';
 import AppErrorBoundary from './components/shared/AppErrorBoundary';
 import VoooolabsLogo from './components/shared/VoooolabsLogo';
 
 // Eagerly imported primary landing page for zero-CLS and instant First Paint
 import HomePage from './pages/HomePage';
-import ProductsPage from './pages/ProductsPage';
+const ProductsPage = React.lazy(() => import('./pages/ProductsPage'));
 
 // Route-level code splitting using React.lazy() for secondary routes
 const ServicesPage = React.lazy(() => import('./pages/ServicesPage'));
@@ -159,7 +159,7 @@ export default function App() {
           </a>
           <RouteSeo />
           <NetworkStatusGuard />
-          <StudioAiModal />
+          <Suspense fallback={null}><StudioAiModal /></Suspense>
           <TopRouteProgressBar />
           <Navbar />
           <FixedBottomBar />

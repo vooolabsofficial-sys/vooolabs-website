@@ -96,12 +96,28 @@ class CanvasBoundary extends React.Component<{ className: string; children: Reac
 }
 
 function Canvas3D({ variant, p, className }: { variant: Product3DVariant; p: MotionValue<number>; className: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(
+      (entries) => { if (entries.some((e) => e.isIntersecting)) setNear(true); },
+      { rootMargin: '600px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
   return (
-    <CanvasBoundary className={className}>
-      <Suspense fallback={<div aria-hidden="true" className={className} />}>
-        <Product3D variant={variant} progress={p} className={className} />
-      </Suspense>
-    </CanvasBoundary>
+    <div ref={ref} aria-hidden="true" className={className}>
+      {near && (
+        <CanvasBoundary className="h-full w-full">
+          <Suspense fallback={null}>
+            <Product3D variant={variant} progress={p} className="h-full w-full" />
+          </Suspense>
+        </CanvasBoundary>
+      )}
+    </div>
   );
 }
 
@@ -756,6 +772,16 @@ function ProductWindow({ product, onClose }: { product: Product; onClose: () => 
 /* ───────────────────────── Page ───────────────────────── */
 
 export default function ProductsPage() {
+  /* Products-only display fonts — loaded here so other pages stay light. */
+  useEffect(() => {
+    if (document.getElementById('products-fonts')) return;
+    const link = document.createElement('link');
+    link.id = 'products-fonts';
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Baloo+2:wght@600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Caveat:wght@600;700&display=swap';
+    document.head.appendChild(link);
+  }, []);
+
   const [selected, setSelected] = useState<Product | null>(() => {
     const slug = new URLSearchParams(window.location.search).get('product');
     return PRODUCTS.find((x) => x.slug === slug) ?? null;
