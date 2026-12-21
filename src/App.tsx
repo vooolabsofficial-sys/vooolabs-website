@@ -14,6 +14,7 @@ import VoooolabsLogo from './components/shared/VoooolabsLogo';
 
 // Eagerly imported primary landing page for zero-CLS and instant First Paint
 import HomePage from './pages/HomePage';
+import ProductsPage from './pages/ProductsPage';
 
 // Route-level code splitting using React.lazy() for secondary routes
 const ServicesPage = React.lazy(() => import('./pages/ServicesPage'));
@@ -25,7 +26,6 @@ const GoogleSeoPage = React.lazy(() => import('./pages/GoogleSeoPage'));
 const AiSearchPage = React.lazy(() => import('./pages/AiSearchPage'));
 const GoogleMapsPage = React.lazy(() => import('./pages/GoogleMapsPage'));
 const GoogleAdsPage = React.lazy(() => import('./pages/GoogleAdsPage'));
-const ProductsPage = React.lazy(() => import('./pages/ProductsPage'));
 const AboutPage = React.lazy(() => import('./pages/AboutPage'));
 const ContactPage = React.lazy(() => import('./pages/ContactPage'));
 const LegalPolicyPage = React.lazy(() => import('./pages/LegalPolicyPage'));

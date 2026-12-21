@@ -209,6 +209,22 @@ function buildChess(): Built {
   glow.position.set(4.3 - 3.5, 0.16, 4.2 - 3.5);
   group.add(glow);
 
+  // More Games companions — generic arcade motion, deliberately not chess:
+  // joystick, dice, target rings and bouncing play shapes around the board.
+  const arcade = new THREE.Group();
+  const joyBase = mesh(new THREE.CylinderGeometry(0.72, 0.88, 0.34, 40), navy, -3.95, 0.18, 3.9);
+  const joyStick = mesh(new THREE.CylinderGeometry(0.11, 0.14, 1.25, 20), gloss(IVORY, 0.18), -3.95, 0.92, 3.9);
+  joyStick.rotation.z = -0.18;
+  const joyBall = mesh(new THREE.SphereGeometry(0.42, 40, 30), gloss(ORANGE, 0.10), -4.17, 1.62, 3.9);
+  const dice = mesh(new RoundedBoxGeometry(1.05, 1.05, 1.05, 4, 0.16), gloss(BLUE, 0.14), 4.15, 0.72, 3.9);
+  const ringA = mesh(new THREE.TorusGeometry(0.78, 0.17, 24, 56), gloss(PURPLE, 0.12), 4.35, 2.9, 2.4);
+  const ringB = mesh(new THREE.TorusGeometry(0.52, 0.14, 24, 48), gloss(ORANGE, 0.12), -4.15, 3.35, 1.9);
+  const playBall = mesh(new THREE.SphereGeometry(0.52, 40, 30), gloss(INDIGO, 0.10), 3.65, 1.15, 4.6);
+  const blockA = mesh(new RoundedBoxGeometry(0.72, 0.72, 0.72, 3, 0.12), gloss(PURPLE, 0.14), -3.35, 1.05, 4.7);
+  const blockB = mesh(new RoundedBoxGeometry(0.56, 0.56, 0.56, 3, 0.10), gloss(0xffc46b, 0.14), 4.7, 1.9, 4.4);
+  arcade.add(joyBase, joyStick, joyBall, dice, ringA, ringB, playBall, blockA, blockB);
+  group.add(arcade);
+
   // Soft shadow catcher under the board.
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(30, 30),
@@ -234,6 +250,17 @@ function buildChess(): Built {
       (glow.material as THREE.MeshBasicMaterial).opacity =
         0.38 * seg(p, 0.35, 0.6) * (1 - seg(p, 0.85, 1));
       group.rotation.y = lerp(-0.14, 0.10, ease(p)) + Math.sin(t * 0.25) * 0.012;
+      // Arcade companions keep moving on their own rhythm.
+      joyStick.rotation.z = -0.18 + Math.sin(t * 1.7) * 0.16;
+      joyBall.position.x = -4.17 + Math.sin(t * 1.7) * 0.20;
+      joyBall.position.y = 1.62 + Math.abs(Math.sin(t * 1.7)) * 0.06;
+      dice.rotation.set(t * 0.45, t * 0.62, t * 0.28);
+      dice.position.y = 0.72 + Math.abs(Math.sin(t * 1.45)) * 0.34;
+      ringA.rotation.set(t * 0.7, t * 0.5, 0); ringA.position.y = 2.9 + Math.sin(t * 1.25) * 0.22;
+      ringB.rotation.set(t * 0.55, t * 0.8, 0); ringB.position.y = 3.3 + Math.sin(t * 1.5 + 1) * 0.20;
+      playBall.position.y = 1.15 + Math.abs(Math.sin(t * 2.0)) * 0.62;
+      blockA.rotation.set(t * 0.5, t * 0.7, 0); blockA.position.y = 1.05 + Math.sin(t * 1.6) * 0.18;
+      blockB.rotation.set(t * 0.65, t * 0.45, 0); blockB.position.y = 1.9 + Math.sin(t * 1.35 + 2) * 0.20;
     },
   };
 }
@@ -374,11 +401,13 @@ function buildGames(): Built {
   const gem = mesh(new THREE.IcosahedronGeometry(0.85, 0), gloss(PURPLE, 0.10), -2.7, 3.3, -0.6);
   const ball = mesh(new THREE.SphereGeometry(0.72, 44, 32), gloss(BLUE, 0.10), 2.8, 1.1, 0.4);
   const ring = mesh(new THREE.TorusGeometry(1.05, 0.30, 28, 64), gloss(INDIGO, 0.13), 2.55, 3.6, -0.8);
-  const pawnPiece = pawn(gloss(NAVY, 0.16));
-  pawnPiece.position.set(-2.8, 0, 0.9);
-  pawnPiece.scale.setScalar(1.7);
+  const joyBase = mesh(new THREE.CylinderGeometry(0.78, 0.96, 0.36, 40), gloss(NAVY, 0.16), -2.8, 0.18, 0.9);
+  const joyStick = mesh(new THREE.CylinderGeometry(0.12, 0.15, 1.35, 20), gloss(IVORY, 0.16), -2.8, 0.98, 0.9);
+  const joyBall = mesh(new THREE.SphereGeometry(0.46, 40, 30), gloss(ORANGE, 0.10), -3.02, 1.76, 0.9);
+  const dice = mesh(new RoundedBoxGeometry(1.0, 1.0, 1.0, 4, 0.16), gloss(BLUE, 0.13), 2.9, 0.72, 1.5);
+  const target = mesh(new THREE.TorusGeometry(0.72, 0.16, 24, 56), gloss(PURPLE, 0.12), -2.9, 3.8, -0.5);
   const small = mesh(new THREE.SphereGeometry(0.42, 36, 26), gloss(0xffc46b, 0.12), -1.4, 0.85, 1.2);
-  group.add(knot, gem, ball, ring, pawnPiece, small);
+  group.add(knot, gem, ball, ring, joyBase, joyStick, joyBall, dice, target, small);
 
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30),
     new THREE.ShadowMaterial({ opacity: 0.15 }));
@@ -401,7 +430,12 @@ function buildGames(): Built {
       ring.rotation.set(t * 0.6, t * 0.4, 0);
       ring.position.y = 3.6 + Math.sin(t * 1.2 + 2) * 0.18;
       small.position.y = 0.85 + Math.abs(Math.sin(t * 2.3 + 0.6)) * 0.4;
-      pawnPiece.rotation.y = lerp(-0.5, 0.6, ease(p));
+      joyStick.rotation.z = -0.16 + Math.sin(t * 1.8) * 0.17;
+      joyBall.position.x = -3.02 + Math.sin(t * 1.8) * 0.22;
+      dice.rotation.set(t * 0.5, t * 0.68, t * 0.3);
+      dice.position.y = 0.72 + Math.abs(Math.sin(t * 1.5)) * 0.36;
+      target.rotation.set(t * 0.65, t * 0.5, 0);
+      target.position.y = 3.8 + Math.sin(t * 1.3) * 0.2;
       group.rotation.y = lerp(-0.15, 0.15, ease(p));
     },
   };
