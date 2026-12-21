@@ -712,7 +712,7 @@ export default function SeoHero() {
             {/* giant background word, scroll var sarakto */}
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-14 select-none overflow-hidden sm:top-16"
+              className="pointer-events-none absolute inset-x-0 top-24 select-none overflow-hidden sm:top-28"
               style={{ x: ghostX }}
             >
               <AnimatePresence mode="popLayout">
@@ -722,7 +722,7 @@ export default function SeoHero() {
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: -56, opacity: 0 }}
                   transition={{ duration: 0.55, ease: EASING }}
-                  className="whitespace-nowrap text-center text-[84px] font-black leading-none tracking-tight transition-colors duration-700 sm:text-[160px]"
+                  className="whitespace-nowrap text-center text-[68px] font-black leading-none tracking-tight transition-colors duration-700 sm:text-[128px]"
                   style={{ color: `${m.color}14` }}
                 >
                   {m.word}

@@ -25,7 +25,7 @@ const columns = [
     title: 'Google & AI',
     color: '#F97316',
     links: [
-      { to: '/seo-ai', label: 'SEO, GEO & Ads' },
+      { to: '/seo-ai', label: 'Google & AI' },
       { to: '/seo-ai/google-seo', label: 'Google Search SEO' },
       { to: '/seo-ai/ai-search', label: 'AI Search · GEO/AEO' },
       { to: '/seo-ai/google-maps', label: 'Google Maps' },
@@ -120,7 +120,7 @@ export default function Footer() {
               Tell us your problem in <span className="text-[#F97316]">one line.</span>
             </p>
             <p className="mt-2.5 text-[15px] leading-relaxed text-slate-400">
-              Our team replies with a clear price. Time is decided after we see your project — clear before we start.
+              Tell us the problem. Our team replies with the next step.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
@@ -159,7 +159,7 @@ export default function Footer() {
             <p className="font-mono text-[11px] leading-relaxed text-slate-400">
               Udyam Registered MSME · Proper billing
               <br />
-              100% code, domain &amp; data yours
+              Online studio · Serving Maharashtra
             </p>
           </div>
 
@@ -196,11 +196,11 @@ export default function Footer() {
                       <button
                         type="button"
                         onClick={openStudioAi}
-                        title="Open Studio AI (Cmd+K / Ctrl+K)"
+                        title="Open Quick Answers (Cmd+K / Ctrl+K)"
                         className="flex items-center gap-1.5 font-mono text-xs text-slate-300 transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                       >
                         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4285F4]" aria-hidden="true" />
-                        Ask Studio AI
+                        Quick Answers
                         <kbd className="ml-0.5 rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">⌘K</kbd>
                       </button>
                     </li>
@@ -312,6 +312,9 @@ export default function Footer() {
           ))}
         </nav>
 
+        <button type="button" onClick={openStudioAi} className="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/20 text-[15px] font-bold text-white active:scale-95">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4285F4]" aria-hidden="true" /> Quick Answers
+        </button>
         <p className="mt-6 border-t border-white/[0.08] pt-4 text-xs leading-relaxed text-slate-400">
           Udyam Registered MSME · Proper billing · Online, serving Maharashtra
         </p>

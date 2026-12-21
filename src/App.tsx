@@ -5,7 +5,6 @@ import Lenis from 'lenis';
 import Navbar from './components/shared/Navbar';
 import Footer from './components/shared/Footer';
 import FixedBottomBar from './components/shared/FixedBottomBar';
-import TopRouteProgressBar from './components/shared/TopRouteProgressBar';
 import RouteSeo from './components/shared/RouteSeo';
 const StudioAiModal = React.lazy(() => import('./components/shared/StudioAiModal'));
 import NetworkStatusGuard from './components/shared/NetworkStatusGuard';
@@ -160,7 +159,6 @@ export default function App() {
           <RouteSeo />
           <NetworkStatusGuard />
           <Suspense fallback={null}><StudioAiModal /></Suspense>
-          <TopRouteProgressBar />
           <Navbar />
           <FixedBottomBar />
           <AppRoutes />

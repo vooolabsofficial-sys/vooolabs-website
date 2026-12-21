@@ -138,7 +138,7 @@ function Stage({ p }: { p: MotionValue<number> }) {
             </span>
           </div>
 
-          <div className="p-4 sm:p-6">
+          <div className="p-4 pb-16 pl-24 sm:p-6 sm:pb-10 sm:pl-32">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">{BIZ.name}</p>
@@ -193,7 +193,7 @@ function Stage({ p }: { p: MotionValue<number> }) {
             </div>
 
             <div className="mt-4 flex items-center gap-2.5 sm:mt-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-500/25">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-500 px-3 py-2.5 text-[13px] font-bold text-white sm:px-4 sm:text-sm shadow-md shadow-emerald-500/25">
                 <MessageCircle size={16} aria-hidden="true" /> WhatsApp us
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-slate-800 ring-1 ring-slate-200">
@@ -216,12 +216,12 @@ function Stage({ p }: { p: MotionValue<number> }) {
 
         {/* Phone — front layer */}
         <motion.div
-          className="absolute -bottom-8 left-1 w-[118px] rounded-[26px] bg-slate-950 p-1.5 shadow-2xl shadow-slate-900/30 sm:-bottom-10 sm:-left-10 sm:w-[148px]"
+          className="absolute -bottom-16 left-0 w-[126px] rounded-[26px] bg-slate-950 p-1.5 shadow-2xl shadow-slate-900/30 sm:-bottom-[72px] sm:-left-14 sm:w-[148px]"
           style={{ y: phoneY, rotate: phoneRotate, transform: 'translateZ(70px)' }}
         >
           <div className="overflow-hidden rounded-[21px] bg-white">
             <div className="bg-blue-600 px-3 pb-2.5 pt-3 text-white">
-              <p className="truncate text-[12px] font-extrabold leading-tight text-white">{BIZ.name}</p>
+              <p className="whitespace-nowrap text-[10.5px] font-extrabold leading-tight text-white sm:text-[12px]">{BIZ.name}</p>
               <p className="text-[10px] font-medium text-blue-100">Open today · Call or message</p>
             </div>
             <div className="space-y-1.5 px-3 py-2.5" aria-hidden="true">
@@ -284,7 +284,7 @@ function Stage({ p }: { p: MotionValue<number> }) {
       </motion.div>
 
       {/* Floor shadow */}
-      <div aria-hidden="true" className="mx-auto mt-12 h-5 w-3/4 rounded-[100%] bg-blue-900/10 blur-md sm:mt-14" />
+      <div aria-hidden="true" className="mx-auto mt-20 h-5 w-3/4 rounded-[100%] bg-blue-900/10 blur-md sm:mt-14" />
     </div>
   );
 }
@@ -387,7 +387,7 @@ function HeroWords() {
 /** Story captions — read-only, the scroll moves them. No buttons. */
 function StepCaptions({ active }: { active: number }) {
   return (
-    <ol className="mx-auto mt-3 grid w-full max-w-[560px] grid-cols-3 gap-2" aria-hidden="true">
+    <ol className="mx-auto mt-24 grid w-full max-w-[560px] sm:mt-20 grid-cols-3 gap-2" aria-hidden="true">
       {STEPS.map((s, i) => {
         const isActive = i === active;
         const isDone = i < active;
@@ -502,7 +502,7 @@ export default function WebsitesHero() {
                   <HeroWords />
                 </div>
                 <div className="lg:col-span-6">
-                  <div className="h-[298px] sm:h-auto">
+                  <div className="h-[320px] sm:h-auto">
                     <div className="origin-top max-sm:scale-[0.74]">
                       <Stage p={progress} />
                     </div>

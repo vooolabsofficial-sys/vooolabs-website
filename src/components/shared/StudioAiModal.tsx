@@ -112,10 +112,10 @@ export default function StudioAiModal() {
                 </div>
                 <div>
                   <h2 id="studio-ai-title" className="font-bold text-slate-950 text-sm tracking-tight">
-                    VOOO LABS · Studio AI Concierge
+                    VOOO LABS · Quick Answers
                   </h2>
                   <p className="font-mono text-[10px] text-slate-500 uppercase tracking-wider">
-                    Instant Studio Answers · Verified Policies
+                    Common questions · Clear answers
                   </p>
                 </div>
               </div>
@@ -146,7 +146,7 @@ export default function StudioAiModal() {
                     setSearchQuery(e.target.value);
                     if (selectedQa) setSelectedQa(null);
                   }}
-                  placeholder="Ask about custom software, websites, SEO/GEO/AEO, IP rights, timelines..."
+                  placeholder="Search price, time, code ownership, services..."
                   className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-[#F8F9FC] text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-sans focus:outline-none focus:border-blue-600 focus:bg-white transition-all shadow-inner"
                   autoFocus
                 />

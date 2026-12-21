@@ -613,10 +613,10 @@ function Opening() {
         </h1>
         {/* Kinetic marquee — the four worlds in motion */}
         <div aria-hidden="true" className="mt-6 w-[min(620px,88vw)] sm:w-[min(460px,52vw)] lg:w-[min(620px,52vw)] overflow-hidden border-y-2 border-[#101A33]/10 py-2.5 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
-          <motion.div className="flex w-max gap-8 whitespace-nowrap text-[15px] font-extrabold uppercase tracking-[0.24em]"
+          <motion.div className="flex w-max whitespace-nowrap text-[15px] font-extrabold uppercase tracking-[0.24em]"
             animate={reduce?undefined:{x:['0%','-50%']}} transition={{duration:16,repeat:Infinity,ease:'linear'}}>
             {[0,1].map(k=>(
-              <span key={k} className="flex gap-8">
+              <span key={k} className="flex gap-8 pr-8">
                 <span style={{...FONT_BY_WORLD.games,color:'#9A3412'}}>Play ★</span>
                 <span style={{...FONT_BY_WORLD.tech,color:'#312E81'}}>Build_</span>
                 <span style={{...FONT_BY_WORLD.business,color:'#1E40AF'}}>Grow ↗</span>

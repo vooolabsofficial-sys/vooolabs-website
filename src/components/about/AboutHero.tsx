@@ -259,11 +259,11 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
             <motion.div
               aria-hidden="true"
               style={{ y: reduce ? 0 : ghostY, x: reduce ? 0 : ghostX }}
-              className="pointer-events-none absolute -top-10 left-[40%] z-0 -translate-x-1/2 sm:-top-12"
+              className="pointer-events-none absolute -top-4 left-1/2 z-0 max-w-full -translate-x-1/2 overflow-hidden sm:-top-6"
             >
               <motion.p
                 style={{ x: reduce ? 0 : farX, y: reduce ? 0 : farY }}
-                className="select-none whitespace-nowrap text-[15vw] font-black leading-none tracking-tighter text-indigo-500/[0.13] sm:text-[124px] lg:text-[132px]"
+                className="select-none whitespace-nowrap text-[11vw] font-black leading-none tracking-tighter text-indigo-500/[0.10] sm:text-[92px] lg:text-[104px]"
               >
                 {'COMPANY'.split('').map((letter, i) => (
                   <motion.span

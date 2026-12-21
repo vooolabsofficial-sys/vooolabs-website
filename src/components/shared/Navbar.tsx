@@ -42,7 +42,7 @@ const megaPanels: Record<
       { path: '/services/websites', label: 'Business Websites', line: 'A website that brings enquiries', color: C.blue },
       { path: '/services/web-apps', label: 'Web Apps & Portals', line: 'Customers open it in one tap', color: C.indigo },
       { path: '/services/business-software', label: 'Business Software', line: 'Stop losing customers in Excel', color: C.purple },
-      { path: '/seo-ai', label: 'SEO, GEO & AEO', line: 'Be found. Be chosen.', color: C.orange },
+      { path: '/seo-ai', label: 'Google & AI', line: 'SEO, GEO & AEO — be found, be chosen.', color: C.orange },
     ],
   },
   seo: {

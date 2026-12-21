@@ -711,8 +711,8 @@ function Storefront({
                       ? { opacity: 1, rotate: -3, y: 0 }
                       : { opacity: 1, rotate: [-6, 3, -3], y: 0 }
                   }
-                  exit={{ opacity: 0 }}
-                  transition={{ delay: 0.55, duration: 0.9, ease: 'easeOut' }}
+                  exit={{ opacity: 0, y: -8, rotate: -8 }}
+                  transition={{ delay: 0.35, duration: 0.7, ease: 'easeOut' }}
                   className="absolute right-2.5 top-2.5 z-40 origin-top rounded-md bg-slate-900 px-2 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.18em] text-white shadow-lg"
                 >
                   Open
@@ -833,7 +833,7 @@ export default function ServicesHero() {
           </p>
           <p className="mt-2.5 text-sm font-bold text-slate-800">
             <span className="rounded-full bg-slate-900 px-3 py-1.5 text-white">Start here</span>
-            <span className="ml-2">the shutter that matches your problem.</span>
+            <span className="ml-2">Tap the shutter that matches your problem.</span>
           </p>
         </motion.div>
       </div>
