@@ -71,3 +71,8 @@ export default defineConfig([
   },
 ])
 ```
+
+## Enquiry -> Desk
+Contact form saves to Desk via Pages Function `/api/enquiry` (secret
+`DESK_ENQUIRY_SECRET` in Cloudflare Pages Secrets, same value as Desk
+`ENQUIRY_INTAKE_SECRET`), then opens WhatsApp as fallback/confirmation.

@@ -27,6 +27,8 @@ export default function ContactFlow() {
   const [business, setBusiness] = useState('');
   const [note, setNote] = useState('');
   const [opened, setOpened] = useState(false);
+  const [saved, setSaved] = useState<'idle'|'saving'|'saved'|'whatsapp'>('idle');
+  const [trap, setTrap] = useState('');
 
   const phoneDigits = phone.replace(/\D/g, '').slice(-10);
   const phoneOk = phoneDigits.length === 10;
@@ -105,7 +107,13 @@ export default function ContactFlow() {
         {/* ── Form ── */}
         <form
           className="rounded-[1.8rem] border border-slate-200 bg-[#F8F9FC] p-5 shadow-[0_30px_55px_-35px_rgba(10,15,30,0.5)] sm:p-7"
-          onSubmit={(e) => { e.preventDefault(); setOpened(true); window.open(waUrl, '_blank', 'noopener,noreferrer'); }}
+          onSubmit={async (e) => { e.preventDefault(); setSaved('saving');
+            try { const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: name.trim(), phone: phoneDigits, business: business.trim(), note: note.trim(),
+                service: problem.id, website_url: trap,
+                idempotencyKey: crypto.randomUUID().replace(/-/g, '') }) });
+              setSaved(r.ok ? 'saved' : 'whatsapp'); } catch { setSaved('whatsapp'); }
+            setOpened(true); window.open(waUrl, '_blank', 'noopener,noreferrer'); }}
         >
           <p className="flex items-center gap-2 text-base font-extrabold text-slate-950">
             <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-black text-white" style={{ background: problem.color }}>1</span>
@@ -181,19 +189,20 @@ export default function ContactFlow() {
             </div>
           </div>
 
+          <input type="text" name="website_url" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
           <motion.button type="submit" whileTap={reduce ? undefined : { scale: 0.98 }}
             className="mt-6 flex min-h-[58px] w-full items-center justify-center gap-2 rounded-full px-6 text-base font-extrabold text-white shadow-xl transition-transform hover:-translate-y-0.5 sm:text-lg"
             style={{ background: problem.color, boxShadow: `0 18px 35px -12px ${problem.color}90` }}>
             <MessageCircle size={20} /> Open WhatsApp — message ready <ArrowRight size={18} />
           </motion.button>
           <p className="mt-3 text-center text-sm leading-relaxed text-slate-500">
-            This page sends nothing. WhatsApp opens with your message ready — you press send. Every payment is billed properly.
+            We save your enquiry for our team, then WhatsApp opens with your message ready — you press send. Every payment is billed properly.
             Our team replies. No pressure, no fake urgency.
           </p>
           {opened && (
             <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
               className="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-center text-sm font-bold text-emerald-800">
-              WhatsApp should be open. If not,{' '}
+              {saved === 'saved' ? 'Enquiry saved with our team. ' : ''}WhatsApp should be open. If not,{' '}
               <a href={waUrl} target="_blank" rel="noopener noreferrer" className="underline">tap here to open it</a>.
             </motion.p>
           )}
