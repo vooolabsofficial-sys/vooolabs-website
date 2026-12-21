@@ -366,8 +366,8 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                   </p>
                   <p>
                     For official contract notices, terms clarification, or governance queries, contact our team at{' '}
-                    <a href={`mailto:${COMPANY.legalEmail}`} className="font-semibold text-slate-900 hover:text-blue-600 underline decoration-slate-300">
-                      {COMPANY.legalEmail}
+                    <a href={`mailto:${COMPANY.email}`} className="font-semibold text-slate-900 hover:text-blue-600 underline decoration-slate-300">
+                      {COMPANY.email}
                     </a>.
                   </p>
                 </div>
@@ -544,9 +544,9 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                     the client.
                   </p>
                   <p>
-                    For billing reconciliations, invoice queries, or milestone settlement documentation, contact our accounts desk directly at{' '}
-                    <a href={`mailto:${COMPANY.billingEmail}`} className="font-semibold text-slate-900 hover:text-blue-600 underline decoration-slate-300">
-                      {COMPANY.billingEmail}
+                    For billing reconciliations, invoice queries, or milestone settlement documentation, contact our team at{' '}
+                    <a href={`mailto:${COMPANY.email}`} className="font-semibold text-slate-900 hover:text-blue-600 underline decoration-slate-300">
+                      {COMPANY.email}
                     </a>.
                   </p>
                 </div>
@@ -842,8 +842,8 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
                   </p>
                   <p>
                     For privacy inquiries, data subject rights, mutual NDA requests, or compliance notices under the DPDP Act, contact our team at{' '}
-                    <a href={`mailto:${COMPANY.legalEmail}`} className="font-semibold text-slate-900 hover:text-blue-600 underline decoration-slate-300">
-                      {COMPANY.legalEmail}
+                    <a href={`mailto:${COMPANY.email}`} className="font-semibold text-slate-900 hover:text-blue-600 underline decoration-slate-300">
+                      {COMPANY.email}
                     </a>.
                   </p>
                 </div>

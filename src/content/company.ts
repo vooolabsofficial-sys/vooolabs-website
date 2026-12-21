@@ -19,9 +19,9 @@ export const COMPANY = {
     'Online web and software engineering studio serving businesses across Maharashtra, India. We build custom websites, browser portals, internal operations software, and Google SEO, GEO & AEO visibility—eliminating slow templates, spreadsheet chaos, and vendor lock-in.',
   foundedYear: 2025,
   domain: 'https://vooolabs.in',
+  // Only these two addresses are shown publicly. Billing/legal aliases stay
+  // internal routing only and must not be published on the website.
   email: 'hello@vooolabs.in',
-  legalEmail: 'legal@vooolabs.in',
-  billingEmail: 'billing@vooolabs.in',
   supportEmail: 'support@vooolabs.in',
   /** Digits only, country code first -- used to build wa.me links. */
   whatsapp: '917620236178',

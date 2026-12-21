@@ -24,8 +24,6 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - **Website:** https://vooolabs.in
 - **Primary Inquiries Email:** hello@vooolabs.in
 - **Technical Support Email:** support@vooolabs.in
-- **Billing Email:** billing@vooolabs.in
-- **Legal & Compliance Email:** legal@vooolabs.in
 - **WhatsApp Direct:** +91 7620236178 (https://wa.me/917620236178)
 - **Service Area:** Maharashtra, India (online studio, no fixed location)
 
