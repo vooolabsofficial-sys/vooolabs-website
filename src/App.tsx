@@ -25,6 +25,7 @@ const GoogleSeoPage = React.lazy(() => import('./pages/GoogleSeoPage'));
 const AiSearchPage = React.lazy(() => import('./pages/AiSearchPage'));
 const GoogleMapsPage = React.lazy(() => import('./pages/GoogleMapsPage'));
 const GoogleAdsPage = React.lazy(() => import('./pages/GoogleAdsPage'));
+const ProductsPage = React.lazy(() => import('./pages/ProductsPage'));
 const AboutPage = React.lazy(() => import('./pages/AboutPage'));
 const ContactPage = React.lazy(() => import('./pages/ContactPage'));
 const LegalPolicyPage = React.lazy(() => import('./pages/LegalPolicyPage'));
@@ -101,6 +102,7 @@ function AppRoutes() {
         <Route path="/seo-ai/ai-search" element={<PageWrapper><AiSearchPage /></PageWrapper>} />
         <Route path="/seo-ai/google-maps" element={<PageWrapper><GoogleMapsPage /></PageWrapper>} />
         <Route path="/seo-ai/google-ads" element={<PageWrapper><GoogleAdsPage /></PageWrapper>} />
+        <Route path="/products" element={<PageWrapper><ProductsPage /></PageWrapper>} />
         <Route path="/about" element={<PageWrapper><AboutPage /></PageWrapper>} />
         <Route path="/contact" element={<PageWrapper><ContactPage /></PageWrapper>} />
         <Route path="/legal" element={<PageWrapper><LegalPolicyPage activePolicy="terms" /></PageWrapper>} />

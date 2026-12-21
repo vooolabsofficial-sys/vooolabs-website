@@ -1,6 +1,6 @@
 # VOOO LABS — Better Software. Smarter Web. Built Around Your Business.
 
-> Last Updated: 2026-12-20. Independent web, custom software, and SEO/GEO/AEO engineering studio founded by Vrushabh Santosh Shinde in Maharashtra, India. We build high-speed business websites, browser web apps & portals, tailored internal operations software, and complete search discovery engines (Technical Google SEO, GEO, AEO, Google Maps, and Google Search Ads) with zero template bloat and full private GitHub repository ownership.
+> Last Updated: 2026-12-21. Independent web, custom software, and SEO/GEO/AEO engineering studio founded by Vrushabh Santosh Shinde in Maharashtra, India. We build high-speed business websites, browser web apps & portals, tailored internal operations software, and complete search discovery engines (Technical Google SEO, GEO, AEO, Google Maps, and Google Search Ads) with zero template bloat and full private GitHub repository ownership.
 
 Complete technical knowledge base: https://vooolabs.in/llms-full.txt
 XML Sitemap: https://vooolabs.in/sitemap.xml
@@ -40,7 +40,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - **Milestone 02 (30% Mid-Build):** Backend logic, database schemas, and third-party APIs upon frontend approval.
 - **Milestone 03 (30% Final Settlement):** Full QA, production launch, credential handover, and private GitHub repository transfer + 30-day bug-fix warranty.
 
-## Verified Sitemap URLs (16 Public Routes)
+## Verified Sitemap URLs (17 Public Routes)
 - Home: https://vooolabs.in/
 - Services Overview: https://vooolabs.in/services
 - Business Websites: https://vooolabs.in/services/websites
@@ -51,6 +51,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - ChatGPT, GEO & AI Search (AEO): https://vooolabs.in/seo-ai/ai-search
 - Google Maps Local Authority: https://vooolabs.in/seo-ai/google-maps
 - Targeted Google Search Ads: https://vooolabs.in/seo-ai/google-ads
+- Products (Vooo Chess 3D game, classes software, CRM, more games): https://vooolabs.in/products
 - About VOOO LABS & Founder: https://vooolabs.in/about
 - Contact, Scope & FAQ: https://vooolabs.in/contact
 - Terms of Service: https://vooolabs.in/legal/terms

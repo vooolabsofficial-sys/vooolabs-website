@@ -36,6 +36,7 @@ const columns = [
     title: 'Company',
     color: '#5B5BD6',
     links: [
+      { to: '/products', label: 'Our Products' },
       { to: '/about', label: 'About VOOO LABS' },
       { to: '/contact', label: 'Contact' },
       { to: '/contact', label: 'Start a Project' },
@@ -85,6 +86,7 @@ const mobileCols = [
     title: 'Company',
     color: '#F97316',
     links: [
+      { to: '/products', label: 'Products' },
       { to: '/about', label: 'About' },
       { to: '/contact', label: 'Contact' },
       { to: '/legal/terms', label: 'Terms' },

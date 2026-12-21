@@ -270,6 +270,7 @@ for (const route of routes) {
         <a href="/services/web-apps">Web Apps</a>
         <a href="/services/business-software">Software</a>
         <a href="/seo-ai">SEO, GEO &amp; AEO</a>
+        <a href="/products">Products</a>
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
       </nav>

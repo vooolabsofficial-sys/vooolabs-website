@@ -26,6 +26,7 @@ const navLinks = [
   { path: '/', label: 'Home', color: C.blue },
   { path: '/services', label: 'Services', color: C.purple, mega: 'services' as const },
   { path: '/seo-ai', label: 'Google & AI', color: C.orange, mega: 'seo' as const },
+  { path: '/products', label: 'Products', color: C.purple },
   { path: '/about', label: 'About', color: C.indigo },
   { path: '/contact', label: 'Contact', color: C.navy },
 ];
