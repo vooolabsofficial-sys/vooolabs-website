@@ -74,10 +74,11 @@ function FloatingCard({
   y?: MotionValue<number>;
   children: React.ReactNode;
 }) {
+  const reduce = useReducedMotion();
   return (
     <motion.div style={{ x, y }} className={`absolute z-20 will-change-transform ${className}`}>
       <motion.div
-        initial={{ opacity: 0, y: 18, scale: 0.96 }}
+        initial={reduce ? false : { opacity: 0, y: 18, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.65, delay, ease: EASING }}
         className="flex items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-[0_18px_40px_-12px_rgba(10,15,30,0.28)]"
@@ -134,9 +135,9 @@ export default function HeroProductMockup({
       />
 
       <motion.div
-        initial={{ opacity: 0, y: 28 }}
+        initial={reduce ? false : { opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.55, ease: EASING }}
+        transition={{ duration: 0.55, delay: 0.12, ease: EASING }}
         style={still || reduce ? undefined : { rotateX: frameRotateX, transformStyle: 'preserve-3d' }}
         className="relative z-10 overflow-hidden rounded-[22px] border border-slate-200 bg-white text-left shadow-[0_40px_90px_-24px_rgba(10,15,30,0.35),0_12px_28px_-12px_rgba(10,15,30,0.18)]"
       >
@@ -192,9 +193,9 @@ export default function HeroProductMockup({
               {ROWS.map((row, i) => (
                 <motion.div
                   key={row.name}
-                  initial={{ opacity: 0, x: -14 }}
+                  initial={reduce ? false : { opacity: 0, x: -14 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.55, delay: 0.95 + i * 0.28, ease: EASING }}
+                  transition={{ duration: 0.4, delay: 0.3 + i * 0.14, ease: EASING }}
                   className="flex items-center gap-3 rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 shadow-[0_6px_16px_-8px_rgba(10,15,30,0.18)]"
                 >
                   <span
@@ -222,9 +223,9 @@ export default function HeroProductMockup({
             </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 1.9, ease: EASING }}
+              transition={{ duration: 0.4, delay: 0.78, ease: EASING }}
               className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2.5 text-xs font-semibold text-emerald-800"
             >
               <CheckCircle2 size={15} className="shrink-0 text-emerald-600" />
@@ -235,7 +236,7 @@ export default function HeroProductMockup({
       </motion.div>
 
       {/* Floating proof cards — each one is a step of the same story */}
-      <FloatingCard className="-top-9 left-2 sm:-left-16 sm:top-24" delay={1.25} x={still ? undefined : enquiryX} y={still ? undefined : enquiryY}>
+      <FloatingCard className="-top-9 left-2 sm:-left-16 sm:top-24" delay={0.55} x={still ? undefined : enquiryX} y={still ? undefined : enquiryY}>
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-white">
           <MessageCircle size={15} />
         </span>
@@ -245,7 +246,7 @@ export default function HeroProductMockup({
         </span>
       </FloatingCard>
 
-      <FloatingCard className="hidden sm:block sm:-right-16 sm:top-24" delay={1.55} x={still ? undefined : googleX} y={still ? undefined : googleY}>
+      <FloatingCard className="hidden sm:block sm:-right-16 sm:top-24" delay={0.7} x={still ? undefined : googleX} y={still ? undefined : googleY}>
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4285F4] text-white">
           <Search size={15} />
         </span>
@@ -255,7 +256,7 @@ export default function HeroProductMockup({
         </span>
       </FloatingCard>
 
-      <FloatingCard className="-bottom-6 right-2 sm:-right-12 sm:bottom-4" delay={1.85} x={still ? undefined : invoiceX} y={still ? undefined : invoiceY}>
+      <FloatingCard className="-bottom-6 right-2 sm:-right-12 sm:bottom-4" delay={0.85} x={still ? undefined : invoiceX} y={still ? undefined : invoiceY}>
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F97316] text-white">
           <FileText size={15} />
         </span>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, Check, CheckCheck, Globe, LineChart, Mail, MessageCircle,
@@ -19,9 +19,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const formatPhone = (digits: string) =>
   digits.length > 5 ? `${digits.slice(0, 5)} ${digits.slice(5)}` : digits;
 
-export default function ContactFlow() {
+export default function ContactFlow({ problemId, onProblemChange }: { problemId: Problem['id']; onProblemChange: (id: Problem['id']) => void }) {
   const reduce = useReducedMotion();
-  const [problem, setProblem] = useState<Problem>(PROBLEMS[0]);
+  const problem = PROBLEMS.find((p) => p.id === problemId) ?? PROBLEMS[0];
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [business, setBusiness] = useState('');
@@ -29,6 +29,8 @@ export default function ContactFlow() {
   const [opened, setOpened] = useState(false);
   const [saved, setSaved] = useState<'idle'|'saving'|'saved'|'whatsapp'>('idle');
   const [trap, setTrap] = useState('');
+  const [touched, setTouched] = useState(false);
+  const idempotencyKey = useRef(crypto.randomUUID().replace(/-/g, ''));
 
   const phoneDigits = phone.replace(/\D/g, '').slice(-10);
   const phoneOk = phoneDigits.length === 10;
@@ -107,13 +109,26 @@ export default function ContactFlow() {
         {/* ── Form ── */}
         <form
           className="rounded-[1.8rem] border border-slate-200 bg-[#F8F9FC] p-5 shadow-[0_30px_55px_-35px_rgba(10,15,30,0.5)] sm:p-7"
-          onSubmit={async (e) => { e.preventDefault(); setSaved('saving');
+          noValidate
+          onSubmit={async (e) => { e.preventDefault(); setTouched(true);
+            if (!detailsDone || saved === 'saving') return;
+            setSaved('saving');
+            // Open the tab inside the click so popup blockers allow it;
+            // navigate it to WhatsApp after the enquiry save attempt.
+            const tab = window.open('', '_blank');
+            if (tab) tab.opener = null;
+            let enquirySaved: boolean;
             try { const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ name: name.trim(), phone: phoneDigits, business: business.trim(), note: note.trim(),
                 service: problem.id, website_url: trap,
-                idempotencyKey: crypto.randomUUID().replace(/-/g, '') }) });
-              setSaved(r.ok ? 'saved' : 'whatsapp'); } catch { setSaved('whatsapp'); }
-            setOpened(true); window.open(waUrl, '_blank', 'noopener,noreferrer'); }}
+                idempotencyKey: idempotencyKey.current }) });
+              const data = await r.json().catch(() => null);
+              enquirySaved = r.ok && data?.saved !== false && data?.ok !== false;
+              if (enquirySaved) idempotencyKey.current = crypto.randomUUID().replace(/-/g, '');
+            } catch { enquirySaved = false; }
+            setSaved(enquirySaved ? 'saved' : 'whatsapp');
+            setOpened(true);
+            if (tab) tab.location.href = waUrl; else window.open(waUrl, '_blank', 'noopener,noreferrer'); }}
         >
           <p className="flex items-center gap-2 text-base font-extrabold text-slate-950">
             <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-black text-white" style={{ background: problem.color }}>1</span>
@@ -127,7 +142,7 @@ export default function ContactFlow() {
                 <motion.button key={p.id} type="button" whileTap={reduce ? undefined : { scale: 0.97 }}
                   animate={reduce ? undefined : { scale: active ? 1.03 : 0.985, y: active ? -4 : 0 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                  onClick={() => setProblem(p)} aria-pressed={active}
+                  onClick={() => onProblemChange(p.id)} aria-pressed={active}
                   className={`flex min-h-[58px] items-center gap-2.5 rounded-2xl border-2 px-3.5 text-left text-[15px] font-bold transition-[border-color,box-shadow,background-color] duration-300 ${active ? 'bg-white' : 'border-slate-200 bg-white/70 text-slate-600 hover:border-slate-300'}`}
                   style={active
                     ? { borderColor: p.color, color: '#0A0F1E', boxShadow: `0 22px 38px -18px ${p.color}99` }
@@ -151,8 +166,10 @@ export default function ContactFlow() {
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
               <label htmlFor="cf-name" className="mb-1.5 block text-sm font-bold text-slate-800">Your name</label>
-              <input id="cf-name" name="name" type="text" autoComplete="name" value={name}
+              <input id="cf-name" name="name" type="text" autoComplete="name" value={name} required
+                aria-invalid={touched && !nameOk} aria-describedby={touched && !nameOk ? 'cf-name-error' : undefined}
                 onChange={(e) => setName(e.target.value)} placeholder="e.g. Ramesh Patil" className={inputCls} />
+              {touched && !nameOk && <p id="cf-name-error" role="alert" className="mt-1.5 text-sm font-bold text-red-600">Please write your name.</p>}
             </div>
             <div>
               <label htmlFor="cf-phone" className="mb-1.5 flex items-center justify-between text-sm font-bold text-slate-800">
@@ -167,11 +184,13 @@ export default function ContactFlow() {
               </label>
               <div className="relative">
                 <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base font-bold text-slate-500">+91</span>
-                <input id="cf-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel-national"
+                <input id="cf-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel-national" required
+                  aria-invalid={touched && !phoneOk} aria-describedby={touched && !phoneOk ? 'cf-phone-error' : undefined}
                   value={formatPhone(phoneDigits)}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(-10))}
                   placeholder="98XXX XXXXX" className={`${inputCls} pl-14 tracking-wide`} />
               </div>
+              {touched && !phoneOk && <p id="cf-phone-error" role="alert" className="mt-1.5 text-sm font-bold text-red-600">Please write your 10-digit WhatsApp number.</p>}
             </div>
             <div>
               <label htmlFor="cf-business" className="mb-1.5 block text-sm font-bold text-slate-800">
@@ -190,10 +209,10 @@ export default function ContactFlow() {
           </div>
 
           <input type="text" name="website_url" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-          <motion.button type="submit" whileTap={reduce ? undefined : { scale: 0.98 }}
+          <motion.button type="submit" disabled={saved === 'saving'} aria-busy={saved === 'saving'} whileTap={reduce ? undefined : { scale: 0.98 }}
             className="mt-6 flex min-h-[58px] w-full items-center justify-center gap-2 rounded-full px-6 text-base font-extrabold text-white shadow-xl transition-transform hover:-translate-y-0.5 sm:text-lg"
             style={{ background: problem.color, boxShadow: `0 18px 35px -12px ${problem.color}90` }}>
-            <MessageCircle size={20} /> Open WhatsApp — message ready <ArrowRight size={18} />
+            <MessageCircle size={20} /> {saved === 'saving' ? 'Saving your enquiry…' : 'Open WhatsApp — message ready'} <ArrowRight size={18} />
           </motion.button>
           <p className="mt-3 text-center text-sm leading-relaxed text-slate-500">
             We save your enquiry for our team, then WhatsApp opens with your message ready — you press send. Every payment is billed properly.
@@ -202,7 +221,7 @@ export default function ContactFlow() {
           {opened && (
             <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
               className="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-center text-sm font-bold text-emerald-800">
-              {saved === 'saved' ? 'Enquiry saved with our team. ' : ''}WhatsApp should be open. If not,{' '}
+              {saved === 'saved' ? 'Enquiry saved with our team. ' : 'We could not save the enquiry here — please press send on WhatsApp so it reaches us. '}WhatsApp should be open. If not,{' '}
               <a href={waUrl} target="_blank" rel="noopener noreferrer" className="underline">tap here to open it</a>.
             </motion.p>
           )}

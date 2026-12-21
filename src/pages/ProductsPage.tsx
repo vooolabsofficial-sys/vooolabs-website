@@ -563,7 +563,7 @@ function Opening() {
         style={{ background: 'radial-gradient(60% 70% at 12% 0%, rgba(66,133,244,0.12), transparent 60%), radial-gradient(50% 60% at 30% 100%, rgba(249,115,22,0.10), transparent 60%)' }}
       />
       {/* Four tall doors — hover and one leans open; tap to travel there */}
-      <nav aria-label="Product worlds" className="absolute inset-x-0 bottom-0 flex h-48 sm:inset-x-auto sm:right-0 sm:top-0 sm:h-full sm:w-[46%] lg:w-[44%]">
+      <nav aria-label="Product worlds" className="absolute inset-x-0 bottom-0 flex h-48 sm:inset-x-auto sm:right-0 sm:top-0 sm:h-full sm:w-[42%] lg:w-[44%]">
         {WORLDS.map((w, i) => (
           <motion.a
             key={w.id}
@@ -588,7 +588,7 @@ function Opening() {
 
       <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-5 pt-[112px] sm:px-8 sm:pt-[140px]">
         <Eyebrow color={PURPLE}>VOOO LABS · Our own products</Eyebrow>
-        <h1 aria-label="VOOO Worlds" className="pointer-events-auto mt-3 w-fit text-[17vw] font-extrabold leading-[0.86] tracking-[-0.04em] sm:text-[8.5rem] lg:text-[10rem]" style={{ ...DISPLAY, color: INK }}>
+        <h1 aria-label="VOOO Worlds" className="pointer-events-auto mt-3 w-fit text-[17vw] font-extrabold leading-[0.86] tracking-[-0.04em] sm:text-[5.75rem] lg:text-[8.5rem] xl:text-[10rem]" style={{ ...DISPLAY, color: INK }}>
           <span aria-hidden="true" className="flex">
             {[['V',BLUE],['O',INDIGO],['O',PURPLE],['O',ORANGE]].map(([ch,c],i)=>(
               <motion.span key={i} className="inline-block cursor-default" style={{color:c}}
@@ -612,7 +612,7 @@ function Opening() {
           </span>
         </h1>
         {/* Kinetic marquee — the four worlds in motion */}
-        <div aria-hidden="true" className="mt-6 w-[min(620px,88vw)] overflow-hidden border-y-2 border-[#101A33]/10 py-2.5 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+        <div aria-hidden="true" className="mt-6 w-[min(620px,88vw)] sm:w-[min(460px,52vw)] lg:w-[min(620px,52vw)] overflow-hidden border-y-2 border-[#101A33]/10 py-2.5 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
           <motion.div className="flex w-max gap-8 whitespace-nowrap text-[15px] font-extrabold uppercase tracking-[0.24em]"
             animate={reduce?undefined:{x:['0%','-50%']}} transition={{duration:16,repeat:Infinity,ease:'linear'}}>
             {[0,1].map(k=>(
@@ -629,7 +629,7 @@ function Opening() {
             ))}
           </motion.div>
         </div>
-        <p className="mt-5 max-w-md text-[20px] font-semibold leading-[1.3] tracking-[-0.018em] text-[#2B3A55] sm:text-[25px]">
+        <p className="mt-5 max-w-md sm:max-w-[52vw] lg:max-w-md text-[20px] font-semibold leading-[1.3] tracking-[-0.018em] text-[#2B3A55] sm:text-[25px]">
           Games, software and tools we built ourselves.
           <span className="block text-[#52627A]">Scroll to travel. Tap a world to go inside.</span>
         </p>

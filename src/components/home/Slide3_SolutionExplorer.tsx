@@ -883,7 +883,7 @@ export default function Slide3_SolutionExplorer() {
               {CHAPTERS.map((c) => c.ghost).join('  ·  ')}
             </motion.span>
 
-            <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pb-[88px] pt-[92px] sm:px-6 sm:pb-8 lg:pt-[104px]">
+            <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pb-[88px] pt-[92px] sm:px-6 sm:pb-[96px] lg:pt-[104px]">
               {/* progress rail */}
               <div className="flex gap-3 sm:gap-5" aria-hidden="true">
                 {CHAPTERS.map((c, i) => (

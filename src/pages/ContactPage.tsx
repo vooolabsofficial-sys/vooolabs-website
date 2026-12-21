@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import ContactHero from '../components/contact/ContactHero';
 import ContactFlow from '../components/contact/ContactFlow';
@@ -8,8 +8,11 @@ const FAQS = serviceFaqs['/contact'];
 const FAQ_COLORS = ['#4285F4', '#5B5BD6', '#7C3AED', '#F97316'];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+export type ContactProblemId = 'website' | 'excel' | 'google' | 'portal';
+
 export default function ContactPage() {
   const reduce = useReducedMotion();
+  const [problemId, setProblemId] = useState<ContactProblemId>('website');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -28,8 +31,8 @@ export default function ContactPage() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
-        <ContactHero />
-        <ContactFlow />
+        <ContactHero problemId={problemId} onProblemChange={setProblemId} />
+        <ContactFlow problemId={problemId} onProblemChange={setProblemId} />
 
         {/* FAQ — sagle uttar scroll var prakat, click/accordion nako.
             Shabda serviceFaqs.json madhunach (schema shi tasach). */}

@@ -572,11 +572,11 @@ function Storefront({
         {/* parapet + signboard, edge to edge with the next shop */}
         <div
           className="relative z-20 px-2 pb-2 pt-2.5 text-center shadow-[0_12px_22px_-12px_rgba(10,15,30,0.55)] transition-colors duration-500"
-          style={{ backgroundColor: active ? shop.color : '#E9EDF5' }}
+          style={{ backgroundColor: active ? shop.deep : '#E9EDF5' }}
         >
           <p
             className="text-[10px] font-extrabold uppercase tracking-[0.16em]"
-            style={{ color: active ? 'rgba(255,255,255,0.85)' : '#94A3B8' }}
+            style={{ color: active ? '#FFFFFF' : '#475569' }}
           >
             {shop.shopNo}
           </p>
@@ -589,7 +589,7 @@ function Storefront({
           </p>
           <p
             className="mt-0.5 text-[11px] font-bold leading-tight sm:text-xs"
-            style={{ color: active ? 'rgba(255,255,255,0.92)' : shop.deep }}
+            style={{ color: active ? '#FFFFFF' : shop.deep }}
           >
             {shop.service}
           </p>

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -58,9 +58,9 @@ function ScrollStep({
   );
 }
 
-export default function ContactHero() {
+export default function ContactHero({ problemId, onProblemChange }: { problemId: (typeof PROBLEMS)[number]['id']; onProblemChange: (id: (typeof PROBLEMS)[number]['id']) => void }) {
   const reduce = useReducedMotion();
-  const [problem, setProblem] = useState<(typeof PROBLEMS)[number]>(PROBLEMS[0]);
+  const problem = PROBLEMS.find((p) => p.id === problemId) ?? PROBLEMS[0];
 
   // Scroll-linked step reveal on the benefit strip (no pin, no auto).
   const stepsRef = useRef<HTMLDivElement>(null);
@@ -101,7 +101,7 @@ export default function ContactHero() {
             {PROBLEMS.map((p) => {
               const active = problem.id === p.id;
               return (
-                <motion.button key={p.id} type="button" onClick={() => setProblem(p)}
+                <motion.button key={p.id} type="button" onClick={() => onProblemChange(p.id)}
                   aria-pressed={active}
                   whileTap={reduce ? undefined : { scale: 0.97 }}
                   animate={reduce ? undefined : { scale: active ? 1.03 : 0.985, y: active ? -4 : 0 }}
@@ -130,7 +130,7 @@ export default function ContactHero() {
               <Mail size={17} /> {COMPANY.email}
             </a>
           </div>
-          <p className="mt-3 text-sm text-slate-500">This page sends nothing. WhatsApp opens with your message ready — you press send.</p>
+          <p className="mt-3 text-sm text-slate-500">WhatsApp opens with your message ready — nothing is sent until you press send. The form below saves your enquiry for our team first, then opens WhatsApp.</p>
         </div>
 
         {/* 3D phone stage — layered depth, full chat visible, no auto steps */}
