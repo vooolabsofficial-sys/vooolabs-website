@@ -11,7 +11,9 @@ export async function onRequestPost(context: Ctx) {
   if (body.website_url) return Response.json({ ok: true, saved: false }); // honeypot
   if (!env.DESK_ENQUIRY_SECRET) return Response.json({ ok: false, error: 'Use WhatsApp.' }, { status: 503 });
   try {
-    const r = await fetch('https://desk.vooolabs.in/api/enquiry-intake', {
+    // Pages.dev host, not desk.vooolabs.in: a Pages Function fetching another
+    // Pages custom domain in the same Cloudflare zone fails with 502.
+    const r = await fetch('https://vooolabs-desk-billing-softwer.pages.dev/api/enquiry-intake', {
       method: 'POST', signal: AbortSignal.timeout(6000),
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.DESK_ENQUIRY_SECRET}`,
         'x-forwarded-for': request.headers.get('cf-connecting-ip') || '' },
