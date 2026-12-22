@@ -103,12 +103,10 @@ export default function ContactHero({ problemId, onProblemChange }: { problemId:
               return (
                 <motion.button key={p.id} type="button" onClick={() => onProblemChange(p.id)}
                   aria-pressed={active}
-                  whileTap={reduce ? undefined : { scale: 0.97 }}
-                  animate={reduce ? undefined : { scale: active ? 1.03 : 0.985, y: active ? -4 : 0 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                  className={`min-h-[56px] rounded-2xl border-2 px-4 py-3 text-left text-base font-bold transition-[border-color,box-shadow,background-color] duration-300 ${active ? 'bg-white' : 'border-slate-200 bg-white/70 text-slate-600 hover:border-slate-300'}`}
+                  whileTap={reduce ? undefined : { scale: 0.98 }}
+                  className={`h-[76px] w-full rounded-2xl border-2 px-4 py-3 text-left text-base font-bold leading-tight sm:h-[60px] transition-[border-color,box-shadow,background-color] duration-300 ${active ? 'bg-white' : 'border-slate-200 bg-white/70 text-slate-600 hover:border-slate-300'}`}
                   style={active
-                    ? { borderColor: p.color, color: '#0A0F1E', boxShadow: `0 22px 38px -18px ${p.color}99` }
+                    ? { borderColor: p.color, color: '#0A0F1E', boxShadow: `inset 0 0 0 1px ${p.color}, 0 14px 28px -18px ${p.color}99` }
                     : { boxShadow: '0 6px 14px -10px rgba(10,15,30,0.35)' }}>
                   <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full" style={{ background: p.color }} />
                   {p.label}

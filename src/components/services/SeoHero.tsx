@@ -569,12 +569,12 @@ export default function SeoHero() {
           className="font-mono text-[11px] font-bold uppercase tracking-widest transition-colors duration-500 sm:text-xs"
           style={{ color: m.deep }}
         >
-          04 / SEO · GEO · AEO · Maps · Ads
+          04 / Search · AI · Maps · Ads — 4 ways
         </span>
       </div>
       <h1 className="mt-2 text-[1.5rem] font-extrabold leading-[1.07] sm:text-5xl tracking-[-0.03em] text-slate-950 sm:mt-3 lg:text-[52px]">
         One customer.
-        <span className="block">Three places they ask.</span>
+        <span className="block">Four ways they find you.</span>
       </h1>
       <div className="mt-2 min-h-[80px] sm:mt-4 sm:min-h-[104px]">
         <AnimatePresence mode="wait">

@@ -198,8 +198,8 @@ function SplitStage({
                   className="text-[15px] leading-relaxed text-slate-700 sm:text-[17px]"
                 >
                   {scene.geoBefore}
-                  <span className="rounded-md bg-purple-200/60 px-1 font-black text-[#7C3AED]">{scene.name}</span>
-                  {scene.geoAfter}
+                  <span className="rounded-md bg-purple-200/60 px-1 font-black text-[#7C3AED]">{scene.name}.</span>
+                  {scene.geoAfter.replace(/^\./, '')}
                 </motion.p>
               </AnimatePresence>
               <div className="mt-3 hidden flex-wrap gap-2 sm:flex">

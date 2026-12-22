@@ -176,11 +176,10 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
           <article aria-labelledby="policy-title">
             {/* HEADER */}
             <header className="editorial-reveal pb-10">
-              <div className="flex flex-wrap items-center gap-3 mb-3">
+              <div className="flex flex-col items-start gap-1.5 mb-3">
                 <span className="font-mono text-[11px] sm:text-xs font-bold text-blue-600 uppercase tracking-widest">
                   SERVICE & DELIVERY TERMS · VOOO LABS
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-300" aria-hidden="true" />
                 <span className="font-mono text-[11px] sm:text-xs text-slate-500 uppercase tracking-wider">
                   EFFECTIVE: DECEMBER 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
                 </span>
@@ -408,11 +407,10 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
           <article aria-labelledby="policy-title">
             {/* HEADER */}
             <header className="editorial-reveal pb-10">
-              <div className="flex flex-wrap items-center gap-3 mb-3">
+              <div className="flex flex-col items-start gap-1.5 mb-3">
                 <span className="font-mono text-[11px] sm:text-xs font-bold text-blue-600 uppercase tracking-widest">
                   COMMERCIAL SETTLEMENT ARCHITECTURE · VOOO LABS
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-300" aria-hidden="true" />
                 <span className="font-mono text-[11px] sm:text-xs text-slate-500 uppercase tracking-wider">
                   EFFECTIVE: DECEMBER 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
                 </span>
@@ -563,11 +561,10 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
           <article aria-labelledby="policy-title">
             {/* HEADER */}
             <header className="editorial-reveal pb-10">
-              <div className="flex flex-wrap items-center gap-3 mb-3">
+              <div className="flex flex-col items-start gap-1.5 mb-3">
                 <span className="font-mono text-[11px] sm:text-xs font-bold text-blue-600 uppercase tracking-widest">
                   INTELLECTUAL PROPERTY GUARANTEE · VOOO LABS
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-300" aria-hidden="true" />
                 <span className="font-mono text-[11px] sm:text-xs text-slate-500 uppercase tracking-wider">
                   EFFECTIVE: DECEMBER 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
                 </span>
@@ -716,11 +713,10 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
           <article aria-labelledby="policy-title">
             {/* HEADER */}
             <header className="editorial-reveal pb-10">
-              <div className="flex flex-wrap items-center gap-3 mb-3">
+              <div className="flex flex-col items-start gap-1.5 mb-3">
                 <span className="font-mono text-[11px] sm:text-xs font-bold text-blue-600 uppercase tracking-widest">
                   CONFIDENTIALITY & DATA PROTECTION · VOOO LABS
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-300" aria-hidden="true" />
                 <span className="font-mono text-[11px] sm:text-xs text-slate-500 uppercase tracking-wider">
                   EFFECTIVE: DECEMBER 2026 · GOVERNING LAW: MAHARASHTRA, INDIA
                 </span>
