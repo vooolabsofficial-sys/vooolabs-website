@@ -309,10 +309,11 @@ export default function GoogleMapsHero() {
   );
 
   const sceneText = (
-    <div className="min-h-[76px] sm:min-h-[96px]">
-      <AnimatePresence mode="wait">
+    <div className="relative min-h-[76px] sm:min-h-[96px]">
+      <AnimatePresence>
         <motion.div
           key={SCENES[active].id}
+          className="absolute inset-x-0 top-0"
           initial={reduce ? false : { y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={reduce ? { opacity: 0 } : { y: -10, opacity: 0 }}

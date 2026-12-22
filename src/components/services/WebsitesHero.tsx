@@ -23,6 +23,9 @@ import {
   ShieldCheck,
   Star,
   Store,
+  Tv,
+  Refrigerator,
+  Truck,
 } from 'lucide-react';
 import { COMPANY } from '../../content/company';
 
@@ -56,7 +59,10 @@ const FACTS = [
   { icon: Clock3, text: 'Time decided per project' },
   { icon: KeyRound, text: '100% code & domain in your name' },
   { icon: LayoutTemplate, text: 'Zero templates' },
+  { icon: MessageCircle, text: 'WhatsApp + Call buttons' },
 ] as const;
+
+const ITEM_ICONS = [Tv, Refrigerator, Truck] as const;
 
 /** Fade + rise driven by scroll range [from, to] of the story progress. */
 function Rise({
@@ -72,8 +78,8 @@ function Rise({
   className?: string;
   children: React.ReactNode;
 }) {
-  const opacity = useTransform(p, [from, to], [0, 1]);
-  const y = useTransform(p, [from, to], [22, 0]);
+  const opacity = useTransform(p, [from, to], [1, 1]);
+  const y = useTransform(p, [from, to], [10, 0]);
   return (
     <motion.div className={className} style={{ opacity, y }}>
       {children}
@@ -175,20 +181,24 @@ function Stage({ p }: { p: MotionValue<number> }) {
                 style={{ background: `repeating-linear-gradient(90deg, ${BLUE} 0 26px, #ffffff 26px 52px)` }}
               />
               <div className="flex items-end gap-3 bg-gradient-to-b from-blue-50 to-white px-4 pb-3 pt-4 sm:pb-4 sm:pt-5">
-                {BIZ.items.map((item, i) => (
-                  <Rise key={item} p={p} from={0.06 + i * 0.07} to={0.2 + i * 0.07} className="flex-1">
+                {BIZ.items.map((item, i) => {
+                  const ItemIcon = ITEM_ICONS[i];
+                  return (
+                  <Rise key={item} p={p} from={0.02 + i * 0.06} to={0.16 + i * 0.06} className="flex-1">
                     <div
-                      className="rounded-lg bg-white shadow-sm ring-1 ring-slate-100"
-                      style={{ height: 34 + i * 12 }}
+                      className="flex flex-col items-center justify-center gap-1.5 rounded-lg bg-white shadow-sm ring-1 ring-slate-100"
+                      style={{ height: 52 + i * 10 }}
                     >
+                      <ItemIcon size={22} style={{ color: i === 1 ? BIZ.accent : BLUE }} />
                       <div
-                        className="mx-auto mt-2 h-2 w-8 rounded-full"
-                        style={{ background: i === 1 ? BIZ.accent : '#DBEAFE' }}
+                        className="h-1.5 w-8 rounded-full"
+                        style={{ background: i === 1 ? '#FED7AA' : '#DBEAFE' }}
                       />
                     </div>
                     <p className="mt-2 text-center text-[12px] font-bold leading-tight text-slate-700">{item}</p>
                   </Rise>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -344,12 +354,12 @@ function HeroWords() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, delay: 0.22, ease: EASING }}
-        className="mt-6 hidden flex-wrap gap-2 sm:flex"
+        className="mt-6 hidden max-w-[520px] grid-cols-2 gap-2 sm:grid"
       >
         {FACTS.map((f) => (
           <li
             key={f.text}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200/80"
+            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200/80"
           >
             <f.icon size={14} className="text-blue-600" aria-hidden="true" />
             {f.text}

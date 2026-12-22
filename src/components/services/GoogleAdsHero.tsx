@@ -99,14 +99,44 @@ function AdsStage({ progress, paused, active }: { progress: MotionValue<number>;
         className="pointer-events-none absolute inset-0"
         style={{ background: `radial-gradient(520px circle at 85% 10%, ${ORANGE}26, transparent 60%), radial-gradient(420px circle at 8% 95%, ${ORANGE}1A, transparent 60%)` }}
       />
-      <span className="absolute right-4 top-4 z-30 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-slate-500 sm:right-5 sm:top-5">
-        Demo · Example only
-      </span>
+      {/* demo strip — pill sits in the stage, never straddling a card border */}
+      <div className="absolute inset-x-4 top-3 z-30 flex items-center justify-between sm:inset-x-6 sm:top-4" aria-hidden="true">
+        <span className="text-[11px] font-black uppercase tracking-widest" style={{ color: DEEP }}>
+          Ad journey
+        </span>
+        <span className="rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-slate-500 ring-1 ring-orange-100">
+          Demo · Example only
+        </span>
+      </div>
+
+      {/* ghost journey — what is coming next, so the stage is never empty;
+          each real card rises over its ghost row on scroll */}
+      <div className="absolute inset-x-4 bottom-3 space-y-1.5 sm:inset-x-6 sm:bottom-6 sm:space-y-2.5" aria-hidden="true">
+        {[
+          { icon: Megaphone, step: '2', label: 'Your ad on Google', hint: 'Sponsored · Call button inside' },
+          { icon: Zap, step: '3', label: 'Fast page opens', hint: 'One service · WhatsApp + Call' },
+          { icon: MessageCircle, step: '4', label: 'Enquiry on WhatsApp', hint: 'Counted in your report' },
+        ].map((g) => (
+          <div
+            key={g.step}
+            className="flex items-center gap-3 rounded-2xl border-2 border-dashed border-orange-200/90 bg-white/55 px-4 py-1.5 sm:py-3"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-100 text-[13px] font-black" style={{ color: DEEP }}>
+              {g.step}
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-[14px] font-extrabold text-slate-700">{g.label}</span>
+              <span className="hidden truncate text-[12px] font-semibold text-slate-400 sm:block">{g.hint}</span>
+            </span>
+            <g.icon size={18} className="ml-auto shrink-0 text-orange-300" />
+          </div>
+        ))}
+      </div>
 
       {/* budget example */}
       <motion.div
         style={{ y: budgetY, scale: budgetScale }}
-        className={`absolute inset-x-4 top-4 rounded-3xl bg-white p-4 shadow-[0_26px_48px_-24px_rgba(10,15,30,0.45)] ring-2 transition-shadow duration-500 sm:inset-x-6 sm:top-6 sm:p-5 ${
+        className={`absolute inset-x-4 top-12 z-10 rounded-3xl bg-white p-4 shadow-[0_26px_48px_-24px_rgba(10,15,30,0.45)] ring-2 transition-shadow duration-500 sm:inset-x-6 sm:top-14 sm:p-5 ${
           active === 0 ? 'ring-[#F97316]' : 'ring-transparent'
         }`}
       >
@@ -142,7 +172,7 @@ function AdsStage({ progress, paused, active }: { progress: MotionValue<number>;
       {/* the ad */}
       <motion.div
         style={{ y: adY, opacity: adOpacity, scale: adScale }}
-        className="absolute inset-x-4 top-[38%] rounded-3xl bg-white p-4 shadow-[0_30px_55px_-24px_rgba(10,15,30,0.5)] ring-1 ring-orange-100 sm:left-6 sm:right-32 sm:top-[35%] sm:p-5"
+        className="absolute inset-x-4 top-[42%] z-10 rounded-3xl bg-white p-4 shadow-[0_30px_55px_-24px_rgba(10,15,30,0.5)] ring-1 ring-orange-100 sm:left-6 sm:right-32 sm:top-[35%] sm:p-5"
       >
         <p className="flex items-center gap-2 text-[12px] font-bold text-slate-500">
           <span className="flex h-6 w-6 items-center justify-center rounded-full text-white" style={{ background: ORANGE }}>
@@ -170,7 +200,7 @@ function AdsStage({ progress, paused, active }: { progress: MotionValue<number>;
       {/* fast landing page */}
       <motion.div
         style={{ y: pageY, opacity: pageOpacity }}
-        className="absolute inset-x-4 bottom-4 rounded-3xl bg-white p-4 shadow-[0_30px_55px_-24px_rgba(10,15,30,0.5)] ring-1 ring-orange-100 sm:bottom-6 sm:left-6 sm:right-28 sm:p-5"
+        className="absolute inset-x-4 bottom-4 z-10 rounded-3xl bg-white p-4 shadow-[0_30px_55px_-24px_rgba(10,15,30,0.5)] ring-1 ring-orange-100 sm:bottom-6 sm:left-6 sm:right-28 sm:p-5"
       >
         <p className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest" style={{ color: DEEP }}>
           <Zap size={14} /> Fast page · One service
@@ -374,7 +404,7 @@ export default function GoogleAdsHero() {
                   </p>
                 </div>
               </div>
-              <div className="relative mx-auto h-[330px] w-full max-w-[560px] sm:h-[400px] lg:h-[480px]">
+              <div className="relative mx-auto h-[374px] w-full max-w-[560px] sm:h-[400px] lg:h-[480px]">
                 <AdsStage progress={progress} paused={paused} active={active} />
               </div>
               <div className="min-w-0 lg:hidden">{actions}</div>

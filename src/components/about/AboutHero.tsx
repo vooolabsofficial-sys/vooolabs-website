@@ -391,7 +391,7 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
 
                     <motion.div
                       style={{ x: reduce ? 0 : nearX, y: reduce ? 0 : nearY }}
-                      className="absolute -bottom-5 left-4 sm:-left-6"
+                      className="absolute -bottom-9 left-4 sm:-bottom-10 sm:-left-6"
                     >
                       <motion.span
                         initial={reduce ? false : { opacity: 0, y: 22 }}

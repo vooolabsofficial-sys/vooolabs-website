@@ -138,7 +138,7 @@ function ClimbScreen({
   stage: (typeof STAGES)[number];
   active: number;
 }) {
-  const cardY = useTransform(climb, [0, 1], [152, 0]);
+  const cardY = useTransform(climb, [0, 1], [162, 0]);
   const cardScale = useTransform(climb, [0, 1], [0.97, 1.015]);
   const badgeScale = useTransform(climb, [0.82, 0.94, 1], [0, 1.25, 1]);
   const actionsOpacity = useTransform(climb, [0.74, 0.92], [0.92, 1]);
@@ -205,9 +205,9 @@ function ClimbScreen({
         </div>
 
         {/* results ladder */}
-        <div className="relative mt-3 h-[264px] sm:h-[284px]" aria-hidden="true">
+        <div className="relative mt-3 h-[274px] sm:h-[294px]" aria-hidden="true">
           {stage.rivals.map((name, i) => (
-            <RivalCard key={`${stage.id}-${name}`} climb={climb} top={i * 50} passAt={[0.64, 0.4, 0.16][i]} name={name} />
+            <RivalCard key={`${stage.id}-${name}`} climb={climb} top={i * 52} passAt={[0.64, 0.4, 0.16][i]} name={name} />
           ))}
 
           <motion.div
@@ -271,7 +271,7 @@ function ClimbScreen({
         </div>
 
         <div className="mt-3 flex items-center gap-3" aria-hidden="true">
-          <Gauge size={18} className="shrink-0 text-[#EA580C]" />
+          <span className="flex w-6 shrink-0 items-center justify-center"><Gauge size={18} className="text-[#EA580C]" /></span>
           <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-100">
             <motion.div
               style={{ scaleX: speedScale, backgroundColor: ORANGE }}

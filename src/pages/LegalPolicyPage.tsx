@@ -161,8 +161,8 @@ export default function LegalPolicyPage({ activePolicy }: LegalPolicyPageProps) 
             ['Billing', 'Every payment is billed properly through our own billing software.'],
             ['Project time', 'Decided after we see your project and shared clearly before work starts. No fixed-day guarantee for every project.'],
           ].map(([k, v], i) => (
-            <div key={k} className="rounded-2xl border-t-4 bg-white p-4 shadow-[0_16px_30px_-22px_rgba(10,15,30,0.5)] ring-1 ring-slate-200/80 transition-transform duration-300 hover:-translate-y-0.5"
-              style={{ borderTopColor: ['#4285F4', '#5B5BD6', '#7C3AED', '#F97316'][i] }}>
+            <div key={k} className="rounded-2xl bg-white p-4 ring-1 ring-slate-200/80 transition-transform duration-300 hover:-translate-y-0.5"
+              style={{ boxShadow: `inset 0 4px 0 ${['#4285F4', '#5B5BD6', '#7C3AED', '#F97316'][i]}, 0 16px 30px -22px rgba(10,15,30,0.5)` }}>
               <p className="text-xs font-black uppercase tracking-widest" style={{ color: ['#4285F4', '#5B5BD6', '#7C3AED', '#F97316'][i] }}>{k}</p>
               <p className="mt-1 text-sm font-semibold leading-relaxed text-slate-700">{v}</p>
             </div>
