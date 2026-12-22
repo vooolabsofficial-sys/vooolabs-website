@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, Check, CheckCheck, Globe, LineChart, Mail, MessageCircle,
-  Phone, Search, Sparkles, UserRound,
+  Phone, Search, Send, Sparkles, UserRound,
 } from 'lucide-react';
 import { COMPANY } from '../../content/company';
 
@@ -28,6 +28,7 @@ export default function ContactFlow({ problemId, onProblemChange }: { problemId:
   const [note, setNote] = useState('');
   const [opened, setOpened] = useState(false);
   const [saved, setSaved] = useState<'idle'|'saving'|'saved'|'whatsapp'>('idle');
+  const [only, setOnly] = useState<'idle'|'saving'|'saved'|'failed'>('idle');
   const [trap, setTrap] = useState('');
   const [touched, setTouched] = useState(false);
   const idempotencyKey = useRef(crypto.randomUUID().replace(/-/g, ''));
@@ -64,6 +65,30 @@ export default function ContactFlow({ problemId, onProblemChange }: { problemId:
 
   const inputCls =
     'w-full min-h-[54px] rounded-2xl border-2 border-slate-200 bg-white px-4 text-base font-semibold text-slate-950 placeholder:font-medium placeholder:text-slate-400 outline-none transition-[border-color,box-shadow] duration-200 focus:border-[var(--c)] focus:ring-4 focus:ring-[color:var(--c)]/10';
+
+  const busy = saved === 'saving' || only === 'saving';
+
+  // One save path for both buttons: website /api/enquiry -> Desk Lead.
+  // True only when the API confirms the save — never assumed.
+  const saveEnquiry = async (): Promise<boolean> => {
+    try {
+      const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name.trim(), phone: phoneDigits, business: business.trim(), note: note.trim(),
+          service: problem.id, website_url: trap,
+          idempotencyKey: idempotencyKey.current }) });
+      const data = await r.json().catch(() => null);
+      const ok = r.ok && data?.saved !== false && data?.ok !== false;
+      if (ok) idempotencyKey.current = crypto.randomUUID().replace(/-/g, '');
+      return ok;
+    } catch { return false; }
+  };
+
+  const sendEnquiryOnly = async () => {
+    setTouched(true);
+    if (!detailsDone || busy || only === 'saved') return;
+    setOnly('saving');
+    setOnly(await saveEnquiry() ? 'saved' : 'failed');
+  };
 
   return (
     <section className="relative mt-16" aria-label="Send your message in 2 minutes"
@@ -111,21 +136,13 @@ export default function ContactFlow({ problemId, onProblemChange }: { problemId:
           className="rounded-[1.8rem] border border-slate-200 bg-[#F8F9FC] p-5 shadow-[0_30px_55px_-35px_rgba(10,15,30,0.5)] sm:p-7"
           noValidate
           onSubmit={async (e) => { e.preventDefault(); setTouched(true);
-            if (!detailsDone || saved === 'saving') return;
+            if (!detailsDone || busy) return;
             setSaved('saving');
             // Open the tab inside the click so popup blockers allow it;
             // navigate it to WhatsApp after the enquiry save attempt.
             const tab = window.open('', '_blank');
             if (tab) tab.opener = null;
-            let enquirySaved: boolean;
-            try { const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ name: name.trim(), phone: phoneDigits, business: business.trim(), note: note.trim(),
-                service: problem.id, website_url: trap,
-                idempotencyKey: idempotencyKey.current }) });
-              const data = await r.json().catch(() => null);
-              enquirySaved = r.ok && data?.saved !== false && data?.ok !== false;
-              if (enquirySaved) idempotencyKey.current = crypto.randomUUID().replace(/-/g, '');
-            } catch { enquirySaved = false; }
+            const enquirySaved = await saveEnquiry();
             setSaved(enquirySaved ? 'saved' : 'whatsapp');
             setOpened(true);
             if (tab) tab.location.href = waUrl; else window.open(waUrl, '_blank', 'noopener,noreferrer'); }}
@@ -140,7 +157,7 @@ export default function ContactFlow({ problemId, onProblemChange }: { problemId:
               const active = problem.id === p.id;
               return (
                 <motion.button key={p.id} type="button" whileTap={reduce ? undefined : { scale: 0.98 }}
-                  onClick={() => onProblemChange(p.id)} aria-pressed={active}
+                  onClick={() => { onProblemChange(p.id); setOnly('idle'); }} aria-pressed={active}
                   className={`flex h-[68px] w-full items-center gap-2.5 rounded-2xl border-2 px-3.5 text-left text-[15px] font-bold leading-tight transition-[border-color,box-shadow,background-color] duration-300 sm:h-[60px] ${active ? 'bg-white' : 'border-slate-200 bg-white/70 text-slate-600 hover:border-slate-300'}`}
                   style={active
                     ? { borderColor: p.color, color: '#0A0F1E', boxShadow: `inset 0 0 0 1px ${p.color}, 0 14px 28px -18px ${p.color}99` }
@@ -166,7 +183,7 @@ export default function ContactFlow({ problemId, onProblemChange }: { problemId:
               <label htmlFor="cf-name" className="mb-1.5 block text-sm font-bold text-slate-800">Your name</label>
               <input id="cf-name" name="name" type="text" autoComplete="name" value={name} required
                 aria-invalid={touched && !nameOk} aria-describedby={touched && !nameOk ? 'cf-name-error' : undefined}
-                onChange={(e) => setName(e.target.value)} placeholder="e.g. Ramesh Patil" className={inputCls} />
+                onChange={(e) => { setName(e.target.value); setOnly('idle'); }} placeholder="e.g. Ramesh Patil" className={inputCls} />
               {touched && !nameOk && <p id="cf-name-error" role="alert" className="mt-1.5 text-sm font-bold text-red-600">Please write your name.</p>}
             </div>
             <div>
@@ -185,7 +202,7 @@ export default function ContactFlow({ problemId, onProblemChange }: { problemId:
                 <input id="cf-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel-national" required
                   aria-invalid={touched && !phoneOk} aria-describedby={touched && !phoneOk ? 'cf-phone-error' : undefined}
                   value={formatPhone(phoneDigits)}
-                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(-10))}
+                  onChange={(e) => { setPhone(e.target.value.replace(/\D/g, '').slice(-10)); setOnly('idle'); }}
                   placeholder="98XXX XXXXX" className={`${inputCls} pl-14 tracking-wide`} />
               </div>
               {touched && !phoneOk && <p id="cf-phone-error" role="alert" className="mt-1.5 text-sm font-bold text-red-600">Please write your 10-digit WhatsApp number.</p>}
@@ -195,27 +212,49 @@ export default function ContactFlow({ problemId, onProblemChange }: { problemId:
                 Business name <span className="font-semibold text-slate-400">(optional)</span>
               </label>
               <input id="cf-business" name="business" type="text" autoComplete="organization" value={business}
-                onChange={(e) => setBusiness(e.target.value)} placeholder="e.g. Patil Traders" className={inputCls} />
+                onChange={(e) => { setBusiness(e.target.value); setOnly('idle'); }} placeholder="e.g. Patil Traders" className={inputCls} />
             </div>
             <div>
               <label htmlFor="cf-note" className="mb-1.5 block text-sm font-bold text-slate-800">
                 One line more <span className="font-semibold text-slate-400">(optional)</span>
               </label>
               <input id="cf-note" name="note" type="text" value={note}
-                onChange={(e) => setNote(e.target.value)} placeholder="Anything we should know?" className={inputCls} />
+                onChange={(e) => { setNote(e.target.value); setOnly('idle'); }} placeholder="Anything we should know?" className={inputCls} />
             </div>
           </div>
 
           <input type="text" name="website_url" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-          <motion.button type="submit" disabled={saved === 'saving'} aria-busy={saved === 'saving'} whileTap={reduce ? undefined : { scale: 0.98 }}
-            className="mt-6 flex min-h-[58px] w-full items-center justify-center gap-2 rounded-full px-6 text-base font-extrabold text-white shadow-xl transition-transform hover:-translate-y-0.5 sm:text-lg"
+          <motion.button type="submit" disabled={busy} aria-busy={saved === 'saving'} whileTap={reduce ? undefined : { scale: 0.98 }}
+            className="mt-6 flex min-h-[58px] w-full items-center justify-center gap-2 rounded-full px-6 text-base font-extrabold text-white shadow-xl transition-transform hover:-translate-y-0.5 disabled:opacity-70 sm:text-lg"
             style={{ background: problem.color, boxShadow: `0 18px 35px -12px ${problem.color}90` }}>
             <MessageCircle size={20} /> {saved === 'saving' ? 'Saving your enquiry…' : 'Open WhatsApp — message ready'} <ArrowRight size={18} />
           </motion.button>
+          <motion.button type="button" onClick={sendEnquiryOnly} disabled={busy || only === 'saved'}
+            aria-busy={only === 'saving'} whileTap={reduce ? undefined : { scale: 0.98 }}
+            className="mt-3 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full border-2 bg-white px-6 text-base font-extrabold text-slate-950 transition-transform hover:-translate-y-0.5 disabled:opacity-70"
+            style={{ borderColor: problem.color }}>
+            {only === 'saved' ? <><Check size={19} strokeWidth={3} /> Enquiry sent</>
+              : <><Send size={18} style={{ color: problem.color }} /> {only === 'saving' ? 'Sending your enquiry…' : 'Send enquiry only — no WhatsApp'}</>}
+          </motion.button>
           <p className="mt-3 text-center text-sm leading-relaxed text-slate-500">
-            We save your enquiry for our team, then WhatsApp opens with your message ready — you press send. Every payment is billed properly.
-            Our team replies. No pressure, no fake urgency.
+            WhatsApp button saves your enquiry for our team, then opens WhatsApp with your message ready — you press send.
+            Or send the enquiry only, and our team will contact you on your number. Every payment is billed properly.
+            No pressure, no fake urgency.
           </p>
+          {only === 'saved' && (
+            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} role="status"
+              className="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-center text-sm font-bold text-emerald-800">
+              Enquiry saved with our team. We will contact you on +91 {formatPhone(phoneDigits)} — no WhatsApp needed.
+            </motion.p>
+          )}
+          {only === 'failed' && (
+            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} role="alert"
+              className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-center text-sm font-bold text-red-700">
+              We could not save your enquiry here, so it has not reached us. Please{' '}
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" className="underline">send it on WhatsApp</a>{' '}
+              or <a href={callUrl} className="underline">call us</a> instead.
+            </motion.p>
+          )}
           {opened && (
             <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
               className="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-center text-sm font-bold text-emerald-800">
