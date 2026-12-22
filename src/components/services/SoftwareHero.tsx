@@ -159,14 +159,14 @@ function Poster({ biz, lit }: { biz: (typeof BUSINESSES)[number]; lit: number })
   ];
   return (
     <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_36px_70px_-28px_rgba(76,29,149,0.45)]">
-      <div className="flex items-center justify-between px-4 py-2.5 text-white sm:px-5 sm:py-3.5" style={{ backgroundColor: PURPLE }}>
+      <div className="flex shrink-0 items-center justify-between px-4 py-2 text-white sm:px-5 sm:py-3" style={{ backgroundColor: PURPLE }}>
         <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-widest sm:text-[11px]" style={{ color: 'rgba(255,255,255,0.75)' }}>VOOO LABS · Software</p>
           <p className="truncate text-base font-extrabold leading-tight sm:text-lg" style={{ color: '#FFFFFF' }}>{biz.name}</p>
         </div>
         <span className="ml-3 shrink-0 rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold">TODAY</span>
       </div>
-      <div className="flex flex-1 flex-col justify-center gap-1.5 px-3.5 py-2.5 sm:gap-2.5 sm:px-4 sm:py-3.5">
+      <div className="flex min-h-0 flex-1 flex-col justify-center gap-1 px-3.5 py-2 sm:gap-2 sm:px-4 sm:py-3">
         {rows.map((row, i) => {
           const Icon = row.icon;
           const on = i < lit;
@@ -174,11 +174,11 @@ function Poster({ biz, lit }: { biz: (typeof BUSINESSES)[number]; lit: number })
           return (
             <div
               key={row.label}
-              className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-1 sm:px-3.5 sm:py-2.5 ${current ? 'bg-[#F3EEFE]' : 'bg-white'}`}
+              className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-1 sm:px-3.5 sm:py-2 ${current ? 'bg-[#F3EEFE]' : 'bg-white'}`}
               style={{ borderColor: current ? PURPLE : '#E2E8F0', opacity: on ? 1 : 0.32 }}
             >
               <span
-                className="flex h-8 w-8 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-xl text-white sm:h-10 sm:w-10"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-white sm:h-10 sm:w-10"
                 style={{ backgroundColor: on ? PURPLE : '#CBD5E1' }}
               >
                 <Icon size={17} />
@@ -199,7 +199,7 @@ function Poster({ biz, lit }: { biz: (typeof BUSINESSES)[number]; lit: number })
           );
         })}
       </div>
-      <div className="border-t border-slate-100 px-4 py-2 sm:px-5 sm:py-3">
+      <div className="shrink-0 border-t border-slate-100 px-4 py-1.5 sm:px-5 sm:py-2.5">
         <p className="text-[12px] font-bold leading-tight text-slate-800 sm:text-sm">
           {STEPS[lit - 1].title} — <span className="font-semibold text-slate-500">{STEPS[lit - 1].line}</span>
         </p>

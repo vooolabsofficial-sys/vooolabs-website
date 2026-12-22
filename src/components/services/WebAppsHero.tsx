@@ -299,7 +299,7 @@ export default function WebAppsHero() {
   const ownerX = useTransform(progress, [0.16, 0.34], [-8, 0]);
   const ownerRotate = useTransform(progress, [0.16, 0.34], [-9, -3]);
   const alertOpacity = useTransform(progress, [0.7, 0.84, 1], [0.18, 1, 1]);
-  const alertY = useTransform(progress, [0.7, 0.84], [-26, 0]);
+  const alertY = useTransform(progress, [0.7, 0.84], [-14, 0]);
   const alertRotate = useTransform(progress, [0.7, 0.84], [7, 2]);
   const stageRotateY = useTransform(progress, [0, 1], [7, -2]);
   const ghostX = useTransform(progress, [0, 1], ['3%', '-14%']);
@@ -423,7 +423,7 @@ export default function WebAppsHero() {
       {/* WhatsApp alert — shevatichya scene madhe */}
       <motion.div
         aria-hidden="true"
-        className="absolute -right-1 top-2 z-30 hidden w-44 sm:block rounded-2xl border border-emerald-200 bg-white p-3 shadow-[0_24px_45px_-18px_rgba(6,78,59,0.4)] sm:right-0 sm:top-8 sm:w-52"
+        className="absolute -right-1 top-2 z-30 hidden w-44 sm:block rounded-2xl border border-emerald-200 bg-white p-3 shadow-[0_24px_45px_-18px_rgba(6,78,59,0.4)] sm:right-0 sm:top-14 sm:w-52"
         style={animated ? { opacity: alertOpacity, y: alertY, rotate: alertRotate } : { rotate: 2 }}
       >
         <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-600">

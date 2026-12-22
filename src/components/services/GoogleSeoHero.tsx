@@ -110,7 +110,7 @@ function RivalCard({
   return (
     <motion.div
       style={{ top, opacity, y, scale }}
-      className="absolute left-0 right-0 rounded-2xl border border-slate-200 bg-white px-4 py-2.5"
+      className="absolute left-0 right-0 rounded-2xl border border-slate-200 bg-white px-4 py-2"
       aria-hidden="true"
     >
       <div className="flex items-center justify-between gap-3">
@@ -121,9 +121,8 @@ function RivalCard({
           ))}
         </span>
       </div>
-      <div className="mt-1.5 space-y-1.5">
+      <div className="mt-1.5">
         <div className="h-2 w-4/5 rounded-full bg-slate-100" />
-        <div className="h-2 w-3/5 rounded-full bg-slate-100" />
       </div>
     </motion.div>
   );
@@ -139,10 +138,10 @@ function ClimbScreen({
   stage: (typeof STAGES)[number];
   active: number;
 }) {
-  const cardY = useTransform(climb, [0, 1], [132, 0]);
+  const cardY = useTransform(climb, [0, 1], [152, 0]);
   const cardScale = useTransform(climb, [0, 1], [0.97, 1.015]);
   const badgeScale = useTransform(climb, [0.82, 0.94, 1], [0, 1.25, 1]);
-  const actionsOpacity = useTransform(climb, [0.74, 0.92], [0.3, 1]);
+  const actionsOpacity = useTransform(climb, [0.74, 0.92], [0.92, 1]);
   const speedScale = useTransform(climb, [0, 1], [0.16, 0.97]);
   const toastOpacity = useTransform(climb, [0.84, 0.97], [0, 1]);
   const toastY = useTransform(climb, [0.84, 0.97], [22, 0]);
@@ -206,9 +205,9 @@ function ClimbScreen({
         </div>
 
         {/* results ladder */}
-        <div className="relative mt-3 h-[232px] sm:h-[264px]" aria-hidden="true">
+        <div className="relative mt-3 h-[264px] sm:h-[284px]" aria-hidden="true">
           {stage.rivals.map((name, i) => (
-            <RivalCard key={`${stage.id}-${name}`} climb={climb} top={i * 56} passAt={[0.64, 0.4, 0.16][i]} name={name} />
+            <RivalCard key={`${stage.id}-${name}`} climb={climb} top={i * 50} passAt={[0.64, 0.4, 0.16][i]} name={name} />
           ))}
 
           <motion.div

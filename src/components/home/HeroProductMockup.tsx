@@ -80,7 +80,7 @@ function FloatingCard({
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 18, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.65, delay, ease: EASING }}
+        transition={{ duration: 0.5, delay, ease: EASING }}
         className="flex items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-[0_18px_40px_-12px_rgba(10,15,30,0.28)]"
       >
         {children}
@@ -236,7 +236,7 @@ export default function HeroProductMockup({
       </motion.div>
 
       {/* Floating proof cards — each one is a step of the same story */}
-      <FloatingCard className="-top-9 left-2 sm:-left-16 sm:top-24" delay={0.55} x={still ? undefined : enquiryX} y={still ? undefined : enquiryY}>
+      <FloatingCard className="-top-9 left-2 sm:-top-12 lg:-left-40 lg:top-24" delay={0.25} x={still ? undefined : enquiryX} y={still ? undefined : enquiryY}>
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-white">
           <MessageCircle size={15} />
         </span>
@@ -246,7 +246,7 @@ export default function HeroProductMockup({
         </span>
       </FloatingCard>
 
-      <FloatingCard className="hidden sm:block sm:-right-16 sm:top-24" delay={0.7} x={still ? undefined : googleX} y={still ? undefined : googleY}>
+      <FloatingCard className="hidden lg:block lg:-right-44 lg:top-24" delay={0.3} x={still ? undefined : googleX} y={still ? undefined : googleY}>
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4285F4] text-white">
           <Search size={15} />
         </span>
@@ -256,7 +256,7 @@ export default function HeroProductMockup({
         </span>
       </FloatingCard>
 
-      <FloatingCard className="-bottom-6 right-2 sm:-right-12 sm:bottom-4" delay={0.85} x={still ? undefined : invoiceX} y={still ? undefined : invoiceY}>
+      <FloatingCard className="-bottom-6 right-2 sm:-right-12 sm:bottom-4" delay={0.35} x={still ? undefined : invoiceX} y={still ? undefined : invoiceY}>
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F97316] text-white">
           <FileText size={15} />
         </span>
