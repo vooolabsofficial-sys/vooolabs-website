@@ -263,7 +263,7 @@ export default function Footer() {
           </button>
         </div>
         {/* Fixed bottom bar sathi jaga */}
-        <div aria-hidden="true" className="h-16" />
+        <div aria-hidden="true" className="h-20" />
       </div>
 
       {/* ============ MOBILE — vegala lahan, card nahi ============ */}

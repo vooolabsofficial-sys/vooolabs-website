@@ -6,6 +6,7 @@ export interface ScrollChoreographyState {
   scrolled: boolean;
   isAtTop: boolean;
   isScrollingDown: boolean;
+  isNearBottom: boolean;
   showTopNav: boolean;
   showBottomDock: boolean;
 }
@@ -13,6 +14,7 @@ export interface ScrollChoreographyState {
 const SCROLL_DELTA_THRESHOLD = 14;
 const TOP_OFFSET_THRESHOLD = 80;
 const SCROLLED_THRESHOLD = 24;
+const NEAR_BOTTOM_THRESHOLD = 480;
 
 /**
  * Boolean-only scroll state.
@@ -27,6 +29,7 @@ export function useScrollChoreography(): ScrollChoreographyState {
   const [scrolled, setScrolled] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [isScrollingDown, setIsScrollingDown] = useState(false);
+  const [isNearBottom, setIsNearBottom] = useState(false);
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
 
@@ -35,6 +38,7 @@ export function useScrollChoreography(): ScrollChoreographyState {
     setScrolled(lastScrollY.current > SCROLLED_THRESHOLD);
     setIsAtTop(lastScrollY.current <= TOP_OFFSET_THRESHOLD);
     setIsScrollingDown(false);
+    setIsNearBottom(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -49,6 +53,9 @@ export function useScrollChoreography(): ScrollChoreographyState {
           return prev === next ? prev : next;
         });
         setIsAtTop((prev) => (prev === atTop ? prev : atTop));
+        const nearBottom =
+          document.documentElement.scrollHeight - (y + window.innerHeight) <= NEAR_BOTTOM_THRESHOLD;
+        setIsNearBottom((prev) => (prev === nearBottom ? prev : nearBottom));
         if (atTop) {
           setIsScrollingDown((prev) => (prev ? false : prev));
         } else {
@@ -73,7 +80,10 @@ export function useScrollChoreography(): ScrollChoreographyState {
     scrolled,
     isAtTop,
     isScrollingDown,
+    isNearBottom,
     showTopNav: isAtTop || !isScrollingDown,
-    showBottomDock: !isAtTop && isScrollingDown,
+    // Dock lapto scroll-down var (content kadhich jhakla jat nahi),
+    // disto scroll-up var ani page chya shevti (footer la clearance aahe).
+    showBottomDock: !isAtTop && (!isScrollingDown || isNearBottom),
   };
 }

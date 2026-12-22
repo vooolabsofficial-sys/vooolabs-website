@@ -78,6 +78,7 @@ html.lenis, html.lenis body {
 
 html {
   overflow-x: clip;
+  scrollbar-gutter: stable;
   max-width: 100vw;
   scroll-behavior: auto;
   background-color: var(--bg);

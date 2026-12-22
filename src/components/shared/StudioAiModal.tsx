@@ -44,6 +44,24 @@ export default function StudioAiModal() {
     };
   }, [isOpen, handleClose]);
 
+  // Modal ughada astana mage page scroll lock — close/Esc var restore.
+  // scrollbar-gutter: stable (index.css) mule scrollbar gel tari layout shift nahi.
+  useEffect(() => {
+    if (!isOpen) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    html.classList.add('lenis-stopped');
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      html.classList.remove('lenis-stopped');
+    };
+  }, [isOpen]);
+
   // Grounded Search & Match Engine (requires >= 2 chars to prevent single-letter false positives)
   const matchedQa = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -79,6 +97,7 @@ export default function StudioAiModal() {
     <AnimatePresence>
       {isOpen && (
         <div
+          data-lenis-prevent
           className="fixed inset-0 z-[9800] flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
