@@ -337,7 +337,7 @@ export default function AiSearchHero() {
   const split = useTransform(progress, [0, 0.3, 0.7, 1], [100, 100, 0, 0]);
   const staticGeo = useMotionValue(100);
   const staticAeo = useMotionValue(0);
-  const ghostX = useTransform(progress, [0, 1], ['2%', '-10%']);
+  const ghostX = useTransform(progress, [0, 1], ['1.5%', '-1.5%']);
 
   const [active, setActive] = useState(0);
   useMotionValueEvent(progress, 'change', (v) => {
@@ -525,7 +525,7 @@ export default function AiSearchHero() {
             <motion.p
               aria-hidden="true"
               style={{ x: ghostX, color: `${scene.color}14` }}
-              className="pointer-events-none absolute -top-2 right-0 select-none whitespace-nowrap text-[24vw] font-black leading-none tracking-tighter transition-colors duration-700 lg:text-[190px]"
+              className="pointer-events-none absolute right-6 top-24 select-none whitespace-nowrap text-[13vw] font-black leading-none tracking-tighter transition-colors duration-700 lg:text-[118px]"
             >
               {active === 2 ? 'ANSWER' : 'AI SAYS'}
             </motion.p>

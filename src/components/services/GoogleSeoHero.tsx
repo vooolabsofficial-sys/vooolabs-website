@@ -318,7 +318,7 @@ export default function GoogleSeoHero() {
   // Page 2 thambto, chadhto, Page 1 thambto.
   const climb = useTransform(progress, [0, 0.24, 0.42, 0.58, 0.76, 1], [0, 0, 0.5, 0.5, 1, 1]);
   const staticClimb = useMotionValue(1);
-  const ghostX = useTransform(progress, [0, 1], ['2%', '-10%']);
+  const ghostX = useTransform(progress, [0, 1], ['1.5%', '-1.5%']);
 
   const [active, setActive] = useState(0);
   useMotionValueEvent(progress, 'change', (v) => {
@@ -485,7 +485,7 @@ export default function GoogleSeoHero() {
             <motion.p
               aria-hidden="true"
               style={{ x: ghostX }}
-              className="pointer-events-none absolute -top-2 right-0 select-none whitespace-nowrap text-[24vw] font-black leading-none tracking-tighter text-orange-500/[0.07] lg:text-[190px]"
+              className="pointer-events-none absolute right-6 top-24 select-none whitespace-nowrap text-[13vw] font-black leading-none tracking-tighter text-orange-500/[0.07] lg:text-[130px]"
             >
               PAGE 1
             </motion.p>

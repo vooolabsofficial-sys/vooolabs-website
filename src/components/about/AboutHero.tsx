@@ -87,8 +87,8 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
     offset: ['start start', 'end start'],
   });
   /* scroll thar: mageche jast khali, pudhche var — depth jaanavte */
-  const ghostY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const ghostX = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
+  const ghostY = useTransform(scrollYProgress, [0, 1], [0, 20]);
+  const ghostX = useTransform(scrollYProgress, [0, 1], ['0%', '-2%']);
   const arcsY = useTransform(scrollYProgress, [0, 1], [0, 44]);
   const photoY = useTransform(scrollYProgress, [0, 1], [0, -26]);
   const photoScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.14]);
@@ -258,11 +258,11 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
             <motion.div
               aria-hidden="true"
               style={{ y: reduce ? 0 : ghostY, x: reduce ? 0 : ghostX }}
-              className="pointer-events-none absolute -top-4 left-1/2 z-0 max-w-full -translate-x-1/2 overflow-hidden sm:-top-6"
+              className="pointer-events-none absolute -top-12 left-1/2 z-0 -translate-x-1/2 sm:-top-14"
             >
               <motion.p
                 style={{ x: reduce ? 0 : farX, y: reduce ? 0 : farY }}
-                className="select-none whitespace-nowrap text-[11vw] font-black leading-none tracking-tighter text-indigo-500/[0.10] sm:text-[92px] lg:text-[104px]"
+                className="select-none whitespace-nowrap text-[10vw] font-black leading-none tracking-tighter text-indigo-500/[0.12] sm:text-[54px] lg:text-[60px]"
               >
                 {'COMPANY'.split('').map((letter, i) => (
                   <motion.span

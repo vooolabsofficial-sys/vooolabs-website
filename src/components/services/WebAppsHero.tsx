@@ -302,7 +302,7 @@ export default function WebAppsHero() {
   const alertY = useTransform(progress, [0.7, 0.84], [-14, 0]);
   const alertRotate = useTransform(progress, [0.7, 0.84], [7, 2]);
   const stageRotateY = useTransform(progress, [0, 1], [7, -2]);
-  const ghostX = useTransform(progress, [0, 1], ['3%', '-14%']);
+  const ghostX = useTransform(progress, [0, 1], ['1.5%', '-1.5%']);
 
   const whatsappMessage = encodeURIComponent(
     'Hello VOOO LABS, I want a customer portal / web app for my business. Please share price and time.',
@@ -542,7 +542,7 @@ export default function WebAppsHero() {
         <div className="relative overflow-hidden px-5 pb-16 pt-28 sm:px-6 sm:pt-32">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-4 top-14 select-none text-[110px] font-black leading-none tracking-tight text-[#5B5BD6]/[0.07] sm:text-[180px]"
+            className="pointer-events-none absolute left-6 top-24 select-none whitespace-nowrap text-[13vw] font-black leading-none tracking-tight text-[#5B5BD6]/[0.07] sm:text-[130px]"
           >
             PORTAL
           </div>
@@ -581,7 +581,7 @@ export default function WebAppsHero() {
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-4 top-14 select-none text-[100px] font-black leading-none tracking-tight text-[#5B5BD6]/[0.07] sm:text-[180px]"
+              className="pointer-events-none absolute left-6 top-24 select-none whitespace-nowrap text-[13vw] font-black leading-none tracking-tight text-[#5B5BD6]/[0.07] sm:text-[130px]"
               style={{ x: ghostX }}
             >
               PORTAL

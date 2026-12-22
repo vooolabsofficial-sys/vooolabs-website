@@ -230,7 +230,7 @@ export default function SoftwareHero() {
   const excelScale = useTransform(progress, [0, 0.5], [1, 0.88]);
   const stageRotateY = useTransform(progress, [0, 1], [9, 2]);
   const stageScale = useTransform(progress, [0, 1], [0.97, 1.01]);
-  const ghostX = useTransform(progress, [0, 1], ['3%', '-14%']);
+  const ghostX = useTransform(progress, [0, 1], ['1.5%', '-1.5%']);
 
   const whatsappMessage = encodeURIComponent(
     'Hello VOOO LABS, I want business software (CRM / ERP / inventory / GST billing) for my business. Please share price and time.',
@@ -392,7 +392,7 @@ export default function SoftwareHero() {
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-6 top-16 select-none text-[110px] font-black leading-none tracking-tight text-[#7C3AED]/[0.06] sm:text-[190px]"
+              className="pointer-events-none absolute right-6 top-24 select-none whitespace-nowrap text-[13vw] font-black leading-none tracking-tight text-[#7C3AED]/[0.06] sm:text-[130px]"
               style={{ x: ghostX }}
             >
               SYSTEM

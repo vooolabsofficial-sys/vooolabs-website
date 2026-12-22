@@ -441,7 +441,7 @@ export default function WebsitesHero() {
     const i = Math.min(STEPS.length - 1, Math.max(0, Math.floor(v * STEPS.length)));
     setActive((prev) => (prev === i ? prev : i));
   });
-  const ghostX = useTransform(progress, [0, 1], ['3%', '-14%']);
+  const ghostX = useTransform(progress, [0, 1], ['1.5%', '-1.5%']);
 
   return (
     <section
@@ -490,7 +490,7 @@ export default function WebsitesHero() {
             {/* giant ghost word drifting behind, depth layer */}
             <motion.span
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-[12%] select-none whitespace-nowrap text-[16vw] font-extrabold leading-none tracking-tight text-blue-600/[0.05] lg:text-[150px]"
+              className="pointer-events-none absolute right-6 top-24 select-none whitespace-nowrap text-[13vw] font-extrabold leading-none tracking-tight text-blue-600/[0.06] lg:text-[118px]"
               style={{ x: ghostX }}
             >
               ENQUIRY
