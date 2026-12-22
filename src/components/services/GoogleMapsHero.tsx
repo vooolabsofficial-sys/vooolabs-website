@@ -17,7 +17,7 @@ import {
   MessageCircle,
   Navigation,
   Phone,
-  PhoneCall,
+  BadgeCheck,
   Search,
   ShieldCheck,
   Star,
@@ -340,7 +340,7 @@ export default function GoogleMapsHero() {
         <MessageCircle size={18} /> Ask price &amp; time on WhatsApp
       </a>
       <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-600">
-        <PhoneCall size={15} style={{ color: INDIGO }} /> Profile in your name
+        <BadgeCheck size={16} style={{ color: INDIGO }} /> Profile in your name
       </span>
     </div>
   );

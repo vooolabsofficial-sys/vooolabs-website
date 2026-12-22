@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Check,
   CheckCheck,
-  MapPin,
   MessageCircle,
 } from 'lucide-react';
 import { COMPANY, FOUNDER } from '../../content/company';
@@ -389,19 +388,6 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
                       </motion.div>
                     </motion.div>
 
-                    <motion.div
-                      style={{ x: reduce ? 0 : nearX, y: reduce ? 0 : nearY }}
-                      className="absolute -right-1 top-16 hidden sm:-right-8 sm:block"
-                    >
-                      <motion.span
-                        initial={reduce ? false : { opacity: 0, y: -18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 1.4, ease: EASE }}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-2 text-[13px] font-black text-slate-800 shadow-xl shadow-indigo-900/15 ring-1 ring-black/5"
-                      >
-                        <MapPin size={15} style={{ color: ORANGE }} /> Online · Maharashtra
-                      </motion.span>
-                    </motion.div>
 
                     <motion.div
                       style={{ x: reduce ? 0 : nearX, y: reduce ? 0 : nearY }}

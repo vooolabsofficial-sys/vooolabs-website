@@ -124,7 +124,7 @@ function ExcelRow({
   return (
     <motion.div
       style={{ opacity, x }}
-      className="flex items-center justify-between rounded-xl bg-[#F8F9FC] px-3.5 py-2.5 text-[13px] font-bold text-slate-700 sm:py-3 sm:text-sm"
+      className="flex items-center justify-between rounded-xl bg-[#F8F9FC] px-3.5 py-2.5 text-[13px] font-bold text-slate-700 sm:px-4 sm:py-5 sm:text-[15px]"
     >
       <span>{name}</span>
       <span className="text-xs font-extrabold text-[#B91C1C]">{note}</span>
@@ -154,7 +154,7 @@ function ExcelScene({ p }: { p: MotionValue<number> }) {
           </span>
         </Rise>
       </div>
-      <p className="mt-8 text-center text-[13px] font-bold text-slate-600 sm:text-sm">
+      <p className="mt-8 text-center text-[13px] font-bold text-slate-600 sm:text-[15px]">
         In a CRM, nobody gets forgotten.
       </p>
     </SceneShell>
@@ -163,7 +163,7 @@ function ExcelScene({ p }: { p: MotionValue<number> }) {
 
 function GoogleScene({ p }: { p: MotionValue<number> }) {
   // Your business rises from Page 3 to the top as you scroll.
-  const y = useTransform(p, [0.35, 0.8], [0, -126]);
+  const y = useTransform(p, [0.35, 0.8], [0, -140]);
   const shadow = useTransform(p, [0.35, 0.8], [
     '0 4px 14px -8px rgba(10,15,30,0.25)',
     '0 22px 40px -18px rgba(249,115,22,0.65)',
@@ -176,21 +176,21 @@ function GoogleScene({ p }: { p: MotionValue<number> }) {
           <span className="text-xs font-bold text-slate-600 sm:text-[13px]">best shop near me</span>
         </div>
         <div className="relative space-y-2 px-3.5 py-3.5">
-          <div className="rounded-xl bg-slate-100 px-3.5 py-3 text-[13px] font-bold text-slate-500 sm:text-sm">
+          <div className="rounded-xl bg-slate-100 px-3.5 py-3 text-[13px] font-bold text-slate-500 sm:px-4 sm:py-5 sm:text-[15px]">
             Competitor Business
           </div>
-          <div className="rounded-xl bg-slate-50 px-3.5 py-3 text-[13px] font-bold text-slate-400 sm:text-sm">
+          <div className="rounded-xl bg-slate-50 px-3.5 py-3 text-[13px] font-bold text-slate-400 sm:px-4 sm:py-5 sm:text-[15px]">
             Another Business
           </div>
           <motion.div
             style={{ y, boxShadow: shadow }}
-            className="relative z-10 rounded-xl border-2 border-dashed border-[#F97316]/70 bg-[#FFF7ED] px-3.5 py-3 text-[13px] font-extrabold text-[#C2410C] sm:text-sm"
+            className="relative z-10 rounded-xl border-2 border-dashed border-[#F97316]/70 bg-[#FFF7ED] px-3.5 py-3 text-[13px] font-extrabold text-[#C2410C] sm:px-4 sm:py-5 sm:text-[15px]"
           >
             Your Business · Page 3
           </motion.div>
         </div>
       </div>
-      <p className="mt-5 text-center text-[13px] font-bold text-slate-600 sm:text-sm">
+      <p className="mt-7 text-center text-[13px] font-bold text-slate-600 sm:text-[15px]">
         We help you climb where customers look.
       </p>
     </SceneShell>
@@ -207,7 +207,7 @@ function InboxScene({ p }: { p: MotionValue<number> }) {
             <Inbox className="h-4 w-4 text-slate-400" />
             <span className="text-xs font-bold text-slate-500 sm:text-[13px]">Website enquiries</span>
           </div>
-          <motion.div style={{ opacity: emptyOpacity }} className="px-3.5 py-7 text-center sm:py-9">
+          <motion.div style={{ opacity: emptyOpacity }} className="px-3.5 py-7 text-center sm:py-16">
             <p className="text-base font-extrabold text-slate-400 sm:text-lg">No enquiries yet</p>
             <p className="mt-1 text-[13px] text-slate-400 sm:text-sm">Visitors come. Nobody asks.</p>
           </motion.div>
@@ -264,7 +264,7 @@ function ProblemText({ index }: { index: number }) {
   const problem = PROBLEMS[index];
   return (
     <article
-      className="flex h-full flex-col justify-center rounded-[1.7rem] border border-slate-200 p-4 shadow-[0_24px_55px_-34px_rgba(10,15,30,0.35)] sm:p-6"
+      className="flex h-full flex-col justify-center rounded-[1.7rem] border border-slate-200 p-4 shadow-[0_24px_55px_-34px_rgba(10,15,30,0.35)] sm:p-8"
       style={{ backgroundColor: problem.soft }}
     >
       <p
@@ -273,15 +273,15 @@ function ProblemText({ index }: { index: number }) {
       >
         Problem {index + 1} of 3
       </p>
-      <h3 className="mt-2 text-xl font-black leading-tight tracking-tight text-slate-950 sm:text-3xl">
+      <h3 className="mt-2 text-xl font-black leading-tight tracking-tight text-slate-950 sm:mt-3 sm:text-4xl">
         {problem.question}
       </h3>
-      <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base">{problem.line}</p>
-      <ul className="mt-4 hidden flex-wrap gap-2 sm:flex" aria-hidden="true">
+      <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-lg">{problem.line}</p>
+      <ul className="mt-4 hidden flex-wrap gap-2 sm:mt-6 sm:flex" aria-hidden="true">
         {problem.points.map((point) => (
           <li
             key={point}
-            className="rounded-full bg-white/80 px-3 py-1.5 text-xs font-extrabold shadow-sm"
+            className="rounded-full bg-white/80 px-3.5 py-2 text-[13px] font-extrabold shadow-sm"
             style={{ color: problem.accent }}
           >
             {point}
@@ -290,7 +290,7 @@ function ProblemText({ index }: { index: number }) {
       </ul>
       <Link
         to={problem.to}
-        className="group mt-4 inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:mt-5"
+        className="group mt-4 inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:mt-7 sm:px-6 sm:py-3.5 sm:text-[15px]"
         style={{ backgroundColor: problem.accent, ['--tw-ring-color' as string]: problem.accent }}
       >
         {problem.fix}
@@ -415,7 +415,7 @@ export default function ProblemSection() {
             <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pb-[92px] pt-[88px] sm:px-6 lg:pt-[100px]">
               <ProgressRail progress={progress} active={active} />
 
-              <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] items-stretch gap-3 pt-4 sm:gap-5 sm:pt-5 lg:grid-cols-2 lg:grid-rows-1 lg:gap-8">
+              <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] items-stretch gap-3 pt-4 sm:gap-5 sm:pt-5 lg:my-auto lg:max-h-[500px] lg:grid-cols-2 lg:grid-rows-1 lg:gap-8">
                 <div className="min-h-0">
                   <AnimatePresence mode="wait">
                     <motion.div

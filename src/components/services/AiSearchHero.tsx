@@ -134,7 +134,7 @@ function SplitStage({
       </span>
       <span
         aria-hidden="true"
-        className="absolute -right-3 bottom-14 z-20 hidden items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[13px] font-extrabold text-[#4285F4] shadow-xl ring-1 ring-blue-100 lg:inline-flex"
+        className="absolute -bottom-4 right-8 z-20 hidden items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[13px] font-extrabold text-[#4285F4] shadow-xl ring-1 ring-blue-100 lg:inline-flex"
       >
         <BadgeCheck size={14} /> Direct answer
       </span>
@@ -302,7 +302,7 @@ function SplitStage({
         </div>
       </div>
      </div>
-      <p className="relative z-10 mt-4 text-center text-[12px] font-semibold text-slate-500" aria-hidden="true">
+      <p className="relative z-10 mt-4 text-center lg:mt-7 text-[12px] font-semibold text-slate-500" aria-hidden="true">
         {active === 0
           ? 'GEO purple — keep scrolling, the blue side opens'
           : 'AEO blue — your answer comes first'}
