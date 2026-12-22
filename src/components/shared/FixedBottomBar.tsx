@@ -126,7 +126,7 @@ export default function FixedBottomBar() {
   };
 
   return (
-    <div className="fixed bottom-4 sm:bottom-5 inset-x-0 z-[9000] flex justify-center px-3 sm:px-4 pointer-events-none select-none">
+    <div className="fixed bottom-4 sm:bottom-5 inset-x-0 z-[900] flex justify-center px-3 sm:px-4 pointer-events-none select-none">
       <motion.div
         initial={{ y: 96, opacity: 0 }}
         animate={{

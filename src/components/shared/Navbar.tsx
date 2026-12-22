@@ -98,6 +98,13 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [mega, setMega] = useState<MegaKey | null>(null);
+  // Click nantar pointer tyach link var asla tari panel parat ughadu naye —
+  // pointer baher jaun parat aalyavarach hover panel chalu hoto.
+  const [megaSuppressed, setMegaSuppressed] = useState(false);
+  const closeMega = () => {
+    setMega(null);
+    setMegaSuppressed(true);
+  };
   const [prevPathname, setPrevPathname] = useState(location.pathname);
 
 
@@ -144,6 +151,7 @@ export default function Navbar() {
         onMouseLeave={() => {
           setMega(null);
           setHovered(null);
+          setMegaSuppressed(false);
         }}
       >
         {/* Floating liquid-glass pill */}
@@ -177,6 +185,7 @@ className="relative flex h-[60px] items-center justify-between gap-2 pl-4 pr-2 s
           >
             <Link
               to="/"
+              onClick={closeMega}
               className="flex min-h-[48px] shrink-0 items-center rounded-full outline-none transition-transform duration-200 hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#4285F4]"
               aria-label="VOOO LABS Home"
             >
@@ -197,12 +206,13 @@ className="relative flex h-[60px] items-center justify-between gap-2 pl-4 pr-2 s
                     to={link.path}
                     onMouseEnter={() => {
                       setHovered(link.path);
-                      setMega(link.mega ?? null);
+                      setMega(megaSuppressed ? null : link.mega ?? null);
                     }}
                     onFocus={() => {
                       setHovered(link.path);
-                      if (link.mega) setMega(link.mega);
+                      if (link.mega && !megaSuppressed) setMega(link.mega);
                     }}
+                    onClick={closeMega}
                     aria-haspopup={link.mega ? 'true' : undefined}
                     aria-expanded={link.mega ? mega === link.mega : undefined}
                     aria-current={isActive ? 'page' : undefined}
@@ -245,6 +255,7 @@ className="relative flex h-[60px] items-center justify-between gap-2 pl-4 pr-2 s
             <div className="flex shrink-0 items-center gap-2">
               <Link
                 to="/contact"
+                onClick={closeMega}
                 className="group relative hidden h-11 items-center gap-2 overflow-hidden rounded-full px-5 text-[15px] font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] sm:flex"
                 style={{
                   background: `linear-gradient(120deg, ${C.navy} 30%, ${C.indigo} 75%, ${C.purple})`,
@@ -281,8 +292,8 @@ className="relative flex h-[60px] items-center justify-between gap-2 pl-4 pr-2 s
             </div>
           </div>
 
-          {/* Pill khali 4-colour scroll progress */}
-          <div aria-hidden="true" className="absolute inset-x-8 bottom-0 flex h-[3px]">
+          {/* Pill chya aat 4-colour scroll progress — rounded ends, pill curve shi julte */}
+          <div aria-hidden="true" className="absolute inset-x-14 bottom-[3px] flex h-[3px] overflow-hidden rounded-full">
             <ProgressSegment progress={progress} index={0} color={C.blue} />
             <ProgressSegment progress={progress} index={1} color={C.indigo} />
             <ProgressSegment progress={progress} index={2} color={C.purple} />
@@ -297,7 +308,7 @@ className="relative flex h-[60px] items-center justify-between gap-2 pl-4 pr-2 s
               key={mega}
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99, transition: { duration: 0.15 } }}
               transition={spring}
               className="absolute right-0 top-[calc(100%+10px)] hidden w-[min(940px,100%)] overflow-hidden rounded-[26px] lg:block"
               style={glass('strong')}
@@ -316,7 +327,7 @@ className="relative flex h-[60px] items-center justify-between gap-2 pl-4 pr-2 s
                   >
                     <Link
                       to={item.path}
-                      onClick={() => setMega(null)}
+                      onClick={closeMega}
                       className="group relative block h-full min-h-[104px] overflow-hidden rounded-2xl p-4 outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2"
                       style={{
                         background:

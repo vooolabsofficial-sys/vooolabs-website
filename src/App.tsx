@@ -64,10 +64,11 @@ function preloadRoute(pathname: string) {
 import type { Variants } from 'framer-motion';
 
 // Enter-only: the old page stays until the new one is ready (transition
-// navigation below), then the new page settles in — no blank white gap.
+// navigation below), then the new page appears solid instantly with only a
+// tiny y-settle — opacity never drops, so there is no white/faded flash.
 const pageVariants: Variants = {
-  initial: { opacity: 0, y: 10 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.24, ease: [0.16, 1, 0.3, 1] } }
+  initial: { opacity: 1, y: 6 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] } }
 };
 const reducedPageVariants: Variants = {
   initial: { opacity: 1, y: 0 },
@@ -112,7 +113,7 @@ function MinimalLoadingFallback() {
 }
 
 // The very first page appears as-is; only later page changes get the
-// short settle-in fade.
+// tiny y-settle (never an opacity fade).
 let hasEnteredOnce = false;
 
 function PageWrapper({ children }: { children: React.ReactNode }) {

@@ -98,7 +98,7 @@ export default function StudioAiModal() {
       {isOpen && (
         <div
           data-lenis-prevent
-          className="fixed inset-0 z-[9800] flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[1150] flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="studio-ai-title"

@@ -69,7 +69,7 @@ export default function NetworkStatusGuard() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASING }}
-            className="fixed inset-0 z-[9999] bg-[#0A0F1E]/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-[1200] bg-[#0A0F1E]/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
             role="alertdialog"
             aria-live="assertive"
             aria-modal="true"
@@ -173,7 +173,7 @@ export default function NetworkStatusGuard() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.35, ease: EASING }}
-            className="fixed bottom-24 sm:bottom-8 right-6 z-[9999] bg-[#0A0F1E] border border-emerald-500/30 text-white px-4 py-3 rounded-xl shadow-[0_12px_32px_rgba(0,0,0,0.5)] flex items-center gap-3 font-mono text-xs select-none"
+            className="fixed bottom-24 sm:bottom-8 right-6 z-[1200] bg-[#0A0F1E] border border-emerald-500/30 text-white px-4 py-3 rounded-xl shadow-[0_12px_32px_rgba(0,0,0,0.5)] flex items-center gap-3 font-mono text-xs select-none"
             role="status"
             aria-live="polite"
           >
