@@ -580,7 +580,7 @@ export default function WebAppsIncluded() {
         </>
       ) : (
         <>
-          <div ref={trackRef} className="relative h-[560dvh] lg:h-[620dvh]">
+          <div ref={trackRef} className="relative h-[475dvh] lg:h-[525dvh]">
             <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
               <motion.div
                 aria-hidden="true"

@@ -314,7 +314,7 @@ export default function WebAppsFaq() {
         </>
       ) : (
         <>
-          <div ref={trackRef} className="relative h-[460dvh] lg:h-[500dvh]">
+          <div ref={trackRef} className="relative h-[390dvh] lg:h-[425dvh]">
             <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
               <motion.div
                 aria-hidden="true"

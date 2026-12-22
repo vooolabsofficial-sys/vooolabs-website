@@ -138,7 +138,7 @@ export default function GoogleSeoFaq() {
           </div>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[430dvh] lg:h-[450dvh]">
+        <div ref={trackRef} className="relative h-[365dvh] lg:h-[380dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.span
               aria-hidden="true"

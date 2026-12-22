@@ -707,7 +707,7 @@ export default function SeoHero() {
           </div>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[320dvh] lg:h-[340dvh]">
+        <div ref={trackRef} className="relative h-[270dvh] lg:h-[290dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             {/* giant background word, scroll var sarakto */}
             <motion.div

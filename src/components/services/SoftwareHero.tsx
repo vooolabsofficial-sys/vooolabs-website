@@ -264,7 +264,7 @@ export default function SoftwareHero() {
   );
 
   const chips = (
-    <div className="mt-4 sm:mt-6" aria-hidden="true">
+    <div className="mt-2 sm:mt-6" aria-hidden="true">
       <p className="hidden text-sm font-bold text-slate-900 sm:block">
         See it for your business <span className="font-semibold text-slate-500">— just keep scrolling</span>
       </p>
@@ -306,7 +306,11 @@ export default function SoftwareHero() {
           See what it does <ArrowDown size={16} />
         </a>
       </div>
-      <ul className="mt-5 hidden flex-wrap gap-x-5 gap-y-2 sm:flex">
+      <p className="mt-2.5 flex max-w-xl items-start gap-1.5 text-[13px] font-semibold leading-snug text-slate-600 sm:mt-4 sm:text-sm">
+        <ReceiptText size={15} className="mt-0.5 shrink-0" style={{ color: PURPLE }} />
+        <span>GST billing for your business. VOOO LABS is Non-GST — a proper bill is given.</span>
+      </p>
+      <ul className="mt-4 hidden flex-wrap gap-x-5 gap-y-2 sm:flex">
         {FACTS.map((f) => {
           const Icon = f.icon;
           return (
@@ -384,7 +388,7 @@ export default function SoftwareHero() {
           </ol>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[300dvh] lg:h-[340dvh]">
+        <div ref={trackRef} className="relative h-[255dvh] lg:h-[290dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.div
               aria-hidden="true"
@@ -398,7 +402,7 @@ export default function SoftwareHero() {
               className="pointer-events-none absolute inset-0"
               style={{ background: 'radial-gradient(720px circle at 85% 15%, rgba(124,58,237,0.10), transparent 62%)' }}
             />
-            <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 content-center gap-4 px-5 pb-[84px] pt-[80px] sm:px-6 sm:pb-8 lg:grid-cols-2 lg:gap-x-8 lg:pt-[100px]">
+            <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 content-center gap-3 px-5 pb-[78px] pt-[74px] sm:gap-4 sm:px-6 sm:pb-8 lg:grid-cols-2 lg:gap-x-8 lg:pt-[100px]">
               <div className="min-w-0">
                 {copy}
                 <div className="hidden lg:block">{chips}</div>

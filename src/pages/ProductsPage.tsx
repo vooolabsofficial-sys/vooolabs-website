@@ -48,7 +48,7 @@ const DEEP_BY_ACCENT: Record<string, string> = {
 const deepAccent = (accent: string) => DEEP_BY_ACCENT[accent] ?? NAVY;
 
 function Scene({
-  height = '230dvh',
+  height = '195dvh',
   label,
   id,
   children,

@@ -228,7 +228,7 @@ export default function WebsitesCta() {
           <StaticPhone />
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[230dvh] lg:h-[240dvh]">
+        <div ref={trackRef} className="relative h-[195dvh] lg:h-[205dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.span
               aria-hidden="true"

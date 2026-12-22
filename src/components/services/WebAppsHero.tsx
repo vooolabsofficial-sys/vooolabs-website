@@ -577,7 +577,7 @@ export default function WebAppsHero() {
           </ol>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[310dvh] lg:h-[340dvh]">
+        <div ref={trackRef} className="relative h-[265dvh] lg:h-[290dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.div
               aria-hidden="true"

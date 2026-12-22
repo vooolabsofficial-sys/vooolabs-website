@@ -401,7 +401,7 @@ export default function WebsitesProcess() {
           </p>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[340dvh] lg:h-[360dvh]">
+        <div ref={trackRef} className="relative h-[290dvh] lg:h-[305dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.span
               aria-hidden="true"

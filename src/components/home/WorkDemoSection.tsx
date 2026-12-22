@@ -383,7 +383,7 @@ export default function WorkDemoSection() {
           </p>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[340dvh] lg:h-[380dvh]">
+        <div ref={trackRef} className="relative h-[290dvh] lg:h-[320dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <div
               className="pointer-events-none absolute inset-0"

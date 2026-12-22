@@ -365,7 +365,7 @@ export default function WebsitesProblem() {
           </p>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[300dvh] lg:h-[320dvh]">
+        <div ref={trackRef} className="relative h-[255dvh] lg:h-[270dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.span
               aria-hidden="true"

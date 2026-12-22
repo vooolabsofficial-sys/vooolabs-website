@@ -643,7 +643,7 @@ export default function SeoWays() {
           </div>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[380dvh] lg:h-[400dvh]">
+        <div ref={trackRef} className="relative h-[325dvh] lg:h-[340dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.span
               aria-hidden="true"

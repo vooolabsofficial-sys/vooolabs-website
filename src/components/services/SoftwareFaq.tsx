@@ -298,7 +298,7 @@ export default function SoftwareFaq() {
         </>
       ) : (
         <>
-          <div ref={trackRef} className="relative h-[440dvh] lg:h-[480dvh]">
+          <div ref={trackRef} className="relative h-[375dvh] lg:h-[410dvh]">
             <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
               <motion.div
                 aria-hidden="true"

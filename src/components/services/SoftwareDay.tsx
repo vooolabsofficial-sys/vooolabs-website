@@ -356,7 +356,7 @@ export default function SoftwareDay() {
           </div>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[300dvh] lg:h-[340dvh]">
+        <div ref={trackRef} className="relative h-[255dvh] lg:h-[290dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             {PHASES.map((p, i) => (
               <SkyLayer key={p.id} progress={progress} index={i} color={p.bg} />

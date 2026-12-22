@@ -808,7 +808,7 @@ export default function SoftwareIncluded() {
         </div>
       ) : (
         <>
-          <div ref={trackRef} className="relative h-[540dvh] lg:h-[620dvh]">
+          <div ref={trackRef} className="relative h-[460dvh] lg:h-[525dvh]">
             <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
               <motion.div
                 aria-hidden="true"

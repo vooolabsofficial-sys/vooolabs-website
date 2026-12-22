@@ -862,7 +862,7 @@ export default function Slide3_SolutionExplorer() {
           ))}
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[400dvh] lg:h-[460dvh]">
+        <div ref={trackRef} className="relative h-[340dvh] lg:h-[390dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             {/* soft colour wash follows the active service */}
             <div

@@ -163,7 +163,7 @@ export default function GoogleMapsIncluded() {
   return (
     <section aria-labelledby="maps-included" className="relative transition-colors duration-700" style={{ background: item.soft }}>
       {srText}
-      <div ref={trackRef} className="relative h-[520dvh] lg:h-[540dvh]">
+      <div ref={trackRef} className="relative h-[440dvh] lg:h-[460dvh]">
         <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
           <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-[72px] pt-[68px] sm:px-6 lg:pb-16 lg:pt-[88px]">
             {header}

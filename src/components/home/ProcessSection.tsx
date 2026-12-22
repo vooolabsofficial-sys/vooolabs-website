@@ -433,7 +433,7 @@ export default function ProcessSection() {
           {STOPS.map((s, i) => <StaticStop key={s.id} index={i} />)}
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[400dvh] lg:h-[440dvh]">
+        <div ref={trackRef} className="relative h-[340dvh] lg:h-[375dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <div
               className="pointer-events-none absolute inset-0"

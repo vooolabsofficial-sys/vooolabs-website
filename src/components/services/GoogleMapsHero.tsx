@@ -386,7 +386,7 @@ export default function GoogleMapsHero() {
   return (
     <section className="relative bg-[#F4F4FD]" aria-label="Google Maps overview">
       {srText}
-      <div ref={trackRef} className="relative h-[340dvh] lg:h-[360dvh]">
+      <div ref={trackRef} className="relative h-[290dvh] lg:h-[305dvh]">
         <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
           <motion.div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-14 select-none overflow-hidden sm:top-16" style={{ x: ghostX }}>
             <div className="whitespace-nowrap text-center text-[84px] font-black leading-none tracking-tight sm:text-[160px]" style={{ color: `${INDIGO}14` }}>

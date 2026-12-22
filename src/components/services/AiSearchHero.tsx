@@ -512,7 +512,7 @@ export default function AiSearchHero() {
           </div>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[330dvh] lg:h-[350dvh]">
+        <div ref={trackRef} className="relative h-[280dvh] lg:h-[300dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <div
               aria-hidden="true"

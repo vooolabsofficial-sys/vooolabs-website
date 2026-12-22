@@ -397,7 +397,7 @@ export default function ProblemSection() {
           {PROBLEMS.map((item, i) => <StaticProblem key={item.id} index={i} />)}
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[300dvh] lg:h-[320dvh]">
+        <div ref={trackRef} className="relative h-[255dvh] lg:h-[270dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <div
               className="pointer-events-none absolute inset-0 transition-[background] duration-500"

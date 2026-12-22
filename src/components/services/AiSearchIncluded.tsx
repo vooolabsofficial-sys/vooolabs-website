@@ -131,7 +131,7 @@ export default function AiSearchIncluded() {
           <p className="mt-5 text-[13px] font-semibold text-slate-500">Demo preview — your business details will show here.</p>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[470dvh] lg:h-[490dvh]">
+        <div ref={trackRef} className="relative h-[400dvh] lg:h-[415dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.span
               aria-hidden="true"

@@ -458,7 +458,7 @@ export default function WebsitesIncluded() {
           </p>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[420dvh] lg:h-[440dvh]">
+        <div ref={trackRef} className="relative h-[355dvh] lg:h-[375dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <motion.span
               aria-hidden="true"

@@ -122,7 +122,7 @@ export default function GoogleAdsFaq() {
           <p key={q.id}>{q.question} {q.answer}</p>
         ))}
       </div>
-      <div ref={trackRef} className="relative h-[460dvh] lg:h-[480dvh]">
+      <div ref={trackRef} className="relative h-[390dvh] lg:h-[410dvh]">
         <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
           <motion.p
             aria-hidden="true"

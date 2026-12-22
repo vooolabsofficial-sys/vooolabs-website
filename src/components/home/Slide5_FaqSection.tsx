@@ -563,7 +563,7 @@ function Comparison({ reduce }: { reduce: boolean }) {
           <CompareScene p={staticProgress} stage={STAGE_CAPTIONS.length - 1} />
         </div>
       ) : (
-        <div ref={ref} id="compare-scene" className="relative h-[380dvh] sm:h-[400dvh]">
+        <div ref={ref} id="compare-scene" className="relative h-[320dvh] sm:h-[340dvh]">
           <div className="sticky top-0 h-[100dvh] overflow-hidden pb-[84px]">
             <CompareScene p={progress} stage={stage} />
           </div>
@@ -824,7 +824,7 @@ export default function Slide5_FaqSection() {
           </Link>
         </div>
       ) : (
-        <div ref={trackRef} className="relative h-[420dvh] lg:h-[440dvh]">
+        <div ref={trackRef} className="relative h-[355dvh] lg:h-[375dvh]">
           <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
             <div
               className="pointer-events-none absolute inset-0 transition-[background] duration-500"
