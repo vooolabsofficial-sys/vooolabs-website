@@ -169,7 +169,7 @@ function DoorScene({id}:{id:WorldId}){
     <span className="absolute inset-y-0 left-[8%] w-[5px] bg-[#F97316]"/><span className="absolute inset-y-0 right-[8%] w-[5px] bg-[#F97316]"/>
     <span className="absolute inset-y-0 left-1/2 w-[7px] -translate-x-1/2 opacity-90 transition-transform duration-700 group-hover:-translate-y-10" style={{background:'repeating-linear-gradient(180deg,#fff 0 34px,transparent 34px 62px)'}}/>
     <span className="absolute bottom-[7%] left-1/2 w-[58%] max-w-[92px] -translate-x-1/2 transition-transform duration-[1400ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-[52dvh]"><RacingCar className="w-full drop-shadow-[0_18px_24px_rgba(249,115,22,.45)]"/></span>
-    <span className="absolute left-1/2 top-[16%] -translate-x-1/2 whitespace-nowrap font-mono text-[10px] font-bold tracking-[.25em] text-white/70">START ↑</span></span>);
+    <span className="absolute left-1/2 top-[16%] -translate-x-1/2 whitespace-nowrap font-mono text-[10px] font-bold tracking-[.25em] text-white/70 sm:top-[38%]">START ↑</span></span>);
   if(id==='tech')return(<span aria-hidden="true" className="absolute inset-0 overflow-hidden" style={{background:'linear-gradient(180deg,#312E81,#5B5BD6)'}}>
     <span className="absolute inset-0 opacity-25" style={{backgroundImage:'linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)',backgroundSize:'28px 28px'}}/>
     {['</>','{ }',';'].map((t,i)=>(<motion.span key={t} className="absolute font-mono font-bold text-white/85" style={{left:`${12+i*30}%`,top:`${14+i*9}%`,fontSize:22-i*2}} animate={reduce?undefined:{y:[0,-12,0],opacity:[.55,1,.55]}} transition={{duration:2.4+i*.5,repeat:Infinity}}>{t}</motion.span>))}

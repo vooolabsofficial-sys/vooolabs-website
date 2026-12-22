@@ -55,16 +55,22 @@ const megaPanels: Record<
   },
 };
 
-/* Liquid glass — transparent, blur + saturate, aat chamak. Fakt pill/panel var. */
-const glass = (strong: boolean): React.CSSProperties => ({
-  background: strong
-    ? 'linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.78) 55%, rgba(255,255,255,0.86))'
-    : 'linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.62) 55%, rgba(255,255,255,0.74))',
+/* Liquid glass — transparent, blur + saturate, aat chamak. Fakt pill/panel var.
+   'solid' = Products page sathi: dark world strips var pan links vachata yavet
+   mhanun backing jast pandhra, pan glass chamak/glow tasach. */
+const glass = (level: 'soft' | 'strong' | 'solid'): React.CSSProperties => ({
+  background:
+    level === 'solid'
+      ? 'linear-gradient(180deg, rgba(255,255,255,0.97), rgba(255,255,255,0.93) 55%, rgba(255,255,255,0.96))'
+      : level === 'strong'
+        ? 'linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.78) 55%, rgba(255,255,255,0.86))'
+        : 'linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.62) 55%, rgba(255,255,255,0.74))',
   backdropFilter: 'blur(16px) saturate(1.55)',
   WebkitBackdropFilter: 'blur(16px) saturate(1.55)',
-  boxShadow: strong
-    ? 'inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(10,15,30,0.08), 0 22px 44px -20px rgba(10,15,30,0.38)'
-    : 'inset 0 1px 0 rgba(255,255,255,0.98), inset 0 0 0 1px rgba(10,15,30,0.07), 0 14px 34px -18px rgba(10,15,30,0.3)',
+  boxShadow:
+    level === 'soft'
+      ? 'inset 0 1px 0 rgba(255,255,255,0.98), inset 0 0 0 1px rgba(10,15,30,0.07), 0 14px 34px -18px rgba(10,15,30,0.3)'
+      : 'inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(10,15,30,0.08), 0 22px 44px -20px rgba(10,15,30,0.38)',
 });
 
 /* Pill chya khali 4-rang resha — scroll barobar ek-ek rang bharato. */
@@ -145,7 +151,13 @@ export default function Navbar() {
           role="navigation"
           aria-label="Main navigation"
 className="relative overflow-hidden rounded-full"
-          style={glass(scrolled || !!panel || menuOpen)}
+          style={glass(
+            location.pathname.startsWith('/products')
+              ? 'solid'
+              : scrolled || !!panel || menuOpen
+                ? 'strong'
+                : 'soft',
+          )}
         >
           {/* Aat chamak + rang glow */}
           <span
@@ -288,7 +300,7 @@ className="relative flex h-[60px] items-center justify-between gap-2 pl-4 pr-2 s
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99 }}
               transition={spring}
               className="absolute right-0 top-[calc(100%+10px)] hidden w-[min(940px,100%)] overflow-hidden rounded-[26px] lg:block"
-              style={glass(true)}
+              style={glass('strong')}
             >
               <span
                 aria-hidden="true"
@@ -347,7 +359,7 @@ className="relative flex h-[60px] items-center justify-between gap-2 pl-4 pr-2 s
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99 }}
               transition={spring}
               className="absolute inset-x-0 top-[calc(100%+10px)] max-h-[calc(100dvh-96px)] overflow-y-auto overscroll-contain rounded-[26px] lg:hidden"
-              style={glass(true)}
+              style={glass('strong')}
             >
               <span
                 aria-hidden="true"
