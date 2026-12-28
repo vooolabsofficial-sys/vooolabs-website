@@ -12,6 +12,7 @@ interface BreadcrumbItem {
 
 const SITE_URL = 'https://vooolabs.in';
 const DEFAULT_IMAGE = `${SITE_URL}/og-preview.png`;
+const FOUNDER_IMAGE = `${SITE_URL}/images/vrushabh-shinde.jpg`;
 
 const ROUTE_SEO: Record<string, RouteMetadata> = ROUTE_SEO_MAP;
 
@@ -62,6 +63,11 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
   '/about': [
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'About VOOO LABS', url: `${SITE_URL}/about` },
+  ],
+  '/about/vrushabh-shinde': [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'About VOOO LABS', url: `${SITE_URL}/about` },
+    { name: 'Vrushabh Shinde', url: `${SITE_URL}/about/vrushabh-shinde` },
   ],
   '/contact': [
     { name: 'Home', url: `${SITE_URL}/` },
@@ -137,7 +143,7 @@ function setRouteJsonLd(
 
   const graph: Record<string, unknown>[] = [
     {
-      '@type': resolvedPath === '/about' ? 'AboutPage' : 'WebPage',
+      '@type': resolvedPath === '/about' ? 'AboutPage' : resolvedPath === '/about/vrushabh-shinde' ? 'ProfilePage' : 'WebPage',
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: meta.title,
@@ -147,8 +153,8 @@ function setRouteJsonLd(
       publisher: { '@id': `${SITE_URL}/#organization` },
       author: { '@id': `${SITE_URL}/#organization` },
       datePublished: '2026-01-15',
-      dateModified: '2026-12-21',
-      ...(resolvedPath === '/about' ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
+      dateModified: '2026-12-28',
+      ...((resolvedPath === '/about' || resolvedPath === '/about/vrushabh-shinde') ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
       speakable: {
         '@type': 'SpeakableSpecification',
         cssSelector: ['h1', 'header p'],
@@ -156,7 +162,7 @@ function setRouteJsonLd(
     },
   ];
 
-  if (resolvedPath === '/about') {
+  if (resolvedPath === '/about' || resolvedPath === '/about/vrushabh-shinde') {
     graph.push({
       '@type': 'Person',
       '@id': `${SITE_URL}/#founder`,
@@ -164,7 +170,8 @@ function setRouteJsonLd(
       alternateName: 'Vrushabh Shinde',
       jobTitle: 'Founder & Systems Architect',
       worksFor: { '@id': `${SITE_URL}/#organization` },
-      url: 'https://vrushabhshinde-portfolio.netlify.app/',
+      url: 'https://vooolabs.in/about/vrushabh-shinde',
+      image: 'https://vooolabs.in/images/vrushabh-shinde.jpg',
       sameAs: [
         'https://www.linkedin.com/in/vrushabh-shinde-43338125b/',
         'https://vrushabhshinde-portfolio.netlify.app/',
@@ -323,21 +330,24 @@ export default function RouteSeo() {
       setMetaTag('property', 'og:url', canonicalUrl);
     }
 
-    setMetaTag('property', 'og:type', 'website');
+    const isFounderPage = resolvedPath === '/about/vrushabh-shinde';
+    const shareImage = isFounderPage ? FOUNDER_IMAGE : DEFAULT_IMAGE;
+    setMetaTag('property', 'og:type', isFounderPage ? 'profile' : 'website');
     setMetaTag('property', 'og:site_name', 'VOOO LABS');
     setMetaTag('property', 'og:title', meta.title);
     setMetaTag('property', 'og:description', meta.description);
-    setMetaTag('property', 'og:image', DEFAULT_IMAGE);
-    setMetaTag('property', 'og:image:secure_url', DEFAULT_IMAGE);
-    setMetaTag('property', 'og:image:type', 'image/png');
-    setMetaTag('property', 'og:image:width', '1200');
-    setMetaTag('property', 'og:image:height', '630');
+    setMetaTag('property', 'og:image', shareImage);
+    setMetaTag('property', 'og:image:secure_url', shareImage);
+    setMetaTag('property', 'og:image:type', isFounderPage ? 'image/jpeg' : 'image/png');
+    setMetaTag('property', 'og:image:alt', isFounderPage ? 'Vrushabh Santosh Shinde, founder of VOOO LABS' : 'VOOO LABS');
+    setMetaTag('property', 'og:image:width', isFounderPage ? '800' : '1200');
+    setMetaTag('property', 'og:image:height', isFounderPage ? '1000' : '630');
 
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     removeMetaTag('name', 'twitter:site');
     setMetaTag('name', 'twitter:title', meta.title);
     setMetaTag('name', 'twitter:description', meta.description);
-    setMetaTag('name', 'twitter:image', DEFAULT_IMAGE);
+    setMetaTag('name', 'twitter:image', shareImage);
 
     setRouteJsonLd(ROUTE_BREADCRUMBS[resolvedPath], meta, canonicalUrl, resolvedPath, isNotFound);
   }, [location.pathname]);

@@ -83,6 +83,8 @@ function buildBreadcrumbs(routePath, routeTitle) {
     items.push({ name: 'Services', url: `${SITE_URL}/services` });
   } else if (routePath.startsWith('/seo-ai/')) {
     items.push({ name: 'SEO, GEO & AEO', url: `${SITE_URL}/seo-ai` });
+  } else if (routePath === '/about/vrushabh-shinde') {
+    items.push({ name: 'About VOOO LABS', url: `${SITE_URL}/about` });
   } else if (routePath.startsWith('/legal/') && routePath !== '/legal/terms') {
     items.push({ name: 'Legal Policies', url: `${SITE_URL}/legal/terms` });
   }
@@ -152,11 +154,24 @@ for (const route of routes) {
     `<meta name="twitter:description" content="${escapeAttr(description)}" />`
   );
 
+  if (routePath === '/about/vrushabh-shinde') {
+    const founderImage = `${SITE_URL}/images/vrushabh-shinde.jpg`;
+    html = html
+      .replace(/<meta\s+property="og:type"\s+content="[\s\S]*?"\s*\/>/i, '<meta property="og:type" content="profile" />')
+      .replace(/<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/>/i, `<meta property="og:image" content="${founderImage}" />`)
+      .replace(/<meta\s+property="og:image:secure_url"\s+content="[\s\S]*?"\s*\/>/i, `<meta property="og:image:secure_url" content="${founderImage}" />`)
+      .replace(/<meta\s+property="og:image:type"\s+content="[\s\S]*?"\s*\/>/i, '<meta property="og:image:type" content="image/jpeg" />')
+      .replace(/<meta\s+property="og:image:width"\s+content="[\s\S]*?"\s*\/>/i, '<meta property="og:image:width" content="800" />')
+      .replace(/<meta\s+property="og:image:height"\s+content="[\s\S]*?"\s*\/>/i, '<meta property="og:image:height" content="1000" />')
+      .replace(/<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*\/>/i, '<meta property="og:image:alt" content="Vrushabh Santosh Shinde, founder of VOOO LABS" />')
+      .replace(/<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/i, `<meta name="twitter:image" content="${founderImage}" />`);
+  }
+
   // Inject route-level WebPage + BreadcrumbList + optional FAQPage schema for static crawlers & LLMs
   const crumbs = buildBreadcrumbs(routePath, title);
   const routeGraph = [
     {
-      '@type': routePath === '/about' ? 'AboutPage' : 'WebPage',
+      '@type': routePath === '/about' ? 'AboutPage' : routePath === '/about/vrushabh-shinde' ? 'ProfilePage' : 'WebPage',
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: title,
@@ -166,8 +181,8 @@ for (const route of routes) {
       publisher: { '@id': `${SITE_URL}/#organization` },
       author: { '@id': `${SITE_URL}/#organization` },
       datePublished: '2026-01-15',
-      dateModified: '2026-12-20',
-      ...(routePath === '/about' ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
+      dateModified: '2026-12-28',
+      ...((routePath === '/about' || routePath === '/about/vrushabh-shinde') ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
       speakable: {
         '@type': 'SpeakableSpecification',
         cssSelector: ['h1', 'header p'],
@@ -175,7 +190,7 @@ for (const route of routes) {
     },
   ];
 
-  if (routePath === '/about') {
+  if (routePath === '/about' || routePath === '/about/vrushabh-shinde') {
     routeGraph.push({
       '@type': 'Person',
       '@id': `${SITE_URL}/#founder`,
@@ -183,7 +198,8 @@ for (const route of routes) {
       alternateName: 'Vrushabh Shinde',
       jobTitle: 'Founder & Systems Architect',
       worksFor: { '@id': `${SITE_URL}/#organization` },
-      url: 'https://vrushabhshinde-portfolio.netlify.app/',
+      url: 'https://vooolabs.in/about/vrushabh-shinde',
+      image: 'https://vooolabs.in/images/vrushabh-shinde.jpg',
       sameAs: [
         'https://www.linkedin.com/in/vrushabh-shinde-43338125b/',
         'https://vrushabhshinde-portfolio.netlify.app/',
@@ -272,6 +288,7 @@ for (const route of routes) {
         <a href="/seo-ai">SEO, GEO &amp; AEO</a>
         <a href="/products">Products</a>
         <a href="/about">About</a>
+        <a href="/about/vrushabh-shinde">Vrushabh Shinde, Founder of VOOO LABS</a>
         <a href="/contact">Contact</a>
       </nav>
     </div>`;

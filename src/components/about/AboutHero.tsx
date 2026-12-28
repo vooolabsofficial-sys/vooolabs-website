@@ -167,7 +167,7 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
             >
               <strong className="text-slate-900">VOOO LABS</strong> is an online web &amp; software
               company serving Maharashtra, started in 2025 by founder{' '}
-              <strong className="text-slate-900">Vrushabh Shinde</strong>. Our team handles your
+              <Link to="/about/vrushabh-shinde" className="font-black text-slate-900 underline decoration-[#F97316] decoration-2 underline-offset-4">Vrushabh Shinde</Link>. Our team handles your
               project step by step — website, portal or software — with clear price, clear
               time and proper billing for every payment.
             </motion.p>
@@ -217,6 +217,12 @@ function CinematicPortrait({ whatsapp, reduce }: { whatsapp: string; reduce: boo
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-full border-2 border-slate-300 bg-white px-5 py-3 text-[15px] font-bold text-slate-800 transition-colors hover:border-indigo-400 sm:px-6 sm:py-3.5 sm:text-[16px]"
               >
                 See what we build <ArrowRight size={18} />
+              </Link>
+              <Link
+                to="/about/vrushabh-shinde"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-2 py-3 text-[15px] font-black text-slate-800 underline decoration-[#7C3AED] decoration-2 underline-offset-4 sm:text-[16px]"
+              >
+                Meet the founder <ArrowRight size={18} />
               </Link>
             </motion.div>
 
