@@ -50,6 +50,8 @@ export const FOUNDER = {
   portfolio: 'https://vrushabhshinde-portfolio.netlify.app/',
   linkedin: 'https://www.linkedin.com/in/vrushabh-shinde-43338125b/',
   instagram: 'https://www.instagram.com/vrushyxx/',
+  page: 'https://vooolabs.in/about/vrushabh-shinde',
+  image: 'https://vooolabs.in/images/vrushabh-shinde.jpg',
 } as const;
 
 export const whatsappLink = `https://wa.me/${COMPANY.whatsapp}`;

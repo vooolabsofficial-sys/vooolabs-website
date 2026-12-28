@@ -29,6 +29,7 @@ const routeLoaders: Record<string, () => Promise<{ default: React.ComponentType<
   '/seo-ai/google-maps': () => import('./pages/GoogleMapsPage'),
   '/seo-ai/google-ads': () => import('./pages/GoogleAdsPage'),
   '/about': () => import('./pages/AboutPage'),
+  '/about/vrushabh-shinde': () => import('./pages/FounderPage'),
   '/contact': () => import('./pages/ContactPage'),
   '/legal': () => import('./pages/LegalPolicyPage'),
   '/legal/terms': () => import('./pages/LegalPolicyPage'),
@@ -47,6 +48,7 @@ const AiSearchPage = React.lazy(routeLoaders['/seo-ai/ai-search']);
 const GoogleMapsPage = React.lazy(routeLoaders['/seo-ai/google-maps']);
 const GoogleAdsPage = React.lazy(routeLoaders['/seo-ai/google-ads']);
 const AboutPage = React.lazy(routeLoaders['/about']);
+const FounderPage = React.lazy(routeLoaders['/about/vrushabh-shinde']);
 const ContactPage = React.lazy(routeLoaders['/contact']);
 const LegalPolicyPage = React.lazy(routeLoaders['/legal']);
 const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage'));
@@ -184,6 +186,7 @@ function AppRoutes() {
         <Route path="/seo-ai/google-ads" element={<PageWrapper key={location.pathname}><GoogleAdsPage /></PageWrapper>} />
         <Route path="/products" element={<PageWrapper key={location.pathname}><ProductsPage /></PageWrapper>} />
         <Route path="/about" element={<PageWrapper key={location.pathname}><AboutPage /></PageWrapper>} />
+        <Route path="/about/vrushabh-shinde" element={<PageWrapper key={location.pathname}><FounderPage /></PageWrapper>} />
         <Route path="/contact" element={<PageWrapper key={location.pathname}><ContactPage /></PageWrapper>} />
         <Route path="/legal" element={<PageWrapper key={location.pathname}><LegalPolicyPage activePolicy="terms" /></PageWrapper>} />
         <Route path="/legal/terms" element={<PageWrapper key={location.pathname}><LegalPolicyPage activePolicy="terms" /></PageWrapper>} />
