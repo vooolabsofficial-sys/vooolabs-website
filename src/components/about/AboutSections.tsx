@@ -1044,6 +1044,68 @@ function VisionPhoto() {
   );
 }
 
+/* ════════════════ Co-founders — lahan photo, 3D card ════════════════ */
+
+const COFOUNDERS = [
+  {
+    name: 'Pranav Ranaware',
+    role: 'Co-Founder',
+    focus: 'Technology · Backend',
+    image: '/images/pranav-ranaware.webp',
+    alt: 'Pranav Ranaware, Co-Founder at VOOO LABS',
+    line: 'Leads the backend — the systems behind the screen that keep every website and software fast, safe and reliable.',
+    colour: BLUE,
+  },
+  {
+    name: 'Harshvardhan Tanpure',
+    role: 'Co-Founder & CFO',
+    focus: 'Finance',
+    image: '/images/harshvardhan-tanpure.webp',
+    alt: 'Harshvardhan Tanpure, Co-Founder and CFO at VOOO LABS',
+    line: 'Leads finance — clear pricing, proper bills and honest money handling from the first quote to the final payment.',
+    colour: PURPLE,
+  },
+] as const;
+
+function CoFounders() {
+  return (
+    <section className="relative overflow-hidden bg-[#F5F6FE] py-16 sm:py-24" aria-label="Co-founders of VOOO LABS">
+      <span aria-hidden="true" className="pointer-events-none absolute -top-3 left-0 select-none whitespace-nowrap text-[15vw] font-black leading-none tracking-tight text-indigo-500/[0.07] lg:text-[9rem]">
+        CO-FOUNDERS
+      </span>
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHead
+          kicker="Co-founders"
+          colour={PURPLE}
+          title="Building VOOO LABS, together."
+          copy="Technology and finance each have a clear owner — so every project moves step by step, with clear price and a proper bill."
+        />
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:gap-10">
+          {COFOUNDERS.map((p, i) => (
+            <Reveal key={p.name} delay={i * 0.12}>
+              <div className="group relative h-full" style={{ perspective: 1200 }}>
+                <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rotate-[1.6deg] rounded-[32px] transition-transform duration-500 group-hover:rotate-[2.4deg]" style={{ background: p.colour, opacity: 0.16 }} />
+                <article className="relative flex h-full flex-col items-start gap-6 rounded-[32px] bg-white p-6 shadow-[0_24px_55px_rgba(10,15,30,0.10)] ring-1 ring-slate-200/70 transition-transform duration-500 [transform-style:preserve-3d] group-hover:-translate-y-2 group-hover:[transform:rotateX(3deg)_rotateY(-3deg)] min-[480px]:flex-row min-[480px]:items-center sm:p-7">
+                  <div className="relative shrink-0 [transform:translateZ(36px)]">
+                    <div aria-hidden="true" className="absolute inset-0 rotate-[-5deg] rounded-[22px]" style={{ background: p.colour, opacity: 0.22 }} />
+                    <img src={p.image} alt={p.alt} width={400} height={500} loading="lazy" decoding="async" className="relative aspect-[4/5] w-[128px] rounded-[22px] object-cover object-top shadow-[0_18px_36px_rgba(10,15,30,0.20)] ring-1 ring-black/5 sm:w-[156px]" />
+                  </div>
+                  <div className="min-w-0 [transform:translateZ(24px)]">
+                    <p className="text-[13px] font-black uppercase tracking-[0.12em]" style={{ color: p.colour }}>{p.role}</p>
+                    <h3 className="mt-1.5 text-[24px] font-black leading-tight text-slate-950 sm:text-[27px]">{p.name}</h3>
+                    <p className="mt-1 text-[15px] font-bold text-slate-500">{p.focus} · VOOO LABS</p>
+                    <p className="mt-3 text-[15.5px] leading-relaxed text-slate-600">{p.line}</p>
+                  </div>
+                </article>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ════════════════ Page sections ════════════════ */
 
 export default function AboutSections() {
@@ -1242,6 +1304,9 @@ export default function AboutSections() {
           </div>
         </div>
       </section>
+
+      {/* ── e2) Co-founders — founder chya khali ──────────────────── */}
+      <CoFounders />
 
       {/* ── f) CTA — depth card ───────────────────────────────────── */}
       <section className="relative overflow-hidden bg-[#F5F6FE] py-16 sm:py-24" aria-label="Talk to VOOO LABS">
