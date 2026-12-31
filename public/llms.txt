@@ -54,6 +54,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - Products (Vooo Chess 3D game, classes software, CRM, more games): https://vooolabs.in/products
 - About VOOO LABS & Founder: https://vooolabs.in/about
 - Vrushabh Shinde, Founder of VOOO LABS: https://vooolabs.in/about/vrushabh-shinde
+- Co-Founders Pranav Ranaware (Technology · Backend) and Harshvardhan Tanpure (Co-Founder & CFO, Finance): https://vooolabs.in/about/co-founders
 - Contact, Scope & FAQ: https://vooolabs.in/contact
 - Terms of Service: https://vooolabs.in/legal/terms
 - Privacy Policy & NDA: https://vooolabs.in/legal/privacy

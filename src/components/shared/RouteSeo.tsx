@@ -69,6 +69,11 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
     { name: 'About VOOO LABS', url: `${SITE_URL}/about` },
     { name: 'Vrushabh Shinde', url: `${SITE_URL}/about/vrushabh-shinde` },
   ],
+  '/about/co-founders': [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'About VOOO LABS', url: `${SITE_URL}/about` },
+    { name: 'Co-Founders', url: `${SITE_URL}/about/co-founders` },
+  ],
   '/contact': [
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'Contact Studio', url: `${SITE_URL}/contact` },

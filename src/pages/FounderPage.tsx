@@ -203,6 +203,15 @@ export default function FounderPage() {
           </ul>
         </div>
       </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20" aria-label="Co-Founders of VOOO LABS">
+        <p className="text-sm font-black uppercase tracking-[0.18em] text-[#7C3AED]">Co-Founders</p>
+        <h2 className="mt-3 max-w-3xl text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">Built together, as a company.</h2>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">Pranav Ranaware leads technology and backend systems. Harshvardhan Tanpure, Co-Founder &amp; CFO, leads finance — clear pricing and a proper bill on every project.</p>
+        <Link to="/about/co-founders" className="mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#0A0F1E] px-6 py-3.5 text-[16px] font-bold text-white">
+          Meet the co-founders <ArrowRight size={19} />
+        </Link>
+      </section>
     </div>
   );
 }
