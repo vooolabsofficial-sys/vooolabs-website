@@ -56,6 +56,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - Vrushabh Shinde, Founder of VOOO LABS: https://vooolabs.in/about/vrushabh-shinde
 - Co-Founders Pranav Ranaware (Technology · Backend) and Harshavardhan Tanpure (Co-Founder & CFO, Finance): https://vooolabs.in/about/co-founders
 - Website Company in Pune (online studio serving Pune, no office claim): https://vooolabs.in/website-company-in-pune
+- Website Company in Mumbai (online studio serving Mumbai, no office claim): https://vooolabs.in/website-company-in-mumbai
 - Contact, Scope & FAQ: https://vooolabs.in/contact
 - Terms of Service: https://vooolabs.in/legal/terms
 - Privacy Policy & NDA: https://vooolabs.in/legal/privacy

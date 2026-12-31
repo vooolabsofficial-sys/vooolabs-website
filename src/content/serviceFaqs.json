@@ -323,5 +323,37 @@
       "question": "Who owns the website, domain and code?",
       "answer": "You do. The domain, hosting and 100% of the source code stay in your name, with a proper bill for every payment and zero lock-in."
     }
+  ],
+  "/website-company-in-mumbai": [
+    {
+      "id": "faq-mumbai-1",
+      "question": "Do you have an office in Mumbai?",
+      "answer": "VOOO LABS is an online studio serving Mumbai and businesses across Maharashtra. We do not claim a Mumbai office. We meet on call, video or WhatsApp, and you check every preview on your own phone before launch."
+    },
+    {
+      "id": "faq-mumbai-2",
+      "question": "Which Mumbai businesses do you build websites for?",
+      "answer": "New and small businesses: clinics, dentists, restaurants, cafés, salons, boutiques, consultants, brokers, retail stores and service companies that need clear enquiries from Google and WhatsApp."
+    },
+    {
+      "id": "faq-mumbai-3",
+      "question": "My customers are in Andheri, Bandra, Powai or Dadar. Can one website cover them?",
+      "answer": "Yes. We build clear service and area information for the places you actually serve, without fake branch pages. That helps customers and Google understand your real service area."
+    },
+    {
+      "id": "faq-mumbai-4",
+      "question": "How much does a website for a Mumbai business cost?",
+      "answer": "Price depends on your pages and features, not on your pin code. First we understand your business, then we give a clear price and time in writing before work starts."
+    },
+    {
+      "id": "faq-mumbai-5",
+      "question": "Can you help my Mumbai business show on Google, Maps and AI search?",
+      "answer": "Yes. We set up clear service pages, Google information, structured answers and technical SEO, GEO and AEO. Ranking takes time in a competitive city and no honest company can promise a #1 rank."
+    },
+    {
+      "id": "faq-mumbai-6",
+      "question": "Who owns the website, domain and code?",
+      "answer": "You do. The domain, hosting and 100% of the source code stay in your name, with a proper bill for every payment and zero lock-in."
+    }
   ]
 }
