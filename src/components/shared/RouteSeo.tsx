@@ -82,6 +82,10 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'Website Company in Mumbai', url: `${SITE_URL}/website-company-in-mumbai` },
   ],
+  '/website-company-in-nashik': [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Website Company in Nashik', url: `${SITE_URL}/website-company-in-nashik` },
+  ],
   '/contact': [
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'Contact Studio', url: `${SITE_URL}/contact` },
