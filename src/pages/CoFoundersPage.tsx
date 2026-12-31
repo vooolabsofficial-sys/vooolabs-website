@@ -56,38 +56,44 @@ export default function CoFoundersPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20" aria-label="Meet the co-founders">
-        <div className="grid gap-8 lg:grid-cols-2">
-          {COFOUNDERS.map((person) => (
-            <article key={person.name} className="overflow-hidden rounded-[36px] border border-slate-200 bg-[#FAFAFF] shadow-xl shadow-indigo-900/5">
-              <figure className="relative">
-                <picture>
-                  <source srcSet={person.webp} type="image/webp" />
-                  <img src={person.image} alt={person.alt} className="aspect-[4/5] w-full object-cover object-top sm:aspect-[16/11]" width={800} height={1000} loading="lazy" />
-                </picture>
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A0F1E]/95 via-[#0A0F1E]/55 to-transparent p-6 pt-20 text-white sm:p-8 sm:pt-24">
-                  <span className="block text-3xl font-black">{person.name}</span>
-                  <span className="mt-1 block text-[16px] font-semibold text-white/85">{person.role} · VOOO LABS</span>
-                </figcaption>
-              </figure>
-              <div className="p-6 sm:p-8">
-                <p className={`inline-flex rounded-full px-4 py-2 text-sm font-black ${person.soft}`} style={{ color: person.accent }}>{person.focus}</p>
-                <p className="mt-5 text-lg leading-relaxed text-slate-600">{person.line}</p>
-                <ul className="mt-6 space-y-3 text-[16px] font-semibold text-slate-800">
+      <section aria-label="Meet the co-founders">
+        {COFOUNDERS.map((person, i) => (
+          <article key={person.name} className={i % 2 ? 'bg-white' : 'bg-white'}>
+            <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.05fr_0.95fr]">
+              <div className={i % 2 ? 'lg:order-2' : ''}>
+                <p className="inline-flex rounded-full bg-[#F5F6FE] px-4 py-2 text-sm font-black text-slate-800 shadow-lg shadow-indigo-500/10">{person.role} · VOOO LABS</p>
+                <h2 className="mt-6 text-[44px] font-black leading-[1.02] tracking-tight text-slate-950 sm:text-6xl">{person.name}</h2>
+                <p className="mt-3 text-xl font-bold sm:text-2xl" style={{ color: person.accent }}>{person.focus}</p>
+                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">{person.line}</p>
+                <ul className="mt-7 space-y-3 text-[16px] font-semibold text-slate-800">
                   {person.points.map((point) => (
                     <li key={point} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white" style={{ backgroundColor: person.accent }}>
-                        <Check size={15} strokeWidth={3.5} />
-                      </span>{point}
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white" style={{ backgroundColor: person.accent }}><Check size={15} strokeWidth={3.5} /></span>{point}
                     </li>
                   ))}
                 </ul>
               </div>
-            </article>
-          ))}
-        </div>
+              <figure className={`relative mx-auto w-full max-w-[520px] ${i % 2 ? 'lg:order-1' : ''}`}>
+                <div aria-hidden="true" className="absolute inset-0 rotate-[-4deg] rounded-[36px]" style={{ backgroundColor: person.accent + '26' }} />
+                <div aria-hidden="true" className="absolute inset-0 rotate-[3deg] rounded-[36px] bg-[#F97316]/15" />
+                <div className="relative overflow-hidden rounded-[36px] shadow-2xl shadow-indigo-900/25 ring-1 ring-black/5">
+                  <picture>
+                    <source srcSet={person.webp} type="image/webp" />
+                    <img src={person.image} alt={person.alt} className="aspect-[4/5] w-full object-cover object-top" width={800} height={1000} loading={i === 0 ? 'eager' : 'lazy'} />
+                  </picture>
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A0F1E]/95 via-[#0A0F1E]/55 to-transparent p-6 pt-20 text-white">
+                    <span className="block text-2xl font-black">{person.name}</span>
+                    <span className="mt-1 block text-[15px] font-semibold text-white/85">{person.role} · VOOO LABS · {person.focus}</span>
+                  </figcaption>
+                </div>
+              </figure>
+            </div>
+          </article>
+        ))}
+      </section>
 
-        <div className="mt-14 rounded-[36px] bg-[#F5F6FE] p-7 sm:p-10">
+      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20">
+        <div className="rounded-[36px] bg-[#F5F6FE] p-7 sm:p-10">
           <h2 className="max-w-2xl text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Message the company. Our team handles your project.</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">Tell us about your business. We will reply with clear next steps — price and time confirmed before we start.</p>
           <div className="mt-7 flex flex-wrap gap-3">
