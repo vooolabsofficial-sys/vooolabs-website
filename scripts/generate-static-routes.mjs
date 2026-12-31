@@ -217,7 +217,7 @@ for (const route of routes) {
     });
   }
 
-  if (routePath.startsWith('/services') || routePath.startsWith('/seo-ai')) {
+  if (routePath.startsWith('/services') || routePath.startsWith('/seo-ai') || routePath === '/website-company-in-pune') {
     routeGraph.push({
       '@type': 'Service',
       '@id': `${canonicalUrl}#service`,

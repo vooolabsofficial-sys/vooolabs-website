@@ -40,7 +40,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - **Milestone 02 (30% Mid-Build):** Backend logic, database schemas, and third-party APIs upon frontend approval.
 - **Milestone 03 (30% Final Settlement):** Full QA, production launch, credential handover, and private GitHub repository transfer + 30-day bug-fix warranty.
 
-## Verified Sitemap URLs (19 Public Routes)
+## Verified Sitemap URLs (20 Public Routes)
 - Home: https://vooolabs.in/
 - Services Overview: https://vooolabs.in/services
 - Business Websites: https://vooolabs.in/services/websites
@@ -55,6 +55,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - About VOOO LABS & Founder: https://vooolabs.in/about
 - Vrushabh Shinde, Founder of VOOO LABS: https://vooolabs.in/about/vrushabh-shinde
 - Co-Founders Pranav Ranaware (Technology · Backend) and Harshavardhan Tanpure (Co-Founder & CFO, Finance): https://vooolabs.in/about/co-founders
+- Website Company in Pune (online studio serving Pune, no office claim): https://vooolabs.in/website-company-in-pune
 - Contact, Scope & FAQ: https://vooolabs.in/contact
 - Terms of Service: https://vooolabs.in/legal/terms
 - Privacy Policy & NDA: https://vooolabs.in/legal/privacy

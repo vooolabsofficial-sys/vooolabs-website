@@ -296,5 +296,32 @@
       "question": "Who owns the website or software?",
       "answer": "You do — 100% of the code, domain and data stays in your name, with zero templates and no lock-in. Every launch includes a 30-day bug-fix warranty."
     }
+  ],
+  "/website-company-in-pune": [
+    {
+      "id": "faq-pune-1",
+      "question": "Do you have an office in Pune?",
+      "answer": "VOOO LABS is an online studio serving Pune and businesses across Maharashtra. We meet on call, video or WhatsApp, and you check every preview on your own phone before launch."
+    },
+    {
+      "id": "faq-pune-2",
+      "question": "Which Pune businesses do you build websites for?",
+      "answer": "We build for new and small businesses: industrial suppliers, classes, clinics, shops, restaurants, showrooms and service companies that need clear enquiries, not just a pretty page."
+    },
+    {
+      "id": "faq-pune-3",
+      "question": "How much does a website for a Pune business cost?",
+      "answer": "Price depends on your pages and features. First we understand your business, then we give a clear price and time in writing before work starts. There is no surprise charge later."
+    },
+    {
+      "id": "faq-pune-4",
+      "question": "Can you help my Pune business show on Google and AI search?",
+      "answer": "Yes. We set up clear service pages, Google information, structured answers and technical SEO, GEO and AEO. Ranking takes time and no honest company can promise a #1 rank."
+    },
+    {
+      "id": "faq-pune-5",
+      "question": "Who owns the website, domain and code?",
+      "answer": "You do. The domain, hosting and 100% of the source code stay in your name, with a proper bill for every payment and zero lock-in."
+    }
   ]
 }

@@ -74,6 +74,10 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
     { name: 'About VOOO LABS', url: `${SITE_URL}/about` },
     { name: 'Co-Founders', url: `${SITE_URL}/about/co-founders` },
   ],
+  '/website-company-in-pune': [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Website Company in Pune', url: `${SITE_URL}/website-company-in-pune` },
+  ],
   '/contact': [
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'Contact Studio', url: `${SITE_URL}/contact` },
@@ -194,7 +198,7 @@ function setRouteJsonLd(
     });
   }
 
-  if (resolvedPath.startsWith('/services') || resolvedPath.startsWith('/seo-ai')) {
+  if (resolvedPath.startsWith('/services') || resolvedPath.startsWith('/seo-ai') || resolvedPath === '/website-company-in-pune') {
     graph.push({
       '@type': 'Service',
       '@id': `${canonicalUrl}#service`,
