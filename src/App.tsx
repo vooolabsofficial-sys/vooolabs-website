@@ -34,6 +34,7 @@ const routeLoaders: Record<string, () => Promise<{ default: React.ComponentType<
   '/website-company-in-pune': () => import('./pages/PunePage'),
   '/website-company-in-mumbai': () => import('./pages/MumbaiPage'),
   '/website-company-in-nashik': () => import('./pages/NashikPage'),
+  '/website-company-in-kolhapur': () => import('./pages/KolhapurPage'),
   '/contact': () => import('./pages/ContactPage'),
   '/legal': () => import('./pages/LegalPolicyPage'),
   '/legal/terms': () => import('./pages/LegalPolicyPage'),
@@ -57,6 +58,7 @@ const CoFoundersPage = React.lazy(routeLoaders['/about/co-founders']);
 const PunePage = React.lazy(routeLoaders['/website-company-in-pune']);
 const MumbaiPage = React.lazy(routeLoaders['/website-company-in-mumbai']);
 const NashikPage = React.lazy(routeLoaders['/website-company-in-nashik']);
+const KolhapurPage = React.lazy(routeLoaders['/website-company-in-kolhapur']);
 const ContactPage = React.lazy(routeLoaders['/contact']);
 const LegalPolicyPage = React.lazy(routeLoaders['/legal']);
 const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage'));
@@ -199,6 +201,7 @@ function AppRoutes() {
         <Route path="/website-company-in-pune" element={<PageWrapper key={location.pathname}><PunePage /></PageWrapper>} />
         <Route path="/website-company-in-mumbai" element={<PageWrapper key={location.pathname}><MumbaiPage /></PageWrapper>} />
         <Route path="/website-company-in-nashik" element={<PageWrapper key={location.pathname}><NashikPage /></PageWrapper>} />
+        <Route path="/website-company-in-kolhapur" element={<PageWrapper key={location.pathname}><KolhapurPage /></PageWrapper>} />
         <Route path="/contact" element={<PageWrapper key={location.pathname}><ContactPage /></PageWrapper>} />
         <Route path="/legal" element={<PageWrapper key={location.pathname}><LegalPolicyPage activePolicy="terms" /></PageWrapper>} />
         <Route path="/legal/terms" element={<PageWrapper key={location.pathname}><LegalPolicyPage activePolicy="terms" /></PageWrapper>} />
