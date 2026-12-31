@@ -207,6 +207,13 @@ function setRouteJsonLd(
       provider: { '@id': `${SITE_URL}/#organization` },
       areaServed: [
         { '@type': 'State', name: 'Maharashtra' },
+        { '@type': 'City', name: 'Pune' },
+        { '@type': 'City', name: 'Mumbai' },
+        { '@type': 'City', name: 'Nashik' },
+        { '@type': 'City', name: 'Kolhapur' },
+        { '@type': 'City', name: 'Satara' },
+        { '@type': 'City', name: 'Sangli' },
+        { '@type': 'City', name: 'Solapur' },
         { '@type': 'Country', name: 'India' },
       ],
     });

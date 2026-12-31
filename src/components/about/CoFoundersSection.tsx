@@ -41,11 +41,11 @@ const COFOUNDERS = [
     points: ['Backend systems', 'APIs & integrations', 'Databases & data safety'],
   },
   {
-    name: 'Harshvardhan Tanpure',
+    name: 'Harshavardhan Tanpure',
     role: 'Co-Founder & CFO',
     focus: 'Finance',
     image: '/images/harshvardhan-tanpure.webp',
-    alt: 'Harshvardhan Tanpure, Co-Founder and CFO at VOOO LABS',
+    alt: 'Harshavardhan Tanpure, Co-Founder and CFO at VOOO LABS',
     line: 'Leads finance — clear pricing, proper bills and honest money handling from the first quote to the final payment.',
     colour: PURPLE,
     points: ['Clear pricing & proper bills', 'Payments & records', 'Money planning'],
