@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import AboutHero from '../components/about/AboutHero';
+import CoFoundersSection from '../components/about/CoFoundersSection';
 import AboutSections from '../components/about/AboutSections';
 
 export default function AboutPage() {
@@ -14,6 +15,7 @@ export default function AboutPage() {
         aria-hidden="true"
       />
       <AboutHero />
+      <CoFoundersSection />
       <AboutSections />
     </div>
   );

@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ExternalLink, MessageCircle } from 'lucide-react';
 import { COMPANY, FOUNDER } from '../content/company';
-import CoFoundersSection from '../components/about/CoFoundersSection';
 
 const WORK = [
   {
@@ -204,8 +203,6 @@ export default function FounderPage() {
           </ul>
         </div>
       </section>
-
-      <CoFoundersSection />
     </div>
   );
 }
