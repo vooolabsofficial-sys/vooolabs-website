@@ -78,6 +78,8 @@ export default function PunePage() {
         </div>
       </section>
 
+      <section className="px-5 sm:px-10 pb-20 max-w-7xl mx-auto"><p className="text-lg text-slate-600">Planning a website budget? Read our <Link to="/guides/small-business-website-cost-maharashtra" className="font-bold text-[#4285F4] underline underline-offset-4">small business website cost guide for Maharashtra</Link>.</p></section>
+
       <section className="px-5 sm:px-10 py-20 bg-white">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl sm:text-6xl font-black tracking-tight">Questions Pune businesses ask us</h2>

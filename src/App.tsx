@@ -38,6 +38,7 @@ const routeLoaders: Record<string, () => Promise<{ default: React.ComponentType<
   '/website-company-in-satara': () => import('./pages/SataraPage'),
   '/website-company-in-sangli': () => import('./pages/SangliPage'),
   '/website-company-in-solapur': () => import('./pages/SolapurPage'),
+  '/guides/small-business-website-cost-maharashtra': () => import('./pages/WebsiteCostGuidePage'),
   '/contact': () => import('./pages/ContactPage'),
   '/legal': () => import('./pages/LegalPolicyPage'),
   '/legal/terms': () => import('./pages/LegalPolicyPage'),
@@ -65,6 +66,7 @@ const KolhapurPage = React.lazy(routeLoaders['/website-company-in-kolhapur']);
 const SataraPage = React.lazy(routeLoaders['/website-company-in-satara']);
 const SangliPage = React.lazy(routeLoaders['/website-company-in-sangli']);
 const SolapurPage = React.lazy(routeLoaders['/website-company-in-solapur']);
+const WebsiteCostGuidePage = React.lazy(routeLoaders['/guides/small-business-website-cost-maharashtra']);
 const ContactPage = React.lazy(routeLoaders['/contact']);
 const LegalPolicyPage = React.lazy(routeLoaders['/legal']);
 const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage'));
@@ -211,6 +213,7 @@ function AppRoutes() {
         <Route path="/website-company-in-satara" element={<PageWrapper key={location.pathname}><SataraPage /></PageWrapper>} />
         <Route path="/website-company-in-sangli" element={<PageWrapper key={location.pathname}><SangliPage /></PageWrapper>} />
         <Route path="/website-company-in-solapur" element={<PageWrapper key={location.pathname}><SolapurPage /></PageWrapper>} />
+        <Route path="/guides/small-business-website-cost-maharashtra" element={<PageWrapper key={location.pathname}><WebsiteCostGuidePage /></PageWrapper>} />
         <Route path="/contact" element={<PageWrapper key={location.pathname}><ContactPage /></PageWrapper>} />
         <Route path="/legal" element={<PageWrapper key={location.pathname}><LegalPolicyPage activePolicy="terms" /></PageWrapper>} />
         <Route path="/legal/terms" element={<PageWrapper key={location.pathname}><LegalPolicyPage activePolicy="terms" /></PageWrapper>} />

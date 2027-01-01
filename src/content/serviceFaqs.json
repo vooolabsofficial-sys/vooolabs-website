@@ -515,5 +515,37 @@
       "question": "Who owns the website, domain and code?",
       "answer": "You do. The domain, hosting and 100% of the source code stay in your name, with a proper bill for every payment and zero lock-in."
     }
+  ],
+  "/guides/small-business-website-cost-maharashtra": [
+    {
+      "id": "faq-website-cost-1",
+      "question": "How much does a small business website cost in Maharashtra?",
+      "answer": "There is no honest single price for every business. Cost depends on your pages, design, features, content and support. A clear quote should list what is included and confirm price and time in writing before work starts."
+    },
+    {
+      "id": "faq-website-cost-2",
+      "question": "Why do two website quotes differ so much?",
+      "answer": "They may not include the same work. One may be a copied template with no writing, Google setup or support. Another may include custom design, clear service pages, enquiry flow and handover. Compare the written scope, not only the final number."
+    },
+    {
+      "id": "faq-website-cost-3",
+      "question": "What yearly costs should I expect after launch?",
+      "answer": "Usually domain and hosting renewals, and business email or paid tools if you choose them. These should be in your name and charged at actual provider rates. Ask for the yearly list before you approve the project."
+    },
+    {
+      "id": "faq-website-cost-4",
+      "question": "Should a new business start with a big website?",
+      "answer": "Usually no. Start with the pages and enquiry flow your customers need today, done properly. Add booking, catalogue or software when real customer demand shows the need."
+    },
+    {
+      "id": "faq-website-cost-5",
+      "question": "Does a higher price guarantee Google ranking or enquiries?",
+      "answer": "No. Good structure, speed, clear services and correct business information improve your chance, but ranking and enquiries also depend on competition, reviews, demand and follow-up. No honest company can guarantee a #1 rank."
+    },
+    {
+      "id": "faq-website-cost-6",
+      "question": "What should I ask before paying an advance?",
+      "answer": "Ask for the written scope, price, time, yearly costs, ownership of domain and code, support terms and a proper bill. If these are unclear, pause and get them in writing first."
+    }
   ]
 }
