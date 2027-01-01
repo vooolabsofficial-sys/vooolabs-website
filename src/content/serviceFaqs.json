@@ -611,5 +611,37 @@
       "question": "How are price and time decided?",
       "answer": "After we see your workflow on one call. You get the scope, price and time in writing before work starts, with a proper bill. No fixed-time or result guarantee is made for every project."
     }
+  ],
+  "/services/android-apps": [
+    {
+      "id": "faq-android-platforms",
+      "question": "Do you build apps for every phone platform?",
+      "answer": "Our Android Apps service is for Android phones, published on Google Play. Other mobile platforms are not included in this service. If your customers mainly need one link without a download, ask us about PWA software instead."
+    },
+    {
+      "id": "faq-android-vs-pwa",
+      "question": "Android app or PWA — which should my business choose?",
+      "answer": "Choose an Android app when you want a Play Store presence, push notifications and deep phone features like camera and QR scanning. Choose a PWA when one link for staff and customers and faster updates matter most. We will tell you honestly which fits your work."
+    },
+    {
+      "id": "faq-android-account",
+      "question": "Whose name is the Play Store account in?",
+      "answer": "Yours. The Google Play developer account is created in your business name, so the app, ratings and users stay with you. We guide the setup and prepare the listing, screenshots, privacy policy and data-deletion pages."
+    },
+    {
+      "id": "faq-android-approval",
+      "question": "How long does Google Play approval take?",
+      "answer": "Google reviews every new app, and personal developer accounts also need a closed test with testers before public release. We plan these steps into the schedule and tell you the expected time in writing before work starts. No approval date is guaranteed by Google or by us."
+    },
+    {
+      "id": "faq-android-offline",
+      "question": "Can the app work with weak internet?",
+      "answer": "Common screens can open from cache and entered work can be saved as a draft, then sync when the network returns. Live data like stock or payment status still needs internet to be correct, so each screen is designed honestly for weak-network use."
+    },
+    {
+      "id": "faq-android-price-time",
+      "question": "How are price and time decided?",
+      "answer": "After we see your workflow and screens on one call. You get the scope, price and time in writing before work starts, with a proper bill. No fixed-time or download guarantee is made for every project."
+    }
   ]
 }

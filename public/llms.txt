@@ -40,12 +40,13 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - **Milestone 02 (30% Mid-Build):** Backend logic, database schemas, and third-party APIs upon frontend approval.
 - **Milestone 03 (30% Final Settlement):** Full QA, production launch, credential handover, and private GitHub repository transfer + 30-day bug-fix warranty.
 
-## Verified Sitemap URLs (20 Public Routes)
+## Verified Sitemap URLs (30 Public Routes)
 - Home: https://vooolabs.in/
 - Services Overview: https://vooolabs.in/services
 - Business Websites: https://vooolabs.in/services/websites
 - Custom Web Apps & Portals: https://vooolabs.in/services/web-apps
 - PWA Software (installable from one link, role-wise login, offline-ready): https://vooolabs.in/services/pwa-software
+- Android Apps (Google Play only, client-owned developer account, push notifications, other mobile platforms not included): https://vooolabs.in/services/android-apps
 - Custom Business Software: https://vooolabs.in/services/business-software
 - SEO, GEO, AEO & Ads Overview: https://vooolabs.in/seo-ai
 - Technical Google SEO: https://vooolabs.in/seo-ai/google-seo

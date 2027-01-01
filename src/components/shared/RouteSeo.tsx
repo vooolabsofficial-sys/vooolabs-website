@@ -36,6 +36,11 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
     { name: 'Services', url: `${SITE_URL}/services` },
     { name: 'PWA Software', url: `${SITE_URL}/services/pwa-software` },
   ],
+  '/services/android-apps': [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Services', url: `${SITE_URL}/services` },
+    { name: 'Android Apps', url: `${SITE_URL}/services/android-apps` },
+  ],
   '/services/business-software': [
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'Services', url: `${SITE_URL}/services` },
