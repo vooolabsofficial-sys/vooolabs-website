@@ -106,6 +106,10 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbItem[]> = {
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'Small Business Website Cost Guide', url: `${SITE_URL}/guides/small-business-website-cost-maharashtra` },
   ],
+  '/guides/website-vs-instagram-google-profile-maharashtra': [
+    { name: 'Home', url: `${SITE_URL}/` },
+    { name: 'Website vs Instagram vs Google Profile Guide', url: `${SITE_URL}/guides/website-vs-instagram-google-profile-maharashtra` },
+  ],
   '/contact': [
     { name: 'Home', url: `${SITE_URL}/` },
     { name: 'Contact Studio', url: `${SITE_URL}/contact` },
@@ -180,7 +184,7 @@ function setRouteJsonLd(
 
   const graph: Record<string, unknown>[] = [
     {
-      '@type': resolvedPath === '/about' ? 'AboutPage' : resolvedPath === '/about/vrushabh-shinde' ? 'ProfilePage' : resolvedPath === '/guides/small-business-website-cost-maharashtra' ? 'Article' : 'WebPage',
+      '@type': resolvedPath === '/about' ? 'AboutPage' : resolvedPath === '/about/vrushabh-shinde' ? 'ProfilePage' : resolvedPath.startsWith('/guides/') ? 'Article' : 'WebPage',
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: meta.title,
@@ -189,8 +193,8 @@ function setRouteJsonLd(
       about: { '@id': `${SITE_URL}/#organization` },
       publisher: { '@id': `${SITE_URL}/#organization` },
       author: { '@id': `${SITE_URL}/#organization` },
-      datePublished: resolvedPath === '/guides/small-business-website-cost-maharashtra' ? '2027-01-01' : '2026-01-15',
-      dateModified: resolvedPath === '/guides/small-business-website-cost-maharashtra' ? '2027-01-01' : '2026-12-28',
+      datePublished: resolvedPath.startsWith('/guides/') ? '2027-01-01' : '2026-01-15',
+      dateModified: resolvedPath.startsWith('/guides/') ? '2027-01-01' : '2026-12-28',
       ...((resolvedPath === '/about' || resolvedPath === '/about/vrushabh-shinde') ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
       speakable: {
         '@type': 'SpeakableSpecification',
@@ -376,7 +380,7 @@ export default function RouteSeo() {
 
     const isFounderPage = resolvedPath === '/about/vrushabh-shinde';
     const shareImage = isFounderPage ? FOUNDER_IMAGE : DEFAULT_IMAGE;
-    setMetaTag('property', 'og:type', isFounderPage ? 'profile' : resolvedPath === '/guides/small-business-website-cost-maharashtra' ? 'article' : 'website');
+    setMetaTag('property', 'og:type', isFounderPage ? 'profile' : resolvedPath.startsWith('/guides/') ? 'article' : 'website');
     setMetaTag('property', 'og:site_name', 'VOOO LABS');
     setMetaTag('property', 'og:title', meta.title);
     setMetaTag('property', 'og:description', meta.description);

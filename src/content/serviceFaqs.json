@@ -547,5 +547,37 @@
       "question": "What should I ask before paying an advance?",
       "answer": "Ask for the written scope, price, time, yearly costs, ownership of domain and code, support terms and a proper bill. If these are unclear, pause and get them in writing first."
     }
+  ],
+  "/guides/website-vs-instagram-google-profile-maharashtra": [
+    {
+      "id": "faq-website-vs-social-1",
+      "question": "Is Instagram enough for a small business in Maharashtra?",
+      "answer": "For some very small or new businesses, Instagram is a good start. But it is weak for Google searches, detailed services and customers who want full information before calling. Most growing businesses need Instagram plus Google profile plus a website working together."
+    },
+    {
+      "id": "faq-website-vs-social-2",
+      "question": "Is a Google Business Profile enough without a website?",
+      "answer": "It helps local discovery, calls, directions and reviews. It does not replace service pages, detailed answers, catalogue, booking or enquiry flow. A website gives customers the full picture and gives Google and AI tools more correct information."
+    },
+    {
+      "id": "faq-website-vs-social-3",
+      "question": "What should a new business make first: website, Instagram or Google profile?",
+      "answer": "Start with a correct Google Business Profile and an active Instagram if your customers use it. Then build a focused website when you need trust, detailed services or steady enquiries. Do not spend on a big website before your basic information is correct everywhere."
+    },
+    {
+      "id": "faq-website-vs-social-4",
+      "question": "Can a website replace Instagram and Google Maps?",
+      "answer": "No. Each has a different job. Instagram shows daily activity, Google Maps helps nearby customers find and review you, and your website explains services and converts interest into enquiries. Together they work better than any one alone."
+    },
+    {
+      "id": "faq-website-vs-social-5",
+      "question": "Will a website guarantee more customers than Instagram?",
+      "answer": "No honest company can guarantee customers or a #1 rank. A clear website improves trust, search visibility and enquiry chances, but results also depend on your offer, reviews, competition, follow-up and consistency."
+    },
+    {
+      "id": "faq-website-vs-social-6",
+      "question": "What should I check before paying for a website?",
+      "answer": "Check the written scope, pages, enquiry flow, Google setup, yearly domain and hosting costs, ownership in your name, support and proper bill. Also read our website cost guide before comparing quotes."
+    }
   ]
 }

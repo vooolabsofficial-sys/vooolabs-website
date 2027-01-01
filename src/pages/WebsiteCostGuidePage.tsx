@@ -114,7 +114,7 @@ export default function WebsiteCostGuidePage() {
             <a href={whatsappLink} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 bg-white text-[#0A0F1E] font-bold px-7 py-4 rounded-full"><MessageCircle size={20} /> Tell us your business</a>
           </div>
         </div>
-        <p className="mt-16 text-lg text-slate-600">Serving businesses in {districts.map(([name, href], i) => <span key={name}>{i > 0 && (i === districts.length - 1 ? ' and ' : ', ')}<Link to={href} className="font-bold text-[#4285F4] underline underline-offset-4">{name}</Link></span>)} and across Maharashtra, online.</p>
+        <p className="mt-16 text-lg text-slate-600">Not sure if you need a website at all? Read <Link to="/guides/website-vs-instagram-google-profile-maharashtra" className="font-bold text-[#4285F4] underline underline-offset-4">website vs Instagram vs Google profile</Link>. Serving businesses in {districts.map(([name, href], i) => <span key={name}>{i > 0 && (i === districts.length - 1 ? ' and ' : ', ')}<Link to={href} className="font-bold text-[#4285F4] underline underline-offset-4">{name}</Link></span>)} and across Maharashtra, online.</p>
       </section>
 
       <section className="px-5 sm:px-10 py-20 bg-white">

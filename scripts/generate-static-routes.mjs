@@ -154,7 +154,7 @@ for (const route of routes) {
     `<meta name="twitter:description" content="${escapeAttr(description)}" />`
   );
 
-  if (routePath === '/guides/small-business-website-cost-maharashtra') {
+  if (routePath.startsWith('/guides/')) {
     html = html.replace(/<meta\s+property="og:type"\s+content="[\s\S]*?"\s*\/>/i, '<meta property="og:type" content="article" />');
   }
 
@@ -175,7 +175,7 @@ for (const route of routes) {
   const crumbs = buildBreadcrumbs(routePath, title);
   const routeGraph = [
     {
-      '@type': routePath === '/about' ? 'AboutPage' : routePath === '/about/vrushabh-shinde' ? 'ProfilePage' : routePath === '/guides/small-business-website-cost-maharashtra' ? 'Article' : 'WebPage',
+      '@type': routePath === '/about' ? 'AboutPage' : routePath === '/about/vrushabh-shinde' ? 'ProfilePage' : routePath.startsWith('/guides/') ? 'Article' : 'WebPage',
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: title,
@@ -184,8 +184,8 @@ for (const route of routes) {
       about: { '@id': `${SITE_URL}/#organization` },
       publisher: { '@id': `${SITE_URL}/#organization` },
       author: { '@id': `${SITE_URL}/#organization` },
-      datePublished: routePath === '/guides/small-business-website-cost-maharashtra' ? '2027-01-01' : '2026-01-15',
-      dateModified: routePath === '/guides/small-business-website-cost-maharashtra' ? '2027-01-01' : '2026-12-28',
+      datePublished: routePath.startsWith('/guides/') ? '2027-01-01' : '2026-01-15',
+      dateModified: routePath.startsWith('/guides/') ? '2027-01-01' : '2026-12-28',
       ...((routePath === '/about' || routePath === '/about/vrushabh-shinde') ? { mainEntity: { '@id': `${SITE_URL}/#founder` } } : {}),
       speakable: {
         '@type': 'SpeakableSpecification',
