@@ -579,5 +579,37 @@
       "question": "What should I check before paying for a website?",
       "answer": "Check the written scope, pages, enquiry flow, Google setup, yearly domain and hosting costs, ownership in your name, support and proper bill. Also read our website cost guide before comparing quotes."
     }
+  ],
+  "/services/pwa-software": [
+    {
+      "id": "faq-pwa-what",
+      "question": "What is PWA software in simple words?",
+      "answer": "A PWA is software that opens from one link and can be saved on the phone home screen like an app. Your staff or customers log in and do their daily work — orders, fees, booking, stock or status — without downloading from an app store first."
+    },
+    {
+      "id": "faq-pwa-vs-android",
+      "question": "PWA or Android app — which should my business choose?",
+      "answer": "Choose a PWA when one link for staff and customers, fast updates and lower starting effort matter most. Choose an Android app when you need deep phone features or a Play Store presence. Many Maharashtra businesses start with a PWA, prove the workflow, and add an Android app later only if needed."
+    },
+    {
+      "id": "faq-pwa-offline",
+      "question": "Does a PWA work without internet?",
+      "answer": "Screens you use often can open offline and entered work can be saved as a draft, then sync when the network returns. Live data like stock or payment status still needs internet to be correct, so we design each screen honestly for weak-network use."
+    },
+    {
+      "id": "faq-pwa-roles",
+      "question": "Can different staff see different screens?",
+      "answer": "Yes. Owner, manager, staff, customer and dealer roles are built in, so each person sees only their work and data. This is planned before building, from how your business actually runs."
+    },
+    {
+      "id": "faq-pwa-excel",
+      "question": "Will our Excel data come into the PWA?",
+      "answer": "Yes. Customer, student, stock or dealer lists from Excel are cleaned and imported, so your team starts with the same data instead of typing everything again."
+    },
+    {
+      "id": "faq-pwa-price-time",
+      "question": "How are price and time decided?",
+      "answer": "After we see your workflow on one call. You get the scope, price and time in writing before work starts, with a proper bill. No fixed-time or result guarantee is made for every project."
+    }
   ]
 }

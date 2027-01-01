@@ -22,6 +22,7 @@ const routeLoaders: Record<string, () => Promise<{ default: React.ComponentType<
   '/services': () => import('./pages/ServicesPage'),
   '/services/websites': () => import('./pages/WebsiteServicePage'),
   '/services/web-apps': () => import('./pages/WebAppsServicePage'),
+  '/services/pwa-software': () => import('./pages/PwaServicePage'),
   '/services/business-software': () => import('./pages/BusinessSoftwareServicePage'),
   '/seo-ai': () => import('./pages/SeoAiPage'),
   '/seo-ai/google-seo': () => import('./pages/GoogleSeoPage'),
@@ -51,6 +52,7 @@ const ProductsPage = React.lazy(routeLoaders['/products']);
 const ServicesPage = React.lazy(routeLoaders['/services']);
 const WebsiteServicePage = React.lazy(routeLoaders['/services/websites']);
 const WebAppsServicePage = React.lazy(routeLoaders['/services/web-apps']);
+const PwaServicePage = React.lazy(routeLoaders['/services/pwa-software']);
 const BusinessSoftwareServicePage = React.lazy(routeLoaders['/services/business-software']);
 const SeoAiPage = React.lazy(routeLoaders['/seo-ai']);
 const GoogleSeoPage = React.lazy(routeLoaders['/seo-ai/google-seo']);
@@ -198,6 +200,7 @@ function AppRoutes() {
         <Route path="/services" element={<PageWrapper key={location.pathname}><ServicesPage /></PageWrapper>} />
         <Route path="/services/websites" element={<PageWrapper key={location.pathname}><WebsiteServicePage /></PageWrapper>} />
         <Route path="/services/web-apps" element={<PageWrapper key={location.pathname}><WebAppsServicePage /></PageWrapper>} />
+        <Route path="/services/pwa-software" element={<PageWrapper key={location.pathname}><PwaServicePage /></PageWrapper>} />
         <Route path="/services/business-software" element={<PageWrapper key={location.pathname}><BusinessSoftwareServicePage /></PageWrapper>} />
         <Route path="/seo-ai" element={<PageWrapper key={location.pathname}><SeoAiPage /></PageWrapper>} />
         <Route path="/seo-ai/google-seo" element={<PageWrapper key={location.pathname}><GoogleSeoPage /></PageWrapper>} />

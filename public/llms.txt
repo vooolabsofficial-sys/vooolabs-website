@@ -45,6 +45,7 @@ XML Sitemap: https://vooolabs.in/sitemap.xml
 - Services Overview: https://vooolabs.in/services
 - Business Websites: https://vooolabs.in/services/websites
 - Custom Web Apps & Portals: https://vooolabs.in/services/web-apps
+- PWA Software (installable from one link, role-wise login, offline-ready): https://vooolabs.in/services/pwa-software
 - Custom Business Software: https://vooolabs.in/services/business-software
 - SEO, GEO, AEO & Ads Overview: https://vooolabs.in/seo-ai
 - Technical Google SEO: https://vooolabs.in/seo-ai/google-seo
