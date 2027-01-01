@@ -36,6 +36,7 @@ const routeLoaders: Record<string, () => Promise<{ default: React.ComponentType<
   '/website-company-in-nashik': () => import('./pages/NashikPage'),
   '/website-company-in-kolhapur': () => import('./pages/KolhapurPage'),
   '/website-company-in-satara': () => import('./pages/SataraPage'),
+  '/website-company-in-sangli': () => import('./pages/SangliPage'),
   '/contact': () => import('./pages/ContactPage'),
   '/legal': () => import('./pages/LegalPolicyPage'),
   '/legal/terms': () => import('./pages/LegalPolicyPage'),
@@ -61,6 +62,7 @@ const MumbaiPage = React.lazy(routeLoaders['/website-company-in-mumbai']);
 const NashikPage = React.lazy(routeLoaders['/website-company-in-nashik']);
 const KolhapurPage = React.lazy(routeLoaders['/website-company-in-kolhapur']);
 const SataraPage = React.lazy(routeLoaders['/website-company-in-satara']);
+const SangliPage = React.lazy(routeLoaders['/website-company-in-sangli']);
 const ContactPage = React.lazy(routeLoaders['/contact']);
 const LegalPolicyPage = React.lazy(routeLoaders['/legal']);
 const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage'));
@@ -205,6 +207,7 @@ function AppRoutes() {
         <Route path="/website-company-in-nashik" element={<PageWrapper key={location.pathname}><NashikPage /></PageWrapper>} />
         <Route path="/website-company-in-kolhapur" element={<PageWrapper key={location.pathname}><KolhapurPage /></PageWrapper>} />
         <Route path="/website-company-in-satara" element={<PageWrapper key={location.pathname}><SataraPage /></PageWrapper>} />
+        <Route path="/website-company-in-sangli" element={<PageWrapper key={location.pathname}><SangliPage /></PageWrapper>} />
         <Route path="/contact" element={<PageWrapper key={location.pathname}><ContactPage /></PageWrapper>} />
         <Route path="/legal" element={<PageWrapper key={location.pathname}><LegalPolicyPage activePolicy="terms" /></PageWrapper>} />
         <Route path="/legal/terms" element={<PageWrapper key={location.pathname}><LegalPolicyPage activePolicy="terms" /></PageWrapper>} />
