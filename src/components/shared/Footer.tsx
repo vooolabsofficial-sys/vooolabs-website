@@ -65,6 +65,14 @@ const socials = [
     path: (<><rect width="20" height="20" x="2" y="2" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" /></>),
   },
   {
+    href: 'https://www.youtube.com/@vooolabs', label: 'VOOO LABS on YouTube',
+    path: (<><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></>),
+  },
+  {
+    href: 'https://www.facebook.com/vooolabs.in/', label: 'VOOO LABS on Facebook',
+    path: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
+  },
+  {
     href: `mailto:${COMPANY.email}`, label: 'Email VOOO LABS',
     path: (<><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></>),
   },
@@ -311,6 +319,14 @@ export default function Footer() {
             </div>
           ))}
         </nav>
+
+        <div className="mt-6 flex items-center gap-2.5">
+          {socials.map((s) => (
+            <a key={s.label} href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined} aria-label={s.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.1] text-slate-300 active:scale-95">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{s.path}</svg>
+            </a>
+          ))}
+        </div>
 
         <button type="button" onClick={openStudioAi} className="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/20 text-[15px] font-bold text-white active:scale-95">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4285F4]" aria-hidden="true" /> Quick Answers
